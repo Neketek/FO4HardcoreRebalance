@@ -1,0 +1,13 @@
+# Mod Organizer 2 metadata
+meta.ini
+
+# xEdit / Creation Kit backups & temp files
+FO4Edit Backups/
+*.esp.save
+*.bak
+*.orig
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
