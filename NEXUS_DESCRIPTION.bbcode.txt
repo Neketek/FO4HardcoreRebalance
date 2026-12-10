@@ -1,0 +1,102 @@
+[size=5][b]Neketek Hardcore Weapon Rebalance Patches[/b][/size]
+[i]Zero-ESP RobCo Patcher compatibility patch pack extending Neketek Hardcore Weapon Rebalance to Munitions and DegenerateDak / Commonwealth Weaponry mods.[/i]
+
+No hard masters — RobCo Patcher automatically skips rules for any plugin not installed in your load order, so you can safely install this single pack regardless of which mods below you use.
+
+[line]
+[size=4][b]Requirements[/b][/size]
+[b]Hard Requirements:[/b]
+[list]
+[*][b]Neketek Hardcore Health Rebalance[/b]
+[*][b]Neketek Hardcore Weapon Rebalance[/b]
+[*]F4SE, Address Library, RobCo Patcher ([code]iEnableAmmoPatching=1[/code], [code]iEnableWeaponPatching=1[/code], [code]iEnableExplosionPatching=1[/code], [code]iEnableAimModelPatching=1[/code])
+[/list]
+
+[line]
+[size=4][b]Supported Mods (Optional — Grouped by Author)[/b][/size]
+[b]Codeblackcrash & DegenerateDak:[/b]
+[list]
+[*][b]Munitions - An Ammo Expansion Project[/b] — All 39 ballistic/physical/shotgun (×1.5) calibers, energy cells/cores/fuses, and 25mm / 40mm / Rocket launcher explosions.
+[/list]
+
+[b]DegenerateDak (Commonwealth Weaponry):[/b]
+[list]
+[*][b]Dak's Explosive Pack[/b] — Rebalances Nail Bomb + 24× shrapnel, Demolition Charge, Dynamite Bundles (+ Time Bomb), Throwing Knives/Axes, and fixes Sticky Grenade's missing [code]WeaponTypeExplosive[/code] keyword.
+[*][b]Melee Weapon Mods (11 mods, 24 weapons — 3.0× base):[/b] The Weed Wacker, The Bush Knife - Kukri, Paladin Sword, The Tool Pack, The Rebar Axe, The Pickaxe, The Wratchet, Militia Sabre, The Hatchet (REDUX), The Chopper, Makeshift Baton.
+[*][b]Custom-AimModel Shotgun Mods (4 mods — tightened spread):[/b] The Assault Shotgun (AA-12), Lever Action Shotgun (1887), The Marine Shotgun (Burst), CW Shotgun Revolver.
+[/list]
+[i](Other DegenerateDak ballistic, energy, and shotgun mods reusing standard keywords or vanilla Aim Models — such as Service Rifle, M14, FAL, 10mm SMG, Hunting/Police/Riot/Varmint/Auto-5/Saiga-12 Shotguns, Plasma Defender, Laser RCW, etc. — are already covered automatically by the core mod + Munitions patch.)[/i]
+
+[line]
+[size=4][b]Installation[/b][/size]
+[list]
+[*]Install with your mod manager and place [b]below[/b] Neketek Hardcore Weapon Rebalance.
+[*]Zero ESP/ESL plugins — pure RobCo Patcher INI files.
+[/list]
+
+[line]
+[size=4][b]Patch Details[/b][/size]
+
+[spoiler="Munitions Patch Table (Codeblackcrash & DegenerateDak)"]
+[code]
+=== CALIBER DAMAGE (Ammo = 26 + round(0.025 * KE); Shotguns x1.5) ===
+Pistol/Rimfire : .25 (28) | .22 LR [ANCHOR] (30) | .32 (30) | .455 (34) | 5.7mm (35)
+                 9mm (38) | 7.62 Tok / .40 (40) | Gyrojet (42) | .357 (44) | .44-40 (47)
+                 12.7mm (75) | 14mm (106)
+Rifle (+10)    : 9x39 (43/53) | .30 Carb (59/69) | 5.45 (60/70) | 4.7mm (62/72) | .223 (68/78)
+                 .50 Ball (69/79) | .30-30 (90/100) | .280 (94/104) | 6.5mm (103/113)
+                 .303 (104/114) | 7.62R (116/126) | 8mm (119/129) | .30-06 (121/131)
+                 .300 Mag (145/155) | .500 Exp (224/234) | 20mm (1076/1086)
+Shotguns (x1.5): .410 (81/91) | 20ga (122/132) | 8ga (246/256) | 4ga (357/367)
+Specialty      : BB (8) | Dart (15) | Nail (22) | Needler (25) | Arrow (45) | Bolt (55)
+
+=== ENERGY & LAUNCHERS ===
+- Small Energy Cell Lasers (excludes Plasma): 45 Energy
+- Electron Charge Pack (Laser RCW):           60 Energy
+- Plasma Core / Plasma Fuse:                  40 Ballistic + 40 Energy (80 Total)
+- Explosions: 25mm (67 -> 95) | 40mm (107 -> 140) | Munitions Rocket (65 -> 220)
+[/code]
+[/spoiler]
+
+[spoiler="DegenerateDak Melee, Explosives & Shotgun Spread Tables"]
+[code]
+=== MELEE WEAPONS (3.0x Base -> STR 5 Light Hit) ===
+The Weed Wacker        : Weed Wacker / Rip And Tear         3 ->  9 (14/tick, 2H Auto)
+The Tool Pack          : Screwdriver Shiv                  10 -> 30 (45, 1H Fast)
+                         Claw Hammer (+ Unique)            13 -> 39 (59, 1H)
+                         Heavy Wrench                      21 -> 63 (95, 2H)
+The Chopper            : Chopper / Unique               13-14 -> 39-42 (59-63, 1H)
+Makeshift Baton        : Tonfa (+ Unique)                  13 -> 39 (59, Unarmed)
+The Bush Knife - Kukri : Bush Knife (+ Unique)             14 -> 42 (63, 1H)
+The Wratchet           : Tomahawk / Unique              14-16 -> 42-48 (63-72, 1H)
+The Hatchet (REDUX)    : Hatchet (+ Unique)                16 -> 48 (72, 1H)
+Militia Sabre          : Sabre / Unique                 16-17 -> 48-51 (72-77, 1H)
+Paladin Sword          : Paladin Sword (+ Unique)          18 -> 54 (81, 1H)
+The Rebar Axe          : Rebar Axe / Scrap Heap            20 -> 60 (90, 2H)
+The Pickaxe            : Pickaxe (+ Unique)                23 -> 69 (104, 2H)
+
+=== DAK'S EXPLOSIVE PACK (CWThrowables.esp) ===
+- Throwing Knife (Normal & Poison) : 52 -> 35 (88 headshot; scales w/ Big Leagues)
+- Throwing Axe (Normal & Poison)   : 96 -> 55 (138 headshot; scales w/ Big Leagues)
+- Sticky Grenade                   : Adds missing WeaponTypeExplosive (0004C922)
+- Nail Bomb (+ 24x Shrapnel)       : 150 + 24x20 -> 100 + 24x12
+- Demolition Charge Mine           : 140 -> 260
+- Dynamite Bundle (+ Time Bomb)    : 360 -> 240
+- Military Dynamite Bundle         : 510 -> 300
+  (Dynamite 120, Military Dynamite 170, Impact 150, Makeshift 100, Incendiary 50, Smoke 10 untouched)
+
+=== CUSTOM SHOTGUN AIM MODELS (Paired w/ 0.75x ADS) ===
+- Assault Shotgun (AA-12) : 12/12 deg -> 5.0/6.5 deg (3.8 deg ADS)
+- Lever Action (1887)     : 12/12 deg -> 4.5/6.0 deg (3.4 deg ADS)
+- Marine Burst Shotgun    : 12/14 deg -> 5.0/7.0 deg (3.8 deg ADS)
+- CW Shotgun Revolver     : 16/16 deg -> 6.5/8.0 deg (4.9 deg ADS)
+[/code]
+[/spoiler]
+
+[line]
+[size=4][b]Credits[/b][/size]
+[list]
+[*][b]DegenerateDak & Commonwealth Weaponry[/b] — Weapon, melee, and explosive mods.
+[*][b]Codeblackcrash & DegenerateDak[/b] — Munitions - An Ammo Expansion Project.
+[*][b]Zzyxzz[/b] — RobCo Patcher framework.
+[/list]
