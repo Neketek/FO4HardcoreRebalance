@@ -1,6 +1,9 @@
 [size=5][b]Neketek Hardcore Health Rebalance[/b][/size]
 [i]Runtime RobCo Patcher health, resistance, and locational damage overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World).[/i]
 
+[color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
+Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) forces an Endurance recalculation on every save load that can break/drop the player's Endurance health modifiers on reload. [i](If using Game Configuration Menu with "Apply settings on load", also set its Health sliders to [code]fAVDHealthStartEndMult=10[/code], [code]fHealthEnduranceOffset=0[/code], and [code]fNPCHealthLevelBonus=0[/code].)[/i]
+
 Eliminates Fallout 4's bullet-sponge level scaling without editing a single [code]NPC_[/code] record or running any Papyrus scripts. Safe for Next-Gen, lightweight, and ESL-flagged.
 
 [line]
@@ -33,7 +36,7 @@ Eliminates Fallout 4's bullet-sponge level scaling without editing a single [cod
 [b]Recommended Companion Mods:[/b]
 [list]
 [*][b]Neketek Hardcore Weapon Rebalance[/b] — Kinetic-energy firearms, energy, melee, creature/robot, explosive, bash, and perk overhaul designed specifically for this 100–250 HP / 2.5× headshot pool.
-[*][b]DirectHit + DirectHit Armor ×3/×4 submod[/b] — Strongly recommended so localized armor pieces (helmets, chest plates, Power Armor) provide meaningful protection against high-lethality weapons while exposed limbs stay deadly.
+[*][b]DirectHit (~3×–3.5× armor scaling)[/b] — Strongly recommended so localized armor pieces (helmets, chest plates, Power Armor) provide meaningful protection against high-lethality weapons while exposed limbs stay deadly. [i](Use either DirectHit.ini's fArmorMultiplier OR the Armor ×3/×4 RobCo submod — do not stack both!)[/i]
 [/list]
 
 [b]Difficulty Note:[/b] Balanced around [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal difficulty, or symmetric multipliers in Game Configuration Menu).
@@ -42,7 +45,7 @@ Eliminates Fallout 4's bullet-sponge level scaling without editing a single [cod
 [size=4][b]Installation & Mid-Save Notes[/b][/size]
 [list]
 [*]Install with your mod manager and enable both ESL plugins ([code]_GMST.esp[/code] near the bottom so nothing overwrites the 4 health GMSTs).
-[*]Installing mid-save: refresh Player max HP in console with [code]player.setav endurance <other>[/code] followed by [code]player.setav endurance <original>[/code]. Newly spawned NPCs update immediately; loaded cells update on respawn (or with [code]iEnableReCalculateStatsWithSaveLoad=1[/code]).
+[*]Installing mid-save: refresh Player max HP in console with [code]player.setav endurance <other>[/code] followed by [code]player.setav endurance <original>[/code]. Newly spawned NPCs update immediately; loaded cells update on respawn (keep [code]iEnableReCalculateStatsWithSaveLoad=0[/code] to avoid Player Endurance bugs).
 [/list]
 
 [line]

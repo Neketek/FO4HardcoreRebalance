@@ -1,5 +1,14 @@
 Neketek Hardcore Health Rebalance (RobCo Patcher Edition)
 =========================================================
+*** IMPORTANT — REQUIRED ROBCO PATCHER SETTING ***
+In F4SE\Plugins\RobCo_Patcher.ini, set:
+    iEnableReCalculateStatsWithSaveLoad=0
+Leaving this enabled (=1) recalculates the Player's Endurance on every save load, which
+can break/drop Player Endurance health modifiers upon reloading. (If you also use Game
+Configuration Menu with "Apply settings on load", set its Health sliders to match:
+fAVDHealthStartEndMult=10, fHealthEnduranceOffset=0, fNPCHealthLevelBonus=0.)
+**************************************************
+
 Runtime health and resistance normalization for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World),
 based on Hardcore Health Overhaul v1.5.1 (Nexus #68655).
 
@@ -53,16 +62,17 @@ Installation & Notes
       player.setav endurance <different_number>
       player.setav endurance <your_original_endurance>
   * Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn
-    (or if you enable iEnableReCalculateStatsWithSaveLoad=1 in RobCo_Patcher.ini).
+    (keep iEnableReCalculateStatsWithSaveLoad=0 in RobCo_Patcher.ini to avoid Player Endurance bugs).
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
   symmetric multipliers configured in Game Configuration Menu). Vanilla Very Hard (0.5x outgoing)
   or unmodified Survival (0.75x / 4.0x) will skew intended lethality.
 - Recommended Companion Mods:
   * Neketek Hardcore Weapon Rebalance — Kinetic-energy caliber, energy, melee, creature/robot,
     explosive, bash, and perk overhaul designed specifically for this 100-250 HP & 2.5x headshot pool.
-  * DirectHit + DirectHit Armor x3/x4 submod — Strongly recommended so localized armor pieces
-    (helmets, chest plates, Power Armor) provide meaningful ballistic/energy protection against
-    high-lethality weapons while exposed limbs/unarmored targets stay deadly.
+  * DirectHit (with ~3x-3.5x armor scaling via DirectHit.ini OR the Armor x3/x4 RobCo submod —
+    do not stack both!) — Strongly recommended so localized armor pieces (helmets, chest plates,
+    Power Armor) provide meaningful ballistic/energy protection against high-lethality weapons
+    while exposed limbs/unarmored targets stay deadly.
 
 Credits & Inspiration
 ---------------------
