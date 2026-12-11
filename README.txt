@@ -1,5 +1,14 @@
 Neketek Hardcore Weapon Rebalance (RobCo Patcher Edition)
 =========================================================
+*** IMPORTANT — REQUIRED ROBCO PATCHER SETTING ***
+In F4SE\Plugins\RobCo_Patcher.ini, set:
+    iEnableReCalculateStatsWithSaveLoad=0
+Leaving this enabled (=1) recalculates the Player's Endurance on every save load, which
+can break/drop Player Endurance health modifiers upon reloading. (If you also use Game
+Configuration Menu with "Apply settings on load", set its Health sliders to match:
+fAVDHealthStartEndMult=10, fHealthEnduranceOffset=0, fNPCHealthLevelBonus=0.)
+**************************************************
+
 Pure Vanilla + DLC kinetic-energy weapon, melee, creature/robot, explosive, shotgun spread,
 and perk overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World), designed
 to pair with Neketek Hardcore Health Rebalance (100-250 HP humans, 2.5x headshots, 1x torso,
@@ -34,6 +43,13 @@ Core Formulas
     * Universal QuickkeyMelee 3.0x fallback automatically covers mod-added melee weapons while
       excluding grenades/throwables and robot/creature attacks.
 - Shotgun Spread: Vanilla 12 deg Aim Models tightened to 4.5 / 6.0 deg with 0.75x ADS (3.4 deg).
+- Power Armor Durability: 3.0x base piece health across all vanilla, DLC, and modded Power Armor
+  (ArmorTypePower) so plates withstand kinetic-energy calibers (e.g. T-45: 150 limbs / 600 torso).
+- DirectHit Worn-Armor Scaling (3.0x DR & ER + 3.0x Material/Size Upgrades): Includes
+  DirectHit.ini with fArmorMultiplier=1.0 / fArmorTypedMultiplier=1.0, scales worn-armor
+  base DR & ER by 3x (easily configurable in NHWR_ArmorScaling.ini; Power Armor excluded),
+  and scales worn-armor material/size/lining upgrades via 26 compact EditorID-tier rules
+  (covering Vanilla, DLC, and standard-named modded armors while leaving PA untouched).
 
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
@@ -63,25 +79,45 @@ What's Included (Core Vanilla + DLC Only)
 10. F4SE\Plugins\RobCo_Patcher\objectModification\Neketek Hardcore Weapon Rebalance\NHWR_Receivers.ini
     - Normalizes caliber-conversion (Ammo) attackDamage modifiers while leaving vanilla &
       modded ballistic receivers (scaling off +5/+10) and energy capacitors/barrels intact.
-11. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 60 PERK records, zero scripts)
+11. F4SE\Plugins\RobCo_Patcher\objectModification\Neketek Hardcore Weapon Rebalance\NHWR_ArmorUpgrades.ini
+    - Compact 26-rule EditorID-tier scaling (~3x) for worn-armor material upgrades, Sturdy/Heavy
+      size tiers, and Asbestos/Vault Suit linings (Vanilla, DLC & modded; Power Armor excluded).
+12. F4SE\Plugins\RobCo_Patcher\armor\Neketek Hardcore Weapon Rebalance\NHWR_ArmorScaling.ini
+    - Scales worn-armor base DR & ER by 3x (Power Armor excluded; clearly marked EASY CONFIG
+      lines to adjust the multiplier to 2x, 3x, 4x, etc.).
+13. F4SE\Plugins\RobCo_Patcher\armor\Neketek Hardcore Weapon Rebalance\NHWR_PowerArmorHealth.ini
+    - Triples base piece health (3.0x) on all vanilla, DLC & modded Power Armor (ArmorTypePower)
+      to compensate for higher kinetic-energy weapon damage (T-45: 150 limbs / 600 torso).
+14. F4SE\Plugins\DirectHit.ini
+    - Pre-configured DirectHit config (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0,
+      iPowerArmorNegation=1) so armor scaling is handled cleanly by RobCo Patcher with zero
+      double-stacking and intact Power Armor plates block health damage until broken.
+15. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 60 PERK records, zero scripts)
     - Original tactical perk overhaul built directly from vanilla Fallout 4 + DLC PERK records.
-12. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
+16. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
     - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
       & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
       vehicles serve as viable cover instead of exploding from 1-2 kinetic-energy rifle shots.
+17. NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp (ESL-flagged, optional, zero scripts)
+    - Overrides fXPModBase = 2.0 (vanilla: 1.0) for 2x base experience gain.
 
 Installation Notes
 ------------------
 - Hard Requirements:
   * Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm), Nuka-World (DLCNukaWorld.esm)
   * F4SE, Address Library, RobCo Patcher
-    (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableObjectModificationPatching=1,
-     iEnableNPCPatching=1, iEnableExplosionPatching=1, iEnableAimModelPatching=1)
+    (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1,
+     iEnableObjectModificationPatching=1, iEnableNPCPatching=1, iEnableExplosionPatching=1,
+     iEnableAimModelPatching=1)
   * Neketek Hardcore Health Rebalance (required — all damage values are calibrated to its
     100-250 HP pool and 2.5x headshot modifiers)
-- Enable NeketekHardcoreWeaponRebalance_Perks.esp and NeketekHardcoreWeaponRebalance_Vehicles.esp
-  in MO2's Plugins tab (both ESL-flagged; Perks requires Fallout4.esm, DLCCoast.esm, and
-  DLCNukaWorld.esm; Vehicles requires Fallout4.esm; load below other perk/vehicle mods).
+  * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
+    fArmorMultiplier=1.0 & fArmorTypedMultiplier=1.0, and DISABLE any separate
+    "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
+- Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_Vehicles.esp,
+  and (optionally) NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp in MO2's Plugins tab (all ESL-flagged;
+  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; Vehicles & GMST require
+  Fallout4.esm; load below other perk/vehicle/GMST mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its
   scaling/perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
@@ -90,9 +126,6 @@ Installation Notes
 - Recommended Companion Mods:
   * Neketek Hardcore Weapons Rebalance Patches — Patches for Munitions, Dak's Explosive Pack,
     and DegenerateDak melee & custom shotgun mods.
-  * DirectHit + DirectHit Armor x3/x4 submod — Strongly recommended so localized armor pieces
-    (helmets, chest plates, Power Armor) provide meaningful protection against high-lethality
-    calibers and melee while unarmored hits remain fast and deadly.
 
 Vanilla & DLC Caliber Table (NHWR_Ammo.ini)
 -------------------------------------------
