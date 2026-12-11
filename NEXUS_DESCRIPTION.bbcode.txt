@@ -39,15 +39,15 @@ No hard masters — RobCo Patcher automatically skips rules for any plugin not i
 
 [spoiler="Munitions Patch Table (Codeblackcrash & DegenerateDak)"]
 [code]
-=== CALIBER DAMAGE (Ammo = 26 + round(0.025 * KE); Shotguns x1.5) ===
+=== AMMO DAMAGE (26 + round(0.025 * KE); Shotguns x1.5) ===
 Pistol/Rimfire : .25 (28) | .22 LR [ANCHOR] (30) | .32 (30) | .455 (34) | 5.7mm (35)
                  9mm (38) | 7.62 Tok / .40 (40) | Gyrojet (42) | .357 (44) | .44-40 (47)
                  12.7mm (75) | 14mm (106)
-Rifle (+10)    : 9x39 (43/53) | .30 Carb (59/69) | 5.45 (60/70) | 4.7mm (62/72) | .223 (68/78)
-                 .50 Ball (69/79) | .30-30 (90/100) | .280 (94/104) | 6.5mm (103/113)
-                 .303 (104/114) | 7.62R (116/126) | 8mm (119/129) | .30-06 (121/131)
-                 .300 Mag (145/155) | .500 Exp (224/234) | 20mm (1076/1086)
-Shotguns (x1.5): .410 (81/91) | 20ga (122/132) | 8ga (246/256) | 4ga (357/367)
+Rifle          : 9x39 (43) | .30 Carb (59) | 5.45 (60) | 4.7mm (62) | .223 (68)
+                 .50 Ball (69) | .30-30 (90) | .280 (94) | 6.5mm (103)
+                 .303 (104) | 7.62R (116) | 8mm (119) | .30-06 (121)
+                 .300 Mag (145) | .500 Exp (224) | 20mm (1076)
+Shotguns (x1.5): .410 (81) | 20ga (122) | 8ga (246) | 4ga (357)
 Specialty      : BB (8) | Dart (15) | Nail (22) | Needler (25) | Arrow (45) | Bolt (55)
 
 === ENERGY & LAUNCHERS ===

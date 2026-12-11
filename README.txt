@@ -60,47 +60,47 @@ Munitions Caliber Table (NHWRP_Munitions_Ammo.ini)
 --------------------------------------------------
 Formula: Ammo = 26 + round(0.025 * KE_Joules); Shotgun Shells x1.5 pellet-vs-DR boost.
 
-| Caliber              | KE (J) | Ammo | Pistol | Rifle / Shotgun |
-|----------------------|-------:|-----:|-------:|----------------:|
-| .25 Round            |     90 |   28 |     28 |              38 |
-| .22 Round [ANCHOR]   |    160 |   30 |     30 |              40 |
-| .32 Round            |    180 |   30 |     30 |              40 |
-| .455 Round           |    340 |   34 |     34 |              44 |
-| 5.7mm Round          |    350 |   35 |     35 |              45 |
-| 9mm Round            |    480 |   38 |     38 |              48 |
-| 7.62mm Tokarev       |    540 |   40 |     40 |              50 |
-| .40 Round            |    540 |   40 |     40 |              50 |
-| Gyrojet Round        |    650 |   42 |     42 |              52 |
-| 9x39mm Round         |    690 |   43 |     43 |              53 |
-| .357 Round           |    740 |   44 |     44 |              54 |
-| .44-40 Round         |    850 |   47 |     47 |              57 |
-| .30 Carbine          |  1,310 |   59 |     59 |              69 |
-| 5.45mm Round         |  1,350 |   60 |     60 |              70 |
-| 4.7mm Caseless       |  1,430 |   62 |     62 |              72 |
-| .223 Round           |  1,690 |   68 |     68 |              78 |
-| .50 Caliber Ball     |  1,720 |   69 |     69 |              79 |
-| 12.7mm Round         |  1,960 |   75 |     75 |              85 |
-| .410 Gauge (x1.5)    |  1,100 |   81 |     81 |              91 |
-| .30-30 Round         |  2,580 |   90 |     90 |             100 |
-| .280 Round           |  2,700 |   94 |     94 |             104 |
-| 6.5mm Round          |  3,070 |  103 |    103 |             113 |
-| .303 Round           |  3,110 |  104 |    104 |             114 |
-| 14mm Round           |  3,200 |  106 |    106 |             116 |
-| 7.62mm Rimmed        |  3,580 |  116 |    116 |             126 |
-| 8mm Round (7.92)     |  3,720 |  119 |    119 |             129 |
-| .30-06 Round         |  3,800 |  121 |    121 |             131 |
-| 20 Gauge (x1.5)      |  2,200 |  122 |    122 |             132 |
-| .300 Magnum          |  4,750 |  145 |    145 |             155 |
-| .500 Express         |  7,940 |  224 |    224 |             234 |
-| 8 Gauge (x1.5)       |  5,500 |  246 |    246 |             256 |
-| 4 Gauge (x1.5)       |  8,500 |  357 |    357 |             367 |
-| 20mm Round           | 42,000 | 1076 |   1076 |            1086 |
-| BB Pellet            |     10 |    8 |      8 |              18 |
-| Dart                 |     25 |   15 |     15 |              25 |
-| Nail                 |     90 |   22 |     22 |              32 |
-| Needler Cartridge    |    120 |   25 |     25 |              35 |
-| Arrow                |    110 |   45 |     45 |              55 |
-| Crossbow Bolt        |    165 |   55 |     55 |              65 |
+| Caliber              | KE (J) | Ammo Damage |
+|----------------------|-------:|------------:|
+| .25 Round            |     90 |          28 |
+| .22 Round [ANCHOR]   |    160 |          30 |
+| .32 Round            |    180 |          30 |
+| .455 Round           |    340 |          34 |
+| 5.7mm Round          |    350 |          35 |
+| 9mm Round            |    480 |          38 |
+| 7.62mm Tokarev       |    540 |          40 |
+| .40 Round            |    540 |          40 |
+| Gyrojet Round        |    650 |          42 |
+| 9x39mm Round         |    690 |          43 |
+| .357 Round           |    740 |          44 |
+| .44-40 Round         |    850 |          47 |
+| .30 Carbine          |  1,310 |          59 |
+| 5.45mm Round         |  1,350 |          60 |
+| 4.7mm Caseless       |  1,430 |          62 |
+| .223 Round           |  1,690 |          68 |
+| .50 Caliber Ball     |  1,720 |          69 |
+| 12.7mm Round         |  1,960 |          75 |
+| .410 Gauge (x1.5)    |  1,100 |          81 |
+| .30-30 Round         |  2,580 |          90 |
+| .280 Round           |  2,700 |          94 |
+| 6.5mm Round          |  3,070 |         103 |
+| .303 Round           |  3,110 |         104 |
+| 14mm Round           |  3,200 |         106 |
+| 7.62mm Rimmed        |  3,580 |         116 |
+| 8mm Round (7.92)     |  3,720 |         119 |
+| .30-06 Round         |  3,800 |         121 |
+| 20 Gauge (x1.5)      |  2,200 |         122 |
+| .300 Magnum          |  4,750 |         145 |
+| .500 Express         |  7,940 |         224 |
+| 8 Gauge (x1.5)       |  5,500 |         246 |
+| 4 Gauge (x1.5)       |  8,500 |         357 |
+| 20mm Round           | 42,000 |        1076 |
+| BB Pellet            |     10 |           8 |
+| Dart                 |     25 |          15 |
+| Nail                 |     90 |          22 |
+| Needler Cartridge    |    120 |          25 |
+| Arrow                |    110 |          45 |
+| Crossbow Bolt        |    165 |          55 |
 
 Munitions Energy & Launcher Explosives (NHWRP_Munitions_Energy.ini + Explosives.ini)
 ------------------------------------------------------------------------------------
