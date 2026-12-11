@@ -19,7 +19,7 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [*][b]Original Tactical Perk Overhaul (ESL, zero scripts):[/b] Replaces flat gun-damage creep across 16 perk lines (60 [code]PERK[/code] records) with real engine-verified accuracy, range, armor penetration, limb crippling, V.A.T.S. AP, disarm/stagger, and boosted Melee/Unarmed damage + incoming damage reduction (no goofy launch/paralyze RNG).
 [*][b]Reinforced Destructible Vehicles (ESL, zero scripts):[/b] Upgrades all 75 destructible vanilla vehicles ([b]48 Cars: 500 → 1000 HP[/b]; [b]27 Vans/Pickups/Trucks: 800–1200 → 1800 HP[/b]) with [b]30% Physical[/b] and [b]25% Energy[/b] resistance so cars work as real cover instead of detonating from 1–2 stray rifle shots.
 [*][b]3× Power Armor Piece Durability:[/b] Triples base piece health across all vanilla, DLC, and modded Power Armor ([code]ArmorTypePower[/code]) to compensate for higher caliber damage (e.g., T-45: [b]150 limbs / 600 torso[/b], T-60: [b]300 / 1200[/b], X-01: [b]450 / 1800[/b]).
-[*][b]Integrated DirectHit 3× Worn-Armor & Material Upgrade Scaling:[/b] Includes [code]DirectHit.ini[/code] ([code]fArmorMultiplier=1.0[/code] / [code]fArmorTypedMultiplier=1.0[/code] / [code]iPowerArmorNegation=1[/code]), multiplies worn-armor base DR & ER by [b]3×[/b] (easily editable in [code]NHWR_ArmorScaling.ini[/code]; Power Armor DR/ER excluded), and scales worn-armor material, Sturdy/Heavy size, and energy lining upgrades via 26 compact EditorID-tier rules (automatically covering vanilla, DLC, and standard-named modded armors) so Pip-Boy display and combat match 1:1.
+[*][b]Integrated DirectHit 3.0× Armor Scaling & PA Negation:[/b] Includes [code]DirectHit.ini[/code] ([code]fArmorMultiplier=3.0[/code], [code]fArmorTypedMultiplier=3.0[/code], [code]iPowerArmorNegation=1[/code]) so 100% of vanilla, DLC, and modded armors — including Light/Sturdy/Heavy tiers, material upgrades, linings, and Ballistic Weave — scale universally on impact (Pip-Boy displays standard 1× stats while combat applies the 3.0× formula cleanly; easily editable in [code]DirectHit.ini[/code]), and intact Power Armor plates block health damage until broken.
 [*][b]Optional 2× XP GMST Plugin ([code]_GMST_XP_X2.esp[/code], ESL):[/b] Sets [code]fXPModBase = 2.0[/code] (vanilla [code]1.0[/code]) for faster progression without needing a scripted MCM menu.
 [/list]
 
@@ -30,7 +30,7 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [*]Fallout 4 + Automatron, Far Harbor, Nuka-World
 [*]F4SE, Address Library, RobCo Patcher (with Ammo, Weapon, Armor, ObjectModification, NPC, Explosion, and AimModel patching enabled)
 [*][b]Neketek Hardcore Health Rebalance[/b] (all damage values are calibrated to its 100–250 HP pool and 2.5× headshots)
-[*][b]DirectHit[/b] (place this mod [b]below[/b] DirectHit so our included [code]DirectHit.ini[/code] sets [code]fArmorMultiplier=1.0[/code], and [b]disable[/b] any separate [i]DirectHit - Armor ×2/×3/×4[/i] submods!)
+[*][b]DirectHit[/b] (place this mod [b]below[/b] DirectHit so our included [code]DirectHit.ini[/code] applies [code]3.0×[/code] dynamic armor scaling & PA negation, and [b]disable[/b] any separate [i]DirectHit - Armor ×2/×3/×4[/i] submods!)
 [/list]
 
 [b]Recommended Companion Mods:[/b]
@@ -43,7 +43,7 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [line]
 [size=4][b]Installation[/b][/size]
 [list]
-[*]Install with your mod manager (14 modular RobCo Patcher INIs + [code]DirectHit.ini[/code] + 3 ESL plugins) and place [b]below[/b] DirectHit.
+[*]Install with your mod manager (12 modular RobCo Patcher INIs + [code]DirectHit.ini[/code] + 3 ESL plugins) and place [b]below[/b] DirectHit.
 [*]Enable [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code], [code]NeketekHardcoreWeaponRebalance_Vehicles.esp[/code], and (optionally) [code]NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp[/code] in your Plugins tab.
 [/list]
 
