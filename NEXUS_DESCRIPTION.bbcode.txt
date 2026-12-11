@@ -6,14 +6,15 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [line]
 [size=4][b]Key Features[/b][/size]
 [list]
-[*][b]Kinetic-Energy Caliber Damage:[/b] [code]Ammo = 26 + round(0.025 × KE_Joules)[/code] with [b]+0[/b] Pistol base and [b]+10[/b] Rifle/Shotgun base (e.g., 10mm = 45, 5.56mm Rifle = 80, .308 Rifle = 126). Shotgun shells receive a [b]1.5×[/b] boost to counteract Fallout 4's per-pellet DR mitigation.
-[*][b]No Magic Receivers:[/b] Universal attach-point patching ([code]ap_gun_receiver[/code], [code]ap_gun_Bolt[/code], [code]ap_Receiver[/code]) strips flat receiver/automatic damage penalties and magic hardened multipliers across vanilla and modded guns while preserving fire rate, recoil, spread, range, and AP.
-[*][b]Balanced Energy & Exotics:[/b] Lasers ≈ 5.56mm ([b]70/80E[/b]), Plasma ≈ .308 ([b]58+58 / 63+63[/b]), Gatling Laser [b]60E[/b], Minigun pure [b]54[/b] (5mm), Flamer [b]18E/tick[/b], Cryolator [b]25E/tick[/b], Junk Jet [b]65[/b], Acid Soaker [b]20 Poison[/b].
+[*][b]Kinetic-Energy Caliber Damage:[/b] [code]Ammo = 26 + round(0.025 × KE_Joules)[/code] (e.g., 10mm = 45, 5.56mm = 70, .308 = 116, 12ga = 159) paired with a small [b]+5[/b] Pistol / [b]+10[/b] Rifle & Shotgun weapon base. Shotgun shells receive a [b]1.5×[/b] boost to counteract Fallout 4's per-pellet DR mitigation.
+[*][b]Subtle Ballistic Receivers & Hardware-Scaled Energy:[/b] Ballistic receivers (vanilla & modded) remain unpatched — because FO4 applies OMOD multipliers only to the small [b]+5 / +10[/b] weapon base (never ammo), upgrades give subtle realistic tweaks (Pistols: Auto -1, Hardened +1.3, Powerful +2.5, Advanced +3.8–5; Rifles: Auto -2, Hardened +2.5, Powerful +5, Advanced +7.5–10) with zero per-mod patches. Energy capacitors & barrels also remain unpatched so Overcharged/Sniper setups hit significantly harder while Automatic barrels trade damage for fire rate. Only caliber-swap OMODs are zeroed so rechambering doesn't double-dip.
+[*][b]Balanced Energy & Exotics:[/b] Standard Laser ≈ 5.56mm ([b]70/80E[/b] base), Plasma ≈ .308 ([b]58+58 / 63+63[/b] base), Gatling Laser [b]60E[/b], Minigun pure [b]54[/b] (5mm), Flamer [b]18E/tick[/b], Cryolator [b]25E/tick[/b], Junk Jet [b]65[/b], Acid Soaker [b]20 Poison[/b].
 [*][b]Tight Tactical Shotguns:[/b] Replaces vanilla's 12° blunderbuss cones with [b]4.5°/6.0°[/b] Aim Models + [b]0.75× ADS[/b] tightening ([b]3.4°[/b] aimed) for lethal 10m buckshot patterns.
 [*][b]Deadly Melee & Unarmed (3.0× Base):[/b] Knives kill unarmored humans in 2–3 stabs, swords/machetes in 2 swings, and heavy 2H weapons in 1 swing — with a universal [code]QuickkeyMelee[/code] fallback for modded melee weapons.
 [*][b]De-Leveled Creature & Robot Melee + Ranged:[/b] Zeroes broken vanilla level-scaled NPC [code]UnarmedDamage[/code] (no more 200-dmg Nuka-World Rad-Rats or 5-dmg Protectrons!), rebalances 103 creature/robot melee attacks and 117 turret/robot ranged weapons, and fixes Nuka-World robot lasers wired to [code]CompanionAmmo10mm[/code].
 [*][b]Unified Ranged Bash & Launcher Explosives:[/b] Consistent bash tiers across all gun types ([b]15[/b] Pistols / [b]25[/b] Rifles & Shotguns / [b]35[/b] Heavy) and buffed Missile Launcher warhead ([b]135 → 250[/b]).
 [*][b]Original Tactical Perk Overhaul (ESL, zero scripts):[/b] Replaces flat gun-damage creep across 16 perk lines (60 [code]PERK[/code] records) with real engine-verified accuracy, range, armor penetration, limb crippling, V.A.T.S. AP, disarm/stagger, and boosted Melee/Unarmed damage + incoming damage reduction (no goofy launch/paralyze RNG).
+[*][b]Reinforced Destructible Vehicles (ESL, zero scripts):[/b] Upgrades all 75 destructible vanilla vehicles ([b]48 Cars: 500 → 1000 HP[/b]; [b]27 Vans/Pickups/Trucks: 800–1200 → 1800 HP[/b]) with [b]30% Physical[/b] and [b]25% Energy[/b] resistance so cars work as real cover instead of detonating from 1–2 stray rifle shots.
 [/list]
 
 [line]
@@ -36,8 +37,8 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [line]
 [size=4][b]Installation[/b][/size]
 [list]
-[*]Install with your mod manager (11 modular RobCo Patcher INIs + 1 ESL perk plugin).
-[*]Enable [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code] in your Plugins tab (load below other perk mods).
+[*]Install with your mod manager (11 modular RobCo Patcher INIs + 2 ESL plugins).
+[*]Enable [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code] and [code]NeketekHardcoreWeaponRebalance_Vehicles.esp[/code] in your Plugins tab (load below other perk/vehicle mods).
 [/list]
 
 [line]
@@ -45,24 +46,24 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 
 [spoiler="Caliber, Exotics, Bash & Shotgun Spread Tables"]
 [code]
-=== VANILLA & DLC CALIBERS ===
-Caliber           | KE (J) | Ammo | Pistol | Rifle / Shotgun
-------------------+--------+------+--------+----------------
-.38 Round         |    340 |   34 |     34 |  44
-.45 Round         |    500 |   38 |     38 |  48
-10mm Round        |    750 |   45 |     45 |  55
-5mm Round         |  1,100 |   54 |     54 |  54 (Minigun) / 64
-.44 Round         |  1,320 |   59 |     59 |  69
-5.56mm Round      |  1,740 |   70 |     70 |  80
-7.62mm (NW)       |  2,120 |   79 |     79 |  89
-.45-70 (FH)       |  3,190 |  106 |    106 | 116
-.308 Round        |  3,590 |  116 |    116 | 126
-Railway Spike     |  4,500 |  138 |    138 | 148
-12 Gauge (x1.5)   |  3,200 |  159 |    159 | 169
-Harpoon (FH)      |  7,500 |  214 |    214 | 224
-2mm EC (Gauss)    | 15,000 |  401 |    401 | 411
-.50 BMG           | 16,800 |  446 |    446 | 456
-Cannonball        | 25,000 |  651 |    651 | 661
+=== VANILLA & DLC CALIBERS (Ammo KE Damage; guns add +5 Pistol / +10 Rifle base) ===
+Caliber           | KE (J) | Ammo Damage
+------------------+--------+------------
+.38 Round         |    340 |   34
+.45 Round         |    500 |   38
+10mm Round        |    750 |   45
+5mm Round         |  1,100 |   54
+.44 Round         |  1,320 |   59
+5.56mm Round      |  1,740 |   70
+7.62mm (NW)       |  2,120 |   79
+.45-70 (FH)       |  3,190 |  106
+.308 Round        |  3,590 |  116
+Railway Spike     |  4,500 |  138
+12 Gauge (x1.5)   |  3,200 |  159
+Harpoon (FH)      |  7,500 |  214
+2mm EC (Gauss)    | 15,000 |  401
+.50 BMG           | 16,800 |  446
+Cannonball        | 25,000 |  651
 
 === EXOTICS, BASH, EXPLOSIVES & SHOTGUN SPREAD ===
 - Laser: 70E (Pistol) / 80E (Rifle) | Gatling Laser: 60E | Alien Blaster: 70E
@@ -71,6 +72,7 @@ Cannonball        | 25,000 |  651 |    651 | 661
 - Missile Launcher Warhead: 135 -> 250 (Grenades, Mines, Fat Man untouched)
 - Ranged Bash (All Guns): Pistols 15 (23 @ STR 5) | Rifles/Shotguns 25 (38) | Heavy 35 (53)
 - Shotgun Spread: CombatShotgun_AM & DoubleBarrelShotgun_AM 12/12 deg -> 4.5/6.0 deg (3.4 deg ADS)
+- Destructible Vehicles (75 MSTTs): Cars 500 -> 1000 HP | Vans/Trucks 800-1200 -> 1800 HP | 30% Physical & 25% Energy Resist
 [/code]
 [/spoiler]
 

@@ -12,14 +12,20 @@ Core Formulas
 -------------
 - Firearm Caliber Damage:  Ammo = 26 + round(0.025 * KE_Joules)   [1 dmg per 40 J + 26 floor]
     * Shotgun Shells (12ga): x1.5 ammo multiplier to counteract per-pellet DR mitigation
-      against high armor (12ga = 159 ammo / 169 shotgun).
-- Ballistic Weapon Base:   Pistols = +0   |   Rifles / Assault Rifles / Shotguns = +10
-    * 10mm Pistol   = 45 dmg;        10mm SMG     = 55 dmg
-    * 5.56mm Rifle  = 80 dmg;        .308 Rifle   = 126 dmg
-- Receiver & Caliber-Conversion OMODs: Universal attach-point coverage (ap_gun_receiver /
-  ap_gun_Bolt / ap_Receiver) zeroes magic damage multipliers so damage comes strictly from
-  caliber + weapon class (fire rate, recoil, range, spread, capacity, and AP remain intact).
-- Energy Weapons:
+      against high armor (12ga = 159 ammo).
+- Ballistic Weapon Base:   Pistols = +5   |   Rifles / Assault Rifles / Shotguns = +10
+- Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers
+  are left unpatched! Because Fallout 4 applies OMOD MUL+ADD only to Weapon Base Damage
+  (never Ammo), the small +5 Pistol / +10 Rifle base naturally gives subtle, realistic
+  differences across every vanilla & modded gun with zero per-mod patches:
+    * Pistols (Base 5):  Auto -0.8 to -1.3 | Hardened +1.3 | Powerful +2.5 | Advanced +3.8 to +5
+    * Rifles  (Base 10): Auto -1.5 to -2.5 | Hardened +2.5 | Powerful +5.0 | Advanced +7.5 to +10
+  Caliber-conversion OMODs (Ammo property) remain normalized so caliber swaps don't
+  double-dip on top of the new caliber's damage.
+- Energy Weapons (Hardware-Scaled Capacitors & Barrels):
+    * Energy capacitors and barrels remain unpatched — Overcharged capacitors and Sniper /
+      Charging barrels meaningfully boost output while Automatic barrels trade per-shot
+      damage for rate of fire. Base values:
     * Standard Laser (MFC / WeaponTypeLaser):  70 Energy (Pistol/Base) / 80 Energy (Rifle)  [~= 5.56mm]
     * Rapid Laser (Fusion Core Gatling Laser): 60 Energy
     * Alien Blaster:                           70 Energy
@@ -34,7 +40,7 @@ What's Included (Core Vanilla + DLC Only)
 1.  F4SE\Plugins\RobCo_Patcher\ammo\Neketek Hardcore Weapon Rebalance\NHWR_Ammo.ini
     - Kinetic-energy caliber damage for all Vanilla + DLC ballistic/physical ammos (12ga x1.5).
 2.  F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapon Rebalance\NHWR_Weapons.ini
-    - Ballistic weapon base (+0 Pistols, +10 Rifles/ARs/Shotguns), out-of-range dropoff,
+    - Ballistic weapon base (+5 Pistols, +10 Rifles/ARs/Shotguns), out-of-range dropoff,
       shotgun 0.75x ADS tightening, and Vanilla Laser & Plasma balance.
 3.  F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapon Rebalance\NHWR_Weapons_Exotics.ini
     - Loads after NHWR_Weapons.ini: Minigun (pure 54 from 5mm), Flamer (9 -> 18 Energy/tick),
@@ -55,10 +61,14 @@ What's Included (Core Vanilla + DLC Only)
 9.  F4SE\Plugins\RobCo_Patcher\aimModel\Neketek Hardcore Weapon Rebalance\NHWR_ShotgunSpread.ini
     - Tightens Vanilla CombatShotgun_AM & DoubleBarrelShotgun_AM from 12/12 deg to 4.5/6.0 deg.
 10. F4SE\Plugins\RobCo_Patcher\objectModification\Neketek Hardcore Weapon Rebalance\NHWR_Receivers.ini
-    - Universal attach-point (ap_gun_receiver / ap_gun_Bolt / ap_Receiver) + caliber-conversion
-      and energy-barrel damage normalization.
+    - Normalizes caliber-conversion (Ammo) attackDamage modifiers while leaving vanilla &
+      modded ballistic receivers (scaling off +5/+10) and energy capacitors/barrels intact.
 11. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 60 PERK records, zero scripts)
     - Original tactical perk overhaul built directly from vanilla Fallout 4 + DLC PERK records.
+12. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
+    - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
+      & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
+      vehicles serve as viable cover instead of exploding from 1-2 kinetic-energy rifle shots.
 
 Installation Notes
 ------------------
@@ -69,8 +79,9 @@ Installation Notes
      iEnableNPCPatching=1, iEnableExplosionPatching=1, iEnableAimModelPatching=1)
   * Neketek Hardcore Health Rebalance (required — all damage values are calibrated to its
     100-250 HP pool and 2.5x headshot modifiers)
-- Enable NeketekHardcoreWeaponRebalance_Perks.esp in MO2's Plugins tab (ESL-flagged; requires
-  Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; load below other perk-editing mods).
+- Enable NeketekHardcoreWeaponRebalance_Perks.esp and NeketekHardcoreWeaponRebalance_Vehicles.esp
+  in MO2's Plugins tab (both ESL-flagged; Perks requires Fallout4.esm, DLCCoast.esm, and
+  DLCNukaWorld.esm; Vehicles requires Fallout4.esm; load below other perk/vehicle mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its
   scaling/perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
@@ -85,24 +96,25 @@ Installation Notes
 
 Vanilla & DLC Caliber Table (NHWR_Ammo.ini)
 -------------------------------------------
-| Source   | Caliber            | KE (J) | Ammo | Pistol | Rifle / Shotgun |
-|----------|--------------------|-------:|-----:|-------:|----------------:|
-| Vanilla  | .38 Round          |    340 |   34 |     34 |              44 |
-| Vanilla  | .45 Round          |    500 |   38 |     38 |              48 |
-| Vanilla  | 10mm Round         |    750 |   45 |     45 |              55 |
-| Vanilla  | 5mm Round          |  1,100 |   54 |     54 |        54 / 64* |
-| Vanilla  | .44 Round          |  1,320 |   59 |     59 |              69 |
-| Vanilla  | 5.56mm Round       |  1,740 |   70 |     70 |              80 |
-| DLC (NW) | 7.62mm Round       |  2,120 |   79 |     79 |              89 |
-| DLC (FH) | .45-70 Round       |  3,190 |  106 |    106 |             116 |
-| Vanilla  | .308 Round         |  3,590 |  116 |    116 |             126 |
-| Vanilla  | Railway Spike      |  4,500 |  138 |    138 |             148 |
-| Vanilla  | 12 Gauge (x1.5)    |  3,200 |  159 |    159 |             169 |
-| DLC (FH) | Harpoon            |  7,500 |  214 |    214 |             224 |
-| Vanilla  | 2mm EC (Gauss)     | 15,000 |  401 |    401 |             411 |
-| Vanilla  | .50 Caliber BMG    | 16,800 |  446 |    446 |             456 |
-| Vanilla  | Cannonball         | 25,000 |  651 |    651 |             661 |
-(*Minigun base zeroed in NHWR_Weapons_Exotics.ini -> pure 54 dmg per 5mm round.)
+(Ballistic weapons add their +5 Pistol / +10 Rifle & Shotgun base from NHWR_Weapons.ini; Minigun base = 0.)
+
+| Source   | Caliber            | KE (J) | Ammo Damage |
+|----------|--------------------|-------:|------------:|
+| Vanilla  | .38 Round          |    340 |          34 |
+| Vanilla  | .45 Round          |    500 |          38 |
+| Vanilla  | 10mm Round         |    750 |          45 |
+| Vanilla  | 5mm Round          |  1,100 |          54 |
+| Vanilla  | .44 Round          |  1,320 |          59 |
+| Vanilla  | 5.56mm Round       |  1,740 |          70 |
+| DLC (NW) | 7.62mm Round       |  2,120 |          79 |
+| DLC (FH) | .45-70 Round       |  3,190 |         106 |
+| Vanilla  | .308 Round         |  3,590 |         116 |
+| Vanilla  | Railway Spike      |  4,500 |         138 |
+| Vanilla  | 12 Gauge (x1.5)    |  3,200 |         159 |
+| DLC (FH) | Harpoon            |  7,500 |         214 |
+| Vanilla  | 2mm EC (Gauss)     | 15,000 |         401 |
+| Vanilla  | .50 Caliber BMG    | 16,800 |         446 |
+| Vanilla  | Cannonball         | 25,000 |         651 |
 
 Vanilla & DLC Melee / Unarmed Table (NHWR_Melee.ini — 3.0x Base)
 ----------------------------------------------------------------
