@@ -35,10 +35,10 @@ What's Included
        * fAVDHealthStartEndMult = 10.0  (vanilla: 5.0 -> +10 HP per Endurance)
        * fHealthEnduranceMult   = 0.0   (vanilla: 0.5 -> 0 HP per level-up)
        * fHealthEnduranceOffset = 0.0   (vanilla: 2.5 -> 0 HP per level-up)
-   - Player Health Formula: 90 + (END * 10) + Perks
-       * 1 END  = 100 HP
-       * 10 END = 190 HP
-       * 10 END + Life Giver Rank 3 (+60) = 250 HP
+   - Player Health Formula: 190 + (END * 10) + Perks
+       * 1 END  = 200 HP
+       * 10 END = 290 HP
+       * 10 END + Life Giver Rank 3 (+60) = 350 HP
 
 4. NeketekHardcoreHealthRebalance_Limbs.esp (ESL-flagged, zero NPC edits)
    - Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health,
@@ -68,7 +68,7 @@ Installation & Notes
   or unmodified Survival (0.75x / 4.0x) will skew intended lethality.
 - Recommended Companion Mods:
   * Neketek Hardcore Weapon Rebalance — Kinetic-energy caliber, energy, melee, creature/robot,
-    explosive, bash, and perk overhaul designed specifically for this 100-250 HP & 2.5x headshot pool.
+    explosive, bash, and perk overhaul designed specifically for this 200-350 HP & 2.5x headshot pool.
   * DirectHit (with ~3x-3.5x armor scaling via DirectHit.ini OR the Armor x3/x4 RobCo submod —
     do not stack both!) — Strongly recommended so localized armor pieces (helmets, chest plates,
     Power Armor) provide meaningful ballistic/energy protection against high-lethality weapons

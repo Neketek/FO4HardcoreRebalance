@@ -10,7 +10,7 @@ Eliminates Fallout 4's bullet-sponge level scaling without editing a single [cod
 [size=4][b]Key Features[/b][/size]
 [list]
 [*][b]Zero Bullet-Sponges:[/b] Strips [code]PCLevelMult[/code] and [code]AutoCalcStats[/code] across all vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, and vertibirds via RobCo Patcher.
-[*][b]Flat Player Scaling (100–250 HP):[/b] Player health is [code]90 + (END × 10) + Perks[/code] — [b]100 HP[/b] at 1 END, [b]190 HP[/b] at 10 END, [b]250 HP[/b] cap with Life Giver 3, and [b]0 HP per level-up[/b].
+[*][b]Flat Player Scaling (200–350 HP):[/b] Player health is [code]190 + (END × 10) + Perks[/code] — [b]200 HP[/b] at 1 END, [b]290 HP[/b] at 10 END, [b]350 HP[/b] cap with Life Giver 3, and [b]0 HP per level-up[/b]. Humans & Ghouls scale [b]200–350 HP[/b], Glowing Ones [b]300–400 HP[/b], and Super Mutants [b]400–500 HP[/b].
 [*][b]Armor Matters:[/b] Innate humanoid DR/ER is zeroed so human protection comes strictly from equipped armor.
 [*][b]Armored Robots, Turrets & Vertibirds:[/b] Doubled HP (with ≥80% min HP spread) and fixed max DR/ER so metal chassis resist ballistic fire while staying vulnerable to energy weapons.
 [*][b]Tactical Locational Multipliers ([code]_Limbs.esp[/code], ESL):[/b] Built directly from vanilla + DLC [code]BPTD[/code] records — [b]Head / Combat Inhibitors / Spouts 2.5×[/b], [b]Eyes / Stinger 2.0×[/b], [b]Torso 1.0×[/b], [b]Arms & Legs 0.75×[/b], while preserving higher vanilla weakpoints (Sentry Bot Fusion Cores 5×, Deathclaw Belly 2×) and armored shells.
@@ -35,7 +35,7 @@ Eliminates Fallout 4's bullet-sponge level scaling without editing a single [cod
 
 [b]Recommended Companion Mods:[/b]
 [list]
-[*][b]Neketek Hardcore Weapon Rebalance[/b] — Kinetic-energy firearms, energy, melee, creature/robot, explosive, bash, and perk overhaul designed specifically for this 100–250 HP / 2.5× headshot pool.
+[*][b]Neketek Hardcore Weapon Rebalance[/b] — Kinetic-energy firearms, energy, melee, creature/robot, explosive, bash, and perk overhaul designed specifically for this 200–350 HP / 2.5× headshot pool.
 [*][b]DirectHit (~3×–3.5× armor scaling)[/b] — Strongly recommended so localized armor pieces (helmets, chest plates, Power Armor) provide meaningful protection against high-lethality weapons while exposed limbs stay deadly. [i](Use either DirectHit.ini's fArmorMultiplier OR the Armor ×3/×4 RobCo submod — do not stack both!)[/i]
 [/list]
 

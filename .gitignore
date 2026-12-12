@@ -11,3 +11,8 @@ FO4Edit Backups/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Python bytecode & local ESM extraction caches (scripts themselves ARE tracked)
+__pycache__/
+*.pyc
+.agent/scripts/.cache/
