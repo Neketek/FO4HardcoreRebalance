@@ -62,5 +62,6 @@ All Other Creatures   | 1-2x -> 2.5x      | -           | 0.5x-1x -> 0.75x | Sti
 [/list]
 
 [line]
-[size=4][b]Disclaimer & Feedback[/b][/size]
+[size=4][b]License, Disclaimer & Feedback[/b][/size]
+Licensed under [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url] — free to use, modify, and share with credit to the original author ([b]Mykyta Balakin / Neketek[/b]).
 This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, balance thoughts, and bug reports are always welcome[/b] — drop a comment or open a bug report if anything feels off!
