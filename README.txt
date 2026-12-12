@@ -35,7 +35,7 @@ What's Included
    - Player Health Formula: 190 + (END * 10) + Perks
        * 1 END  = 200 HP
        * 10 END = 290 HP
-       * 10 END + Life Giver Rank 3 (+60) = 350 HP
+       * 10 END + Life Giver Rank 3 (+180 with _LifeGiverPerk.esp) = 470 HP
 
 4. NeketekHardcoreHealthRebalance_Limbs.esp (ESL-flagged, zero NPC edits)
    - Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health,
@@ -55,6 +55,18 @@ What's Included
        * Rank 1:  5 HP/s x 10s =  50 HP (vanilla: 25 HP)
        * Rank 2:  5 HP/s x 15s =  75 HP (vanilla: 25 HP)
        * Rank 3: 10 HP/s x 15s = 150 HP (vanilla: 50 HP)
+
+6. NeketekHardcoreHealthRebalance_LifeGiverPerk.esp (ESL-flagged, optional, zero scripts)
+   - Triples Life Giver's Max HP bonus (AbPerkLifeGiver01..03) from +20/+20/+20 to +60/+60/+60
+     (+180 Max HP total; END 3 -> 400 HP, END 10 -> 470 HP), preserving vanilla Rank 3 out-of-combat
+     health regeneration (0.5% Max HP/s) and vanilla level requirements (1 / 8 / 20), with updated
+     in-game Perk Chart descriptions.
+
+7. NeketekHardcoreHealthRebalance_LoneWandererPerk.esp (ESL-flagged, optional, zero scripts)
+   - Complete remake of Lone Wanderer across all 4 ranks (Fallout4.esm + DLCCoast.esm, level reqs
+     1 / 10 / 20 / 30): replaces vanilla incoming DR, flat damage, and R4 AP bonuses with pure
+     +25 / +50 / +75 / +100 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring
+     without a companion (via AbPerkLoneWandererCarryWeight SPEL:00248901).
 
 Installation & Notes
 --------------------
