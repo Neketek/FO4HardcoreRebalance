@@ -1,133 +1,81 @@
 [size=5][b]Neketek Hardcore Weapon Rebalance[/b][/size]
-[i]Pure Vanilla + DLC kinetic-energy firearms, energy, melee, creature/robot, explosive, shotgun spread, bash, and perk overhaul via RobCo Patcher — designed around Neketek Hardcore Health Rebalance (200–350 HP, 2.5× headshots).[/i]
+[i]Pure Vanilla + DLC kinetic-energy firearms, energy, melee, creature/robot, vehicle, armor formula, and perk overhaul via RobCo Patcher + ESLs.[/i]
 
 [color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
-Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) forces an Endurance recalculation on every save load that can break/drop the player's Endurance health modifiers on reload. [i](If using Game Configuration Menu with "Apply settings on load", also set its Health sliders to [code]fAVDHealthStartEndMult=10[/code], [code]fHealthEnduranceOffset=0[/code], and [code]fNPCHealthLevelBonus=0[/code].)[/i]
+Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) recalculates Endurance on every reload and can break the player's Endurance health bonus.
 
-For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak melee & custom shotguns), grab the companion mod [b]Neketek Hardcore Weapon Rebalance Patches[/b].
-
-[line]
-[size=4][b]Key Features[/b][/size]
-[list]
-[*][b]Kinetic-Energy Caliber Damage:[/b] [code]Ammo = 26 + round(0.025 × KE_Joules)[/code] (e.g., 10mm = 45, 5.56mm = 70, .308 = 116, 12ga = 159) paired with a small [b]+5[/b] Pistol / [b]+10[/b] Rifle & Shotgun weapon base. Shotgun shells receive a [b]1.5×[/b] boost to counteract Fallout 4's per-pellet DR mitigation.
-[*][b]Subtle Ballistic Receivers & Hardware-Scaled Energy:[/b] Ballistic receivers (vanilla & modded) remain unpatched — because FO4 applies OMOD multipliers only to the small [b]+5 / +10[/b] weapon base (never ammo), upgrades give subtle realistic tweaks (Pistols: Auto -1, Hardened +1.3, Powerful +2.5, Advanced +3.8–5; Rifles: Auto -2, Hardened +2.5, Powerful +5, Advanced +7.5–10) with zero per-mod patches. Energy capacitors & barrels also remain unpatched so Overcharged/Sniper setups hit significantly harder while Automatic barrels trade damage for fire rate. Only caliber-swap OMODs are zeroed so rechambering doesn't double-dip.
-[*][b]Balanced Energy & Exotics:[/b] Standard Laser ≈ 5.56mm ([b]70/80E[/b] base), Plasma ≈ .308 ([b]58+58 / 63+63[/b] base), Gatling Laser [b]60E[/b], Minigun pure [b]54[/b] (5mm), Flamer [b]18E/tick[/b], Cryolator [b]25E/tick[/b], Junk Jet [b]65[/b], Acid Soaker [b]20 Poison[/b].
-[*][b]Tight Tactical Shotguns:[/b] Replaces vanilla's 12° blunderbuss cones with [b]4.5°/6.0°[/b] Aim Models + [b]0.75× ADS[/b] tightening ([b]3.4°[/b] aimed) for lethal 10m buckshot patterns.
-[*][b]Deadly Melee & Unarmed (3.0× Base):[/b] Knives kill unarmored humans in 2–3 stabs, swords/machetes in 2 swings, and heavy 2H weapons in 1 swing — with a universal [code]QuickkeyMelee[/code] fallback for modded melee weapons.
-[*][b]De-Leveled Creature & Robot Melee + Ranged:[/b] Zeroes broken vanilla level-scaled NPC [code]UnarmedDamage[/code] (no more 200-dmg Nuka-World Rad-Rats or 5-dmg Protectrons!), rebalances 103 creature/robot melee attacks and 117 turret/robot ranged weapons, and fixes Nuka-World robot lasers wired to [code]CompanionAmmo10mm[/code].
-[*][b]Unified Ranged Bash & Launcher Explosives:[/b] Consistent bash tiers across all gun types ([b]15[/b] Pistols / [b]25[/b] Rifles & Shotguns / [b]35[/b] Heavy) and buffed Missile Launcher warhead ([b]135 → 250[/b]).
-[*][b]Original Tactical Perk Overhaul (ESL, zero scripts):[/b] Replaces flat gun-damage creep across 16 perk lines (60 [code]PERK[/code] records) with real engine-verified accuracy, range, armor penetration, limb crippling, V.A.T.S. AP, disarm/stagger, and boosted Melee/Unarmed damage + incoming damage reduction (no goofy launch/paralyze RNG).
-[*][b]Reinforced Destructible Vehicles (ESL, zero scripts):[/b] Upgrades all 75 destructible vanilla vehicles ([b]48 Cars: 500 → 1000 HP[/b]; [b]27 Vans/Pickups/Trucks: 800–1200 → 1800 HP[/b]) with [b]30% Physical[/b] and [b]25% Energy[/b] resistance so cars work as real cover instead of detonating from 1–2 stray rifle shots.
-[*][b]3× Power Armor Piece Durability:[/b] Triples base piece health across all vanilla, DLC, and modded Power Armor ([code]ArmorTypePower[/code]) to compensate for higher caliber damage (e.g., T-45: [b]150 limbs / 600 torso[/b], T-60: [b]300 / 1200[/b], X-01: [b]450 / 1800[/b]).
-[*][b]Integrated DirectHit 3.0× Armor Scaling & PA Negation:[/b] Includes [code]DirectHit.ini[/code] ([code]fArmorMultiplier=3.0[/code], [code]fArmorTypedMultiplier=3.0[/code], [code]iPowerArmorNegation=1[/code]) so 100% of vanilla, DLC, and modded armors — including Light/Sturdy/Heavy tiers, material upgrades, linings, and Ballistic Weave — scale universally on impact (Pip-Boy displays standard 1× stats while combat applies the 3.0× formula cleanly; easily editable in [code]DirectHit.ini[/code]), and intact Power Armor plates block health damage until broken.
-[*][b]Revised Armor Damage Formula ([code]_DamageFormula.esp[/code], ESL, zero scripts):[/b] Steepens Fallout 4's flat vanilla resistance curve ([code]0.15 / 0.365[/code]) to [b][code]Factor = 0.344, Exp = 0.65[/code][/b] across all 8 resistance channels (Physical, Energy, Fire, Frost, Poison, Rads, Shock, and Limb — 16 GMSTs). Keeps [b]50%[/b] mitigation when DR == Damage, gives heavy armor noticeably better stopping power against small arms, and lets heavy rifle calibers punch cleanly through light armor.
-[*][b]Optional 2× XP GMST Plugin ([code]_GMST_XP_X2.esp[/code], ESL):[/b] Sets [code]fXPModBase = 2.0[/code] (vanilla [code]1.0[/code]) for faster progression without needing a scripted MCM menu.
-[/list]
+[size=4][b]Author's Note[/b][/size]
+[quote][i][ Write your own thoughts here ][/i][/quote]
 
 [line]
-[size=4][b]Requirements & Recommendations[/b][/size]
+[size=4][b]Requirements[/b][/size]
 [b]Hard Requirements:[/b]
 [list]
-[*]Fallout 4 + Automatron, Far Harbor, Nuka-World
-[*]F4SE, Address Library, RobCo Patcher (with Ammo, Weapon, Armor, ObjectModification, NPC, Explosion, and AimModel patching enabled)
-[*][b]Neketek Hardcore Health Rebalance[/b] (all damage values are calibrated to its 200–350 HP pool and 2.5× headshots)
-[*][b]DirectHit[/b] (place this mod [b]below[/b] DirectHit so our included [code]DirectHit.ini[/code] applies [code]3.0×[/code] dynamic armor scaling & PA negation, and [b]disable[/b] any separate [i]DirectHit - Armor ×2/×3/×4[/i] submods!)
+[*]Fallout 4 + Automatron, Far Harbor, and Nuka-World
+[*]F4SE, Address Library, and RobCo Patcher (Ammo, Weapon, Armor, ObjectModification, NPC, Explosion, and AimModel patching enabled)
+[*][b]Neketek Hardcore Health Rebalance[/b] — All damage values are calibrated for its 200–350 HP pool and 2.5× headshots.
+[*][b]DirectHit[/b] — Load this mod [b]below[/b] DirectHit so our included [code]DirectHit.ini[/code] takes effect, and disable any separate [i]DirectHit - Armor ×2/×3/×4[/i] submods.
 [/list]
 
-[b]Recommended Companion Mods:[/b]
+[b]Optional / Recommended:[/b]
 [list]
-[*][b]Neketek Hardcore Weapon Rebalance Patches[/b] — Compatibility patches for Munitions, Dak's Explosive Pack, and DegenerateDak melee & shotgun mods.
+[*][b]Neketek Hardcore Weapon Rebalance Patches[/b] — Zero-ESP patch pack for Munitions, Dak's Explosive Pack, and DegenerateDak melee & shotgun mods.
 [/list]
-
-[b]Difficulty Note:[/b] Balanced around [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal difficulty, or symmetric multipliers in Game Configuration Menu). Disable True Damage (including its Perk Module) if previously installed.
+[i]Difficulty note: Balanced for [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal). Disable True Damage (including its Perk Module) if previously installed.[/i]
 
 [line]
-[size=4][b]Installation[/b][/size]
+[size=4][b]What Changed & Why[/b][/size]
 [list]
-[*]Install with your mod manager (12 modular RobCo Patcher INIs + [code]DirectHit.ini[/code] + 4 ESL plugins) and place [b]below[/b] DirectHit.
-[*]Enable [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code], [code]NeketekHardcoreWeaponRebalance_Vehicles.esp[/code], [code]NeketekHardcoreWeaponRebalance_DamageFormula.esp[/code], and (optionally) [code]NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp[/code] in your Plugins tab.
+[*][b]Kinetic-Energy Caliber Damage:[/b] Ballistic damage scales from real muzzle energy ([code]26 + 0.025 × Joules[/code]) with a small +5 Pistol / +10 Rifle base; shotgun shells get a 1.5× boost — [i]so caliber defines lethality, receivers still make subtle sense without per-mod patches, and shotguns aren't walled by per-pellet DR.[/i]
+[*][b]Hardware-Scaled Energy & Exotics:[/b] Laser ≈ 5.56mm (70/80E), Plasma ≈ .308 (58+58 / 63+63), Flamer/Cryolator/Junk Jet/Acid Soaker buffed, capacitors & barrels left intact — [i]so energy mods (Overcharged, Sniper, Auto) meaningfully change output while staying on par with ballistic rifles.[/i]
+[*][b]Tight Tactical Shotguns:[/b] Vanilla 12° cones tightened to 4.5°/6.0° (3.4° ADS) — [i]so buckshot hits reliably at 10m instead of turning into confetti.[/i]
+[*][b]Deadly Melee, Bash & Launchers:[/b] Playable melee/unarmed scaled 3.0× (with a universal fallback for modded melee), unified gun bash tiers (15/25/35), Missile warhead 135 → 250 — [i]so close-quarters melee and anti-armor launchers stay lethal alongside high-damage guns.[/i]
+[*][b]De-Leveled Creature & Robot Attacks:[/b] Zeroes broken level-scaled NPC unarmed bonuses and rebalances 103 creature/robot melee attacks + 117 turret/robot ranged weapons — [i]fixing absurd vanilla outliers like 200-dmg Nuka-World Rad-Rats and 5-dmg Protectrons.[/i]
+[*][b]Revised Armor Formula & 3.0× DirectHit Scaling ([code]_DamageFormula.esp[/code] + [code]DirectHit.ini[/code]):[/b] Steepens Fallout 4's flat armor curve (0.15/0.365 → 0.344/0.65 across all 8 resistance types), applies universal 3.0× impact armor scaling, enables Power Armor health negation, and triples PA durability — [i]so heavy armor reliably stops small arms, big rifles punch through light armor, and Power Armor feels like a tank across vanilla and modded gear.[/i]
+[*][b]Reinforced Destructible Vehicles ([code]_Vehicles.esp[/code], ESL):[/b] Cars 500 → 1000 HP, Vans/Trucks → 1800 HP with 30% Physical / 25% Energy resist — [i]so cars act as usable cover instead of detonating from 1–2 stray rifle hits.[/i]
+[*][b]Tactical Perk Overhaul ([code]_Perks.esp[/code], ESL):[/b] Replaces flat gun-damage creep across 16 perk lines with accuracy, range, armor penetration, limb crippling, VATS AP, and boosted melee/unarmed defense — [i]so character progression improves weapon handling instead of re-introducing bullet-sponge math.[/i]
+[*][b]Optional 2× XP Plugin ([code]_GMST_XP_X2.esp[/code], ESL):[/b] Sets [code]fXPModBase = 2.0[/code] — [i]for brisker leveling without needing a scripted MCM menu (leave disabled if you prefer 1× XP).[/i]
 [/list]
 
-[line]
-[size=4][b]Detailed Balance Tables[/b][/size]
+[b]Install:[/b] Install with your mod manager [b]below[/b] DirectHit and enable [code]_Perks.esp[/code], [code]_Vehicles.esp[/code], [code]_DamageFormula.esp[/code], and (optionally) [code]_GMST_XP_X2.esp[/code].
 
-[spoiler="Caliber, Exotics, Bash & Shotgun Spread Tables"]
+[spoiler="Reference Tables: Calibers, Melee, Creatures & Perks"]
 [code]
-=== VANILLA & DLC CALIBERS (Ammo KE Damage; guns add +5 Pistol / +10 Rifle base) ===
-Caliber           | KE (J) | Ammo Damage
-------------------+--------+------------
-.38 Round         |    340 |   34
-.45 Round         |    500 |   38
-10mm Round        |    750 |   45
-5mm Round         |  1,100 |   54
-.44 Round         |  1,320 |   59
-5.56mm Round      |  1,740 |   70
-7.62mm (NW)       |  2,120 |   79
-.45-70 (FH)       |  3,190 |  106
-.308 Round        |  3,590 |  116
-Railway Spike     |  4,500 |  138
-12 Gauge (x1.5)   |  3,200 |  159
-Harpoon (FH)      |  7,500 |  214
-2mm EC (Gauss)    | 15,000 |  401
-.50 BMG           | 16,800 |  446
-Cannonball        | 25,000 |  651
+=== VANILLA & DLC CALIBERS (Ammo KE; guns add +5 Pistol / +10 Rifle base) ===
+.38 (34) | .45 (38) | 10mm (45) | 5mm (54) | .44 (59) | 5.56mm (70) | 7.62mm (79)
+.45-70 (106) | .308 (116) | Spike (138) | 12ga x1.5 (159) | Harpoon (214)
+2mm EC (401) | .50 BMG (446) | Cannonball (651)
 
-=== EXOTICS, BASH, EXPLOSIVES & SHOTGUN SPREAD ===
-- Laser: 70E (Pistol) / 80E (Rifle) | Gatling Laser: 60E | Alien Blaster: 70E
-- Plasma: 58+58 (Pistol) / 63+63 (Rifle)
-- Flamer: 9 -> 18E/tick | Cryolator: 20 -> 25E/tick | Junk Jet: 40 -> 65 | Acid Soaker: 5 -> 20 Poison
-- Missile Launcher Warhead: 135 -> 250 (Grenades, Mines, Fat Man untouched)
-- Ranged Bash (All Guns): Pistols 15 (23 @ STR 5) | Rifles/Shotguns 25 (38) | Heavy 35 (53)
-- Shotgun Spread: CombatShotgun_AM & DoubleBarrelShotgun_AM 12/12 deg -> 4.5/6.0 deg (3.4 deg ADS)
-- Destructible Vehicles (75 MSTTs): Cars 500 -> 1000 HP | Vans/Trucks 800-1200 -> 1800 HP | 30% Physical & 25% Energy Resist
-- Power Armor Durability (3.0x Base HP): Raider 150/450 | T-45 150/600 | T-51 210/840 | T-60 300/1200 | X-01 450/1800 (limbs/torso)
+=== ENERGY, EXOTICS, BASH & PA DURABILITY ===
+- Laser: 70E / 80E | Gatling Laser: 60E | Alien Blaster: 70E | Plasma: 58+58 / 63+63
+- Flamer 18E/t | Cryolator 25E/t | Junk Jet 65 | Acid Soaker 20 Poison | Missile 250
+- Bash: Pistols 15 | Rifles/Shotguns 25 | Heavy 35
+- PA Piece HP (3x): Raider 150/450 | T-45 150/600 | T-51 210/840 | T-60 300/1200 | X-01 450/1800
+
+=== PLAYABLE MELEE (3x Base -> STR 5 Light Hit) ===
+Knives/Auto: Ripper 12 (18/t) | Buzz 15 (23/t) | Switchblade 24 (36) | Combat Knife 27 (41) | Disciples 60 (90)
+1H Medium  : Baton/Pipe 33 (50) | Wrench 39 (59) | Machete/Board 42 (63) | Swords 48 (72) | Shishkebab 78 (117)
+2H Heavy   : Bat 48 (72) | Sledge 69 (104) | Grognak 75 (113) | Pole Hook 90 (135) | Super Sledge 120 (180)
+Unarmed    : Fists 12 (18) | Glove 27 (41) | Knuckles 30 (45) | Power Fist 60 (90) | DCG 75 (113)
+
+=== CREATURE & ROBOT MELEE (NPC UnarmedDamage zeroed) ===
+Pests 18-38 | Pack/Ghouls 40-75 | Mirelurks/Yao Guai 65-100 | Deathclaw/Bosses 120-180 | Robots 45-120
+
+=== PERK OVERHAUL (16 Lines, 60 PERK Records) ===
+- Gunslinger / Commando / Rifleman / Heavy Gunner: Better accuracy, range, armor pen, limb dmg, VATS AP, stagger/disarm
+- Big Leagues / Iron Fist: +25-125% dmg, 10-50% armor pen, incoming DR while wielding, disarm/limb dmg (no goofy launch/paralyze)
+- Bloody Mess (+limb dmg) | Ninja (2.15-2.5x ranged, 4-8x melee, fixes 2H bug) | Demo Expert (+10-40%) | Lone Wanderer, Sandman, Nerd Rage, Black Widow/Lady Killer, Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom rebalanced
 [/code]
-[/spoiler]
-
-[spoiler="Playable Melee & Creature/Robot Tables"]
-[code]
-=== PLAYABLE MELEE & UNARMED (3.0x Base -> STR 5 Light Hit) ===
-Knives/Auto : Ripper 12 (18/t) | Buzz Blade 15 (23/t) | Switchblade 24 (36) | Combat Knife 27 (41) | Disciples 60 (90)
-Medium 1H   : Baton/Pipe 33 (50) | Wrench 39 (59) | Machete/Board 42 (63) | Swords 48 (72) | Assaultron 51 (77) | Shishkebab 39+39 (117)
-Heavy 2H    : Pool Cue 39 (59) | Bat 48 (72) | Sledge 69 (104) | Grognak 75 (113) | Pole Hook 90 (135) | Super Sledge 120 (180)
-Unarmed     : Bare Fists 12 (18) | Glove 27 (41) | Knuckles 30 (45) | Power Fist/Meat Hook 60 (90) | DCG 75 (113)
-
-=== CREATURE & ROBOT MELEE (NPC UnarmedDamage AV zeroed; x ATKD) ===
-Pests       : Radroach 18 | Rad-Ant 22 | Ant Swarm/Rad-Rat 25 (fixed from 200-250!) | Bloodworm/Molerat 28 | Bloodbug 32 | Stingwing 35 | Cave Cricket 38 (76 leap)
-Pack/Ghouls : Dogs/Wolves 40 | Radstag/Brahmin/Feral Ghoul 45 | Mutant Hound 50 | Glowing One 65 | Brahmiluff 75
-Heavy/Apex  : Mirelurk 65 | King/Radscorpion/Gulper 75 | Hunter/Angler 80 | Gorilla 90 | Yao Guai 100 | Deathclaw 120 (240 heavy) | Fog Crawler 130 | Hermit Crab 140 | Swan 150 | Behemoth Hydrant / Mirelurk Queen 180 (270 heavy)
-Robots      : Protectron/Handy Pincher/Synth 45 | Super Mutant/PA Unarmed/Robobrain 55 | Handy Saw 60 | Gutsy Saw/Assaultron Claw 75 | Assaultron Blade 105 | Sentry Bash 120 | Automatron Arms 45-115
-
-=== TURRET & ROBOT RANGED (117 Weapons) ===
-- Ballistic turrets/miniguns/nail guns zeroed to pure caliber KE (10mm 45, 5mm 54, 5.56mm 70, 12ga 159, Spike 138)
-- Energy tiers: Eyebot 35E | Protectron 45E (Head 60E) | Handy/Standard Bot 55E | Laser Turrets/Sentry 60E | Gutsy 70E | Bot Sniper 80E | Flamers/Codsworth 18E (Sentry 25E) | Cryo 22E
-[/code]
-[/spoiler]
-
-[spoiler="Perk Overhaul Summary (16 Perk Lines, 60 PERK Records)"]
-[list]
-[*][b]Gunslinger:[/b] +20/35/50/70/100% range, 15/25/35/45/55% better accuracy, -10/15/20/20/25% VATS AP, +0/15/30/45/60% limb damage, disarm at R4–5.
-[*][b]Commando:[/b] 15/25/35/45/55% better accuracy, -10/15/20/20/25% VATS AP, +0/15/30/45/60% limb damage, 0/0/10/15/25% armor pen, stagger at R4–5.
-[*][b]Rifleman:[/b] 10/20/30/35/45% armor pen, 10/20/30/35/45% better accuracy, +0/15/30/45/60% limb damage, +0/0/15/25/35% range.
-[*][b]Heavy Gunner:[/b] 20/35/45/55/65% better accuracy, 10/20/30/35/45% armor pen, +0/20/35/50/65% limb damage, -0/0/15/20/25% VATS AP, stagger at R4–5.
-[*][b]Iron Fist:[/b] +25/50/75/100/125% unarmed damage, 10/20/30/40/50% armor pen, -10/15/20/25/30% incoming damage while unarmed, disarm at R2+, +30/45/60% limb damage at R3–5, -20/25% VATS AP at R4–5 (no paralyze).
-[*][b]Big Leagues:[/b] +25/50/75/100/125% melee damage, 10/20/30/40/50% armor pen, -5/10/15/20/25% incoming damage while wielding melee, disarm at R2+, +30/45/60% limb damage at R3–5, sweep at R4 (no launch/fly).
-[*][b]Bloody Mess:[/b] +15/30/45/60% limb crippling damage + vanilla gore & R4 explosion.
-[*][b]Lone Wanderer:[/b] -10/20% incoming damage, +50/100 carry weight, R3: -20% sprint AP & -15% VATS AP (R4 vanilla +25 AP).
-[*][b]Black Widow / Lady Killer:[/b] +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex + persuasion.
-[*][b]Mister Sandman:[/b] Instant sleep kills, 15/25/35% better silenced accuracy, +15/30/45% silenced limb damage, +0/15/30% silenced crit damage.
-[*][b]Ninja:[/b] Ranged sneak 2.15× / 2.3× / 2.5×; Melee sneak 4× / 6× / 8× (fixes vanilla 2H melee bug).
-[*][b]Demolition Expert:[/b] +10/20/30/40% explosive damage + vanilla crafting, arc, radius, and VATS bonus.
-[*][b]Nerd Rage!:[/b] Vanilla slow-time/DR/heal + below 20% HP gain -15/25/35% incoming damage & VATS AP.
-[*][b]Ace Operator:[/b] +10% shadow stealth, 25% better silenced accuracy, -15% silenced VATS AP.
-[*][b]Pack Alpha:[/b] -15% incoming damage, +25% melee & unarmed damage.
-[*][b]Crusader / Inquisitor of Atom:[/b] Rad-based weapon damage capped smoothly at +25% max.
-[/list]
 [/spoiler]
 
 [line]
 [size=4][b]Credits & Inspiration[/b][/size]
 [list]
-[*][b]Better Locational Damage & RobCo Patcher[/b] (Zzyxzz) — Runtime patching framework, ammo/weapon category design, and 10mm baseline inspiration.
-[*][b]True Damage[/b] (Scrivener07 / DankRafft & community) — Caliber-based weapon damage & perk philosophy inspiration (100% original files; zero third-party assets).
+[*][b]RobCo Patcher, DirectHit & Better Locational Damage[/b] by [b]Zzyxzz[/b] — Runtime patching framework, localized armor engine, and 10mm baseline inspiration.
+[*][b]True Damage[/b] by [b]Scrivener07, DankRafft & contributors[/b] — Caliber-based weapon damage and perk philosophy inspiration (100% original files; zero third-party assets).
+[*][b]Hardcore Health Overhaul[/b] by [b]ItsYaBoyBrandyBoy[/b] — Combat lethality philosophy.
 [/list]
+
+[line]
+[size=4][b]Disclaimer & Feedback[/b][/size]
+This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, balance thoughts, and bug reports are always welcome[/b] — leave a comment or file a bug report if you run into any issues!
