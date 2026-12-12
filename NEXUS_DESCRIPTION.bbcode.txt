@@ -1,102 +1,66 @@
 [size=5][b]Neketek Hardcore Health Rebalance[/b][/size]
-[i]Runtime RobCo Patcher health, resistance, and locational damage overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World).[/i]
+[i]Lightweight RobCo Patcher + ESL health, resistance, and locational damage overhaul for Fallout 4 (Base Game + All Story DLCs).[/i]
 
 [color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
-Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) forces an Endurance recalculation on every save load that can break/drop the player's Endurance health modifiers on reload. [i](If using Game Configuration Menu with "Apply settings on load", also set its Health sliders to [code]fAVDHealthStartEndMult=10[/code], [code]fHealthEnduranceOffset=0[/code], and [code]fNPCHealthLevelBonus=0[/code].)[/i]
+Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) recalculates Endurance on every reload and can break the player's Endurance health bonus.
 
-Eliminates Fallout 4's bullet-sponge level scaling without editing a single [code]NPC_[/code] record or running any Papyrus scripts. Safe for Next-Gen, lightweight, and ESL-flagged.
-
-[line]
-[size=4][b]Key Features[/b][/size]
-[list]
-[*][b]Zero Bullet-Sponges:[/b] Strips [code]PCLevelMult[/code] and [code]AutoCalcStats[/code] across all vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, and vertibirds via RobCo Patcher.
-[*][b]Flat Player Scaling (200–350 HP):[/b] Player health is [code]190 + (END × 10) + Perks[/code] — [b]200 HP[/b] at 1 END, [b]290 HP[/b] at 10 END, [b]350 HP[/b] cap with Life Giver 3, and [b]0 HP per level-up[/b]. Humans & Ghouls scale [b]200–350 HP[/b], Glowing Ones [b]300–400 HP[/b], and Super Mutants [b]400–500 HP[/b].
-[*][b]Armor Matters:[/b] Innate humanoid DR/ER is zeroed so human protection comes strictly from equipped armor.
-[*][b]Armored Robots, Turrets & Vertibirds:[/b] Doubled HP (with ≥80% min HP spread) and fixed max DR/ER so metal chassis resist ballistic fire while staying vulnerable to energy weapons.
-[*][b]Tactical Locational Multipliers ([code]_Limbs.esp[/code], ESL):[/b] Built directly from vanilla + DLC [code]BPTD[/code] records — [b]Head / Combat Inhibitors / Spouts 2.5×[/b], [b]Eyes / Stinger 2.0×[/b], [b]Torso 1.0×[/b], [b]Arms & Legs 0.75×[/b], while preserving higher vanilla weakpoints (Sentry Bot Fusion Cores 5×, Deathclaw Belly 2×) and armored shells.
-[*][b]Zero NPC Edits & Mod Friendly:[/b] Automatically covers mod-added humans, ghouls, super mutants, creatures, and synths via RobCo keyword matching.
-[/list]
+[size=4][b]Author's Note[/b][/size]
+[quote][i][ Write your own thoughts here ][/i][/quote]
 
 [line]
-[size=4][b]What's Included[/b][/size]
-[list]
-[*][code]NHHR_Races.ini[/code] & [code]NHHR_NPCs.ini[/code] — RobCo Patcher runtime normalization (Liberty Prime & VR Data Retriever excluded for quest safety).
-[*][code]NeketekHardcoreHealthRebalance_GMST.esp[/code] (ESL) — 4 health GMSTs only (zero HP gained per level).
-[*][code]NeketekHardcoreHealthRebalance_Limbs.esp[/code] (ESL) — 50 vanilla-based [code]BPTD[/code] locational damage records.
-[/list]
-
-[line]
-[size=4][b]Requirements & Recommendations[/b][/size]
+[size=4][b]Requirements[/b][/size]
 [b]Hard Requirements:[/b]
 [list]
-[*]Fallout 4 + Automatron, Far Harbor, Nuka-World
-[*]F4SE, Address Library for F4SE Plugins, and RobCo Patcher ([code]iEnableNPCPatching=1[/code], [code]iEnableRacePatching=1[/code])
+[*]Fallout 4 + Automatron, Far Harbor, and Nuka-World
+[*]F4SE & Address Library for F4SE Plugins
+[*]RobCo Patcher ([code]iEnableNPCPatching=1[/code], [code]iEnableRacePatching=1[/code])
 [/list]
 
-[b]Recommended Companion Mods:[/b]
+[b]Optional / Recommended:[/b]
 [list]
-[*][b]Neketek Hardcore Weapon Rebalance[/b] — Kinetic-energy firearms, energy, melee, creature/robot, explosive, bash, and perk overhaul designed specifically for this 200–350 HP / 2.5× headshot pool.
-[*][b]DirectHit (~3×–3.5× armor scaling)[/b] — Strongly recommended so localized armor pieces (helmets, chest plates, Power Armor) provide meaningful protection against high-lethality weapons while exposed limbs stay deadly. [i](Use either DirectHit.ini's fArmorMultiplier OR the Armor ×3/×4 RobCo submod — do not stack both!)[/i]
+[*][b]Neketek Hardcore Weapon Rebalance[/b] — Built specifically around this 200–350 HP pool and 2.5× headshots.
+[*][b]DirectHit[/b] — Evaluates armor per hit location instead of summing your whole outfit. [i](Already pre-configured if you install Weapon Rebalance.)[/i]
 [/list]
-
-[b]Difficulty Note:[/b] Balanced around [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal difficulty, or symmetric multipliers in Game Configuration Menu).
+[i]Difficulty note: Balanced for [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal difficulty).[/i]
 
 [line]
-[size=4][b]Installation & Mid-Save Notes[/b][/size]
+[size=4][b]What Changed & Why[/b][/size]
 [list]
-[*]Install with your mod manager and enable both ESL plugins ([code]_GMST.esp[/code] near the bottom so nothing overwrites the 4 health GMSTs).
-[*]Installing mid-save: refresh Player max HP in console with [code]player.setav endurance <other>[/code] followed by [code]player.setav endurance <original>[/code]. Newly spawned NPCs update immediately; loaded cells update on respawn (keep [code]iEnableReCalculateStatsWithSaveLoad=0[/code] to avoid Player Endurance bugs).
+[*][b]No More Level-Scaled Bullet Sponges:[/b] Strips dynamic level HP scaling across vanilla, DLC, and mod-added NPCs at runtime — [i]so high-level raiders stop taking 30 headshots while staying 100% compatible with NPC appearance/AI mods (zero NPC edits, zero scripts).[/i]
+[*][b]Flat Player & Humanoid Health (200–350 HP):[/b] Player HP is [code]190 + (END × 10) + Perks[/code] with 0 HP per level-up; humans/ghouls sit at 200–350 HP, Ferals 100–200, Glowing Ones 300–400, Super Mutants 400–500, Synths 160–310 — [i]so combat stays tense from level 1 to level 100 and Endurance/Life Giver actually matter.[/i]
+[*][b]Zero Innate Humanoid DR/ER:[/b] Removes invisible base resistances on humans — [i]so survival comes strictly from the armor you see them wearing.[/i]
+[*][b]Tougher Robots, Turrets & Vertibirds:[/b] Doubles their HP (tight ≤20% min-to-max spread) and locks resistances at max tiers while keeping Energy Resistance lower — [i]so steel machines stop feeling flimsy and energy weapons have a clear tactical role.[/i]
+[*][b]Tactical Locational Damage ([code]_Limbs.esp[/code], ESL):[/b] Headshots & combat inhibitors deal [b]2.5×[/b], eyes/stingers [b]2.0×[/b], torso [b]1.0×[/b], limbs [b]0.75×[/b] (preserving special weakspots like 5× Fusion Cores and 2× Deathclaw bellies) — [i]rewarding accurate aim without making limb hits instant kills.[/i]
 [/list]
 
-[line]
-[size=4][b]Locational Damage Table (Vanilla → Modified)[/b][/size]
-[spoiler]
+[b]Install:[/b] Install with your mod manager and enable both ESL plugins ([code]_GMST.esp[/code] near the bottom). Installing mid-save? Toggle Endurance once in console ([code]player.setav endurance <other>[/code] then back) to refresh player HP.
+
+[spoiler="Full Locational Multiplier Table (Optional Reference)"]
 [code]
 Body Part Data        | Head (Van -> Mod) | Body        | Limbs            | Special Parts
 ----------------------+-------------------+-------------+------------------+-------------------------------------------
-Alien                 | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-Assaultron            | 0.33x -> 2.5x     | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
-Bloatfly / Bloodbug   | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-Brahmin               | 0.5x -> 2.5x      | -           | 1x -> 0.75x      | -
-Cat / Dogmeat         | 1x -> 2.5x        | -           | 1x -> 0.75x      | -
-Deathclaw             | 1x -> 2.5x        | 0.33x -> 1x | 0.5x-1x -> 0.75x | Belly preserved (2x)
-DLC03_Angler/FogCrwl  | 1.25x -> 2.5x     | -           | 1x -> 0.75x      | -
-DLC03_Gulper/Hermit   | 1.5x -> 2.5x      | -           | 0.5x-1x -> 0.75x | -
-DLC03_MutatedWolf     | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-DLC03_Chicken/Rabbit  | 1x -> 2.5x        | -           | 1x -> 0.75x      | -
-DLC03_TurretDefender  | -                 | 0.5x -> 1x  | -                | Combat Inhibitor: 0.1x -> 2.5x
-DLC03RoboBrain        | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
-DLC04_Bloodworm       | 2x -> 2.5x        | -           | -                | -
-DLC04_Cricket/RadAnt  | 1x -> 2.5x        | -           | 1x -> 0.75x      | -
-DLC04_RadRat          | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-FeralGhoul / Glowing  | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-FEVHound              | 1.25x -> 2.5x     | -           | 1x -> 0.75x      | -
-Gorilla               | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
 Human / PowerArmor    | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-Mirelurk / King       | 2x -> 2.5x        | -           | 0.5x-1x -> 0.75x | Shell preserved (0.1x-0.25x)
-MirelurkHunter        | 1.5x -> 2.5x      | -           | 0.33x-1x -> 0.75x| -
-MirelurkQueen         | 1x -> 2.5x        | 0.5x -> 1x  | 0.5x-1x -> 0.75x | Spouts: 1x -> 2.5x
-Molerat / Dogs        | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-MrHandy               | -                 | -           | 1x -> 0.75x      | Eyes: 1.25x->2x; Inhibitor: 2x->2.5x
-Protectron            | 0.33x -> 2.5x     | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
-RadRoach              | 1x -> 2.5x        | -           | 1x -> 0.75x      | -
-Radscorpion           | 2x -> 2.5x        | -           | 0.5x-1x -> 0.75x | Stinger: 1x -> 2x
-RadStag               | 1.25x-2x -> 2.5x  | -           | 1x -> 0.75x      | -
-RoboBrain             | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
-SentryBot             | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Fusion Cores preserved (5x)
-Stingwing             | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
+FeralGhoul / Glowing  | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
 SuperMutant/Behemoth  | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
 Synth Gen 1 & Gen 2   | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-TurretBubble          | -                 | 0.5x -> 1x  | -                | Combat Inhibitor: 0.1x -> 2.5x
-TurretTripod/Workshop | -                 | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
-YaoGuai               | 1.25x -> 2.5x     | -           | 1x -> 0.75x      | -
+Deathclaw             | 1x -> 2.5x        | 0.33x -> 1x | 0.5x-1x -> 0.75x | Belly preserved (2x)
+Mirelurk / Queen      | 1-2x -> 2.5x      | 0.5x -> 1x  | 0.5x-1x -> 0.75x | Shell preserved; Spouts 1x -> 2.5x
+Assaultron/Protectron | 0.33x -> 2.5x     | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
+MrHandy / RoboBrain   | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Eyes 2x; Inhibitor 2.5x
+SentryBot             | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Fusion Cores preserved (5x)
+Turrets (All)         | -                 | 0.5x -> 1x  | 1x -> 0.75x      | Combat Inhibitor -> 2.5x
+All Other Creatures   | 1-2x -> 2.5x      | -           | 0.5x-1x -> 0.75x | Stinger 1x -> 2x
 [/code]
 [/spoiler]
 
 [line]
 [size=4][b]Credits & Inspiration[/b][/size]
 [list]
-[*][b]Hardcore Health Overhaul[/b] (ItsYaBoyBrandyBoy) — Core health, resistance, and player scaling philosophy.
-[*][b]Better Locational Damage & RobCo Patcher[/b] (Zzyxzz) — Runtime patching framework and NPC/Race patching patterns.
-[*][b]SCOURGE[/b] (GELUXRUM) — Modular race categorization and health normalization inspiration.
+[*][b]Hardcore Health Overhaul[/b] by [b]ItsYaBoyBrandyBoy[/b] — Core health and player scaling philosophy.
+[*][b]Better Locational Damage, DirectHit & RobCo Patcher[/b] by [b]Zzyxzz[/b] — Runtime patching framework and locational combat design.
+[*][b]SCOURGE[/b] by [b]GELUXRUM[/b] — Clean race-based health normalization inspiration.
 [/list]
+
+[line]
+[size=4][b]Disclaimer & Feedback[/b][/size]
+This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, balance thoughts, and bug reports are always welcome[/b] — drop a comment or open a bug report if anything feels off!
