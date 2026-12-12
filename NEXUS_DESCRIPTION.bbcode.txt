@@ -1,9 +1,6 @@
 [size=5][b]Neketek Hardcore Weapon Rebalance[/b][/size]
 [i]Pure Vanilla + DLC kinetic-energy firearms, energy, melee, creature/robot, vehicle, armor formula, and perk overhaul via RobCo Patcher + ESLs.[/i]
 
-[color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
-Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) recalculates Endurance on every reload and can break the player's Endurance health bonus.
-
 [size=4][b]Author's Note[/b][/size]
 [quote][i][ Write your own thoughts here ][/i][/quote]
 
@@ -34,10 +31,11 @@ Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculat
 [*][b]Revised Armor Formula & 3.0× DirectHit Scaling ([code]_GMST_DamageFormula.esp[/code] + [code]DirectHit.ini[/code]):[/b] Steepens Fallout 4's flat armor curve (0.15/0.365 → 0.344/0.65 across all 8 resistance types), applies universal 3.0× impact armor scaling, enables Power Armor health negation, and triples PA durability — [i]so heavy armor reliably stops small arms, big rifles punch through light armor, and Power Armor feels like a tank across vanilla and modded gear.[/i]
 [*][b]Reinforced Destructible Vehicles ([code]_Vehicles.esp[/code], ESL):[/b] Cars 500 → 1000 HP, Vans/Trucks → 1800 HP with 30% Physical / 25% Energy resist — [i]so cars act as usable cover instead of detonating from 1–2 stray rifle hits.[/i]
 [*][b]Tactical Perk Overhaul ([code]_Perks.esp[/code], ESL):[/b] Replaces flat gun-damage creep across 16 perk lines with accuracy, range, armor penetration, limb crippling, VATS AP, and boosted melee/unarmed defense — [i]so character progression improves weapon handling instead of re-introducing bullet-sponge math.[/i]
+[*][b]NPC Melee Scaling ([code]_NPCMeleePerks.esp[/code] + RobCo INI, ESL):[/b] Gives non-player melee fighters tailored damage & armor penetration (Humans +85%/20% AP, Feral Ghouls +90%/15% AP, Synths +100%/25% AP, Super Mutants +150%/30% AP — zero disarm, zero Player effect) — [i]so enemy melee still threatens armored players without ruining the power fantasy.[/i]
 [*][b]Optional Experience Plugin ([code]_GMST_Experience.esp[/code], ESL):[/b] Sets [code]fXPModBase = 2.0[/code] (2× base XP) and [code]fXPModMult = 0.05[/code] (5% per Intelligence, up from 3%) — [i]for brisker leveling and more rewarding Intelligence builds without needing a scripted MCM menu (leave disabled if you prefer vanilla XP).[/i]
 [/list]
 
-[b]Install:[/b] Install with your mod manager [b]below[/b] DirectHit and enable [code]_Perks.esp[/code], [code]_Vehicles.esp[/code], [code]_GMST_DamageFormula.esp[/code], and (optionally) [code]_GMST_Experience.esp[/code].
+[b]Install:[/b] Install with your mod manager [b]below[/b] DirectHit and enable [code]_Perks.esp[/code], [code]_NPCMeleePerks.esp[/code], [code]_Vehicles.esp[/code], [code]_GMST_DamageFormula.esp[/code], and (optionally) [code]_GMST_Experience.esp[/code].
 
 [spoiler="Reference Tables: Calibers, Melee, Creatures & Perks"]
 [code]
@@ -59,7 +57,7 @@ Knives/Auto: Ripper 12 (18/t) | Buzz 15 (23/t) | Switchblade 24 (36) | Combat Kn
 Unarmed    : Fists 12 (18) | Glove 27 (41) | Knuckles 30 (45) | Power Fist 60 (90) | DCG 75 (113)
 
 === CREATURE & ROBOT MELEE (NPC UnarmedDamage zeroed) ===
-Pests 18-38 | Pack/Ghouls 40-75 | Mirelurks/Yao Guai 65-100 | Deathclaw/Bosses 120-180 | Robots 45-120
+Pests 25-55 | Small 75-85 | Medium (Hound/Mirelurk/Yao Guai/Protectron/Gutsy) 140-185 | Big/Bosses (Deathclaw/Behemoth/Queen/Assaultron Blade/Sentry) 260-380
 
 === PERK OVERHAUL (16 Lines, 60 PERK Records) ===
 - Gunslinger / Commando / Rifleman / Heavy Gunner: Better accuracy, range, armor pen, limb dmg, VATS AP, stagger/disarm

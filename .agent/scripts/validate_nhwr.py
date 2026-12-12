@@ -8,7 +8,8 @@ from pathlib import Path
 import re, struct, sys
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-VANILLA_PLUGS = {'Fallout4.esm', 'DLCRobot.esm', 'DLCCoast.esm', 'DLCNukaWorld.esm'}
+OWN_PLUGS = {p.name for p in MOD_DIR.glob("*.esp")}
+VANILLA_PLUGS = {'Fallout4.esm', 'DLCRobot.esm', 'DLCCoast.esm', 'DLCNukaWorld.esm'} | OWN_PLUGS
 PLUGIN_RE = re.compile(r'([A-Za-z0-9 _\-\(\)]+\.(?:esm|esp|esl))\|([0-9A-Fa-f]{8})')
 
 errors = []

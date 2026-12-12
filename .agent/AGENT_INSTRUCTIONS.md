@@ -23,4 +23,3 @@ All reusable build, extraction, validation, and balance-calculator scripts for t
 - **Pure Vanilla + DLC only:** Never reference third-party plugins in this mod; put all third-party compatibility patches in `Neketek Hardcore Weapon Rebalance Patches`.
 - **RobCo Patcher rules:** Never combine two positive `filterBy*` keys on a single Weapon INI line (`RobCo_Patcher.dll` evaluates them as `OR`, not `AND`). Keep ammo INI comments/tables strictly `KE (J) -> Ammo Damage` only.
 - **ESLs & Git LFS:** All ESPs must remain ESL-flagged (`0x0200`), HEDR `0.95`, zero Papyrus scripts, and tracked via **Git LFS** (`.gitattributes`).
-- Keep the top-of-file `iEnableReCalculateStatsWithSaveLoad=0` warning in `README.txt` and `NEXUS_DESCRIPTION.bbcode.txt`.

@@ -1,13 +1,5 @@
 Neketek Hardcore Weapon Rebalance (RobCo Patcher Edition)
 =========================================================
-*** IMPORTANT — REQUIRED ROBCO PATCHER SETTING ***
-In F4SE\Plugins\RobCo_Patcher.ini, set:
-    iEnableReCalculateStatsWithSaveLoad=0
-Leaving this enabled (=1) recalculates the Player's Endurance on every save load, which
-can break/drop Player Endurance health modifiers upon reloading. (If you also use Game
-Configuration Menu with "Apply settings on load", set its Health sliders to match:
-fAVDHealthStartEndMult=10, fHealthEnduranceOffset=0, fNPCHealthLevelBonus=0.)
-**************************************************
 
 Pure Vanilla + DLC kinetic-energy weapon, melee, creature/robot, explosive, shotgun spread,
 and perk overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World), designed
@@ -103,7 +95,12 @@ What's Included (Core Vanilla + DLC Only)
     - Revises all 8 damage-resistance curve GMST pairs (Physical, Energy, Fire, Frost, Poison,
       Rads, Shock, Limb) from vanilla (0.15 / 0.365) to (0.344 / 0.65) for stronger small-arms
       mitigation on heavy armor and cleaner high-caliber punch-through on light armor.
-16. NeketekHardcoreWeaponRebalance_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
+16. NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
+    + F4SE\Plugins\RobCo_Patcher\npc\Neketek Hardcore Weapon Rebalance\NHWR_NPCMeleePerks.ini
+    - Grants non-player melee/unarmed damage & armor penetration perks (no disarm, no Player effect):
+      Humans/Non-Feral Ghouls (+85% dmg / 20% AP), Feral Ghouls & Glowing Ones (+90% / 15% AP),
+      Synths & Coursers (+100% / 25% AP), Super Mutants (+150% / 30% AP).
+17. NeketekHardcoreWeaponRebalance_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
     - Overrides fXPModBase = 2.0 (vanilla: 1.0, 2x base XP) and fXPModMult = 0.05 (vanilla: 0.03,
       5% XP bonus per Intelligence point).
 
@@ -120,11 +117,11 @@ Installation Notes
   * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
     fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0 & iPowerArmorNegation=1, and DISABLE any
     separate "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
-- Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_Vehicles.esp,
-  NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp, and (optionally)
-  NeketekHardcoreWeaponRebalance_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
-  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; Vehicles, GMST_DamageFormula,
-  and GMST_Experience require Fallout4.esm; load below other perk/vehicle/GMST mods).
+- Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp,
+  NeketekHardcoreWeaponRebalance_Vehicles.esp, NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp,
+  and (optionally) NeketekHardcoreWeaponRebalance_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
+  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; NPCMeleePerks, Vehicles,
+  GMST_DamageFormula, and GMST_Experience require Fallout4.esm; load below other perk/vehicle/GMST mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its
   scaling/perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
@@ -205,58 +202,57 @@ NHWR_CreatureMelee_NPCs.ini zeroes broken level-scaled NPC UnarmedDamage (000002
 
 | Category        | Source     | Creature / Robot Weapon              | Vanilla (WEAP+AV) | Modified | Heavy/ATKD Range |
 |-----------------|------------|--------------------------------------|-------------------|---------:|------------------|
-| Small Pests     | Vanilla    | Radroach                             | 2-7               |       18 | 2-18             |
-| Small Pests     | Nuka-World | Rad-Ant                              | 12-77             |       22 | 7-22             |
-| Small Pests     | Nuka-World | Flying Ant Swarm                     | 100-250 (inflated)|       25 | 25               |
-| Small Pests     | Nuka-World | Rad-Rat                              | 50-200 (inflated) |       25 | 25               |
-| Small Pests     | Nuka-World | Bloodworm                            | 5-75              |       28 | 28               |
-| Small Pests     | Vanilla    | Mole Rat                             | 1-35              |       28 | 28               |
-| Small Pests     | Vanilla    | Bloodbug                             | 8-60              |       32 | 32               |
-| Small Pests     | Vanilla    | Stingwing (+ venom)                  | 20-70             |       35 | 35               |
-| Small Pests     | Nuka-World | Cave Cricket                         | 60-130 (inflated) |       38 | 38-76 (2.0x)     |
-| Pack / Ghouls   | Vanilla/FH | Vicious Dog / Mutated Wolf           | 5-80              |       40 | 40               |
-| Pack / Ghouls   | Vanilla    | Dogmeat / Raider Attack Dog          | 15-35             |       40 | 40-80 (2.0x)     |
-| Pack / Ghouls   | Vanilla    | Radstag                              | 5-80              |       45 | 23-68 (1.5x)     |
-| Pack / Ghouls   | Vanilla    | Brahmin                              | 4                 |       45 | 45               |
-| Pack / Ghouls   | Vanilla    | Feral Ghoul                          | 20-105            |       45 | 45               |
-| Pack / Ghouls   | Vanilla    | Mutant Hound                         | 35-50             |       50 | 50-75 (1.5x)     |
-| Pack / Ghouls   | Vanilla    | Glowing One (+ rads)                 | 55-105            |       65 | 65               |
-| Pack / Ghouls   | Nuka-World | Brahmiluff                           | 75                |       75 | 75               |
-| Heavy / Apex    | Vanilla    | Mirelurk                             | 25-150            |       65 | 65               |
-| Heavy / Apex    | Vanilla    | Mirelurk King                        | 35-75             |       75 | 75               |
-| Heavy / Apex    | Vanilla    | Radscorpion (+ venom)                | 30-115            |       75 | 75               |
-| Heavy / Apex    | Far Harbor | Gulper                               | 70-130            |       75 | 75-113 (1.5x)    |
-| Heavy / Apex    | Vanilla    | Mirelurk Hunter                      | 40-135            |       80 | 80               |
-| Heavy / Apex    | Far Harbor | Angler                               | 90-140            |       80 | 80-160 (2.0x)    |
-| Heavy / Apex    | Vanilla/NW | Synth Gorilla / Ghoulrilla           | 50                |       90 | 90-135 (1.5x)    |
-| Heavy / Apex    | Vanilla    | Yao Guai                             | 50-200            |      100 | 100              |
-| Heavy / Apex    | Vanilla/NW | Deathclaw / Quantum / Gatorclaw      | 60-175            |      120 | 120-240 (2.0x)   |
-| Heavy / Apex    | Far Harbor | Fog Crawler                          | 60-140            |      130 | 130              |
-| Heavy / Apex    | Vanilla    | Behemoth Unarmed                     | 50                |      130 | 130-195 (1.5x)   |
-| Heavy / Apex    | Far Harbor | Hermit Crab                          | 85-185            |      140 | 140-210 (1.5x)   |
-| Heavy / Apex    | Vanilla    | Swan's Anchor Hammer                 | 50                |      150 | 150              |
-| Heavy / Apex    | Vanilla    | Behemoth Fire Hydrant Bat            | 125               |      180 | 180-270 (1.5x)   |
-| Heavy / Apex    | Vanilla    | Mirelurk Queen                       | 150               |      180 | 108-270 (1.5x)   |
-| Humanoid Unarm. | Vanilla    | Human / Ghoul Unarmed                | 8                 |       12 | 6-18 (+STR)      |
-| Humanoid Unarm. | Vanilla    | Synth Gen 1/2 Melee                  | 15                |       45 | 45-68            |
-| Humanoid Unarm. | Vanilla    | Super Mutant Unarmed                 | 5                 |       55 | 55-83 (1.5x)     |
+| Tiny Pests      | Vanilla    | Radroach                             | 2-7               |       25 | 3-25             |
+| Tiny Pests      | Nuka-World | Rad-Ant                              | 12-77             |       35 | 12-35            |
+| Tiny Pests      | Nuka-World | Flying Ant Swarm                     | 100-250 (inflated)|       35 | 35               |
+| Tiny Pests      | Nuka-World | Rad-Rat                              | 50-200 (inflated) |       35 | 35               |
+| Tiny Pests      | Nuka-World | Bloodworm                            | 5-75              |       45 | 45               |
+| Tiny Pests      | Vanilla    | Mole Rat                             | 1-35              |       45 | 45               |
+| Tiny Pests      | Vanilla    | Bloodbug                             | 8-60              |       55 | 55               |
+| Tiny Pests      | Vanilla    | Stingwing (+ venom)                  | 20-70             |       55 | 55               |
+| Small Guys      | Nuka-World | Cave Cricket                         | 60-130 (inflated) |       75 | 75-150 (2.0x)    |
+| Small Guys      | Vanilla/FH | Vicious Dog / Mutated Wolf           | 5-80              |       80 | 80               |
+| Small Guys      | Vanilla    | Dogmeat / Raider Attack Dog          | 15-35             |       80 | 80-160 (2.0x)    |
+| Small Guys      | Vanilla    | Radstag                              | 5-80              |       85 | 43-128 (1.5x)    |
+| Small Guys      | Vanilla    | Brahmin                              | 4                 |       85 | 85               |
+| Small Guys      | Vanilla    | Feral Ghoul (+90%/15%AP perk)        | 20-105            |       45 | ~86 w/ perk      |
+| Small Guys      | Vanilla    | Glowing One (+90%/15%AP perk)        | 55-105            |       65 | ~124 w/ perk     |
+| Medium Guys     | Vanilla    | Mutant Hound                         | 35-50             |      145 | 145-218 (1.5x)   |
+| Medium Guys     | Nuka-World | Brahmiluff                           | 75                |      150 | 150              |
+| Medium Guys     | Vanilla    | Mirelurk                             | 25-150            |      150 | 150              |
+| Medium Guys     | Vanilla    | Mirelurk King                        | 35-75             |      160 | 160              |
+| Medium Guys     | Vanilla    | Radscorpion (+ venom)                | 30-115            |      160 | 160              |
+| Medium Guys     | Far Harbor | Gulper                               | 70-130            |      160 | 160-240 (1.5x)   |
+| Medium Guys     | Vanilla    | Mirelurk Hunter                      | 40-135            |      165 | 165              |
+| Medium Guys     | Far Harbor | Angler                               | 90-140            |      165 | 165-330 (2.0x)   |
+| Medium Guys     | Vanilla/NW | Synth Gorilla / Ghoulrilla           | 50                |      175 | 175-263 (1.5x)   |
+| Medium Guys     | Vanilla    | Yao Guai                             | 50-200            |      185 | 185              |
+| Big Guys / Boss | Vanilla/NW | Deathclaw / Quantum / Gatorclaw      | 60-175            |      275 | 275-550 (2.0x)   |
+| Big Guys / Boss | Far Harbor | Fog Crawler                          | 60-140            |      280 | 280              |
+| Big Guys / Boss | Vanilla    | Behemoth Unarmed                     | 50                |      300 | 300-450 (1.5x)   |
+| Big Guys / Boss | Far Harbor | Hermit Crab                          | 85-185            |      300 | 300-450 (1.5x)   |
+| Big Guys / Boss | Vanilla    | Swan's Anchor Hammer                 | 50                |      340 | 340              |
+| Big Guys / Boss | Vanilla    | Behemoth Fire Hydrant Bat            | 125               |      380 | 380-570 (1.5x)   |
+| Big Guys / Boss | Vanilla    | Mirelurk Queen                       | 150               |      380 | 228-570 (1.5x)   |
+| Humanoid Unarm. | Vanilla    | Human / Ghoul Unarmed (+85% perk)    | 8                 |       12 | 6-18 (+STR/perk) |
+| Humanoid Unarm. | Vanilla    | Synth Gen 1/2 Melee (+100% perk)     | 15                |       45 | 90 w/ perk       |
+| Humanoid Unarm. | Vanilla    | Super Mutant Unarmed (+150% perk)    | 5                 |       55 | 138 w/ perk      |
 | Humanoid Unarm. | Vanilla    | Power Armor Hydraulic Unarmed        | 10                |       55 | 55-110 (2.0x)    |
-| Robots          | Vanilla    | Protectron Unarmed                   | 5                 |       45 | 45               |
-| Robots          | Nuka-World | N.I.R.A. Claws                       | 20                |       45 | 45               |
-| Robots          | Vanilla/AT | Mr. Handy Pinchers                   | 5-20              |       45 | 45               |
-| Robots          | Automatron | Robobrain Unarmed                    | 25                |       55 | 55               |
-| Robots          | Vanilla/AT | Mr. Handy Buzzsaws                   | 20                |       60 | 60               |
-| Robots          | Vanilla    | Mr. Gutsy Military Saws              | 25                |       75 | 75               |
-| Robots          | Vanilla    | Assaultron Unarmed / Claws           | 45-75             |       75 | 38-75            |
-| Robots          | Vanilla/AT | Assaultron Blades                    | 50-75             |      105 | 53-105           |
-| Robots          | Vanilla    | Sentry Bot Bash                      | 25                |      120 | 120              |
-| Automatron Arms | Automatron | Protectron Claw / Baton / Vice       | 12 / 13 / 15      | 45/48/52 | 45-52            |
-| Automatron Arms | Automatron | Stun Baton (Energy)                  | 0+18E             |    0+54E | 54 Energy        |
-| Automatron Arms | Automatron | Hook / Skull / Saw / Axe             | 22/25/30/31       |65/70/80/82| 65-82           |
-| Automatron Arms | Automatron | Assaultron Claw / Hammer / Const.    | 32 / 34 / 36      | 85/88/92 | 85-92            |
-| Automatron Arms | Automatron | Drill / Assaultron Blade             | 38 / 50           | 96 / 105 | 96-105           |
-| Automatron Arms | Automatron | Shishkebab Arm (Phys + Energy)       | 35+20E            |   65+45E | 110 Total        |
-| Automatron Arms | Automatron | Hammer Saw                           | 52                |      115 | 115              |
+| Robots (Small)  | Vanilla/AT | Mr. Handy Pinchers / N.I.R.A. Claws  | 5-20              |       85 | 85               |
+| Robots (Medium) | Vanilla    | Protectron Unarmed                   | 5                 |      140 | 140              |
+| Robots (Medium) | Automatron | Robobrain Unarmed                    | 25                |      150 | 150              |
+| Robots (Medium) | Vanilla/AT | Mr. Handy Buzzsaws                   | 20                |      155 | 155              |
+| Robots (Medium) | Vanilla    | Mr. Gutsy Military Saws              | 25                |      170 | 170              |
+| Robots (Medium) | Vanilla    | Assaultron Unarmed / Claws           | 45-75             |      170 | 85-170           |
+| Robots (Big)    | Vanilla/AT | Assaultron Blades                    | 50-75             |      260 | 130-260          |
+| Robots (Big)    | Vanilla    | Sentry Bot Bash                      | 25                |      285 | 285              |
+| Automatron Arms | Automatron | Protectron Claw / Baton / Vice       | 12 / 13 / 15      |140/145/150| 140-150         |
+| Automatron Arms | Automatron | Stun Baton (Energy)                  | 0+18E             |   0+150E | 150 Energy       |
+| Automatron Arms | Automatron | Hook / Skull / Saw / Axe             | 22/25/30/31       |160-180   | 160-180          |
+| Automatron Arms | Automatron | Assaultron Claw / Hammer / Const.    | 32 / 34 / 36      |180/185/210| 180-210         |
+| Automatron Arms | Automatron | Drill / Assaultron Blade             | 38 / 50           | 220 / 260| 220-260          |
+| Automatron Arms | Automatron | Shishkebab Arm (Phys + Energy)       | 35+20E            |  115+85E | 200 Total        |
+| Automatron Arms | Automatron | Hammer Saw                           | 52                |      250 | 250              |
 
 Explosives, Bash, Exotics, Turrets & Shotgun Spread Summary
 -----------------------------------------------------------
