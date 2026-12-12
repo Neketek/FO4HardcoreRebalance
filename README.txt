@@ -11,7 +11,7 @@ fAVDHealthStartEndMult=10, fHealthEnduranceOffset=0, fNPCHealthLevelBonus=0.)
 
 Pure Vanilla + DLC kinetic-energy weapon, melee, creature/robot, explosive, shotgun spread,
 and perk overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World), designed
-to pair with Neketek Hardcore Health Rebalance (100-250 HP humans, 2.5x headshots, 1x torso,
+to pair with Neketek Hardcore Health Rebalance (200-350 HP humans, 2.5x headshots, 1x torso,
 0.75x limbs).
 
 For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak melee & custom
@@ -51,6 +51,12 @@ Core Formulas
   This scales 100% of vanilla, DLC, and modded armors — including Light/Sturdy/Heavy tiers,
   material upgrades, linings, and Ballistic Weave — universally on impact (Pip-Boy still shows
   familiar 1x numbers while combat applies the 3.0x formula cleanly; easy to edit in DirectHit.ini).
+- Revised Armor Damage Formula (NeketekHardcoreWeaponRebalance_DamageFormula.esp):
+  Steepens Fallout 4's flat vanilla resistance curve (Factor 0.15 / Exp 0.365) to Factor 0.344 /
+  Exp 0.65 across all 8 resistance channels (Physical, Energy, Fire, Frost, Poison, Rads, Shock,
+  and Limb; 16 GMSTs). Preserves 50% mitigation when DR == Damage (0.344^0.65 = 0.50), reduces
+  diminishing returns on heavy armor against small arms, and lets heavy calibers punch cleanly
+  through light armor. DirectHit calls the native engine calculation, so it integrates seamlessly.
 
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
@@ -93,7 +99,11 @@ What's Included (Core Vanilla + DLC Only)
     - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
       & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
       vehicles serve as viable cover instead of exploding from 1-2 kinetic-energy rifle shots.
-15. NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp (ESL-flagged, optional, zero scripts)
+15. NeketekHardcoreWeaponRebalance_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
+    - Revises all 8 damage-resistance curve GMST pairs (Physical, Energy, Fire, Frost, Poison,
+      Rads, Shock, Limb) from vanilla (0.15 / 0.365) to (0.344 / 0.65) for stronger small-arms
+      mitigation on heavy armor and cleaner high-caliber punch-through on light armor.
+16. NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp (ESL-flagged, optional, zero scripts)
     - Overrides fXPModBase = 2.0 (vanilla: 1.0) for 2x base experience gain.
 
 Installation Notes
@@ -105,14 +115,15 @@ Installation Notes
      iEnableObjectModificationPatching=1, iEnableNPCPatching=1, iEnableExplosionPatching=1,
      iEnableAimModelPatching=1)
   * Neketek Hardcore Health Rebalance (required — all damage values are calibrated to its
-    100-250 HP pool and 2.5x headshot modifiers)
+    200-350 HP pool and 2.5x headshot modifiers)
   * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
     fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0 & iPowerArmorNegation=1, and DISABLE any
     separate "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
 - Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_Vehicles.esp,
-  and (optionally) NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp in MO2's Plugins tab (all ESL-flagged;
-  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; Vehicles & GMST require
-  Fallout4.esm; load below other perk/vehicle/GMST mods).
+  NeketekHardcoreWeaponRebalance_DamageFormula.esp, and (optionally)
+  NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp in MO2's Plugins tab (all ESL-flagged;
+  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; Vehicles, DamageFormula, and
+  GMST_XP_X2 require Fallout4.esm; load below other perk/vehicle/GMST mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its
   scaling/perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or

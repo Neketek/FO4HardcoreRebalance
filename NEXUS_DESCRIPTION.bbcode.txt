@@ -1,5 +1,5 @@
 [size=5][b]Neketek Hardcore Weapon Rebalance[/b][/size]
-[i]Pure Vanilla + DLC kinetic-energy firearms, energy, melee, creature/robot, explosive, shotgun spread, bash, and perk overhaul via RobCo Patcher — designed around Neketek Hardcore Health Rebalance (100–250 HP, 2.5× headshots).[/i]
+[i]Pure Vanilla + DLC kinetic-energy firearms, energy, melee, creature/robot, explosive, shotgun spread, bash, and perk overhaul via RobCo Patcher — designed around Neketek Hardcore Health Rebalance (200–350 HP, 2.5× headshots).[/i]
 
 [color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
 Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) forces an Endurance recalculation on every save load that can break/drop the player's Endurance health modifiers on reload. [i](If using Game Configuration Menu with "Apply settings on load", also set its Health sliders to [code]fAVDHealthStartEndMult=10[/code], [code]fHealthEnduranceOffset=0[/code], and [code]fNPCHealthLevelBonus=0[/code].)[/i]
@@ -20,6 +20,7 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [*][b]Reinforced Destructible Vehicles (ESL, zero scripts):[/b] Upgrades all 75 destructible vanilla vehicles ([b]48 Cars: 500 → 1000 HP[/b]; [b]27 Vans/Pickups/Trucks: 800–1200 → 1800 HP[/b]) with [b]30% Physical[/b] and [b]25% Energy[/b] resistance so cars work as real cover instead of detonating from 1–2 stray rifle shots.
 [*][b]3× Power Armor Piece Durability:[/b] Triples base piece health across all vanilla, DLC, and modded Power Armor ([code]ArmorTypePower[/code]) to compensate for higher caliber damage (e.g., T-45: [b]150 limbs / 600 torso[/b], T-60: [b]300 / 1200[/b], X-01: [b]450 / 1800[/b]).
 [*][b]Integrated DirectHit 3.0× Armor Scaling & PA Negation:[/b] Includes [code]DirectHit.ini[/code] ([code]fArmorMultiplier=3.0[/code], [code]fArmorTypedMultiplier=3.0[/code], [code]iPowerArmorNegation=1[/code]) so 100% of vanilla, DLC, and modded armors — including Light/Sturdy/Heavy tiers, material upgrades, linings, and Ballistic Weave — scale universally on impact (Pip-Boy displays standard 1× stats while combat applies the 3.0× formula cleanly; easily editable in [code]DirectHit.ini[/code]), and intact Power Armor plates block health damage until broken.
+[*][b]Revised Armor Damage Formula ([code]_DamageFormula.esp[/code], ESL, zero scripts):[/b] Steepens Fallout 4's flat vanilla resistance curve ([code]0.15 / 0.365[/code]) to [b][code]Factor = 0.344, Exp = 0.65[/code][/b] across all 8 resistance channels (Physical, Energy, Fire, Frost, Poison, Rads, Shock, and Limb — 16 GMSTs). Keeps [b]50%[/b] mitigation when DR == Damage, gives heavy armor noticeably better stopping power against small arms, and lets heavy rifle calibers punch cleanly through light armor.
 [*][b]Optional 2× XP GMST Plugin ([code]_GMST_XP_X2.esp[/code], ESL):[/b] Sets [code]fXPModBase = 2.0[/code] (vanilla [code]1.0[/code]) for faster progression without needing a scripted MCM menu.
 [/list]
 
@@ -29,7 +30,7 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [list]
 [*]Fallout 4 + Automatron, Far Harbor, Nuka-World
 [*]F4SE, Address Library, RobCo Patcher (with Ammo, Weapon, Armor, ObjectModification, NPC, Explosion, and AimModel patching enabled)
-[*][b]Neketek Hardcore Health Rebalance[/b] (all damage values are calibrated to its 100–250 HP pool and 2.5× headshots)
+[*][b]Neketek Hardcore Health Rebalance[/b] (all damage values are calibrated to its 200–350 HP pool and 2.5× headshots)
 [*][b]DirectHit[/b] (place this mod [b]below[/b] DirectHit so our included [code]DirectHit.ini[/code] applies [code]3.0×[/code] dynamic armor scaling & PA negation, and [b]disable[/b] any separate [i]DirectHit - Armor ×2/×3/×4[/i] submods!)
 [/list]
 
@@ -43,8 +44,8 @@ For third-party mod patches (Munitions, Dak's Explosive Pack, DegenerateDak mele
 [line]
 [size=4][b]Installation[/b][/size]
 [list]
-[*]Install with your mod manager (12 modular RobCo Patcher INIs + [code]DirectHit.ini[/code] + 3 ESL plugins) and place [b]below[/b] DirectHit.
-[*]Enable [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code], [code]NeketekHardcoreWeaponRebalance_Vehicles.esp[/code], and (optionally) [code]NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp[/code] in your Plugins tab.
+[*]Install with your mod manager (12 modular RobCo Patcher INIs + [code]DirectHit.ini[/code] + 4 ESL plugins) and place [b]below[/b] DirectHit.
+[*]Enable [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code], [code]NeketekHardcoreWeaponRebalance_Vehicles.esp[/code], [code]NeketekHardcoreWeaponRebalance_DamageFormula.esp[/code], and (optionally) [code]NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp[/code] in your Plugins tab.
 [/list]
 
 [line]
