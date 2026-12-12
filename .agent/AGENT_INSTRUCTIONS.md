@@ -22,4 +22,3 @@ All reusable validation and balance-calculation scripts for this compatibility p
 ## Mod-Specific Invariants
 - **Zero ESPs / zero hard masters:** All compatibility patches here are pure RobCo Patcher INIs grouped by mod author (e.g., `NHWRP_Munitions_*.ini`, `NHWRP_DegenerateDak_*.ini`).
 - **RobCo Patcher rules:** Never combine two positive `filterBy*` keys on one Weapon INI line (`OR`, not `AND`). Use 3-digit local FormIDs (`00000XXX`) for ESL-flagged plugins and 6-digit (`00XXXXXX`) for full ESP/ESMs. Keep ammo comments/tables strictly `KE (J) -> Ammo Damage` only.
-- Keep the top-of-file `iEnableReCalculateStatsWithSaveLoad=0` warning in `README.txt` and `NEXUS_DESCRIPTION.bbcode.txt`.

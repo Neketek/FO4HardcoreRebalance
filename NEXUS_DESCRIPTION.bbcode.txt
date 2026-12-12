@@ -1,9 +1,6 @@
 [size=5][b]Neketek Hardcore Weapon Rebalance Patches[/b][/size]
 [i]Zero-ESP RobCo Patcher compatibility pack extending Neketek Hardcore Weapon Rebalance to Munitions and DegenerateDak / Commonwealth Weaponry mods.[/i]
 
-[color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
-Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) recalculates Endurance on every reload and can break the player's Endurance health bonus.
-
 [size=4][b]Author's Note[/b][/size]
 [quote][i][ Write your own thoughts here ][/i][/quote]
 

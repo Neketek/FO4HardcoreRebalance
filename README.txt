@@ -1,13 +1,5 @@
 Neketek Hardcore Weapons Rebalance Patches (RobCo Patcher Edition)
 ==================================================================
-*** IMPORTANT — REQUIRED ROBCO PATCHER SETTING ***
-In F4SE\Plugins\RobCo_Patcher.ini, set:
-    iEnableReCalculateStatsWithSaveLoad=0
-Leaving this enabled (=1) recalculates the Player's Endurance on every save load, which
-can break/drop Player Endurance health modifiers upon reloading. (If you also use Game
-Configuration Menu with "Apply settings on load", set its Health sliders to match:
-fAVDHealthStartEndMult=10, fHealthEnduranceOffset=0, fNPCHealthLevelBonus=0.)
-**************************************************
 
 Modular RobCo Patcher compatibility patch pack extending Neketek Hardcore Weapon Rebalance
 to third-party ammo, melee, explosive, and shotgun mods — zero ESPs, zero hard masters.
