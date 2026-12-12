@@ -10,13 +10,13 @@
 [list]
 [*][b]Neketek Hardcore Health Rebalance[/b]
 [*][b]Neketek Hardcore Weapon Rebalance[/b]
-[*]F4SE, Address Library, and RobCo Patcher (Ammo, Weapon, Explosion, and AimModel patching enabled)
+[*]F4SE, Address Library, and RobCo Patcher (Ammo, Weapon, Armor, Explosion, and AimModel patching enabled)
 [/list]
 
 [b]Optional Supported Mods (zero hard masters — RobCo skips any mod you don't have installed):[/b]
 [list]
 [*][b]Codeblackcrash & DegenerateDak:[/b] Munitions - An Ammo Expansion Project
-[*][b]DegenerateDak (Commonwealth Weaponry):[/b] Dak's Explosive Pack, 11 melee weapon mods (Weed Wacker, Kukri, Paladin Sword, Tool Pack, Rebar Axe, Pickaxe, Wratchet, Militia Sabre, Hatchet REDUX, Chopper, Makeshift Baton), and 4 custom-AimModel shotgun mods (AA-12, Winchester 1887, Marine Burst Shotgun, CW Shotgun Revolver).
+[*][b]DegenerateDak (Commonwealth Weaponry):[/b] Dak's Explosive Pack, 11 melee weapon mods (Weed Wacker, Kukri, Paladin Sword, Tool Pack, Rebar Axe, Pickaxe, Wratchet, Militia Sabre, Hatchet REDUX, Chopper, Makeshift Baton), 4 custom-AimModel shotgun mods (AA-12, Winchester 1887, Marine Burst Shotgun, CW Shotgun Revolver), and armored outfits from The Minutemen Outfit Pack (Militia), Vintage Revolver (Schofield), The Light Machine Gun (FNV LMG), and The Wratchet.
 [/list]
 [i](Other Dak ballistic/energy/shotgun mods using standard keywords or vanilla Aim Models work automatically with the core mod + Munitions patch.)[/i]
 
@@ -27,6 +27,7 @@
 [*][b]Dak's Explosive Pack:[/b] Rebalances Nail Bombs + shrapnel, Demo Charges, Dynamite Bundles / Time Bombs, and Throwing Knives/Axes, and restores Sticky Grenade's missing [code]WeaponTypeExplosive[/code] keyword — [i]so throwables aren't wildly overpowered or ignored by perks.[/i]
 [*][b]DegenerateDak Melee Mods (24 weapons):[/b] Explicitly applies the 3.0× melee balance across 11 mods — [i]guaranteeing consistent melee lethality even for modded weapons missing vanilla keywords.[/i]
 [*][b]Custom Shotgun Aim Models (4 mods):[/b] Tightens custom 12°–16° shotgun cones down to 4.5°–6.5° (3.4°–4.9° ADS) — [i]matching the core mod's crisp 10m shotgun patterns.[/i]
+[*][b]Armored Outfits Keyword Patch (4 mods, 13 items):[/b] Tags armored outfits/headgear from The Minutemen Outfit Pack (8 Militia outfits), Vintage Revolver (Gunslinger Duster & Hat), FNV LMG (Gnasher's Armor & Mask), and The Wratchet (Armored Letterman's Jacket) with [code]ObjectTypeArmor[/code] — [i]so unarmored-only Toughness & Refractor treat them as armor consistently with DirectHit's 3× scaling.[/i]
 [/list]
 
 [b]Install:[/b] Install with your mod manager [b]below[/b] Neketek Hardcore Weapon Rebalance. Pure INI files — zero ESPs.
@@ -52,6 +53,10 @@ Rebar Axe 60 | Heavy Wrench 63 | Pickaxe 69
 - Throwing Knife 35 | Throwing Axe 55 | Sticky Grenade +WeaponTypeExplosive
 - Nail Bomb 100 + 24x12 | Demo Charge 260 | Dynamite Bundle/Time Bomb 240 | Military Bundle 300
 - AA-12: 5.0/6.5 deg | 1887: 4.5/6.0 deg | Marine Burst: 5.0/7.0 deg | Shotgun Revolver: 6.5/8.0 deg
+
+=== DEGENERATEDAK ARMORED OUTFITS (+ObjectTypeArmor) ===
+- Minutemen Outfit Pack (8): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
+- Vintage Revolver (2): Gunslinger Duster, Gunslinger Hat | FNV LMG (2): Gnasher's Armor, Welding Mask | Wratchet (1): Armored Letterman's Jacket
 [/code]
 [/spoiler]
 

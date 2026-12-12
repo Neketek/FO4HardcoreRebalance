@@ -10,8 +10,8 @@ Hard Requirements
 - Neketek Hardcore Health Rebalance
 - Neketek Hardcore Weapon Rebalance
 - F4SE, Address Library, RobCo Patcher
-  (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableExplosionPatching=1,
-   iEnableAimModelPatching=1)
+  (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1,
+   iEnableExplosionPatching=1, iEnableAimModelPatching=1)
 
 Patched Mods (Optional — Grouped by Author)
 -------------------------------------------
@@ -35,6 +35,9 @@ DegenerateDak (Commonwealth Weaponry):
 - Lever Action Shotgun (Winchester 1887 Terminator Shotgun) (Dak1887.esp)
 - The Marine Shotgun - Prototype SW Burst Shotgun (CWBurstShotgun.esp)
 - Commonwealth Weaponry Shotgun Revolver (CWShotgunRevolver.esp)
+- The Minutemen Outfit Pack (Militia) (DakMinmenOutfits.esp)
+- Vintage Revolver - Smith and Wesson Schofield Model 3 (CWSchofeild.esp)
+- The Light Machine Gun - Fallout New Vegas LMG (CW-NVLMG.esp)
 
 (Note: Other DegenerateDak ballistic, energy, and shotgun mods reusing vanilla Aim Models
 or standard keywords — such as Service Rifle, M14, FAL, 10mm SMG, Hunting Shotgun, Police
@@ -52,6 +55,7 @@ What's Included
    - F4SE\Plugins\RobCo_Patcher\explosion\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ExplosivePack.ini
    - F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ExplosivePack.ini
    - F4SE\Plugins\RobCo_Patcher\aimModel\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ShotgunSpread.ini
+   - F4SE\Plugins\RobCo_Patcher\armor\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ArmoredOutfits.ini
 
 ================================================================================
 1. MUNITIONS PATCH TABLES (Codeblackcrash & DegenerateDak)
@@ -168,6 +172,16 @@ DegenerateDak Custom Shotgun Spread (NHWRP_DegenerateDak_ShotgunSpread.ini)
 | Lever Action Shotgun (Winchester 1887 Terminator Shotgun)| 00Dak1887Shotgun_AM (Dak1887.esp)      | 12/12 deg -> 4.5/6.0 deg   |     3.4 deg |
 | The Marine Shotgun - Prototype SW Burst Shotgun          | 00CWBurstShotgun_AM (CWBurstShotgun)   | 12/14 deg -> 5.0/7.0 deg   |     3.8 deg |
 | Commonwealth Weaponry Shotgun Revolver                   | 00CWShotgunRevolver_AM (CWShotgunRev.) | 16/16 deg -> 6.5/8.0 deg   |     4.9 deg |
+
+DegenerateDak Armored Outfits (NHWRP_DegenerateDak_ArmoredOutfits.ini — +ObjectTypeArmor)
+-----------------------------------------------------------------------------------------
+Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) so unarmored-only Toughness &
+Refractor exclude them consistently with DirectHit's 3.0x armor scaling:
+- The Minutemen Outfit Pack (DakMinmenOutfits.esp): Militia Trench Coat, Recon, Officer, Grunt,
+  Provisioner, Diplomat, Scout, and Fatigues outfits (8 items; tiny DR 1-4 masks/caps stay unarmored)
+- Vintage Revolver (CWSchofeild.esp): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
+- The Light Machine Gun (CW-NVLMG.esp): Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
+- The Wratchet (CWWratchet.esp): Armored Letterman's Jacket (12/22)
 
 Credits
 -------
