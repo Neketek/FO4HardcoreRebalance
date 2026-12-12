@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Purpose: Calculate Fallout 4 / DirectHit damage, blocked %, and hits-to-kill for any resistance type (DR/ER/elemental), armor mult, natural resist, BPM, AP, pellets, and GMST curve.
-Prereqs: None (CLI & importable module; defaults match _DamageFormula.esp Factor=0.344, Exp=0.65; pass --factor 0.15 --exp 0.365 for vanilla).
+Prereqs: None (CLI & importable module; defaults match _GMST_DamageFormula.esp Factor=0.344, Exp=0.65; pass --factor 0.15 --exp 0.365 for vanilla).
 Outputs: Formatted damage/HTK table to stdout.
 Usage:   python .agent/scripts/fo4_dmg_calc.py -d 126 -r 42 -m 3 -n 0 --bpm 1.0
 

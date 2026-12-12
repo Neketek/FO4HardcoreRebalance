@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp (optional fXPModBase=2.0 GMST override, ESL 0x0200).
-Prereqs: None (self-contained).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp
-Usage:   python .agent/scripts/build_xp_gmst_esp.py
+Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_GMST_Experience.esp (optional XP GMSTs: fXPModBase=2.0, fXPModMult=0.05 [5% per INT], ESL 0x0200).
+Prereqs: None (self-contained; exact Fallout4.esm FormIDs embedded).
+Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_GMST_Experience.esp
+Usage:   python .agent/scripts/build_experience_gmst_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_GMST_XP_X2.esp"
+OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_GMST_Experience.esp"
 
 def pack_sub(tag: str, data: bytes) -> bytes:
     return tag.encode("latin1") + struct.pack("<H", len(data)) + data
@@ -16,8 +16,10 @@ def pack_sub(tag: str, data: bytes) -> bytes:
 def pack_rec(sig: str, flags: int, fid: int, ver: int, payload: bytes) -> bytes:
     return sig.encode("latin1") + struct.pack("<IIIIHH", len(payload), flags, fid, 0, ver, 0) + payload
 
+# Exact Fallout4.esm GMST FormIDs (verified directly from Fallout4.esm)
 GMSTS = [
-    (0x000AA777, "fXPModBase", 2.0),  # Vanilla 1.0 -> 2.0 (2x base XP multiplier)
+    (0x000AA777, "fXPModBase", 2.0),   # Vanilla 1.0  -> 2.0  (2x base XP multiplier)
+    (0x000AA776, "fXPModMult", 0.05),  # Vanilla 0.03 -> 0.05 (5% XP bonus per Intelligence)
 ]
 
 rec_blobs = []
@@ -32,7 +34,7 @@ num_records = len(rec_blobs) + 1
 tes4_payload = bytearray()
 tes4_payload += pack_sub("HEDR", struct.pack("<fII", 0.95, num_records, 0x00000800))
 tes4_payload += pack_sub("CNAM", b"Neketek\x00")
-tes4_payload += pack_sub("SNAM", b"Neketek Hardcore Weapon Rebalance - Game Settings (fXPModBase = 2.0).\x00")
+tes4_payload += pack_sub("SNAM", b"Neketek Hardcore Weapon Rebalance - Experience Game Settings (fXPModBase = 2.0, fXPModMult = 0.05).\x00")
 tes4_payload += pack_sub("MAST", b"Fallout4.esm\x00")
 tes4_payload += pack_sub("DATA", struct.pack("<Q", 0))
 tes4_payload += pack_sub("INTV", struct.pack("<I", 1))
@@ -63,8 +65,10 @@ while p < len(b):
         if ss == "EDID": ed = d.rstrip(b"\0").decode("ascii")
         elif ss == "DATA": val = struct.unpack("<f", d)[0]
     assert q == len(rec)
-    verified.append((f"0x{rfid:08X}", ed, val))
+    verified.append((f"0x{rfid:08X}", ed, round(val, 4)))
     p += 24 + rsz
 
-print(f"Built {OUT_ESP} ({len(b)} bytes, ESL 0x0200)")
-print("Verified GMSTs:", verified)
+assert len(verified) == len(GMSTS)
+print(f"Built {OUT_ESP} ({len(b)} bytes, ESL 0x0200, {len(verified)} GMSTs)")
+for v in verified:
+    print(" ", v)
