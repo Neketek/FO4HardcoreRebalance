@@ -77,5 +77,6 @@ Pests 18-38 | Pack/Ghouls 40-75 | Mirelurks/Yao Guai 65-100 | Deathclaw/Bosses 1
 [/list]
 
 [line]
-[size=4][b]Disclaimer & Feedback[/b][/size]
+[size=4][b]License, Disclaimer & Feedback[/b][/size]
+Licensed under [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url] — free to use, modify, and share with credit to the original author ([b]Mykyta Balakin / Neketek[/b]).
 This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, balance thoughts, and bug reports are always welcome[/b] — leave a comment or file a bug report if you run into any issues!
