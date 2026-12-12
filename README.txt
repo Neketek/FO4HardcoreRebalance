@@ -1,13 +1,10 @@
 Neketek Hardcore Health Rebalance (RobCo Patcher Edition)
 =========================================================
-*** IMPORTANT — REQUIRED ROBCO PATCHER SETTING ***
-In F4SE\Plugins\RobCo_Patcher.ini, set:
-    iEnableReCalculateStatsWithSaveLoad=0
-Leaving this enabled (=1) recalculates the Player's Endurance on every save load, which
-can break/drop Player Endurance health modifiers upon reloading. (If you also use Game
-Configuration Menu with "Apply settings on load", set its Health sliders to match:
-fAVDHealthStartEndMult=10, fHealthEnduranceOffset=0, fNPCHealthLevelBonus=0.)
-**************************************************
+*** POTENTIAL INCOMPATIBILITY — GAME CONFIGURATION MENU (GCM) ***
+Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health
+scaling on reload. Either remove GCM (or disable its "Apply settings on load"), or set
+iEnableReCalculateStatsWithSaveLoad=0 in F4SE\Plugins\RobCo_Patcher.ini.
+*****************************************************************
 
 Runtime health and resistance normalization for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World),
 based on Hardcore Health Overhaul v1.5.1 (Nexus #68655).
@@ -52,6 +49,13 @@ What's Included
        * Unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted.
    - Fully compatible with DirectHit and Bastion.
 
+5. NeketekHardcoreHealthRebalance_CannibalPerk.esp (ESL-flagged, optional, zero scripts)
+   - Rebalances PerkCannibalHeal (SPEL:0005B2E0) for our 200-350 HP pool by extending heal duration
+     rather than burst magnitude (steady out-of-combat regen, no mid-firefight exploit):
+       * Rank 1:  5 HP/s x 10s =  50 HP (vanilla: 25 HP)
+       * Rank 2:  5 HP/s x 15s =  75 HP (vanilla: 25 HP)
+       * Rank 3: 10 HP/s x 15s = 150 HP (vanilla: 50 HP)
+
 Installation & Notes
 --------------------
 - Requirements: F4SE, Address Library, RobCo Patcher (iEnableNPCPatching=1 and iEnableRacePatching=1).
@@ -61,8 +65,7 @@ Installation & Notes
   * To refresh the Player's max HP on an existing save, open the console and toggle Endurance:
       player.setav endurance <different_number>
       player.setav endurance <your_original_endurance>
-  * Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn
-    (keep iEnableReCalculateStatsWithSaveLoad=0 in RobCo_Patcher.ini to avoid Player Endurance bugs).
+  * Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
   symmetric multipliers configured in Game Configuration Menu). Vanilla Very Hard (0.5x outgoing)
   or unmodified Survival (0.75x / 4.0x) will skew intended lethality.

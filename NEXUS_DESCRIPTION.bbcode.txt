@@ -1,8 +1,8 @@
 [size=5][b]Neketek Hardcore Health Rebalance[/b][/size]
 [i]Lightweight RobCo Patcher + ESL health, resistance, and locational damage overhaul for Fallout 4 (Base Game + All Story DLCs).[/i]
 
-[color=#ff4d4d][size=3][b]IMPORTANT — REQUIRED ROBCO PATCHER SETTING:[/b][/size][/color]
-Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculateStatsWithSaveLoad=0[/code]. Leaving it enabled ([code]=1[/code]) recalculates Endurance on every reload and can break the player's Endurance health bonus.
+[color=#ff9933][size=3][b]POTENTIAL INCOMPATIBILITY — GAME CONFIGURATION MENU (GCM):[/b][/size][/color]
+Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or turn off its [i]"Apply settings on load"[/i]), or set [code]iEnableReCalculateStatsWithSaveLoad=0[/code] in [code]F4SE\Plugins\RobCo_Patcher.ini[/code].
 
 [size=4][b]Author's Note[/b][/size]
 [quote][i][ Write your own thoughts here ][/i][/quote]
@@ -31,9 +31,10 @@ Open [code]F4SE\Plugins\RobCo_Patcher.ini[/code] and set [code]iEnableReCalculat
 [*][b]Zero Innate Humanoid DR/ER:[/b] Removes invisible base resistances on humans — [i]so survival comes strictly from the armor you see them wearing.[/i]
 [*][b]Tougher Robots, Turrets & Vertibirds:[/b] Doubles their HP (tight ≤20% min-to-max spread) and locks resistances at max tiers while keeping Energy Resistance lower — [i]so steel machines stop feeling flimsy and energy weapons have a clear tactical role.[/i]
 [*][b]Tactical Locational Damage ([code]_Limbs.esp[/code], ESL):[/b] Headshots & combat inhibitors deal [b]2.5×[/b], eyes/stingers [b]2.0×[/b], torso [b]1.0×[/b], limbs [b]0.75×[/b] (preserving special weakspots like 5× Fusion Cores and 2× Deathclaw bellies) — [i]rewarding accurate aim without making limb hits instant kills.[/i]
+[*][b]Cannibal Perk Healing ([code]_CannibalPerk.esp[/code], ESL):[/b] Extends Cannibal heal duration to [b]50 / 75 / 150 HP[/b] over 10s / 15s / 15s (vanilla: 25 / 25 / 50 HP over 5s) — [i]making an END 8 perk genuinely useful for out-of-combat recovery without turning it into an instant combat heal.[/i]
 [/list]
 
-[b]Install:[/b] Install with your mod manager and enable both ESL plugins ([code]_GMST.esp[/code] near the bottom). Installing mid-save? Toggle Endurance once in console ([code]player.setav endurance <other>[/code] then back) to refresh player HP.
+[b]Install:[/b] Install with your mod manager and enable all ESL plugins ([code]_GMST.esp[/code] near the bottom). Installing mid-save? Toggle Endurance once in console ([code]player.setav endurance <other>[/code] then back) to refresh player HP.
 
 [spoiler="Full Locational Multiplier Table (Optional Reference)"]
 [code]
