@@ -81,26 +81,38 @@ What's Included (Core Vanilla + DLC Only)
 11. F4SE\Plugins\RobCo_Patcher\armor\Neketek Hardcore Weapon Rebalance\NHWR_PowerArmorHealth.ini
     - Triples base piece health (3.0x) on all vanilla, DLC & modded Power Armor (ArmorTypePower)
       to compensate for higher kinetic-energy weapon damage (T-45: 150 limbs / 600 torso).
-12. F4SE\Plugins\DirectHit.ini
+12. F4SE\Plugins\RobCo_Patcher\armor\Neketek Hardcore Weapon Rebalance\NHWR_ArmoredOutfits.ini
+    - Tags all 29 playable vanilla + DLC full-body armored outfits (DR >= 15 or ER >= 20, e.g.
+      Railroad Coats, Silver Shroud, Minuteman General, Maxson's, Kellogg's, Courser, Mechanist,
+      Longfellow, Operators/Pack/Western armored suits) with ObjectTypeArmor (000F4AE9) so the
+      unarmored-only Toughness & Refractor perks exclude them consistently with DirectHit's 3.0x
+      armor scaling. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats & glasses
+      remain unarmored.
+13. F4SE\Plugins\DirectHit.ini
     - Pre-configured DirectHit config (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0,
       iPowerArmorNegation=1) — universally scales all vanilla, DLC & modded armor + material
       upgrades on impact and blocks health bleed-through while Power Armor plates are intact.
-13. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 60 PERK records, zero scripts)
+14. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 57 PERK records, zero scripts)
     - Original tactical perk overhaul built directly from vanilla Fallout 4 + DLC PERK records.
-14. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
+15. NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp (ESL-flagged, 2 SPEL + 10 PERK records, zero scripts)
+    - Turns Toughness (+15/30/45/60/75 DR) and Refractor (+15/30/45/60/75 ER) into unarmored-only
+      commitment perks (level reqs 1/5/10/15/20) via WornHasKeyword conditions on AbPerkToughness &
+      AbPerkRefractor (disabled while wearing any ObjectTypeArmor piece/armored outfit, Power Armor/frame,
+      or Ballistic Weave).
+16. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
     - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
       & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
       vehicles serve as viable cover instead of exploding from 1-2 kinetic-energy rifle shots.
-15. NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
+17. NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
     - Revises all 8 damage-resistance curve GMST pairs (Physical, Energy, Fire, Frost, Poison,
       Rads, Shock, Limb) from vanilla (0.15 / 0.365) to (0.344 / 0.65) for stronger small-arms
       mitigation on heavy armor and cleaner high-caliber punch-through on light armor.
-16. NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
+18. NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
     + F4SE\Plugins\RobCo_Patcher\npc\Neketek Hardcore Weapon Rebalance\NHWR_NPCMeleePerks.ini
     - Grants non-player melee/unarmed damage & armor penetration perks (no disarm, no Player effect):
       Humans/Non-Feral Ghouls (+85% dmg / 20% AP), Feral Ghouls & Glowing Ones (+90% / 15% AP),
       Synths & Coursers (+100% / 25% AP), Super Mutants (+150% / 30% AP).
-17. NeketekHardcoreWeaponRebalance_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
+19. NeketekHardcoreWeaponRebalance_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
     - Overrides fXPModBase = 2.0 (vanilla: 1.0, 2x base XP) and fXPModMult = 0.05 (vanilla: 0.03,
       5% XP bonus per Intelligence point).
 
@@ -117,11 +129,12 @@ Installation Notes
   * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
     fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0 & iPowerArmorNegation=1, and DISABLE any
     separate "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
-- Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp,
-  NeketekHardcoreWeaponRebalance_Vehicles.esp, NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp,
-  and (optionally) NeketekHardcoreWeaponRebalance_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
-  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; NPCMeleePerks, Vehicles,
-  GMST_DamageFormula, and GMST_Experience require Fallout4.esm; load below other perk/vehicle/GMST mods).
+- Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp,
+  NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp, NeketekHardcoreWeaponRebalance_Vehicles.esp,
+  NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp, and (optionally)
+  NeketekHardcoreWeaponRebalance_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
+  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; UnarmoredPerks, NPCMeleePerks,
+  Vehicles, GMST_DamageFormula, and GMST_Experience require Fallout4.esm; load below other perk/vehicle/GMST mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its
   scaling/perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
@@ -285,8 +298,6 @@ Perk Overhaul Summary (NeketekHardcoreWeaponRebalance_Perks.esp)
   -5/10/15/20/25% incoming damage while wielding melee, disarm at R2+, +30/45/60% limb damage at R3-5,
   sweep attack at R4 (no launch/fly).
 - Bloody Mess (4 ranks): +15/30/45/60% limb crippling damage + vanilla gore & R4 chain explosion.
-- Lone Wanderer (R1-3; R4 vanilla +25 AP): -10/20% incoming damage, +50/100 carry weight,
-  R3: -20% sprint AP & -15% VATS AP while solo.
 - Black Widow / Lady Killer (3 ranks): +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex,
   plus vanilla dialogue persuasion & intimidation.
 - Mister Sandman (3 ranks): Instant sleep kills, -15/25/35% silenced spread, +15/30/45% silenced limb

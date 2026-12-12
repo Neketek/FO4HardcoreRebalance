@@ -1,5 +1,5 @@
 """
-Purpose: Rebuild NeketekHardcoreWeaponRebalance_Perks.esp (60 original tactical PERK records across 16 perk lines, ESL 0x0200, zero scripts).
+Purpose: Rebuild NeketekHardcoreWeaponRebalance_Perks.esp (57 original tactical PERK records across 15 perk lines, ESL 0x0200, zero scripts).
 Prereqs: .agent/scripts/.cache/vanilla_perks.pkl (run extract_vanilla_perks.py first).
 Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Perks.esp (run verify_perks_esp.py afterwards).
 Usage:   python .agent/scripts/build_perks_esp.py
@@ -400,28 +400,10 @@ for ed, nxt, limb, keep_non_ep, keep_eps, desc in BM_SPEC:
     ef = ep_float(115, 3, 3, limb, {0: c0})
     records.append(build_perk(ed, "Bloody Mess", desc, ef, keep_non_ep=keep_non_ep, keep_eps=keep_eps))
 
-# =============================================================================
-# 8. LONE WANDERER (3 ranks modified; Far Harbor R4 stays vanilla untouched!)
-# =============================================================================
-records.append(build_perk(
-    'LoneWanderer01', "Lone Wanderer",
-    "When adventuring without a companion, you take 10% less damage and carry weight increases by 50.",
-    ep_float(36, 3, 3, 0.90, {0: [ctda_solo(), ctda_not_has_perk(0x001D246D)]}),
-    keep_non_ep=True
-))
-records.append(build_perk(
-    'LoneWanderer02', "Lone Wanderer",
-    "When adventuring without a companion, you take 20% less damage and carry weight increases by 100.",
-    ep_float(36, 3, 3, 0.80, {0: [ctda_solo()]})
-))
-records.append(build_perk(
-    'LoneWanderer03', "Lone Wanderer",
-    "When adventuring without a companion, sprinting costs 20% less AP and V.A.T.S. attacks cost 15% less AP.",
-    ep_float(96, 3, 1, 0.80, {0: [ctda_solo()]}) + ep_float(79, 3, 3, 0.85, {0: [ctda_solo()]})
-))
+# Note: Lone Wanderer moved to Neketek Hardcore Health Rebalance (NeketekHardcoreHealthRebalance_LoneWandererPerk.esp)
 
 # =============================================================================
-# 9. BLACK WIDOW & LADY KILLER (3 ranks each)
+# 8. BLACK WIDOW & LADY KILLER (3 ranks each)
 # =============================================================================
 for title, base_ed, fids, target_sex, sex_word in [
     ("Black Widow", "BlackWidow", [0x0004A0D4, 0x00065E31, 0x00065E32], 0, "Men"),

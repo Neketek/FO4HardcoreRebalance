@@ -1,5 +1,5 @@
 """
-Purpose: Binary-verify NeketekHardcoreWeaponRebalance_Perks.esp (TES4/ESL header, 60 PERKs, ASCII FULL/DESC, balanced PRKE/PRKF, valid CTDA & NNAM master indices).
+Purpose: Binary-verify NeketekHardcoreWeaponRebalance_Perks.esp (TES4/ESL header, 57 PERKs, ASCII FULL/DESC, balanced PRKE/PRKF, valid CTDA & NNAM master indices).
 Prereqs: None (optional .agent/scripts/.cache/vanilla_perks.pkl to also cross-check CTDA function IDs against vanilla).
 Outputs: Verification report to stdout (exit code 0 on pass).
 Usage:   python .agent/scripts/verify_perks_esp.py
@@ -82,5 +82,5 @@ while q < len(raw):
     q += 24 + rsz
     cnt += 1
 
-assert q == len(raw) and cnt == 60
+assert q == len(raw) and cnt == 57
 print(f"ESP BINARY VERIFICATION PASSED: {cnt} PERK records, CTDA funcs used = {sorted(our_fns)}")
