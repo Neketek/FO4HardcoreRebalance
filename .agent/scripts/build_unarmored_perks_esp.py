@@ -1,5 +1,5 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp (makes Toughness and Refractor unarmored-only at +15/+30/+45/+60/+75 DR/ER via WornHasKeyword conditions on AbPerkToughness & AbPerkRefractor, with updated PERK descriptions; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp (rebalances Toughness & Refractor to +16/+32/+48/+64/+80 DR/ER while unarmored, halved to +8/+16/+24/+32/+40 while wearing armor, armored outfits, Ballistic Weave, or Power Armor; level reqs 1/5/10/15/20; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs and vanilla subrecord bytes embedded).
 Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp
 Usage:   python .agent/scripts/build_unarmored_perks_esp.py
@@ -13,12 +13,12 @@ OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp"
 # Exact Fallout4.esm FormIDs (verified directly from Fallout4.esm)
 ETYP_EITHER_HAND = 0x00013F44  # EitherHand
 
-# Unarmored exclusion keywords (all 3 must be 0 via WornHasKeyword [fn=682]):
+# Armor detection keywords via WornHasKeyword (fn=682):
 KW_OBJECT_TYPE_ARMOR = 0x000F4AE9  # Modular armor, helmets, Cage/Spike + 29 full-body outfits via NHWR_ArmoredOutfits.ini
 KW_ARMOR_TYPE_POWER  = 0x0004D8A1  # Power Armor pieces and bare Power Armor Frames
 KW_BALLISTIC_WEAVE   = 0x0020DE45  # dn_HasRailroad_ClothingArmor (Ballistic Weave Mk1-Mk5)
 
-UNARMORED_KEYWORDS = [
+ARMOR_KEYWORDS = [
     KW_OBJECT_TYPE_ARMOR,
     KW_ARMOR_TYPE_POWER,
     KW_BALLISTIC_WEAVE,
@@ -35,57 +35,58 @@ VANILLA_ABILITY_SPIT = bytes.fromhex(
     "000000000000000004000000000000000000000000000000000000000000000000000000"
 )
 
-# Exact vanilla Toughness01..05 and Refractor01..05 metadata (preserved byte-for-byte except FULL/DESC)
+# Exact vanilla Toughness01..05 and Refractor01..05 metadata (END >= 1 / PER >= 7)
 TOUGHNESS_CTDA = bytes.fromhex("607273410000803f15010000c4020000000000000200000014000000ffffffff")
 TOUGHNESS_SNAM = bytes.fromhex("fc721a00")
 REFRACTOR_CTDA = bytes.fromhex("607273410000e04015010000c3020000000000000200000014000000ffffffff")
 REFRACTOR_SNAM = bytes.fromhex("3f622100")
 
-RANK_MAGS = [15.0, 30.0, 45.0, 60.0, 75.0]
+UNARMORED_MAGS = [16.0, 32.0, 48.0, 64.0, 80.0]
+ARMORED_MAGS   = [8.0,  16.0, 24.0, 32.0, 40.0]
 
 TOUGHNESS_PERKS = [
     (
         0x0004A0AB, "Toughness01", 0, 0x0004A0AE, SPEL_TOUGHNESS,
-        "If nothing else, you can take a beating! While wearing no armor or power armor, gain +15 Damage Resistance.",
+        "If nothing else, you can take a beating! Gain +16 Damage Resistance while unarmored, or half when armored.",
     ),
     (
         0x0004A0AE, "Toughness02", 5, 0x0004A0AF, None,
-        "While wearing no armor or power armor, gain +30 Damage Resistance.",
+        "Gain +32 Damage Resistance while unarmored, or half when armored.",
     ),
     (
         0x0004A0AF, "Toughness03", 10, 0x00065E5D, None,
-        "While wearing no armor or power armor, gain +45 Damage Resistance.",
+        "Gain +48 Damage Resistance while unarmored, or half when armored.",
     ),
     (
         0x00065E5D, "Toughness04", 15, 0x00065E5E, None,
-        "While wearing no armor or power armor, gain +60 Damage Resistance.",
+        "Gain +64 Damage Resistance while unarmored, or half when armored.",
     ),
     (
         0x00065E5E, "Toughness05", 20, 0x0004A0AB, None,
-        "While wearing no armor or power armor, gain +75 Damage Resistance.",
+        "Gain +80 Damage Resistance while unarmored, or half when armored.",
     ),
 ]
 
 REFRACTOR_PERKS = [
     (
         0x000CA99D, "Refractor01", 0, 0x000CA99E, SPEL_REFRACTOR,
-        "You must be part mirror! While wearing no armor or power armor, gain +15 Energy Resistance.",
+        "You must be part mirror! Gain +16 Energy Resistance while unarmored, or half when armored.",
     ),
     (
         0x000CA99E, "Refractor02", 5, 0x000CA99F, SPEL_REFRACTOR,
-        "While wearing no armor or power armor, gain +30 Energy Resistance.",
+        "Gain +32 Energy Resistance while unarmored, or half when armored.",
     ),
     (
         0x000CA99F, "Refractor03", 10, 0x00065E4B, SPEL_REFRACTOR,
-        "While wearing no armor or power armor, gain +45 Energy Resistance.",
+        "Gain +48 Energy Resistance while unarmored, or half when armored.",
     ),
     (
         0x00065E4B, "Refractor04", 15, 0x00065E4C, SPEL_REFRACTOR,
-        "While wearing no armor or power armor, gain +60 Energy Resistance.",
+        "Gain +64 Energy Resistance while unarmored, or half when armored.",
     ),
     (
         0x00065E4C, "Refractor05", 20, 0x000CA99D, SPEL_REFRACTOR,
-        "While wearing no armor or power armor, gain +75 Energy Resistance.",
+        "Gain +80 Energy Resistance while unarmored, or half when armored.",
     ),
 ]
 
@@ -100,7 +101,7 @@ def pack_rec(sig: str, flags: int, fid: int, ver: int, payload: bytes) -> bytes:
 
 
 def pack_ctda(func: int, p1: int, want: float, op: int = 0x00) -> bytes:
-    # 32-byte FO4 CTDA: op(1), pad(3), comp(f), func(H), pad(2), p1(I), p2(I), runOn(I)=0 (Subject), ref(I)=0, unk(i)=-1
+    # 32-byte FO4 CTDA: op(1) [0x00=Eq+AND, 0x01=Eq+OR], pad(3), comp(f), func(H), pad(2), p1(I), p2(I), runOn(I)=0 (Subject), ref(I)=0, unk(i)=-1
     return struct.pack("<B3sfH2sIIIIi", op, b"\x00\x00\x00", want, func, b"\x00\x00", p1, 0, 0, 0, -1)
 
 
@@ -113,16 +114,30 @@ def build_ability_spel(spel_fid: int, edid: str, full: str, mgef_fid: int, rank_
         pack_sub("DESC", b"\x00"),
         pack_sub("SPIT", VANILLA_ABILITY_SPIT),
     ]
-    # 5 mutually exclusive rank effects, each additionally requiring all 3 unarmored WornHasKeyword checks == 0
-    for idx, mag in enumerate(RANK_MAGS):
+    # 5 Unarmored rank effects (100%): HasPerk_rank AND !Armor AND !PA AND !Weave
+    for idx, mag in enumerate(UNARMORED_MAGS):
         subs.append(pack_sub("EFID", struct.pack("<I", mgef_fid)))
         subs.append(pack_sub("EFIT", struct.pack("<fII", mag, 0, 0)))
         if idx > 0:
-            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx], 1.0)))
+            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx], 1.0, 0x00)))
         if idx + 1 < len(rank_fids):
-            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx + 1], 0.0)))
-        for kw in UNARMORED_KEYWORDS:
-            subs.append(pack_sub("CTDA", pack_ctda(682, kw, 0.0)))
+            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx + 1], 0.0, 0x00)))
+        for kw in ARMOR_KEYWORDS:
+            subs.append(pack_sub("CTDA", pack_ctda(682, kw, 0.0, 0x00)))
+
+    # 5 Armored rank effects (50%): HasPerk_rank AND (Armor OR PA OR Weave)
+    # In Creation Engine, OR (0x01) binds tighter than AND (0x00); last keyword uses 0x00 to close the OR group.
+    for idx, mag in enumerate(ARMORED_MAGS):
+        subs.append(pack_sub("EFID", struct.pack("<I", mgef_fid)))
+        subs.append(pack_sub("EFIT", struct.pack("<fII", mag, 0, 0)))
+        if idx > 0:
+            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx], 1.0, 0x00)))
+        if idx + 1 < len(rank_fids):
+            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx + 1], 0.0, 0x00)))
+        for k_idx, kw in enumerate(ARMOR_KEYWORDS):
+            op = 0x01 if k_idx < len(ARMOR_KEYWORDS) - 1 else 0x00
+            subs.append(pack_sub("CTDA", pack_ctda(682, kw, 1.0, op)))
+
     return pack_rec("SPEL", 0x00000000, spel_fid, 131, b"".join(subs))
 
 
@@ -172,7 +187,7 @@ def main() -> None:
     tes4_subs = [
         pack_sub("HEDR", struct.pack("<fII", 0.95, num_records, 0x00000800)),
         pack_sub("CNAM", b"Neketek\x00"),
-        pack_sub("SNAM", b"Neketek Hardcore Weapon Rebalance - Unarmored-only Toughness & Refractor (+15/30/45/60/75 DR/ER; ESL-flagged, zero scripts).\x00"),
+        pack_sub("SNAM", b"Neketek Hardcore Weapon Rebalance - Toughness & Refractor (+16/32/48/64/80 unarmored, half when armored; ESL-flagged, zero scripts).\x00"),
         pack_sub("MAST", b"Fallout4.esm\x00"),
         pack_sub("DATA", struct.pack("<Q", 0)),
         pack_sub("INTV", struct.pack("<I", 1)),
@@ -229,18 +244,29 @@ def main() -> None:
                 elif st == "CTDA" and cur_ef is not None:
                     assert len(sd) == 32
                     op, _, comp, fn, _, p1, p2, runon, ref, unk = struct.unpack("<B3sfH2sIIIIi", sd)
-                    assert op == 0 and runon == 0 and ref == 0 and unk == -1
-                    cur_ef["conds"].append((fn, p1, comp))
+                    assert op in (0x00, 0x01) and runon == 0 and ref == 0 and unk == -1
+                    cur_ef["conds"].append((op, fn, p1, comp))
             assert q == len(rec)
             if rt == "SPEL":
-                assert len(effects) == 5
-                for ef, exp_mag in zip(effects, RANK_MAGS):
+                assert len(effects) == 10
+                # First 5: Unarmored (16..80), all 3 WornHasKeyword == 0 with op=0x00 (AND)
+                for ef, exp_mag in zip(effects[:5], UNARMORED_MAGS):
                     assert ef["mag"] == exp_mag and ef["area"] == 0 and ef["dur"] == 0
-                    worn_kws = [p1 for fn, p1, comp in ef["conds"] if fn == 682 and comp == 0.0]
-                    assert worn_kws == UNARMORED_KEYWORDS, f"Missing unarmored conditions on {edid}: {worn_kws}"
+                    worn = [(op, p1, comp) for op, fn, p1, comp in ef["conds"] if fn == 682]
+                    assert worn == [(0x00, kw, 0.0) for kw in ARMOR_KEYWORDS], f"Bad unarmored conds on {edid}: {worn}"
+                # Next 5: Armored (8..40), 3 WornHasKeyword == 1 with OR-group (0x01, 0x01, 0x00)
+                for ef, exp_mag in zip(effects[5:], ARMORED_MAGS):
+                    assert ef["mag"] == exp_mag and ef["area"] == 0 and ef["dur"] == 0
+                    worn = [(op, p1, comp) for op, fn, p1, comp in ef["conds"] if fn == 682]
+                    expected_or = [
+                        (0x01, KW_OBJECT_TYPE_ARMOR, 1.0),
+                        (0x01, KW_ARMOR_TYPE_POWER, 1.0),
+                        (0x00, KW_BALLISTIC_WEAVE, 1.0),
+                    ]
+                    assert worn == expected_or, f"Bad armored OR conds on {edid}: {worn}"
                 seen_spels[rfid] = (edid, effects)
             elif rt == "PERK":
-                assert "While wearing no armor or power armor" in desc_str
+                assert "while unarmored, or half when armored." in desc_str
                 assert perk_lvl in (0, 5, 10, 15, 20), f"Unexpected level {perk_lvl} on {edid}"
                 seen_perks[rfid] = (edid, perk_lvl, desc_str)
         assert p == g_end
@@ -251,8 +277,9 @@ def main() -> None:
 
     print(f"Built {OUT_ESP} ({len(raw):,d} bytes, ESL 0x0200, {len(seen_spels)} SPEL + {len(seen_perks)} PERK)")
     for fid, (edid, efs) in seen_spels.items():
-        mags = "/".join(f"+{int(e['mag'])}" for e in efs)
-        print(f"  SPEL 0x{fid:08X} {edid:16s} | {mags} | 3x WornHasKeyword==0 on every rank")
+        un_s = "/".join(f"+{int(e['mag'])}" for e in efs[:5])
+        ar_s = "/".join(f"+{int(e['mag'])}" for e in efs[5:])
+        print(f"  SPEL 0x{fid:08X} {edid:16s} | Unarmored: {un_s} | Armored: {ar_s}")
     for fid, (edid, lvl, desc) in seen_perks.items():
         lvl_disp = 1 if lvl == 0 else lvl
         print(f"  PERK 0x{fid:08X} {edid:12s} | Lv {lvl_disp:2d} | {desc}")

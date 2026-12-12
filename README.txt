@@ -95,10 +95,10 @@ What's Included (Core Vanilla + DLC Only)
 14. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 57 PERK records, zero scripts)
     - Original tactical perk overhaul built directly from vanilla Fallout 4 + DLC PERK records.
 15. NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp (ESL-flagged, 2 SPEL + 10 PERK records, zero scripts)
-    - Turns Toughness (+15/30/45/60/75 DR) and Refractor (+15/30/45/60/75 ER) into unarmored-only
-      commitment perks (level reqs 1/5/10/15/20) via WornHasKeyword conditions on AbPerkToughness &
-      AbPerkRefractor (disabled while wearing any ObjectTypeArmor piece/armored outfit, Power Armor/frame,
-      or Ballistic Weave).
+    - Rebalances Toughness and Refractor (level reqs 1/5/10/15/20) to +16/32/48/64/80 DR/ER while
+      unarmored, halved to +8/16/24/32/40 while wearing armor (modular pieces, 29 full-body armored
+      outfits, Ballistic Weave, or Power Armor/frame) via WornHasKeyword conditions on AbPerkToughness
+      & AbPerkRefractor.
 16. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
     - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
       & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
