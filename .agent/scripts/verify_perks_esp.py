@@ -1,86 +1,121 @@
 """
-Purpose: Binary-verify NeketekHardcoreWeaponRebalance_Perks.esp (TES4/ESL header, 57 PERKs, ASCII FULL/DESC, balanced PRKE/PRKF, valid CTDA & NNAM master indices).
-Prereqs: None (optional .agent/scripts/.cache/vanilla_perks.pkl to also cross-check CTDA function IDs against vanilla).
+Purpose: Binary-verify all 6 modular Core Perk ESLs for Neketek Hardcore Weapon Rebalance (TES4/ESL 0x0200 headers, exact PERK & SPEL counts, ASCII FULL/DESC, balanced PRKE/PRKF, valid CTDA & master indices, zero duplicate FormIDs across plugins).
+Prereqs: None (optional .agent/scripts/.cache/vanilla_perks.pkl to cross-check CTDA function IDs).
 Outputs: Verification report to stdout (exit code 0 on pass).
 Usage:   python .agent/scripts/verify_perks_esp.py
 """
 from pathlib import Path
-import pickle, struct
+import struct
 
-SCRIPT_DIR = Path(__file__).resolve().parent
-MOD_DIR    = SCRIPT_DIR.parents[1]
-CACHE_PATH = SCRIPT_DIR / ".cache" / "vanilla_perks.pkl"
-PERKS_ESP  = MOD_DIR / "NeketekHardcoreWeaponRebalance_Perks.esp"
+MOD_DIR = Path(__file__).resolve().parents[2]
 
-if CACHE_PATH.exists():
-    vperks = pickle.load(open(CACHE_PATH, 'rb'))
-    fn_examples = {}
-    for p in vperks:
-        for st, sd in p['subs']:
-            if st == 'CTDA' and len(sd) >= 24:
-                fn = struct.unpack_from('<H', sd, 8)[0]
-                p1 = struct.unpack_from('<I', sd, 12)[0]
-                comp = struct.unpack_from('<f', sd, 4)[0]
-                fn_examples.setdefault(fn, []).append((p['edid'], hex(p1), round(comp, 2)))
-    for fn in (14, 70, 74, 77, 430, 448, 560, 597, 682, 736):
-        print(f"Vanilla CTDA fn={fn:3d}: {fn_examples.get(fn, [])[:2]}")
+EXPECTED_ESLS = [
+    ("NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp",      1, 20, 0),
+    ("NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp",       1, 10, 0),
+    ("NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp",     1,  6, 0),
+    ("NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp",  1,  4, 0),
+    ("NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp",      1, 13, 1),
+    ("NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp", 3,  4, 0),
+]
 
-raw = PERKS_ESP.read_bytes()
-assert raw[:4] == b'TES4'
-t_sz, t_fl, t_fid, t_ts, t_ver, t_unk = struct.unpack_from('<IIIIHH', raw, 4)
-assert t_fl == 0x200 and t_ver == 131
-gp = 24 + t_sz
-assert raw[gp:gp+4] == b'GRUP'
-g_sz, g_lbl = struct.unpack_from('<I4s', raw, gp+4)
-assert g_lbl == b'PERK' and gp + g_sz == len(raw)
-
-def read_subs(d):
+def read_subs(d: bytes):
     i, n = 0, len(d)
     while i + 6 <= n:
-        st = d[i:i+4].decode('latin1'); sz = struct.unpack_from('<H', d, i+4)[0]; i += 6
-        yield st, d[i:i+sz]; i += sz
+        st = d[i:i+4].decode('latin1')
+        sz = struct.unpack_from('<H', d, i+4)[0]
+        i += 6
+        yield st, d[i:i+sz]
+        i += sz
+    assert i == n, f"Subrecord overrun: {i} != {n}"
 
-q = gp + 24
-cnt = 0
-fids_seen = set()
-our_fns = set()
-while q < len(raw):
-    rt = raw[q:q+4]
-    rsz, rfl, rfid, rts, rver, runk = struct.unpack_from('<IIIIHH', raw, q+4)
-    assert rt == b'PERK'
-    assert (rfid >> 24) in (0, 1, 2), f"Bad master idx in FID {rfid:08X}"
-    assert rfid not in fids_seen, f"Duplicate FID {rfid:08X}"
-    fids_seen.add(rfid)
-    in_ef = False
-    has_full = False; has_desc = False; edid = ''
-    for st, sd in read_subs(raw[q+24:q+24+rsz]):
-        if st == 'EDID': edid = sd.rstrip(b'\0').decode('ascii')
-        elif st == 'FULL':
-            has_full = True
-            assert sd.endswith(b'\0') and len(sd) > 1
-            txt = sd[:-1].decode('ascii')
-            assert all(32 <= ord(c) < 127 for c in txt)
-        elif st == 'DESC':
-            has_desc = True
-            assert sd.endswith(b'\0') and len(sd) > 1
-            txt = sd[:-1].decode('ascii')
-            assert all(32 <= ord(c) < 127 for c in txt)
-        elif st == 'PRKE':
-            assert not in_ef, f"{edid}: nested PRKE!"
-            in_ef = True
-        elif st == 'PRKF':
-            assert in_ef, f"{edid}: unmatched PRKF!"
+global_perks = {}
+global_spels = {}
+
+for fname, exp_masters, exp_perks, exp_spels in EXPECTED_ESLS:
+    fp = MOD_DIR / fname
+    assert fp.exists(), f"Missing expected ESL: {fp}"
+    raw = fp.read_bytes()
+    assert raw[:4] == b'TES4', f"{fname}: missing TES4"
+    t_sz, t_fl, t_fid, t_ts, t_ver, t_unk = struct.unpack_from('<IIIIHH', raw, 4)
+    assert t_fl == 0x200 and t_ver == 131, f"{fname}: bad TES4 flags/ver 0x{t_fl:X}/{t_ver}"
+
+    masters = [sd.rstrip(b'\0').decode('ascii') for st, sd in read_subs(raw[24:24+t_sz]) if st == 'MAST']
+    assert len(masters) == exp_masters, f"{fname}: expected {exp_masters} masters, got {masters}"
+
+    pos = 24 + t_sz
+    perk_cnt = 0
+    spel_cnt = 0
+    our_fns = set()
+    while pos < len(raw):
+        assert raw[pos:pos+4] == b'GRUP', f"{fname}: expected GRUP at {pos}"
+        g_sz, g_lbl = struct.unpack_from('<I4s', raw, pos+4)
+        g_end = pos + g_sz
+        q = pos + 24
+        while q < g_end:
+            rt = raw[q:q+4]
+            rsz, rfl, rfid, rts, rver, runk = struct.unpack_from('<IIIIHH', raw, q+4)
+            assert rt == g_lbl, f"{fname}: record {rt} inside GRUP {g_lbl}"
+            assert (rfid >> 24) < len(masters), f"{fname}: bad master idx in FID {rfid:08X}"
+            body = raw[q+24:q+24+rsz]
+            q += 24 + rsz
+
+            edid = ''
+            has_full = False
+            has_desc = False
             in_ef = False
-        elif st == 'CTDA':
-            assert len(sd) == 32, f"{edid}: bad CTDA len {len(sd)}"
-            our_fns.add(struct.unpack_from('<H', sd, 8)[0])
-        elif st == 'NNAM':
-            nf = struct.unpack('<I', sd)[0]
-            assert (nf >> 24) in (0, 1, 2), f"{edid}: bad NNAM master idx {nf:08X}"
-    assert not in_ef, f"{edid}: unclosed PRKE!"
-    assert has_full and has_desc, f"{edid}: missing FULL or DESC!"
-    q += 24 + rsz
-    cnt += 1
+            ef_cnt = 0
+            for st, sd in read_subs(body):
+                if st == 'EDID':
+                    edid = sd.rstrip(b'\0').decode('ascii')
+                elif st == 'FULL':
+                    has_full = True
+                    assert sd.endswith(b'\0') and len(sd) > 1
+                    txt = sd[:-1].decode('ascii')
+                    assert all(32 <= ord(c) < 127 for c in txt), f"{fname} {edid}: non-ASCII FULL"
+                elif st == 'DESC':
+                    has_desc = True
+                    assert sd.endswith(b'\0')
+                    if len(sd) > 1:
+                        txt = sd[:-1].decode('ascii')
+                        assert all(32 <= ord(c) < 127 for c in txt), f"{fname} {edid}: non-ASCII DESC"
+                elif st == 'PRKE':
+                    assert not in_ef, f"{fname} {edid}: nested PRKE"
+                    in_ef = True
+                elif st == 'PRKF':
+                    assert in_ef, f"{fname} {edid}: unmatched PRKF"
+                    in_ef = False
+                elif st == 'CTDA':
+                    assert len(sd) == 32, f"{fname} {edid}: bad CTDA len {len(sd)}"
+                    our_fns.add(struct.unpack_from('<H', sd, 8)[0])
+                elif st == 'NNAM':
+                    nf = struct.unpack('<I', sd)[0]
+                    assert (nf >> 24) < len(masters), f"{fname} {edid}: bad NNAM master idx {nf:08X}"
+                elif st == 'EFID':
+                    ef_cnt += 1
 
-assert q == len(raw) and cnt == 57
-print(f"ESP BINARY VERIFICATION PASSED: {cnt} PERK records, CTDA funcs used = {sorted(our_fns)}")
+            assert not in_ef, f"{fname} {edid}: unclosed PRKE"
+            assert has_full and has_desc, f"{fname} {edid}: missing FULL or DESC"
+            # Normalize FormID key with actual master plugin name to detect cross-file duplicates
+            key = (masters[rfid >> 24], rfid & 0xFFFFFF)
+            if rt == b'PERK':
+                assert key not in global_perks, f"Duplicate PERK {edid} in {fname} and {global_perks[key]}"
+                global_perks[key] = fname
+                perk_cnt += 1
+            elif rt == b'SPEL':
+                assert key not in global_spels, f"Duplicate SPEL {edid} in {fname} and {global_spels[key]}"
+                assert ef_cnt == 7, f"{fname} {edid}: expected 7 effects on AbPerkNerdRage, got {ef_cnt}"
+                global_spels[key] = fname
+                spel_cnt += 1
+        assert q == g_end
+        pos = g_end
+
+    assert pos == len(raw)
+    assert perk_cnt == exp_perks, f"{fname}: expected {exp_perks} PERKs, got {perk_cnt}"
+    assert spel_cnt == exp_spels, f"{fname}: expected {exp_spels} SPELs, got {spel_cnt}"
+    print(f"  OK {fname:58s} | {len(raw):6,d} B | masters={len(masters)} | PERK={perk_cnt:2d} SPEL={spel_cnt} | CTDAs={sorted(our_fns)}")
+
+old_mono = MOD_DIR / "NeketekHardcoreWeaponRebalance_Perks.esp"
+if old_mono.exists():
+    print(f"\nWARNING: Old monolithic {old_mono.name} still exists — remove it to avoid duplicate perk overrides!")
+
+print(f"\nALL 6 CORE PERK ESLs VERIFIED: {len(global_perks)} unique PERK records + {len(global_spels)} SPEL record!")

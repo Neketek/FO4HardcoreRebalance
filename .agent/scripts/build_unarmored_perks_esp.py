@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp (rebalances Toughness & Refractor to +16/+32/+48/+64/+80 DR/ER while unarmored, halved to +8/+16/+24/+32/+40 while wearing armor, armored outfits, Ballistic Weave, or Power Armor; level reqs 1/5/10/15/20; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp (rebalances Toughness & Refractor to +16/+32/+48/+64/+80 DR/ER while unarmored, halved to +8/+16/+24/+32/+40 while wearing armor, armored outfits, Ballistic Weave, or Power Armor; level reqs 1/5/10/15/20; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs and vanilla subrecord bytes embedded).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp
+Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp
 Usage:   python .agent/scripts/build_unarmored_perks_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp"
+OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp"
 
 # Exact Fallout4.esm FormIDs (verified directly from Fallout4.esm)
 ETYP_EITHER_HAND = 0x00013F44  # EitherHand

@@ -1,0 +1,36 @@
+- Split monolithic perks into modular ESLs and standardized all plugin names using Core / Opt prefixes so mandatory balance plugins and optional modules are immediately clear and group cleanly in mod managers:
+  * Core (keep enabled for intended weapon & perk balance):
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp (Gunslinger, Rifleman, Commando, Heavy Gunner)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp (Big Leagues, Iron Fist)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp (Ninja, Mister Sandman)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp (Demolition Expert)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp (Bloody Mess, Black Widow / Lady Killer, Nerd Rage!)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp (Ace Operator, Pack Alpha, Crusader / Inquisitor of Atom)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp (renamed from _UnarmoredPerks.esp — Toughness & Refractor)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp (renamed from _NPCMeleePerks.esp; NHWR_NPCMeleePerks.ini updated)
+  * Optional (toggle freely to taste):
+    - NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp (renamed from _GMST_DamageFormula.esp)
+    - NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp (renamed from _GMST_Experience.esp)
+    - NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp (renamed from _Vehicles.esp)
+    - NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp (new optional ESL — description-only fix on Rooted R1-R2 to mention that vanilla Rooted already grants both Damage and Energy Resistance)
+- Moved NPC unarmed damage scaling cleanly into NHWR_CreatureRobotMelee.ini (Feral Ghoul 85, Glowing One 125, Human NPC Fists 40, Synth Unarmed 90, Super Mutant Unarmed 140) and raised Player Bare Fists in NHWR_Melee.ini to 16+4 (20 base); NPC melee perks now apply their damage multiplier to 1H/2H melee weapons only and grant Armor Penetration to both melee and unarmed.
+- Rebalanced Ranged Perks around pure weapon proficiency (removed limb damage, stagger, and disarm):
+  * All four perks now scale smoothly to -50% spread (-10/20/30/40/50%) and -50% VATS AP cost (-10/20/30/40/50%).
+  * Range scales +20/40/60/80/100% on Gunslinger and +10/20/30/40/50% on Rifleman, Commando, and Heavy Gunner.
+  * Reduced armor penetration for our steeper 0.344/0.65 damage curve: Gunslinger & Rifleman 5/10/15/20/25% AP; Commando & Heavy Gunner 0/0/0/5/10% AP.
+- Rebalanced Melee Perks (Iron Fist & Big Leagues):
+  * Kept damage (+25..+125%), armor penetration (10..50%), incoming damage reduction (-10..-30% / -5..-25%), and Big Leagues R4 Sweep.
+  * Added smooth -10/20/30/40/50% VATS AP cost reduction, moved disarm to R4-R5 (5% / 10%), and dropped limb damage.
+- Rebalanced Stealth, Explosives, Combat & DLC Faction Perks:
+  * Removed limb damage from Mister Sandman (Bloody Mess is now the sole limb-crippling perk).
+  * Demolition Expert: R1 is now a pure crafting unlock (no damage boost), R2-R4 scale +25% / +50% / +75% explosive damage (vanilla throwing arc, radius, and 2x VATS preserved).
+  * Nerd Rage! (below 20% HP): now grants +25 / +50 / +75 DR and ER (AbPerkNerdRage), -5% / -15% / -25% incoming damage, and -5% / -15% / -25% VATS AP cost (vanilla slow-time and R3 heal-on-kill preserved).
+  * Capped DLC faction perks at 10%: Ace Operator (10% shadow stealth, -10% silenced spread, -10% silenced VATS AP), Pack Alpha (-10% incoming damage, +10% melee/unarmed damage), Crusader / Inquisitor of Atom (up to +10% weapon damage at 900+ Rads).
+
+Updating Mid-Save from v1.2.0:
+- Enable all 8 NeketekHardcoreWeaponRebalance_Core_Perks_*.esp plugins (and whichever _Opt_*.esp plugins you use) in your mod manager.
+- Loading an existing save will show a one-time "missing plugins" warning for the old filenames — this is completely safe to ignore (save once after loading and it disappears).
+- All weapon, melee, stealth, explosives, and faction perk effects update automatically on load; RobCo Patcher also re-applies NPC melee perks automatically.
+- If your character already took Nerd Rage! before updating, refresh its ability once in console so the new +25/50/75 DR & ER effects attach:
+    player.removespell 4d884
+    player.addspell 4d884

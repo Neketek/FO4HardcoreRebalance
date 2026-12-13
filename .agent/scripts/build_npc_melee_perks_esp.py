@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp (4 hidden non-playable NPC melee perks for Humans, Feral Ghouls, Synths, and Super Mutants; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp (4 hidden non-playable NPC melee perks for Humans, Feral Ghouls, Synths, and Super Mutants; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; distributed via RobCo Patcher NHWR_NPCMeleePerks.ini).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp
+Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp
 Usage:   python .agent/scripts/build_npc_melee_perks_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp"
+OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp"
 
 # Vanilla Fallout4.esm WeaponType keywords (covers all vanilla, DLC & modded melee/unarmed)
 KW_UNARMED = 0x0005240E  # WeaponTypeUnarmed (also present on UnarmedFeralGhoul, UnarmedSuperMutant, SynthMelee)
@@ -28,35 +28,41 @@ def ctda_has_kw(kw: int, is_or: bool = False) -> bytes:
     op = 0x01 if is_or else 0x00
     return pack_sub("CTDA", struct.pack("<B3xfHHIIIIi", op, 1.0, 560, 0, kw, 0, 0, 0, -1))
 
+KW_MELEE_ONLY = [
+    ctda_has_kw(KW_MELEE1H, is_or=True),
+    ctda_has_kw(KW_MELEE2H, is_or=False),
+]
+
 KW_MELEE_AND_UNARMED = [
     ctda_has_kw(KW_UNARMED, is_or=True),
     ctda_has_kw(KW_MELEE1H, is_or=True),
     ctda_has_kw(KW_MELEE2H, is_or=False),
 ]
 
-def ep_float(ep: int, val: float) -> list[bytes]:
+def ep_float(ep: int, val: float, kw_conds: list[bytes]) -> list[bytes]:
     # Entry Point type=2, fn=3 (Multiply Value), tabs=3 (Attacker=0, Weapon=1, Target=2)
     return [
         pack_sub("PRKE", struct.pack("<BBB", 2, 0, 0)),
         pack_sub("DATA", struct.pack("<BBB", ep, 3, 3)),
         pack_sub("PRKC", struct.pack("<B", 1)),  # Weapon tab
-        *KW_MELEE_AND_UNARMED,
+        *kw_conds,
         pack_sub("EPFT", struct.pack("<B", 1)),
         pack_sub("EPFD", struct.pack("<f", val)),
         pack_sub("PRKF", b""),
     ]
 
-# (FormID, EDID, FULL, DESC, DmgMult, TargetDRMult)
+# (FormID, EDID, FULL, DESC, DmgMult [1H/2H melee only], TargetDRMult [1H/2H melee + unarmed])
+# Unarmed base damage is controlled directly in NHWR_CreatureRobotMelee.ini; perks only grant AP to unarmed.
 # Note: top byte 0x01 because Fallout4.esm is master index 0x00 (ESL local IDs 00000800..00000803)
 SPECS = [
     (0x01000800, "NHWR_NPCMelee_Human", "NPC Melee Training (Human)",
-     "Hidden NPC melee bonus: +85% melee/unarmed damage, ignores 20% armor.", 1.85, 0.80),
+     "Hidden NPC melee bonus: +85% melee weapon damage; melee & unarmed ignore 20% armor.", 1.85, 0.80),
     (0x01000801, "NHWR_NPCMelee_Ghoul", "NPC Melee Ferocity (Ghoul)",
-     "Hidden NPC melee bonus: +90% melee/unarmed damage, ignores 15% armor.", 1.90, 0.85),
+     "Hidden NPC melee bonus: +90% melee weapon damage; melee & unarmed ignore 15% armor.", 1.90, 0.85),
     (0x01000802, "NHWR_NPCMelee_Synth", "NPC Melee Precision (Synth)",
-     "Hidden NPC melee bonus: +100% melee/unarmed damage, ignores 25% armor.", 2.00, 0.75),
+     "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 25% armor.", 2.00, 0.75),
     (0x01000803, "NHWR_NPCMelee_SuperMutant", "NPC Melee Might (Super Mutant)",
-     "Hidden NPC melee bonus: +150% melee/unarmed damage, ignores 30% armor.", 2.50, 0.70),
+     "Hidden NPC melee bonus: +150% melee weapon damage; melee & unarmed ignore 30% armor.", 2.50, 0.70),
 ]
 
 rec_blobs = []
@@ -67,8 +73,8 @@ for fid, edid, full, desc, dmg_mult, dr_mult in SPECS:
         pack_sub("DESC", desc.encode("ascii") + b"\x00"),
         # PERK DATA (5 bytes): isTrait=0, level=0, numRanks=1, playable=0, hidden=1
         pack_sub("DATA", struct.pack("<BBBBB", 0, 0, 1, 0, 1)),
-        *ep_float(35, dmg_mult),  # EP 35 = Mod Attack Damage
-        *ep_float(37, dr_mult),   # EP 37 = Mod Target Damage Resistance (Armor Penetration)
+        *ep_float(35, dmg_mult, KW_MELEE_ONLY),         # EP 35 = Mod Attack Damage (1H/2H melee weapons only)
+        *ep_float(37, dr_mult,  KW_MELEE_AND_UNARMED),  # EP 37 = Mod Target DR / AP (1H/2H melee + unarmed)
     ]
     rec_blobs.append(pack_rec("PERK", 0x00000000, fid, 131, subs))
 
@@ -103,17 +109,26 @@ while p < len(raw):
     assert raw[p:p+4] == b"PERK"
     rsz, rfl, rfid = struct.unpack_from("<III", raw, p+4)
     rec = raw[p+24:p+24+rsz]
-    q = 0; ed = ""; vals = []; in_ef = False
+    q = 0; ed = ""; eps = []; cur_ep = None; in_ef = False
     while q < len(rec):
         st = rec[q:q+4].decode("latin1")
         sl = struct.unpack_from("<H", rec, q+4)[0]; q += 6
         sd = rec[q:q+sl]; q += sl
         if st == "EDID": ed = sd.rstrip(b"\0").decode("ascii")
-        elif st == "PRKE": assert not in_ef; in_ef = True
+        elif st == "PRKE":
+            assert not in_ef; in_ef = True
+            cur_ep = {"ep": None, "kws": [], "val": None}
+            eps.append(cur_ep)
+        elif st == "DATA" and in_ef and sl == 3:
+            cur_ep["ep"] = sd[0]
+        elif st == "CTDA" and in_ef:
+            cur_ep["kws"].append(struct.unpack_from("<I", sd, 12)[0])
         elif st == "PRKF": assert in_ef; in_ef = False
-        elif st == "EPFD": vals.append(round(struct.unpack("<f", sd)[0], 2))
-    assert q == len(rec) and not in_ef and len(vals) == 2
-    verified.append((f"0x{rfid:08X}", ed, vals))
+        elif st == "EPFD": cur_ep["val"] = round(struct.unpack("<f", sd)[0], 2)
+    assert q == len(rec) and not in_ef and len(eps) == 2
+    assert eps[0]["ep"] == 35 and eps[0]["kws"] == [KW_MELEE1H, KW_MELEE2H]
+    assert eps[1]["ep"] == 37 and eps[1]["kws"] == [KW_UNARMED, KW_MELEE1H, KW_MELEE2H]
+    verified.append((f"0x{rfid:08X}", ed, [eps[0]["val"], eps[1]["val"]]))
     p += 24 + rsz
 
 assert len(verified) == 4

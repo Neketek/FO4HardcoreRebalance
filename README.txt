@@ -43,7 +43,7 @@ Core Formulas
   This scales 100% of vanilla, DLC, and modded armors — including Light/Sturdy/Heavy tiers,
   material upgrades, linings, and Ballistic Weave — universally on impact (Pip-Boy still shows
   familiar 1x numbers while combat applies the 3.0x formula cleanly; easy to edit in DirectHit.ini).
-- Revised Armor Damage Formula (NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp):
+- Revised Armor Damage Formula (NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp):
   Steepens Fallout 4's flat vanilla resistance curve (Factor 0.15 / Exp 0.365) to Factor 0.344 /
   Exp 0.65 across all 8 resistance channels (Physical, Energy, Fire, Frost, Poison, Rads, Shock,
   and Limb; 16 GMSTs). Preserves 50% mitigation when DR == Damage (0.344^0.65 = 0.50), reduces
@@ -92,29 +92,37 @@ What's Included (Core Vanilla + DLC Only)
     - Pre-configured DirectHit config (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0,
       iPowerArmorNegation=1) — universally scales all vanilla, DLC & modded armor + material
       upgrades on impact and blocks health bleed-through while Power Armor plates are intact.
-14. NeketekHardcoreWeaponRebalance_Perks.esp (ESL-flagged, 57 PERK records, zero scripts)
-    - Original tactical perk overhaul built directly from vanilla Fallout 4 + DLC PERK records.
-15. NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp (ESL-flagged, 2 SPEL + 10 PERK records, zero scripts)
+14. Core Perk Overhaul ESLs (6 modular ESL-flagged plugins, 57 PERK + 1 SPEL, zero scripts):
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp (20 PERKs: Gunslinger, Rifleman, Commando, Heavy Gunner)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp (10 PERKs: Big Leagues, Iron Fist)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp (6 PERKs: Ninja, Mister Sandman)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp (4 PERKs: Demolition Expert)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp (13 PERKs + AbPerkNerdRage SPEL: Bloody Mess, Black Widow/Lady Killer, Nerd Rage!)
+    - NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp (4 PERKs: Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
+15. NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp (ESL-flagged, 2 SPEL + 10 PERK records, zero scripts)
     - Rebalances Toughness and Refractor (level reqs 1/5/10/15/20) to +16/32/48/64/80 DR/ER while
       unarmored, halved to +8/16/24/32/40 while wearing armor (modular pieces, 29 full-body armored
       outfits, Ballistic Weave, or Power Armor/frame) via WornHasKeyword conditions on AbPerkToughness
       & AbPerkRefractor.
-16. NeketekHardcoreWeaponRebalance_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
+16. NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
     - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
       & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
       vehicles serve as viable cover instead of exploding from 1-2 kinetic-energy rifle shots.
-17. NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
+17. NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
     - Revises all 8 damage-resistance curve GMST pairs (Physical, Energy, Fire, Frost, Poison,
       Rads, Shock, Limb) from vanilla (0.15 / 0.365) to (0.344 / 0.65) for stronger small-arms
       mitigation on heavy armor and cleaner high-caliber punch-through on light armor.
-18. NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
+18. NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
     + F4SE\Plugins\RobCo_Patcher\npc\Neketek Hardcore Weapon Rebalance\NHWR_NPCMeleePerks.ini
     - Grants non-player melee/unarmed damage & armor penetration perks (no disarm, no Player effect):
       Humans/Non-Feral Ghouls (+85% dmg / 20% AP), Feral Ghouls & Glowing Ones (+90% / 15% AP),
       Synths & Coursers (+100% / 25% AP), Super Mutants (+150% / 30% AP).
-19. NeketekHardcoreWeaponRebalance_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
+19. NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
     - Overrides fXPModBase = 2.0 (vanilla: 1.0, 2x base XP) and fXPModMult = 0.05 (vanilla: 0.03,
       5% XP bonus per Intelligence point).
+20. NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp (ESL-flagged, optional, 2 PERK records, zero scripts)
+    - Description-only fix for Rooted Ranks 1 & 2 to accurately mention both Damage and Energy Resistance
+      (vanilla AbPerkRooted already grants +25/+50 DR & ER while standing still; zero gameplay changes).
 
 Installation Notes
 ------------------
@@ -129,12 +137,13 @@ Installation Notes
   * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
     fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0 & iPowerArmorNegation=1, and DISABLE any
     separate "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
-- Enable NeketekHardcoreWeaponRebalance_Perks.esp, NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp,
-  NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp, NeketekHardcoreWeaponRebalance_Vehicles.esp,
-  NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp, and (optionally)
-  NeketekHardcoreWeaponRebalance_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
-  Perks requires Fallout4.esm, DLCCoast.esm, and DLCNukaWorld.esm; UnarmoredPerks, NPCMeleePerks,
-  Vehicles, GMST_DamageFormula, and GMST_Experience require Fallout4.esm; load below other perk/vehicle/GMST mods).
+- Enable all 6 NeketekHardcoreWeaponRebalance_Core_Perks_*.esp plugins (Ranged, Melee, Stealth, Explosives,
+  Combat, DLCFactions), NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp,
+  NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp, NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp,
+  NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp, and (optionally)
+  NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
+  only _Core_Perks_DLCFactions.esp requires DLCCoast.esm and DLCNukaWorld.esm — all other ESLs require
+  Fallout4.esm only; load below other perk/vehicle/GMST mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its
   scaling/perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
@@ -193,7 +202,7 @@ Values show Base Damage (Vanilla -> Modified) and light hit at STR 5 (1.5x, no p
 | Vanilla    | Sledgehammer            | 2H          | 23 -> 69              |         104 |
 | Vanilla    | Grognak's Axe           | 2H          | 25 -> 75              |         113 |
 | Vanilla    | Super Sledge            | 2H          | 40 -> 120             |         180 |
-| Vanilla    | Bare Fists (+4 Race)    | Unarmed     | 0+4 -> 8+4 (12)       |          18 |
+| Vanilla    | Bare Fists (+4 Race)    | Unarmed     | 0+4 -> 16+4 (20)      |          30 |
 | Vanilla    | Boxing Glove            | Unarmed     | 9 -> 27               |          41 |
 | Vanilla    | Knuckles                | Unarmed     | 10 -> 30              |          45 |
 | Vanilla    | Power Fist              | Unarmed     | 20 -> 60              |          90 |
@@ -228,8 +237,8 @@ NHWR_CreatureMelee_NPCs.ini zeroes broken level-scaled NPC UnarmedDamage (000002
 | Small Guys      | Vanilla    | Dogmeat / Raider Attack Dog          | 15-35             |       80 | 80-160 (2.0x)    |
 | Small Guys      | Vanilla    | Radstag                              | 5-80              |       85 | 43-128 (1.5x)    |
 | Small Guys      | Vanilla    | Brahmin                              | 4                 |       85 | 85               |
-| Small Guys      | Vanilla    | Feral Ghoul (+90%/15%AP perk)        | 20-105            |       45 | ~86 w/ perk      |
-| Small Guys      | Vanilla    | Glowing One (+90%/15%AP perk)        | 55-105            |       65 | ~124 w/ perk     |
+| Small Guys      | Vanilla    | Feral Ghoul (15% AP perk)            | 20-105            |       85 | 85               |
+| Small Guys      | Vanilla    | Glowing One (15% AP perk)            | 55-105            |      125 | 125 (+ rads)     |
 | Medium Guys     | Vanilla    | Mutant Hound                         | 35-50             |      145 | 145-218 (1.5x)   |
 | Medium Guys     | Nuka-World | Brahmiluff                           | 75                |      150 | 150              |
 | Medium Guys     | Vanilla    | Mirelurk                             | 25-150            |      150 | 150              |
@@ -247,9 +256,9 @@ NHWR_CreatureMelee_NPCs.ini zeroes broken level-scaled NPC UnarmedDamage (000002
 | Big Guys / Boss | Vanilla    | Swan's Anchor Hammer                 | 50                |      340 | 340              |
 | Big Guys / Boss | Vanilla    | Behemoth Fire Hydrant Bat            | 125               |      380 | 380-570 (1.5x)   |
 | Big Guys / Boss | Vanilla    | Mirelurk Queen                       | 150               |      380 | 228-570 (1.5x)   |
-| Humanoid Unarm. | Vanilla    | Human / Ghoul Unarmed (+85% perk)    | 8                 |       12 | 6-18 (+STR/perk) |
-| Humanoid Unarm. | Vanilla    | Synth Gen 1/2 Melee (+100% perk)     | 15                |       45 | 90 w/ perk       |
-| Humanoid Unarm. | Vanilla    | Super Mutant Unarmed (+150% perk)    | 5                 |       55 | 138 w/ perk      |
+| Humanoid Unarm. | Vanilla    | Human / Ghoul NPC Fists (20% AP)     | 8                 |       40 | 40               |
+| Humanoid Unarm. | Vanilla    | Synth Gen 1/2 Unarmed (25% AP)       | 15                |       90 | 90               |
+| Humanoid Unarm. | Vanilla    | Super Mutant Unarmed (30% AP)        | 5                 |      140 | 140              |
 | Humanoid Unarm. | Vanilla    | Power Armor Hydraulic Unarmed        | 10                |       55 | 55-110 (2.0x)    |
 | Robots (Small)  | Vanilla/AT | Mr. Handy Pinchers / N.I.R.A. Claws  | 5-20              |       85 | 85               |
 | Robots (Medium) | Vanilla    | Protectron Unarmed                   | 5                 |      140 | 140              |
@@ -281,35 +290,34 @@ Explosives, Bash, Exotics, Turrets & Shotgun Spread Summary
   normalizes robot/turret energy tiers (Eyebot 35E, Protectron 45/60E, Handy 55E, Turrets/Sentry 60E,
   Gutsy 70E, Automatron Sniper 80E, Flamers/Codsworth 18E [Sentry 25E], Cryo 22E).
 
-Perk Overhaul Summary (NeketekHardcoreWeaponRebalance_Perks.esp)
-----------------------------------------------------------------
-- Gunslinger (5 ranks): +20/35/50/70/100% range, -15/25/35/45/55% spread, -10/15/20/20/25% VATS AP,
-  +0/15/30/45/60% limb crippling damage, disarm chance at R4-5.
-- Commando (5 ranks): -15/25/35/45/55% spread, -10/15/20/20/25% VATS AP, +0/15/30/45/60% limb damage,
-  0/0/10/15/25% armor penetration, stagger chance at R4-5.
-- Rifleman (5 ranks): 10/20/30/35/45% armor penetration, -10/20/30/35/45% spread, +0/15/30/45/60%
-  limb damage, +0/0/15/25/35% range.
-- Heavy Gunner (5 ranks): -20/35/45/55/65% spread, 10/20/30/35/45% armor penetration, +0/20/35/50/65%
-  limb damage, -0/0/15/20/25% VATS AP, stagger chance at R4-5.
-- Iron Fist (5 ranks): +25/50/75/100/125% unarmed damage, 10/20/30/40/50% armor penetration,
-  -10/15/20/25/30% incoming damage while unarmed, disarm at R2+, +30/45/60% limb damage at R3-5,
-  -20/25% VATS AP at R4-5 (no paralyze).
-- Big Leagues (5 ranks): +25/50/75/100/125% melee damage, 10/20/30/40/50% armor penetration,
-  -5/10/15/20/25% incoming damage while wielding melee, disarm at R2+, +30/45/60% limb damage at R3-5,
-  sweep attack at R4 (no launch/fly).
-- Bloody Mess (4 ranks): +15/30/45/60% limb crippling damage + vanilla gore & R4 chain explosion.
-- Black Widow / Lady Killer (3 ranks): +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex,
-  plus vanilla dialogue persuasion & intimidation.
-- Mister Sandman (3 ranks): Instant sleep kills, -15/25/35% silenced spread, +15/30/45% silenced limb
-  damage, +0/15/30% silenced crit damage.
-- Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; Melee sneak 4x / 6x / 8x (fixes vanilla 2H melee bug).
-- Demolition Expert (4 ranks): +10/20/30/40% explosive damage + vanilla crafting, throwing arc,
-  +25% blast radius, and VATS mine/grenade double damage.
-- Nerd Rage! (3 ranks): Vanilla slow-time, DR & R3 heal-on-kill; below 20% HP gain -15/25/35% incoming
-  damage and -15/25/35% VATS AP cost.
-- Ace Operator (Nuka-World): +10% stealth in shadows, -25% silenced spread, -15% silenced VATS AP.
-- Pack Alpha (Nuka-World): -15% incoming damage, +25% melee & unarmed damage.
-- Crusader / Inquisitor of Atom (Far Harbor): Rad-based weapon damage capped smoothly at +25% max.
+Perk Overhaul Summary (6 Modular _Core_Perks_*.esp ESLs)
+--------------------------------------------------------
+- Ranged (_Core_Perks_Ranged.esp — pure proficiency, no limb dmg/stagger/disarm):
+  * Gunslinger (5 ranks): -10/20/30/40/50% spread & VATS AP, +20/40/60/80/100% range, 5/10/15/20/25% armor penetration.
+  * Rifleman (5 ranks): -10/20/30/40/50% spread & VATS AP, +10/20/30/40/50% range, 5/10/15/20/25% armor penetration.
+  * Commando (5 ranks): -10/20/30/40/50% spread & VATS AP, +10/20/30/40/50% range, 0/0/0/5/10% armor penetration.
+  * Heavy Gunner (5 ranks): -10/20/30/40/50% spread & VATS AP, +10/20/30/40/50% range, 0/0/0/5/10% armor penetration.
+- Melee (_Core_Perks_Melee.esp — no limb dmg):
+  * Iron Fist (5 ranks): +25/50/75/100/125% unarmed damage, 10/20/30/40/50% armor penetration, -10/20/30/40/50% VATS AP,
+    -10/15/20/25/30% incoming damage while unarmed, 5/10% disarm at R4-5.
+  * Big Leagues (5 ranks): +25/50/75/100/125% melee damage, 10/20/30/40/50% armor penetration, -10/20/30/40/50% VATS AP,
+    -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm at R4-5, sweep attack at R4.
+- Stealth (_Core_Perks_Stealth.esp — no limb dmg):
+  * Mister Sandman (3 ranks): Instant sleep kills, -15/25/35% silenced spread, +0/15/30% silenced crit damage.
+  * Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; Melee sneak 4x / 6x / 8x (fixes vanilla 2H melee bug).
+- Explosives (_Core_Perks_Explosives.esp):
+  * Demolition Expert (4 ranks): R1 crafting unlock (no dmg boost), R2-R4 +25/50/75% explosive damage + vanilla throwing arc,
+    +25% blast radius, and VATS mine/grenade double damage.
+- General Combat (_Core_Perks_Combat.esp):
+  * Bloody Mess (4 ranks): Sole limb-crippling perk (+15/30/45/60% limb damage) + vanilla gore & R4 chain explosion.
+  * Black Widow / Lady Killer (3 ranks): +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex,
+    plus vanilla dialogue persuasion & intimidation.
+  * Nerd Rage! (3 ranks, below 20% HP): Vanilla slow-time & R3 heal-on-kill, +25/50/75 DR & ER (AbPerkNerdRage),
+    -5/15/25% incoming damage, and -5/15/25% VATS AP cost.
+- DLC Factions (_Core_Perks_DLCFactions.esp):
+  * Ace Operator (Nuka-World): +10% shadow stealth, -10% silenced spread, -10% silenced VATS AP.
+  * Pack Alpha (Nuka-World): -10% incoming damage, +10% melee & unarmed damage.
+  * Crusader / Inquisitor of Atom (Far Harbor): Rad-based weapon damage capped smoothly at +10% max (900+ Rads).
 
 Credits & Inspiration
 ---------------------

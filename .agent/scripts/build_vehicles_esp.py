@@ -1,7 +1,7 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Vehicles.esp (75 MSTT vehicles: 48 Cars 1000 HP, 27 Vans/Trucks 1800 HP, DAMC 30% Phys / 25% Energy resist, ASCII FULL names, ESL 0x0200).
+Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp (75 MSTT vehicles: 48 Cars 1000 HP, 27 Vans/Trucks 1800 HP, DAMC 30% Phys / 25% Energy resist, ASCII FULL names, ESL 0x0200).
 Prereqs: .agent/scripts/.cache/vanilla_vehicles.pkl (run extract_vanilla_vehicles.py first).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Vehicles.esp
+Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp
 Usage:   python .agent/scripts/build_vehicles_esp.py
 """
 from pathlib import Path
@@ -10,7 +10,7 @@ import pickle, struct
 SCRIPT_DIR = Path(__file__).resolve().parent
 MOD_DIR    = SCRIPT_DIR.parents[1]
 CACHE_PATH = SCRIPT_DIR / ".cache" / "vanilla_vehicles.pkl"
-OUT_ESP    = MOD_DIR / "NeketekHardcoreWeaponRebalance_Vehicles.esp"
+OUT_ESP    = MOD_DIR / "NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp"
 
 DT_PHYSICAL = 0x00060A87
 DT_ENERGY   = 0x00060A81
