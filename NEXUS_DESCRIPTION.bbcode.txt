@@ -6,108 +6,108 @@ I'm still playtesting it, but in general you can expect everything to be balance
 
 The mod is designed to be used with its companion mod [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url].
 
-[size=4][b]HP, DR & ER Reference Table[/b][/size]
+[size=4][b]HP, DR & ER Reference[/b][/size]
 [spoiler="All Races, Player & Bosses (HP / DR / ER)"]
-[code]
-=== PLAYER ===
-Formula : 190 + (END * 10) + Perks  (0 HP per level-up)
-  1 END = 200 HP | 10 END = 290 HP
-  + Life Giver (optional ESL)   : +60 / +120 / +180 HP (up to 470 HP @ 10 END)
-  + Lone Wanderer (optional ESL): +25 / +50 / +75 / +100 HP & +50..+200 Carry while solo
+[b]Player[/b]
+[list]
+[*][b]Formula:[/b] 190 + (END × 10) + Perks (0 HP per level-up)
+[*][b]Base Range:[/b] 200 HP (1 END) to 290 HP (10 END)
+[*][b]With Life Giver (optional ESL):[/b] +60 / +120 / +180 HP (up to 470 HP at 10 END)
+[*][b]With Lone Wanderer (optional ESL):[/b] +25 / +50 / +75 / +100 HP while solo
+[/list]
 
-=== HUMANOIDS & SUPER MUTANTS ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Humans & Non-Feral Ghouls      | 200 - 350   | 0        | 0
-Children (Human & Ghoul)       | 60 - 100    | 0        | 0
-Feral Ghouls                   | 100 - 200   | 0 - 15   | 5 - 25
-Feral Ghoul Glowing Ones       | 300 - 400   | 15 - 25  | 50 - 75
-Super Mutants                  | 400 - 500   | 20 - 25  | 10 - 25
-Mutant Hounds (FEV Hounds)     | 225 - 300   | 15 - 25  | 10 - 50
-Super Mutant Behemoths         | 3000 - 3400 | 50 - 60  | 50 - 75
+[b]Humanoids & Super Mutants[/b]
+[list]
+[*][b]Humans & Non-Feral Ghouls:[/b] 200–350 HP | 0 DR | 0 ER
+[*][b]Children (Human & Ghoul):[/b] 60–100 HP | 0 DR | 0 ER
+[*][b]Feral Ghouls:[/b] 100–200 HP | 0–15 DR | 5–25 ER
+[*][b]Feral Ghoul Glowing Ones:[/b] 300–400 HP | 15–25 DR | 50–75 ER
+[*][b]Super Mutants:[/b] 400–500 HP | 20–25 DR | 10–25 ER
+[*][b]Mutant Hounds (FEV Hounds):[/b] 225–300 HP | 15–25 DR | 10–50 ER
+[*][b]Super Mutant Behemoths:[/b] 3000–3400 HP | 50–60 DR | 50–75 ER
+[/list]
 
-=== WASTELAND ANIMALS & APEX CREATURES ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Deathclaws                     | 1250 - 1750 | 100 - 200| 100 - 200
-Yao Guai                       | 350 - 900   | 20 - 35  | 15 - 50
-Radstags                       | 50 - 350    | 0 - 15   | 0 - 25
-Brahmin                        | 200 - 225   | 0        | 0
-Mole Rats                      | 25 - 150    | 0 - 25   | 0 - 25
-Raider / Guard Dogs            | 80 - 130    | 0 - 15   | 0 - 15
-Vicious Dogs / Mongrels        | 90 - 170    | 0 - 15   | 0 - 35
-Dogmeat                        | 130         | 15       | 15
-Synth Gorillas                 | 300 - 400   | 25 - 75  | 25 - 100
-Cats                           | 20          | 0        | 0
-Alien (Zetan)                  | 100         | 0        | 0
+[b]Wasteland Animals & Apex Creatures[/b]
+[list]
+[*][b]Deathclaws:[/b] 1250–1750 HP | 100–200 DR | 100–200 ER
+[*][b]Yao Guai:[/b] 350–900 HP | 20–35 DR | 15–50 ER
+[*][b]Radstags:[/b] 50–350 HP | 0–15 DR | 0–25 ER
+[*][b]Brahmin:[/b] 200–225 HP | 0 DR | 0 ER
+[*][b]Mole Rats:[/b] 25–150 HP | 0–25 DR | 0–25 ER
+[*][b]Raider / Guard Dogs:[/b] 80–130 HP | 0–15 DR | 0–15 ER
+[*][b]Vicious Dogs / Mongrels:[/b] 90–170 HP | 0–15 DR | 0–35 ER
+[*][b]Dogmeat:[/b] 130 HP | 15 DR | 15 ER
+[*][b]Synth Gorillas:[/b] 300–400 HP | 25–75 DR | 25–100 ER
+[*][b]Cats:[/b] 20 HP | 0 DR | 0 ER
+[*][b]Alien (Zetan):[/b] 100 HP | 0 DR | 0 ER
+[/list]
 
-=== INSECTS, ARACHNIDS & MIRELURKS ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Radroaches                     | 25 - 35     | 0        | 0
-Bloatflies                     | 25 - 75     | 15 - 25  | 5 - 45
-Bloodbugs                      | 20 - 125    | 0 - 15   | 5 - 35
-Stingwings                     | 50 - 125    | 25       | 25 - 50
-Radscorpions                   | 250 - 425   | 50 - 100 | 50 - 100
-Mirelurks (Standard)           | 120 - 300   | 20 - 50  | 30 - 75
-Mirelurk Hunters               | 210 - 360   | 50 - 75  | 50 - 100
-Mirelurk Kings                 | 350 - 500   | 25       | 50 - 75
-Mirelurk Queens                | 3250 - 3750 | 75       | 75 - 100
+[b]Insects, Arachnids & Mirelurks[/b]
+[list]
+[*][b]Radroaches:[/b] 25–35 HP | 0 DR | 0 ER
+[*][b]Bloatflies:[/b] 25–75 HP | 15–25 DR | 5–45 ER
+[*][b]Bloodbugs:[/b] 20–125 HP | 0–15 DR | 5–35 ER
+[*][b]Stingwings:[/b] 50–125 HP | 25 DR | 25–50 ER
+[*][b]Radscorpions:[/b] 250–425 HP | 50–100 DR | 50–100 ER
+[*][b]Mirelurks (Standard):[/b] 120–300 HP | 20–50 DR | 30–75 ER
+[*][b]Mirelurk Hunters:[/b] 210–360 HP | 50–75 DR | 50–100 ER
+[*][b]Mirelurk Kings:[/b] 350–500 HP | 25 DR | 50–75 ER
+[*][b]Mirelurk Queens:[/b] 3250–3750 HP | 75 DR | 75–100 ER
+[/list]
 
-=== SYNTHS, ROBOTS, TURRETS & VERTIBIRDS ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Synth Gen 1                    | 160 - 285   | 50 - 75  | 5 - 25
-Synth Gen 2 (incl. Nick/DiMA)  | 180 - 310   | 50 - 150 | 5 - 25
-Eyebots                        | 200         | 50       | 15
-Protectrons                    | 400 - 500   | 200      | 60
-Mr. Handys & Mr. Gutsies       | 480 - 600   | 225      | 45
-Assaultrons                    | 600 - 750   | 250      | 75
-Sentry Bots                    | 1600 - 2000 | 350      | 75
-Turrets (Tripod / Mounted)     | 260 - 320   | 100      | 25
-Turrets (Bubble / Ceiling)     | 105 - 130   | 50       | 15
-Turrets (Workshop)             | 260 - 320   | 75       | 25
-Vertibirds                     | 2220 - 3020 | 325      | 150
+[b]Synths, Robots, Turrets & Vertibirds[/b]
+[list]
+[*][b]Synth Gen 1:[/b] 160–285 HP | 50–75 DR | 5–25 ER
+[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 180–310 HP | 50–150 DR | 5–25 ER
+[*][b]Eyebots:[/b] 200 HP | 50 DR | 15 ER
+[*][b]Protectrons:[/b] 400–500 HP | 200 DR | 60 ER
+[*][b]Mr. Handys & Mr. Gutsies:[/b] 480–600 HP | 225 DR | 45 ER
+[*][b]Assaultrons:[/b] 600–750 HP | 250 DR | 75 ER
+[*][b]Sentry Bots:[/b] 1600–2000 HP | 350 DR | 75 ER
+[*][b]Turrets (Tripod / Mounted):[/b] 260–320 HP | 100 DR | 25 ER
+[*][b]Turrets (Bubble / Ceiling):[/b] 105–130 HP | 50 DR | 15 ER
+[*][b]Turrets (Workshop):[/b] 260–320 HP | 75 DR | 25 ER
+[*][b]Vertibirds:[/b] 2220–3020 HP | 325 DR | 150 ER
+[/list]
 
-=== DLC: AUTOMATRON ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Robobrains (Automatron & FH)   | 480 - 600   | 180      | 65
-Create-a-Bot Handys            | 360 - 450   | 175      | 70
+[b]DLC — Automatron[/b]
+[list]
+[*][b]Robobrains (Automatron & Far Harbor):[/b] 480–600 HP | 180 DR | 65 ER
+[*][b]Create-a-Bot Handys:[/b] 360–450 HP | 175 DR | 70 ER
+[/list]
 
-=== DLC: FAR HARBOR ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Anglers                        | 700 - 800   | 25 - 50  | 75 - 125
-Fog Crawlers                   | 1325 - 1725 | 125 - 175| 125 - 175
-Hermit Crabs                   | 2400 - 3000 | 125      | 125 - 175
-Gulpers (Small / Young)        | 250 - 400   | 0 - 15   | 15 - 50
-Gulpers (Adult / Devourer)     | 600 - 1000  | 15 - 25  | 50 - 75
-Mutated Wolves                 | 100 - 175   | 5 - 15   | 5 - 25
-Rad Chickens & Rad Rabbits     | 15 - 25     | 0        | 0
+[b]DLC — Far Harbor[/b]
+[list]
+[*][b]Anglers:[/b] 700–800 HP | 25–50 DR | 75–125 ER
+[*][b]Fog Crawlers:[/b] 1325–1725 HP | 125–175 DR | 125–175 ER
+[*][b]Hermit Crabs:[/b] 2400–3000 HP | 125 DR | 125–175 ER
+[*][b]Gulpers (Small / Young):[/b] 250–400 HP | 0–15 DR | 15–50 ER
+[*][b]Gulpers (Adult / Devourer):[/b] 600–1000 HP | 15–25 DR | 50–75 ER
+[*][b]Mutated Wolves:[/b] 100–175 HP | 5–15 DR | 5–25 ER
+[*][b]Rad Chickens & Rad Rabbits:[/b] 15–25 HP | 0 DR | 0 ER
+[/list]
 
-=== DLC: NUKA-WORLD ===
-Race / Group                   | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Bloodworms                     | 20 - 120    | 0        | 0
-Cave Crickets                  | 400 - 475   | 15 - 25  | 15 - 50
-Flying Ant Swarms              | 50          | 0        | 0
-Rad-Rats                       | 50 - 150    | 0 - 15   | 0 - 15
-Rad-Ants                       | 55 - 155    | 15 - 25  | 50
-Quantum Deathclaw              | 1500        | 125      | 175
-Gatorclaws                     | 1250 - 1350 | 100 - 125| 100 - 125
-Brahmiluffs                    | 200         | 0        | 0
-Ghoulrillas                    | 350 - 650   | 30 - 35  | 35 - 60
-Animatronic Aliens             | 260 - 320   | 50       | 20
+[b]DLC — Nuka-World[/b]
+[list]
+[*][b]Bloodworms:[/b] 20–120 HP | 0 DR | 0 ER
+[*][b]Cave Crickets:[/b] 400–475 HP | 15–25 DR | 15–50 ER
+[*][b]Flying Ant Swarms:[/b] 50 HP | 0 DR | 0 ER
+[*][b]Rad-Rats:[/b] 50–150 HP | 0–15 DR | 0–15 ER
+[*][b]Rad-Ants:[/b] 55–155 HP | 15–25 DR | 50 ER
+[*][b]Quantum Deathclaw:[/b] 1500 HP | 125 DR | 175 ER
+[*][b]Gatorclaws:[/b] 1250–1350 HP | 100–125 DR | 100–125 ER
+[*][b]Brahmiluffs:[/b] 200 HP | 0 DR | 0 ER
+[*][b]Ghoulrillas:[/b] 350–650 HP | 30–35 DR | 35–60 ER
+[*][b]Animatronic Aliens:[/b] 260–320 HP | 50 DR | 20 ER
+[/list]
 
-=== SPECIAL NPCs & BOSSES ===
-NPC / Group                    | HP          | DR       | ER
--------------------------------+-------------+----------+---------
-Synth Coursers                 | 350 - 390   | 50       | 50
-Lorenzo Cabot                  | 350         | 25       | 100
-Shipbreaker (Far Harbor)       | 1675        | 200      | 200
-The Red Death (Far Harbor)     | 35          | 10       | 10
-[/code]
+[b]Special NPCs & Bosses[/b]
+[list]
+[*][b]Synth Coursers:[/b] 350–390 HP | 50 DR | 50 ER
+[*][b]Lorenzo Cabot:[/b] 350 HP | 25 DR | 100 ER
+[*][b]Shipbreaker (Far Harbor):[/b] 1675 HP | 200 DR | 200 ER
+[*][b]The Red Death (Far Harbor):[/b] 35 HP | 10 DR | 10 ER
+[/list]
 [/spoiler]
 
 [size=4][b]Perk Changes[/b][/size]
