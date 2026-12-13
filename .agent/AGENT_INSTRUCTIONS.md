@@ -24,3 +24,4 @@ All reusable build, extraction, validation, and calculation scripts for this mod
 - All ESPs must remain ESL-flagged (`0x0200`), HEDR `0.95`, zero `NPC_` edits, zero Papyrus scripts, and tracked via **Git LFS** (`.gitattributes`).
 - Keep the Game Configuration Menu (GCM) potential incompatibility note in `README.txt` and `NEXUS_DESCRIPTION.bbcode.txt`.
 - **Release Changelog Policy:** Whenever creating/packaging a new version, save a plain-text, Nexus-ready changelog in `changelogs/<ModName>_<version>.changelog.txt` (e.g. `changelogs/Neketek Hardcore Health Rebalance_1.2.0.changelog.txt`) and commit it to Git to preserve release history (`scripts/package.py` uses an allowlist so `changelogs/` is never packed into release zips).
+- **Nexus Description Policy (https://www.nexusmods.com/fallout4/mods/112502):** Do **NOT** modify `NEXUS_DESCRIPTION.bbcode.txt` automatically when making mod changes — only edit it when the user explicitly asks.

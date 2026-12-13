@@ -1,70 +1,16 @@
-[size=5][b]Neketek Hardcore Health Rebalance[/b][/size]
-[i]Lightweight RobCo Patcher + ESL health, resistance, and locational damage overhaul for Fallout 4 (Base Game + All Story DLCs).[/i]
+This is a simple mod which I felt a need to make because no other mod had parameters I wanted. I tried a lot of different health normalization mods, but some were not very reliable, some had extra features that I didn't need, therefore, only way forward and to enjoy the game was to make my own.
 
-[color=#ff9933][size=3][b]POTENTIAL INCOMPATIBILITY — GAME CONFIGURATION MENU (GCM):[/b][/size][/color]
-Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or turn off its [i]"Apply settings on load"[/i]), or set [code]iEnableReCalculateStatsWithSaveLoad=0[/code] in [code]F4SE\Plugins\RobCo_Patcher.ini[/code].
+So, in practical terms, this mod rebalances player, NPC, creature HP, DR, ER. It also disables HP level scaling so it relies only on END.
 
-[size=4][b]Author's Note[/b][/size]
-[quote][i][ Write your own thoughts here ][/i][/quote]
+I'm still play testing it, but in general, you can expect everything to be balanced around humans with HP pools set in range 200-350.
 
-[line]
-[size=4][b]Requirements[/b][/size]
-[b]Hard Requirements:[/b]
-[list]
-[*]Fallout 4 + Automatron, Far Harbor, and Nuka-World
-[*]F4SE & Address Library for F4SE Plugins
-[*]RobCo Patcher ([code]iEnableNPCPatching=1[/code], [code]iEnableRacePatching=1[/code])
-[/list]
+The mod is designed to be used with its companion mod Neketek Hardcore Weapon Rebalance.
 
-[b]Optional / Recommended:[/b]
-[list]
-[*][b]Neketek Hardcore Weapon Rebalance[/b] — Built specifically around this 200–350 HP pool and 2.5× headshots.
-[*][b]DirectHit[/b] — Evaluates armor per hit location instead of summing your whole outfit. [i](Already pre-configured if you install Weapon Rebalance.)[/i]
-[/list]
-[i]Difficulty note: Balanced for [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal difficulty).[/i]
+Better description will come later, HP, DR, ER tables etc.
 
-[line]
-[size=4][b]What Changed & Why[/b][/size]
-[list]
-[*][b]No More Level-Scaled Bullet Sponges:[/b] Strips dynamic level HP scaling across vanilla, DLC, and mod-added NPCs at runtime — [i]so high-level raiders stop taking 30 headshots while staying 100% compatible with NPC appearance/AI mods (zero NPC edits, zero scripts).[/i]
-[*][b]Flat Player & Humanoid Health (200–350 HP):[/b] Player HP is [code]190 + (END × 10) + Perks[/code] with 0 HP per level-up; humans/ghouls sit at 200–350 HP, Ferals 100–200, Glowing Ones 300–400, Super Mutants 400–500, Synths 160–310 — [i]so combat stays tense from level 1 to level 100 and Endurance/Life Giver actually matter.[/i]
-[*][b]Zero Innate Humanoid DR/ER:[/b] Removes invisible base resistances on humans — [i]so survival comes strictly from the armor you see them wearing.[/i]
-[*][b]Tougher Robots, Turrets & Vertibirds:[/b] Doubles their HP (tight ≤20% min-to-max spread) and locks resistances at max tiers while keeping Energy Resistance lower — [i]so steel machines stop feeling flimsy and energy weapons have a clear tactical role.[/i]
-[*][b]Tactical Locational Damage ([code]_Limbs.esp[/code], ESL):[/b] Headshots & combat inhibitors deal [b]2.5×[/b], eyes/stingers [b]2.0×[/b], torso [b]1.0×[/b], limbs [b]0.75×[/b] (preserving special weakspots like 5× Fusion Cores and 2× Deathclaw bellies) — [i]rewarding accurate aim without making limb hits instant kills.[/i]
-[*][b]Cannibal Perk Healing ([code]_CannibalPerk.esp[/code], ESL):[/b] Extends Cannibal heal duration to [b]50 / 75 / 150 HP[/b] over 10s / 15s / 15s (vanilla: 25 / 25 / 50 HP over 5s) — [i]making an END 8 perk genuinely useful for out-of-combat recovery without turning it into an instant combat heal.[/i]
-[*][b]Life Giver Perk Rebalance ([code]_LifeGiverPerk.esp[/code], ESL):[/b] Triples Life Giver's Max HP bonus to [b]+60 / +60 / +60 (+180 HP total)[/b] while keeping vanilla Rank 3 regeneration and level requirements — [i]so investing 3 perk points into raw survivability feels impactful instead of barely adding half a rifle shot.[/i]
-[*][b]Lone Wanderer Remake ([code]_LoneWandererPerk.esp[/code], ESL):[/b] Remakes all 4 ranks (levels 1/10/20/30) to grant [b]+25/50/75/100 Max HP[/b] and [b]+50/100/150/200 Carry Weight[/b] while solo (removing incoming DR & flat damage) — [i]compensating for going without a companion with transparent HP and carry capacity instead of invisible % DR stacking.[/i]
-[/list]
 
-[b]Install:[/b] Install with your mod manager and enable all ESL plugins ([code]_GMST.esp[/code] near the bottom). Installing mid-save? Toggle Endurance once in console ([code]player.setav endurance <other>[/code] then back) to refresh player HP.
 
-[spoiler="Full Locational Multiplier Table (Optional Reference)"]
-[code]
-Body Part Data        | Head (Van -> Mod) | Body        | Limbs            | Special Parts
-----------------------+-------------------+-------------+------------------+-------------------------------------------
-Human / PowerArmor    | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-FeralGhoul / Glowing  | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-SuperMutant/Behemoth  | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-Synth Gen 1 & Gen 2   | 2x -> 2.5x        | -           | 1x -> 0.75x      | -
-Deathclaw             | 1x -> 2.5x        | 0.33x -> 1x | 0.5x-1x -> 0.75x | Belly preserved (2x)
-Mirelurk / Queen      | 1-2x -> 2.5x      | 0.5x -> 1x  | 0.5x-1x -> 0.75x | Shell preserved; Spouts 1x -> 2.5x
-Assaultron/Protectron | 0.33x -> 2.5x     | -           | 1x -> 0.75x      | Combat Inhibitor: 1x -> 2.5x
-MrHandy / RoboBrain   | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Eyes 2x; Inhibitor 2.5x
-SentryBot             | 0.8x -> 2.5x      | -           | 1x -> 0.75x      | Fusion Cores preserved (5x)
-Turrets (All)         | -                 | 0.5x -> 1x  | 1x -> 0.75x      | Combat Inhibitor -> 2.5x
-All Other Creatures   | 1-2x -> 2.5x      | -           | 0.5x-1x -> 0.75x | Stinger 1x -> 2x
-[/code]
-[/spoiler]
+INCOMPATIBILITIES:
 
-[line]
-[size=4][b]Credits & Inspiration[/b][/size]
-[list]
-[*][b]Hardcore Health Overhaul[/b] by [b]ItsYaBoyBrandyBoy[/b] — Core health and player scaling philosophy.
-[*][b]Better Locational Damage, DirectHit & RobCo Patcher[/b] by [b]Zzyxzz[/b] — Runtime patching framework and locational combat design.
-[*][b]SCOURGE[/b] by [b]GELUXRUM[/b] — Clean race-based health normalization inspiration.
-[/list]
-
-[line]
-[size=4][b]License, Disclaimer & Feedback[/b][/size]
-Licensed under [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url] — free to use, modify, and share with credit to the original author ([b]Mykyta Balakin / Neketek[/b]).
-This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, balance thoughts, and bug reports are always welcome[/b] — drop a comment or open a bug report if anything feels off!
+[color=#ff9933][b]Potential Incompatibility — Game Configuration Menu (GCM):[/b][/color]
+Using GCM with RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or turn off its [i]"Apply settings on load"[/i]), or set [code]iEnableReCalculateStatsWithSaveLoad=0[/code] in [code]F4SE\Plugins\RobCo_Patcher.ini[/code]
