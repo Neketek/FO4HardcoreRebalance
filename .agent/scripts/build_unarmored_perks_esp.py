@@ -42,7 +42,7 @@ REFRACTOR_CTDA = bytes.fromhex("607273410000e04015010000c30200000000000002000000
 REFRACTOR_SNAM = bytes.fromhex("3f622100")
 
 UNARMORED_MAGS = [16.0, 32.0, 48.0, 64.0, 80.0]
-ARMORED_MAGS   = [8.0,  16.0, 24.0, 32.0, 40.0]
+HALF_MAGS      = [8.0,  16.0, 24.0, 32.0, 40.0]
 
 TOUGHNESS_PERKS = [
     (
@@ -114,8 +114,19 @@ def build_ability_spel(spel_fid: int, edid: str, full: str, mgef_fid: int, rank_
         pack_sub("DESC", b"\x00"),
         pack_sub("SPIT", VANILLA_ABILITY_SPIT),
     ]
-    # 5 Unarmored rank effects (100%): HasPerk_rank AND !Armor AND !PA AND !Weave
-    for idx, mag in enumerate(UNARMORED_MAGS):
+    # Pure AND additive design (zero OR conditions):
+    # Slots 0..4: Base half (+8/+16/+24/+32/+40) ALWAYS active for current rank.
+    for idx, mag in enumerate(HALF_MAGS):
+        subs.append(pack_sub("EFID", struct.pack("<I", mgef_fid)))
+        subs.append(pack_sub("EFIT", struct.pack("<fII", mag, 0, 0)))
+        if idx > 0:
+            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx], 1.0, 0x00)))
+        if idx + 1 < len(rank_fids):
+            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx + 1], 0.0, 0x00)))
+
+    # Slots 5..9: Unarmored bonus (+8/+16/+24/+32/+40) active ONLY when !Armor AND !PA AND !Weave.
+    # Unarmored total = base + bonus (+16/+32/+48/+64/+80); Armored total = base only (+8/+16/+24/+32/+40).
+    for idx, mag in enumerate(HALF_MAGS):
         subs.append(pack_sub("EFID", struct.pack("<I", mgef_fid)))
         subs.append(pack_sub("EFIT", struct.pack("<fII", mag, 0, 0)))
         if idx > 0:
@@ -124,19 +135,6 @@ def build_ability_spel(spel_fid: int, edid: str, full: str, mgef_fid: int, rank_
             subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx + 1], 0.0, 0x00)))
         for kw in ARMOR_KEYWORDS:
             subs.append(pack_sub("CTDA", pack_ctda(682, kw, 0.0, 0x00)))
-
-    # 5 Armored rank effects (50%): HasPerk_rank AND (Armor OR PA OR Weave)
-    # In Creation Engine, OR (0x01) binds tighter than AND (0x00); last keyword uses 0x00 to close the OR group.
-    for idx, mag in enumerate(ARMORED_MAGS):
-        subs.append(pack_sub("EFID", struct.pack("<I", mgef_fid)))
-        subs.append(pack_sub("EFIT", struct.pack("<fII", mag, 0, 0)))
-        if idx > 0:
-            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx], 1.0, 0x00)))
-        if idx + 1 < len(rank_fids):
-            subs.append(pack_sub("CTDA", pack_ctda(448, rank_fids[idx + 1], 0.0, 0x00)))
-        for k_idx, kw in enumerate(ARMOR_KEYWORDS):
-            op = 0x01 if k_idx < len(ARMOR_KEYWORDS) - 1 else 0x00
-            subs.append(pack_sub("CTDA", pack_ctda(682, kw, 1.0, op)))
 
     return pack_rec("SPEL", 0x00000000, spel_fid, 131, b"".join(subs))
 
@@ -244,26 +242,21 @@ def main() -> None:
                 elif st == "CTDA" and cur_ef is not None:
                     assert len(sd) == 32
                     op, _, comp, fn, _, p1, p2, runon, ref, unk = struct.unpack("<B3sfH2sIIIIi", sd)
-                    assert op in (0x00, 0x01) and runon == 0 and ref == 0 and unk == -1
+                    assert op == 0x00 and runon == 0 and ref == 0 and unk == -1
                     cur_ef["conds"].append((op, fn, p1, comp))
             assert q == len(rec)
             if rt == "SPEL":
                 assert len(effects) == 10
-                # First 5: Unarmored (16..80), all 3 WornHasKeyword == 0 with op=0x00 (AND)
-                for ef, exp_mag in zip(effects[:5], UNARMORED_MAGS):
+                # Slots 0..4: Base half (+8..+40), always active (no WornHasKeyword)
+                for ef, exp_mag in zip(effects[:5], HALF_MAGS):
+                    assert ef["mag"] == exp_mag and ef["area"] == 0 and ef["dur"] == 0
+                    worn = [p1 for _, fn, p1, _ in ef["conds"] if fn == 682]
+                    assert worn == [], f"Base half effect should have no WornHasKeyword on {edid}: {worn}"
+                # Slots 5..9: Unarmored bonus (+8..+40), pure AND (all 3 WornHasKeyword == 0)
+                for ef, exp_mag in zip(effects[5:], HALF_MAGS):
                     assert ef["mag"] == exp_mag and ef["area"] == 0 and ef["dur"] == 0
                     worn = [(op, p1, comp) for op, fn, p1, comp in ef["conds"] if fn == 682]
                     assert worn == [(0x00, kw, 0.0) for kw in ARMOR_KEYWORDS], f"Bad unarmored conds on {edid}: {worn}"
-                # Next 5: Armored (8..40), 3 WornHasKeyword == 1 with OR-group (0x01, 0x01, 0x00)
-                for ef, exp_mag in zip(effects[5:], ARMORED_MAGS):
-                    assert ef["mag"] == exp_mag and ef["area"] == 0 and ef["dur"] == 0
-                    worn = [(op, p1, comp) for op, fn, p1, comp in ef["conds"] if fn == 682]
-                    expected_or = [
-                        (0x01, KW_OBJECT_TYPE_ARMOR, 1.0),
-                        (0x01, KW_ARMOR_TYPE_POWER, 1.0),
-                        (0x00, KW_BALLISTIC_WEAVE, 1.0),
-                    ]
-                    assert worn == expected_or, f"Bad armored OR conds on {edid}: {worn}"
                 seen_spels[rfid] = (edid, effects)
             elif rt == "PERK":
                 assert "while unarmored, or half when armored." in desc_str
@@ -277,9 +270,9 @@ def main() -> None:
 
     print(f"Built {OUT_ESP} ({len(raw):,d} bytes, ESL 0x0200, {len(seen_spels)} SPEL + {len(seen_perks)} PERK)")
     for fid, (edid, efs) in seen_spels.items():
-        un_s = "/".join(f"+{int(e['mag'])}" for e in efs[:5])
-        ar_s = "/".join(f"+{int(e['mag'])}" for e in efs[5:])
-        print(f"  SPEL 0x{fid:08X} {edid:16s} | Unarmored: {un_s} | Armored: {ar_s}")
+        base_s = "/".join(f"+{int(e['mag'])}" for e in efs[:5])
+        tot_s  = "/".join(f"+{int(a['mag'] + b['mag'])}" for a, b in zip(efs[:5], efs[5:]))
+        print(f"  SPEL 0x{fid:08X} {edid:16s} | Armored (base): {base_s} | Unarmored (base+bonus): {tot_s}")
     for fid, (edid, lvl, desc) in seen_perks.items():
         lvl_disp = 1 if lvl == 0 else lvl
         print(f"  PERK 0x{fid:08X} {edid:12s} | Lv {lvl_disp:2d} | {desc}")
