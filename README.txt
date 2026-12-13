@@ -58,15 +58,26 @@ What's Included
 
 6. NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
    - Triples Life Giver's Max HP bonus (AbPerkLifeGiver01..03) from +20/+20/+20 to +60/+60/+60
-     (+180 Max HP total; END 3 -> 400 HP, END 10 -> 470 HP), preserving vanilla Rank 3 out-of-combat
-     health regeneration (0.5% Max HP/s) and vanilla level requirements (1 / 8 / 20), with updated
-     in-game Perk Chart descriptions.
+     (+180 Max HP total; END 3 -> 400 HP, END 10 -> 470 HP), lowers Rank 3 out-of-combat health
+     regeneration from 0.5% to 0.1% Max HP/s (~0.4-0.5 HP/s), and preserves vanilla level
+     requirements (1 / 8 / 20), with updated in-game Perk Chart descriptions.
 
 7. NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
    - Complete remake of Lone Wanderer across all 4 ranks (Fallout4.esm + DLCCoast.esm, level reqs
      1 / 10 / 20 / 30): replaces vanilla incoming DR, flat damage, and R4 AP bonuses with pure
      +25 / +50 / +75 / +100 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring
      without a companion (via AbPerkLoneWandererCarryWeight SPEL:00248901).
+
+8. NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
+   - Rebalances Medic (INT 2, reduced level reqs 1 / 12 / 24 / 36) so Stimpaks and RadAway scale
+     more moderately over longer durations instead of turning into a 3-second full-heal burst
+     (keeping food and Cannibal relevant):
+       * Rank 1 (Lv  1): 35% HP / 350 Rads over  6s (5.83%/s)
+       * Rank 2 (Lv 12): 45% HP / 450 Rads over  8s (5.63%/s)
+       * Rank 3 (Lv 24): 50% HP / 500 Rads over  9s (5.56%/s)
+       * Rank 4 (Lv 36): 55% HP / 550 Rads over 10s (5.50%/s)
+   - Also updates the Medicine Bobblehead (PerkBobbleheadMedicine) from vanilla's hardcoded
+     per-rank flat bonuses to a clean +10% (x1.10) Stimpak multiplier at all ranks.
 
 Installation & Notes
 --------------------

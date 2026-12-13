@@ -1,5 +1,5 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp (triples Life Giver HP bonus to +60 / +60 / +60 = +180 Max HP across ranks 1-3, preserving vanilla R3 0.5%/s health regen and 1/8/20 level reqs, with updated PERK descriptions; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp (triples Life Giver HP bonus to +60 / +60 / +60 = +180 Max HP across ranks 1-3, lowers R3 out-of-combat HealRate to 0.1%/s [~0.5 HP/s at 470-500 HP], preserves 1/8/20 level reqs, with updated PERK descriptions; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs and vanilla subrecord bytes embedded).
 Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp
 Usage:   python .agent/scripts/build_lifegiver_esp.py
@@ -24,7 +24,7 @@ PERK_LIFEGIVER_02    = 0x001D2465  # LifeGiver02
 PERK_LIFEGIVER_03    = 0x001D2467  # LifeGiver03
 
 HP_BONUS_PER_RANK = 60.0  # 3x vanilla (+20 -> +60 per rank, +180 total)
-VANILLA_HEAL_RATE = 0.5   # 0.5% Max HP/s out-of-combat regen (unchanged)
+HEAL_RATE_R3      = 0.1   # 0.1% Max HP/s out-of-combat (~0.4-0.5 HP/s at 400-500 HP; vanilla: 0.5%)
 
 # Exact vanilla Ability SPIT subrecord (36 bytes)
 VANILLA_ABILITY_SPIT = bytes.fromhex(
@@ -42,7 +42,7 @@ SPEL_SPECS = [
     (SPEL_LIFEGIVER_02, "AbPerkLifeGiver02", "Life Giver", [(MGEF_FORTIFY_HEALTH, HP_BONUS_PER_RANK)]),
     (
         SPEL_LIFEGIVER_03, "AbPerkLifeGiver03", "Life Giver",
-        [(MGEF_FORTIFY_HEAL, VANILLA_HEAL_RATE), (MGEF_FORTIFY_HEALTH, HP_BONUS_PER_RANK)],
+        [(MGEF_FORTIFY_HEAL, HEAL_RATE_R3), (MGEF_FORTIFY_HEALTH, HP_BONUS_PER_RANK)],
     ),
 ]
 
@@ -181,7 +181,8 @@ def main() -> None:
     assert set(seen_spels.keys()) == {SPEL_LIFEGIVER_01, SPEL_LIFEGIVER_02, SPEL_LIFEGIVER_03}
     assert seen_spels[SPEL_LIFEGIVER_01][1] == [(MGEF_FORTIFY_HEALTH, 60.0, 0, 0)]
     assert seen_spels[SPEL_LIFEGIVER_02][1] == [(MGEF_FORTIFY_HEALTH, 60.0, 0, 0)]
-    assert seen_spels[SPEL_LIFEGIVER_03][1] == [(MGEF_FORTIFY_HEAL, 0.5, 0, 0), (MGEF_FORTIFY_HEALTH, 60.0, 0, 0)]
+    assert seen_spels[SPEL_LIFEGIVER_03][1][0][0] == MGEF_FORTIFY_HEAL and abs(seen_spels[SPEL_LIFEGIVER_03][1][0][1] - HEAL_RATE_R3) < 1e-6
+    assert seen_spels[SPEL_LIFEGIVER_03][1][1] == (MGEF_FORTIFY_HEALTH, 60.0, 0, 0)
     assert len(seen_perks) == 3
 
     print(f"Built {OUT_ESP} ({len(raw):,d} bytes, ESL 0x0200, {len(seen_spels)} SPEL + {len(seen_perks)} PERK)")

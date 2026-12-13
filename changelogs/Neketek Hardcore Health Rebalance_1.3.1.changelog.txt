@@ -1,0 +1,14 @@
+- Added optional plugin NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp (ESL-flagged, zero scripts):
+  * Rebalances Medic (INT 2) with reduced level requirements (1 / 12 / 24 / 36), capping Stimpak & RadAway restoration at 55% while extending duration up to 10 seconds so healing stays efficient without acting as a burst full-heal or invalidating food and Cannibal:
+      - Rank 1 (Lv  1): 35% Health / 35% Radiation over  6s
+      - Rank 2 (Lv 12): 45% Health / 45% Radiation over  8s
+      - Rank 3 (Lv 24): 50% Health / 50% Radiation over  9s
+      - Rank 4 (Lv 36): 55% Health / 55% Radiation over 10s
+  * Updates the Medicine Bobblehead (PerkBobbleheadMedicine) from vanilla's hardcoded per-rank flat bonuses to a clean +10% Stimpak multiplier at all ranks.
+- Nerfed Life Giver Rank 3 out-of-combat health regeneration in NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp from 0.5% to 0.1% Max HP/s (~0.4-0.5 HP/s at 400-500 HP) so it acts as a slow passive top-off without trivializing healing items or combat recovery.
+
+Updating Mid-Save from v1.3.0:
+- NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp uses pure perk entry points and applies immediately on load (no console commands needed).
+- If your character already took Life Giver Rank 3 before updating, refresh its ability once in console so the new regen rate applies:
+    player.removespell 1d2466
+    player.addspell 1d2466

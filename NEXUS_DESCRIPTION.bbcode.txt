@@ -120,7 +120,14 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 [*]Rank 3 (Lv 20): +75 Max HP, +150 Carry Weight
 [*]Rank 4 (Lv 30): +100 Max HP, +200 Carry Weight
 [/list]
-[*][b]Life Giver (NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp, END 3, levels 1 / 8 / 20):[/b] Triples the Max HP bonus from +20 to +60 per rank (+60 / +120 / +180 Max HP total). Rank 3 keeps vanilla out-of-combat health regeneration (0.5% Max HP/s).
+[*][b]Life Giver (NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp, END 3, levels 1 / 8 / 20):[/b] Triples the Max HP bonus from +20 to +60 per rank (+60 / +120 / +180 Max HP total). Rank 3 out-of-combat health regeneration is lowered from 0.5% to 0.1% Max HP/s (~0.4–0.5 HP/s) so it slowly tops off chip damage without trivializing healing items.
+[*][b]Medic (NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp, INT 2, levels 1 / 12 / 24 / 36):[/b] Caps Stimpak and RadAway scaling at 55% and stretches duration up to 10 seconds so Stimpaks stay efficient per item without acting as an instant mid-combat full-heal burst or invalidating food and Cannibal. Also converts the Medicine Bobblehead to a clean +10% Stimpak multiplier at all ranks:
+[list]
+[*]Rank 1 (Lv 1): Stimpaks restore 35% HP and RadAway removes 35% radiation over 6 seconds
+[*]Rank 2 (Lv 12): Stimpaks restore 45% HP and RadAway removes 45% radiation over 8 seconds
+[*]Rank 3 (Lv 24): Stimpaks restore 50% HP and RadAway removes 50% radiation over 9 seconds
+[*]Rank 4 (Lv 36): Stimpaks restore 55% HP and RadAway removes 55% radiation over 10 seconds
+[/list]
 [*][b]Cannibal (NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp, END 8):[/b] Extends corpse-eating heal duration for steady out-of-combat recovery without turning it into burst combat healing:
 [list]
 [*]Rank 1: 5 HP/s for 10s = 50 HP (vanilla: 25 HP over 5s)
