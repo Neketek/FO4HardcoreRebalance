@@ -17,88 +17,85 @@ That's all folks.
 I still playtest it when I have time and make tweaks. You are welcome to post your suggestions and bug reports.
 
 [line]
-[size=4][b]Weapon & Caliber Tables[/b][/size]
+[size=4][b]Weapon & Caliber Reference[/b][/size]
 
-[spoiler="Ballistic Calibers (Kinetic Energy -> Ammo Damage)"]
-[code]
-Formula: Ammo = 26 + round(0.025 * KE_Joules)  |  12ga gets x1.5 vs per-pellet DR
-Guns add +5 Pistol / +10 Rifle & Shotgun base (Minigun base = 0).
-
-Source   | Caliber            | Kinetic Energy (J) | Ammo Damage
----------+--------------------+--------------------+------------
-Vanilla  | .38 Round          |                340 |          34
-Vanilla  | .45 Round          |                500 |          38
-Vanilla  | 10mm Round         |                750 |          45
-Vanilla  | 5mm Round          |              1,100 |          54
-Vanilla  | .44 Round          |              1,320 |          59
-Vanilla  | 5.56mm Round       |              1,740 |          70
-DLC (NW) | 7.62mm Round       |              2,120 |          79
-DLC (FH) | .45-70 Round       |              3,190 |         106
-Vanilla  | .308 Round         |              3,590 |         116
-Vanilla  | Railway Spike      |              4,500 |         138
-Vanilla  | 12 Gauge (x1.5)    |              3,200 |         159
-DLC (FH) | Harpoon            |              7,500 |         214
-Vanilla  | 2mm EC (Gauss)     |             15,000 |         401
-Vanilla  | .50 Caliber BMG    |             16,800 |         446
-Vanilla  | Cannonball         |             25,000 |         651
-[/code]
+[spoiler="Ballistic Calibers (Kinetic Energy → Ammo Damage)"]
+[i]Formula: Ammo = 26 + round(0.025 × KE in Joules); 12 Gauge gets 1.5x to offset per-pellet DR. Guns add +5 Pistol / +10 Rifle & Shotgun base (Minigun base = 0).[/i]
+[list]
+[*][b].38 Round:[/b] 340 J → [b]34[/b] dmg
+[*][b].45 Round:[/b] 500 J → [b]38[/b] dmg
+[*][b]10mm Round:[/b] 750 J → [b]45[/b] dmg
+[*][b]5mm Round:[/b] 1,100 J → [b]54[/b] dmg
+[*][b].44 Round:[/b] 1,320 J → [b]59[/b] dmg
+[*][b]5.56mm Round:[/b] 1,740 J → [b]70[/b] dmg
+[*][b]7.62mm Round (Nuka-World):[/b] 2,120 J → [b]79[/b] dmg
+[*][b].45-70 Round (Far Harbor):[/b] 3,190 J → [b]106[/b] dmg
+[*][b].308 Round:[/b] 3,590 J → [b]116[/b] dmg
+[*][b]Railway Spike:[/b] 4,500 J → [b]138[/b] dmg
+[*][b]12 Gauge (1.5x):[/b] 3,200 J → [b]159[/b] dmg
+[*][b]Harpoon (Far Harbor):[/b] 7,500 J → [b]214[/b] dmg
+[*][b]2mm EC (Gauss):[/b] 15,000 J → [b]401[/b] dmg
+[*][b].50 Caliber BMG:[/b] 16,800 J → [b]446[/b] dmg
+[*][b]Cannonball:[/b] 25,000 J → [b]651[/b] dmg
+[/list]
 [/spoiler]
 
 [spoiler="Laser, Plasma & Energy Base Damage"]
-[code]
-Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.
-
-Weapon Category                      | Base Damage
--------------------------------------+----------------------------
-Standard Laser (Pistol / Base)       | 70 Energy
-Standard Laser (Rifle)               | 80 Energy
-Gatling Laser (Fusion Core)          | 60 Energy
-Alien Blaster                        | 70 Energy
-Standard Plasma (Pistol / Base)      | 58 Physical + 58 Energy (116)
-Standard Plasma (Rifle)              | 63 Physical + 63 Energy (126)
-Flamer                               | 18 Energy / tick
-Cryolator                            | 25 Energy / tick
-[/code]
+[i]Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.[/i]
+[list]
+[*][b]Standard Laser (Pistol / Base):[/b] 70 Energy
+[*][b]Standard Laser (Rifle):[/b] 80 Energy
+[*][b]Gatling Laser (Fusion Core):[/b] 60 Energy
+[*][b]Alien Blaster:[/b] 70 Energy
+[*][b]Standard Plasma (Pistol / Base):[/b] 58 Physical + 58 Energy (116 total)
+[*][b]Standard Plasma (Rifle):[/b] 63 Physical + 63 Energy (126 total)
+[*][b]Flamer:[/b] 18 Energy / tick
+[*][b]Cryolator:[/b] 25 Energy / tick
+[/list]
 [/spoiler]
 
-[spoiler="Melee & Unarmed Base Damage (Vanilla -> Modified, 3.0x)"]
-[code]
-Source     | Weapon                  | Class       | Base (Vanilla -> Mod)
------------+-------------------------+-------------+----------------------
-Vanilla    | Ripper                  | 1H Auto     | 4 -> 12
-Vanilla    | Switchblade             | 1H Fast     | 8 -> 24
-Vanilla    | Combat Knife            | 1H Fast     | 9 -> 27
-Vanilla    | Walking Cane            | 1H          | 10 -> 30
-Vanilla    | Security Baton          | 1H          | 11 -> 33
-Vanilla    | Lead Pipe               | 1H          | 11 -> 33
-Vanilla    | Rolling Pin             | 1H          | 11 -> 33
-Vanilla    | Tire Iron               | 1H          | 12 -> 36
-Vanilla    | Pipe Wrench             | 1H          | 13 -> 39
-Vanilla    | Shishkebab (Phys+Eng)   | 1H          | 13+13 -> 39+39 (78)
-Vanilla    | Board                   | 1H/2H       | 14 -> 42
-Vanilla    | Machete                 | 1H          | 14 -> 42
-Vanilla    | Chinese Officer Sword   | 1H          | 16 -> 48
-Vanilla    | Revolutionary Sword     | 1H          | 16 -> 48
-Vanilla    | Pool Cue                | 2H          | 13 -> 39
-Vanilla    | Baseball Bat            | 2H          | 16 -> 48
-Vanilla    | Sledgehammer            | 2H          | 23 -> 69
-Vanilla    | Grognak's Axe           | 2H          | 25 -> 75
-Vanilla    | Super Sledge            | 2H          | 40 -> 120
-Vanilla    | Bare Fists (+4 Race)    | Unarmed     | 0+4 -> 8+4 (12)
-Vanilla    | Boxing Glove            | Unarmed     | 9 -> 27
-Vanilla    | Knuckles                | Unarmed     | 10 -> 30
-Vanilla    | Power Fist              | Unarmed     | 20 -> 60
-Vanilla    | Deathclaw Gauntlet      | Unarmed     | 25 -> 75
-Automatron | Mr. Handy Buzz Blade    | 2H Auto     | 5 -> 15
-Automatron | Assaultron Blade        | 1H          | 17 -> 51
-Far Harbor | Meat Hook               | Unarmed     | 20 -> 60
-Far Harbor | Pole Hook               | 2H          | 30 -> 90
-Nuka-World | Commie Whacker          | 1H          | 10 -> 30
-Nuka-World | Pack Board              | 1H/2H       | 14 -> 42
-Nuka-World | Pack Baseball Bat       | 2H          | 16 -> 48
-Nuka-World | Disciples Blade         | 1H Fast     | 20 -> 60
-Nuka-World | Pack Sledgehammer       | 2H          | 23 -> 69
-[/code]
+[spoiler="Melee & Unarmed Base Damage (Vanilla → Modified, 3.0x)"]
+[b]1-Handed & Fast Melee[/b]
+[list]
+[*][b]Ripper (1H Auto):[/b] 4 → [b]12[/b]
+[*][b]Switchblade (1H Fast):[/b] 8 → [b]24[/b]
+[*][b]Combat Knife (1H Fast):[/b] 9 → [b]27[/b]
+[*][b]Walking Cane (1H):[/b] 10 → [b]30[/b]
+[*][b]Commie Whacker (1H, Nuka-World):[/b] 10 → [b]30[/b]
+[*][b]Security Baton (1H):[/b] 11 → [b]33[/b]
+[*][b]Lead Pipe (1H):[/b] 11 → [b]33[/b]
+[*][b]Rolling Pin (1H):[/b] 11 → [b]33[/b]
+[*][b]Tire Iron (1H):[/b] 12 → [b]36[/b]
+[*][b]Pipe Wrench (1H):[/b] 13 → [b]39[/b]
+[*][b]Board / Pack Board (1H/2H):[/b] 14 → [b]42[/b]
+[*][b]Machete (1H):[/b] 14 → [b]42[/b]
+[*][b]Chinese Officer Sword (1H):[/b] 16 → [b]48[/b]
+[*][b]Revolutionary Sword (1H):[/b] 16 → [b]48[/b]
+[*][b]Assaultron Blade (1H, Automatron):[/b] 17 → [b]51[/b]
+[*][b]Disciples Blade (1H Fast, Nuka-World):[/b] 20 → [b]60[/b]
+[*][b]Shishkebab (1H, Phys + Energy):[/b] 13+13 → [b]39+39 (78)[/b]
+[/list]
+
+[b]2-Handed Melee[/b]
+[list]
+[*][b]Mr. Handy Buzz Blade (2H Auto, Automatron):[/b] 5 → [b]15[/b]
+[*][b]Pool Cue (2H):[/b] 13 → [b]39[/b]
+[*][b]Baseball Bat / Pack Baseball Bat (2H):[/b] 16 → [b]48[/b]
+[*][b]Sledgehammer / Pack Sledgehammer (2H):[/b] 23 → [b]69[/b]
+[*][b]Grognak's Axe (2H):[/b] 25 → [b]75[/b]
+[*][b]Pole Hook (2H, Far Harbor):[/b] 30 → [b]90[/b]
+[*][b]Super Sledge (2H):[/b] 40 → [b]120[/b]
+[/list]
+
+[b]Unarmed[/b]
+[list]
+[*][b]Bare Fists (+4 Race):[/b] 0+4 → [b]8+4 (12)[/b]
+[*][b]Boxing Glove:[/b] 9 → [b]27[/b]
+[*][b]Knuckles:[/b] 10 → [b]30[/b]
+[*][b]Power Fist:[/b] 20 → [b]60[/b]
+[*][b]Meat Hook (Far Harbor):[/b] 20 → [b]60[/b]
+[*][b]Deathclaw Gauntlet:[/b] 25 → [b]75[/b]
+[/list]
 [/spoiler]
 
 [line]
