@@ -1,6 +1,6 @@
 This is a simple mod I felt the need to make because no other mod had the exact parameters I wanted. I tried a lot of different health normalization mods, but some were not very reliable and others had extra features I didn't need — so the only way forward to enjoy the game was to make my own.
 
-In practical terms, this mod rebalances player, NPC, and creature HP, DR, and ER. It also disables HP level scaling so player health relies only on Endurance and perks (plus optional standalone ESLs for Cannibal, Life Giver, and Lone Wanderer).
+In practical terms, this mod rebalances player, NPC, and creature HP, DR, and ER. It also disables HP level scaling so player health relies only on Endurance and perks.
 
 I'm still playtesting it, but in general you can expect everything to be balanced around humans with HP pools in the 200–350 range.
 
@@ -109,6 +109,25 @@ Shipbreaker (Far Harbor)       | 1675        | 200      | 200
 The Red Death (Far Harbor)     | 35          | 10       | 10
 [/code]
 [/spoiler]
+
+[size=4][b]Perk Changes[/b][/size]
+[i]Each perk change is packaged in its own standalone ESL plugin and can be disabled individually.[/i]
+[list]
+[*][b]Life Giver ([code]_LifeGiverPerk.esp[/code], END 3, levels 1 / 8 / 20):[/b] Triples the Max HP bonus from +20 to +60 per rank (+60 / +120 / +180 Max HP total). Rank 3 keeps vanilla out-of-combat health regeneration (0.5% Max HP/s).
+[*][b]Lone Wanderer ([code]_LoneWandererPerk.esp[/code], CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo). Removes vanilla incoming damage reduction, flat damage bonus, and Far Harbor R4 AP bonus, replacing them with:
+[list]
+[*]Rank 1 (Lv 1): +25 Max HP, +50 Carry Weight
+[*]Rank 2 (Lv 10): +50 Max HP, +100 Carry Weight
+[*]Rank 3 (Lv 20): +75 Max HP, +150 Carry Weight
+[*]Rank 4 (Lv 30): +100 Max HP, +200 Carry Weight
+[/list]
+[*][b]Cannibal ([code]_CannibalPerk.esp[/code], END 8):[/b] Extends corpse-eating heal duration for steady out-of-combat recovery without turning it into burst combat healing:
+[list]
+[*]Rank 1: 5 HP/s for 10s = 50 HP (vanilla: 25 HP over 5s)
+[*]Rank 2: 5 HP/s for 15s = 75 HP (vanilla: 25 HP over 5s)
+[*]Rank 3: 10 HP/s for 15s = 150 HP (vanilla: 50 HP over 5s)
+[/list]
+[/list]
 
 [size=4][b]Incompatibilities[/b][/size]
 [color=#ff9933][b]Potential Incompatibility — Game Configuration Menu (GCM):[/b][/color]
