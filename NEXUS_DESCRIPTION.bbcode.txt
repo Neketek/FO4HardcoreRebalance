@@ -7,10 +7,10 @@ In its core concept, the mod is simple: make everyone and everything suffer.
 [*]Melee is the king of damage. With [url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] you'll die fast, and if you die fast you must kill fast. With full perks and mods, melee is strong enough to one-shot super mutants and 1v1 deathclaws — the real problem is getting into melee range without dying in a bullet storm.
 [*]Ranged weapon damage modifiers in perks were removed, with the exception of sneak perks which are reduced instead.
 [*]Melee weapon perks are much stronger (and NPC melee fighters also receive scaling melee perks so they remain dangerous).
-[*]The damage resistance formula is overhauled to make blocking low-damage weapons more effective while high-damage weapons still punch through. It's a quirky Bethesda formula, so there are no true damage-threshold mechanics, just the best curve it allows. This can be disabled by disabling [code]NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp[/code].
-[*]Experience gain is increased: base modifier is 2x and Intelligence modifier is 5% per point instead of 3%, giving a much-needed early-game XP boost. Can be disabled by disabling [code]NeketekHardcoreWeaponRebalance_GMST_Experience.esp[/code].
+[*]The damage resistance formula is overhauled to make blocking low-damage weapons more effective while high-damage weapons still punch through. It's a quirky Bethesda formula, so there are no true damage-threshold mechanics, just the best curve it allows. This can be disabled by disabling NeketekHardcoreWeaponRebalance_GMST_DamageFormula.esp.
+[*]Experience gain is increased: base modifier is 2x and Intelligence modifier is 5% per point instead of 3%, giving a much-needed early-game XP boost. Can be disabled by disabling NeketekHardcoreWeaponRebalance_GMST_Experience.esp.
 [*]Explosive props like cars are more durable so they don't detonate from 1–2 rifle shots (melee can still wreck them fast, which I may tune later if needed).
-[*]IMPORTANT: The mod is designed around DirectHit damage calculations and includes a pre-configured [code]DirectHit.ini[/code]. I don't know how well it plays without DirectHit, though you would likely want to disable the damage formula plugin if playing without it. Under the hood, DirectHit multiplies worn armor by 3x (so 1 displayed DR = 3 effective DR in combat). Toughness and Refractor are not multiplied by DirectHit and have been rebalanced separately (see Builds below).
+[*]IMPORTANT: The mod is designed around DirectHit damage calculations and includes a pre-configured DirectHit.ini. I don't know how well it plays without DirectHit, though you would likely want to disable the damage formula plugin if playing without it. Under the hood, DirectHit multiplies worn armor by 3x (so 1 displayed DR = 3 effective DR in combat). Toughness and Refractor are not multiplied by DirectHit and have been rebalanced separately (see Builds below).
 [/list]
 
 That's all folks.
@@ -100,7 +100,7 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 
 [line]
 [size=4][b]Perk Changes[/b][/size]
-[i]Weapon/combat perks are in [code]NeketekHardcoreWeaponRebalance_Perks.esp[/code]; Toughness & Refractor and NPC melee perks are in separate standalone ESLs.[/i]
+[i]Weapon/combat perks are in NeketekHardcoreWeaponRebalance_Perks.esp; Toughness & Refractor and NPC melee perks are in separate standalone ESLs.[/i]
 [list]
 [*][b]Gunslinger (5 ranks):[/b] +20/35/50/70/100% range, -15/25/35/45/55% spread, -10/15/20/20/25% VATS AP, +0/15/30/45/60% limb damage, disarm chance at R4–5.
 [*][b]Commando (5 ranks):[/b] -15/25/35/45/55% spread, -10/15/20/20/25% VATS AP, +0/15/30/45/60% limb damage, 0/0/10/15/25% armor penetration, stagger chance at R4–5.
@@ -108,7 +108,7 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 [*][b]Heavy Gunner (5 ranks):[/b] -20/35/45/55/65% spread, 10/20/30/35/45% armor penetration, +0/20/35/50/65% limb damage, -0/0/15/20/25% VATS AP, stagger chance at R4–5.
 [*][b]Iron Fist (5 ranks):[/b] +25/50/75/100/125% unarmed damage, 10/20/30/40/50% armor penetration, -10/15/20/25/30% incoming damage while unarmed, disarm at R2+, +30/45/60% limb damage at R3–5, -20/25% VATS AP at R4–5 (no paralyze).
 [*][b]Big Leagues (5 ranks):[/b] +25/50/75/100/125% melee damage, 10/20/30/40/50% armor penetration, -5/10/15/20/25% incoming damage while wielding melee, disarm at R2+, +30/45/60% limb damage at R3–5, sweep attack at R4 (no goofy launch/fly).
-[*][b]Toughness & Refractor ([code]NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp[/code], 5 ranks, levels 1/5/10/15/20):[/b] +16/32/48/64/80 DR/ER while unarmored, or half (+8/16/24/32/40) while wearing armor, armored outfits, Ballistic Weave, or Power Armor.
+[*][b]Toughness & Refractor (NeketekHardcoreWeaponRebalance_UnarmoredPerks.esp, 5 ranks, levels 1/5/10/15/20):[/b] +16/32/48/64/80 DR/ER while unarmored, or half (+8/16/24/32/40) while wearing armor, armored outfits, Ballistic Weave, or Power Armor.
 [*][b]Bloody Mess (4 ranks):[/b] +15/30/45/60% limb crippling damage + vanilla gore and R4 chain explosion.
 [*][b]Black Widow / Lady Killer (3 ranks):[/b] +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex, plus vanilla dialogue persuasion and intimidation.
 [*][b]Mister Sandman (3 ranks):[/b] Instant sleep kills, -15/25/35% silenced spread, +15/30/45% silenced limb damage, +0/15/30% silenced crit damage.
@@ -116,7 +116,7 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 [*][b]Demolition Expert (4 ranks):[/b] +10/20/30/40% explosive damage + vanilla crafting, throwing arc, +25% blast radius, and VATS mine/grenade double damage.
 [*][b]Nerd Rage! (3 ranks):[/b] Vanilla slow-time, DR, and R3 heal-on-kill; below 20% HP gain -15/25/35% incoming damage and -15/25/35% VATS AP cost.
 [*][b]DLC Faction Perks:[/b] Ace Operator (+10% shadow stealth, -25% silenced spread, -15% silenced VATS AP), Pack Alpha (-15% incoming damage, +25% melee/unarmed damage), Crusader/Inquisitor of Atom (rad weapon damage capped at +25%).
-[*][b]NPC Melee Perks ([code]NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp[/code]):[/b] Non-player melee enemies receive tailored damage & AP bonuses (Humans +85%/20% AP, Feral Ghouls +90%/15% AP, Synths +100%/25% AP, Super Mutants +150%/30% AP — no disarm, no player effect).
+[*][b]NPC Melee Perks (NeketekHardcoreWeaponRebalance_NPCMeleePerks.esp):[/b] Non-player melee enemies receive tailored damage & AP bonuses (Humans +85%/20% AP, Feral Ghouls +90%/15% AP, Synths +100%/25% AP, Super Mutants +150%/30% AP — no disarm, no player effect).
 [/list]
 
 [line]
