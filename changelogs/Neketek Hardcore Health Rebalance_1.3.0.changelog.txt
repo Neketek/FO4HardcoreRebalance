@@ -1,0 +1,10 @@
+- Standardized all ESL plugin filenames using Core / Opt prefixes so required balance plugins and optional modules are immediately clear and group cleanly in mod managers (Lone Wanderer is Core because disabling it restores vanilla's +25% flat weapon damage and -30% incoming damage reduction):
+  * NeketekHardcoreHealthRebalance_GMST.esp -> NeketekHardcoreHealthRebalance_Core_GMST.esp
+  * NeketekHardcoreHealthRebalance_LoneWandererPerk.esp -> NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp
+  * NeketekHardcoreHealthRebalance_Limbs.esp -> NeketekHardcoreHealthRebalance_Opt_Limbs.esp
+  * NeketekHardcoreHealthRebalance_CannibalPerk.esp -> NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp
+  * NeketekHardcoreHealthRebalance_LifeGiverPerk.esp -> NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp
+
+Updating Mid-Save from v1.2.0:
+- Enable the renamed Core ESLs (and whichever Opt ESLs you want) in your mod manager.
+- Loading an existing save will show a one-time "missing plugins" warning for the old filenames — this is completely safe to ignore because all records are pure vanilla/DLC overrides (save once after loading and it disappears).

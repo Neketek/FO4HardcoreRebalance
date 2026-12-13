@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_GMST.esp (4 Health/Endurance GMSTs, ESL 0x0200).
+Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Core_GMST.esp (4 Health/Endurance GMSTs, ESL 0x0200).
 Prereqs: None (self-contained).
-Outputs: <mod_root>/NeketekHardcoreHealthRebalance_GMST.esp
+Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Core_GMST.esp
 Usage:   python .agent/scripts/build_gmst_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_GMST.esp"
+OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_Core_GMST.esp"
 
 def subrec(tag: str, payload: bytes) -> bytes:
     assert len(tag) == 4 and len(payload) <= 0xFFFF

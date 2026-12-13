@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_LifeGiverPerk.esp (triples Life Giver HP bonus to +60 / +60 / +60 = +180 Max HP across ranks 1-3, preserving vanilla R3 0.5%/s health regen and 1/8/20 level reqs, with updated PERK descriptions; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp (triples Life Giver HP bonus to +60 / +60 / +60 = +180 Max HP across ranks 1-3, preserving vanilla R3 0.5%/s health regen and 1/8/20 level reqs, with updated PERK descriptions; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs and vanilla subrecord bytes embedded).
-Outputs: <mod_root>/NeketekHardcoreHealthRebalance_LifeGiverPerk.esp
+Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp
 Usage:   python .agent/scripts/build_lifegiver_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_LifeGiverPerk.esp"
+OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp"
 
 # Exact Fallout4.esm FormIDs (verified directly from Fallout4.esm)
 ETYP_EITHER_HAND     = 0x00013F44  # EitherHand

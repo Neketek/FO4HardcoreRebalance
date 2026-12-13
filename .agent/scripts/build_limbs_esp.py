@@ -1,7 +1,7 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Limbs.esp (50 BPTD records: Head/Inhibitor/Spouts 2.5x, Eyes/Stinger 2.0x, Torso 1.0x, Limbs 0.75x, ASCII BPTN strings, ESL 0x0200).
+Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Opt_Limbs.esp (50 BPTD records: Head/Inhibitor/Spouts 2.5x, Eyes/Stinger 2.0x, Torso 1.0x, Limbs 0.75x, ASCII BPTN strings, ESL 0x0200).
 Prereqs: .agent/scripts/.cache/vanilla_bptds.pkl (run extract_vanilla_bptds.py first) + existing _Limbs.esp (or sibling HHO ESP) for English BPTN strings.
-Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Limbs.esp
+Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Opt_Limbs.esp
 Usage:   python .agent/scripts/build_limbs_esp.py
 """
 from pathlib import Path
@@ -13,7 +13,7 @@ MOD_DIR    = SCRIPT_DIR.parents[1]
 MODS_ROOT  = MOD_DIR.parent
 CACHE_PATH = SCRIPT_DIR / ".cache" / "vanilla_bptds.pkl"
 HHO_ESP    = MODS_ROOT / "Hardcore Health Overhaul" / "HardcoreHealthOverhaul.esp"
-OUT_ESP    = MOD_DIR / "NeketekHardcoreHealthRebalance_Limbs.esp"
+OUT_ESP    = MOD_DIR / "NeketekHardcoreHealthRebalance_Opt_Limbs.esp"
 
 def read_subs(d):
     i, n, ns = 0, len(d), None
