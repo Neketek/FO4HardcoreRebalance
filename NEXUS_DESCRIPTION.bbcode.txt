@@ -1,81 +1,17 @@
-[size=5][b]Neketek Hardcore Weapon Rebalance[/b][/size]
-[i]Pure Vanilla + DLC kinetic-energy firearms, energy, melee, creature/robot, vehicle, armor formula, and perk overhaul via RobCo Patcher + ESLs.[/i]
+In its core concept the mod is simple. Make everyone and everything suffer.
 
-[size=4][b]Author's Note[/b][/size]
-[quote][i][ Write your own thoughts here ][/i][/quote]
-
-[line]
-[size=4][b]Requirements[/b][/size]
-[b]Hard Requirements:[/b]
 [list]
-[*]Fallout 4 + Automatron, Far Harbor, and Nuka-World
-[*]F4SE, Address Library, and RobCo Patcher (Ammo, Weapon, Armor, ObjectModification, NPC, Explosion, and AimModel patching enabled)
-[*][b]Neketek Hardcore Health Rebalance[/b] — All damage values are calibrated for its 200–350 HP pool and 2.5× headshots.
-[*][b]DirectHit[/b] — Load this mod [b]below[/b] DirectHit so our included [code]DirectHit.ini[/code] takes effect, and disable any separate [i]DirectHit - Armor ×2/×3/×4[/i] submods.
+[*]Ballistic weapon damage is tied to ammunition, not to base damage as it used to be in vanilla game. Weapons still have a very small base damage to allow some weapon mods to make impact on its damage output. Very minimal, you won't see x2 damage increase or decrease.
+[*]Shotguns spread is reduced to make them more lethal. Balanced around 10-15m lethality, don't expect to snipe enemies with them.
+[*]Energy weapons are different. Their base damage sets damage output and all weapon mods work the same way they worked in vanilla. Significant change is the base damage itself. Laser weapons are balanced like 5.56, plasma weapons are balanced like .308. So you won't feel like ballistic weapons overshadow energy weapons.
+[*]Melee is the king of damage. With Neketek Hardcore Health Rebalance you'll die fast, and if you die fast you must kill fast. So with all perks and modifications melee is strong enough to oneshot supermutants and 1v1 deathclaws. The problem for you will be how to get into the melee range and not die in a bullet storm around you.
+[*]Ranged weapon damage modifier in perks was removed with exception of sneak perks, they are just reduced greatly.
+[*]Melee weapon perks are much stronger.
+[*]Damage resistance formula is overhauled to make blocking low damage weapons more effective, but high damage weapons should still punch through. It's a stupid formula, don't know why it's like that, but that what we have to work with. So no damage threshold mechanics. This can be disabled by disabling the corresponding ESP.
+[*]Experience gain is increased. Base modifier is X2 and INT modifier is 0.05 instead of 0.03. This is done in order to give much needed EXP boost early game to not suffer too much. Can be disabled by disabling the corresponding ESP.
+[*]Explosive stuff like cars is more durable so you won't explode them with 1 hit. Still melee probably can do that, maybe I'll need to improve that in the future, but I didn't notice a big problem with this.
+[*]IMPORTANT. The mod is designed around Direct Hit damage calculations. The mod contains settings for Direct Hit that should provide the designed experience. I don't know how it will go without Direct Hit, but probably you will need to disable damage formula tweaks and see how it goes if you decide to play without it. Direct hit buffs armor pieces under the hood in its damage calculations, so you can expect that 1 point of DR is equivalent to 3 effective DR points. It only relates to worn armor, perks like Toughness are not affected, maybe I'll rebalance them in the future, to allow "naked" playthroughs.
 [/list]
 
-[b]Optional / Recommended:[/b]
-[list]
-[*][b]Neketek Hardcore Weapon Rebalance Patches[/b] — Zero-ESP patch pack for Munitions, Dak's Explosive Pack, and DegenerateDak melee & shotgun mods.
-[/list]
-[i]Difficulty note: Balanced for [b]1.0× outgoing / 1.0× incoming[/b] damage (Normal). Disable True Damage (including its Perk Module) if previously installed.[/i]
-
-[line]
-[size=4][b]What Changed & Why[/b][/size]
-[list]
-[*][b]Kinetic-Energy Caliber Damage:[/b] Ballistic damage scales from real muzzle energy ([code]26 + 0.025 × Joules[/code]) with a small +5 Pistol / +10 Rifle base; shotgun shells get a 1.5× boost — [i]so caliber defines lethality, receivers still make subtle sense without per-mod patches, and shotguns aren't walled by per-pellet DR.[/i]
-[*][b]Hardware-Scaled Energy & Exotics:[/b] Laser ≈ 5.56mm (70/80E), Plasma ≈ .308 (58+58 / 63+63), Flamer/Cryolator/Junk Jet/Acid Soaker buffed, capacitors & barrels left intact — [i]so energy mods (Overcharged, Sniper, Auto) meaningfully change output while staying on par with ballistic rifles.[/i]
-[*][b]Tight Tactical Shotguns:[/b] Vanilla 12° cones tightened to 4.5°/6.0° (3.4° ADS) — [i]so buckshot hits reliably at 10m instead of turning into confetti.[/i]
-[*][b]Deadly Melee, Bash & Launchers:[/b] Playable melee/unarmed scaled 3.0× (with a universal fallback for modded melee), unified gun bash tiers (15/25/35), Missile warhead 135 → 250 — [i]so close-quarters melee and anti-armor launchers stay lethal alongside high-damage guns.[/i]
-[*][b]De-Leveled Creature & Robot Attacks:[/b] Zeroes broken level-scaled NPC unarmed bonuses and rebalances 103 creature/robot melee attacks + 117 turret/robot ranged weapons — [i]fixing absurd vanilla outliers like 200-dmg Nuka-World Rad-Rats and 5-dmg Protectrons.[/i]
-[*][b]Revised Armor Formula & 3.0× DirectHit Scaling ([code]_GMST_DamageFormula.esp[/code] + [code]DirectHit.ini[/code]):[/b] Steepens Fallout 4's flat armor curve (0.15/0.365 → 0.344/0.65 across all 8 resistance types), applies universal 3.0× impact armor scaling, enables Power Armor health negation, and triples PA durability — [i]so heavy armor reliably stops small arms, big rifles punch through light armor, and Power Armor feels like a tank across vanilla and modded gear.[/i]
-[*][b]Reinforced Destructible Vehicles ([code]_Vehicles.esp[/code], ESL):[/b] Cars 500 → 1000 HP, Vans/Trucks → 1800 HP with 30% Physical / 25% Energy resist — [i]so cars act as usable cover instead of detonating from 1–2 stray rifle hits.[/i]
-[*][b]Tactical Perk Overhaul ([code]_Perks.esp[/code], ESL):[/b] Replaces flat gun-damage creep across 15 perk lines with accuracy, range, armor penetration, limb crippling, VATS AP, and boosted melee/unarmed defense — [i]so character progression improves weapon handling instead of re-introducing bullet-sponge math.[/i]
-[*][b]Toughness & Refractor Rebalance ([code]_UnarmoredPerks.esp[/code] + RobCo INI, ESL):[/b] Buffs Toughness and Refractor to +16/32/48/64/80 DR/ER while unarmored (levels 1/5/10/15/20), halved to +8/16/24/32/40 while wearing armor, 29 full-body armored outfits, Ballistic Weave, or Power Armor — [i]making unarmored builds viable without letting armored builds double-dip at full strength.[/i]
-[*][b]NPC Melee Scaling ([code]_NPCMeleePerks.esp[/code] + RobCo INI, ESL):[/b] Gives non-player melee fighters tailored damage & armor penetration (Humans +85%/20% AP, Feral Ghouls +90%/15% AP, Synths +100%/25% AP, Super Mutants +150%/30% AP — zero disarm, zero Player effect) — [i]so enemy melee still threatens armored players without ruining the power fantasy.[/i]
-[*][b]Optional Experience Plugin ([code]_GMST_Experience.esp[/code], ESL):[/b] Sets [code]fXPModBase = 2.0[/code] (2× base XP) and [code]fXPModMult = 0.05[/code] (5% per Intelligence, up from 3%) — [i]for brisker leveling and more rewarding Intelligence builds without needing a scripted MCM menu (leave disabled if you prefer vanilla XP).[/i]
-[/list]
-
-[b]Install:[/b] Install with your mod manager [b]below[/b] DirectHit and enable [code]_Perks.esp[/code], [code]_UnarmoredPerks.esp[/code], [code]_NPCMeleePerks.esp[/code], [code]_Vehicles.esp[/code], [code]_GMST_DamageFormula.esp[/code], and (optionally) [code]_GMST_Experience.esp[/code].
-
-[spoiler="Reference Tables: Calibers, Melee, Creatures & Perks"]
-[code]
-=== VANILLA & DLC CALIBERS (Ammo KE; guns add +5 Pistol / +10 Rifle base) ===
-.38 (34) | .45 (38) | 10mm (45) | 5mm (54) | .44 (59) | 5.56mm (70) | 7.62mm (79)
-.45-70 (106) | .308 (116) | Spike (138) | 12ga x1.5 (159) | Harpoon (214)
-2mm EC (401) | .50 BMG (446) | Cannonball (651)
-
-=== ENERGY, EXOTICS, BASH & PA DURABILITY ===
-- Laser: 70E / 80E | Gatling Laser: 60E | Alien Blaster: 70E | Plasma: 58+58 / 63+63
-- Flamer 18E/t | Cryolator 25E/t | Junk Jet 65 | Acid Soaker 20 Poison | Missile 250
-- Bash: Pistols 15 | Rifles/Shotguns 25 | Heavy 35
-- PA Piece HP (3x): Raider 150/450 | T-45 150/600 | T-51 210/840 | T-60 300/1200 | X-01 450/1800
-
-=== PLAYABLE MELEE (3x Base -> STR 5 Light Hit) ===
-Knives/Auto: Ripper 12 (18/t) | Buzz 15 (23/t) | Switchblade 24 (36) | Combat Knife 27 (41) | Disciples 60 (90)
-1H Medium  : Baton/Pipe 33 (50) | Wrench 39 (59) | Machete/Board 42 (63) | Swords 48 (72) | Shishkebab 78 (117)
-2H Heavy   : Bat 48 (72) | Sledge 69 (104) | Grognak 75 (113) | Pole Hook 90 (135) | Super Sledge 120 (180)
-Unarmed    : Fists 12 (18) | Glove 27 (41) | Knuckles 30 (45) | Power Fist 60 (90) | DCG 75 (113)
-
-=== CREATURE & ROBOT MELEE (NPC UnarmedDamage zeroed) ===
-Pests 25-55 | Small 75-85 | Medium (Hound/Mirelurk/Yao Guai/Protectron/Gutsy) 140-185 | Big/Bosses (Deathclaw/Behemoth/Queen/Assaultron Blade/Sentry) 260-380
-
-=== PERK OVERHAUL (15 Lines, 57 PERK Records) ===
-- Gunslinger / Commando / Rifleman / Heavy Gunner: Better accuracy, range, armor pen, limb dmg, VATS AP, stagger/disarm
-- Big Leagues / Iron Fist: +25-125% dmg, 10-50% armor pen, incoming DR while wielding, disarm/limb dmg (no goofy launch/paralyze)
-- Bloody Mess (+limb dmg) | Ninja (2.15-2.5x ranged, 4-8x melee, fixes 2H bug) | Demo Expert (+10-40%) | Sandman, Nerd Rage, Black Widow/Lady Killer, Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom rebalanced
-[/code]
-[/spoiler]
-
-[line]
-[size=4][b]Credits & Inspiration[/b][/size]
-[list]
-[*][b]RobCo Patcher, DirectHit & Better Locational Damage[/b] by [b]Zzyxzz[/b] — Runtime patching framework, localized armor engine, and 10mm baseline inspiration.
-[*][b]True Damage[/b] by [b]Scrivener07, DankRafft & contributors[/b] — Caliber-based weapon damage and perk philosophy inspiration (100% original files; zero third-party assets).
-[*][b]Hardcore Health Overhaul[/b] by [b]ItsYaBoyBrandyBoy[/b] — Combat lethality philosophy.
-[/list]
-
-[line]
-[size=4][b]License, Disclaimer & Feedback[/b][/size]
-Licensed under [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url] — free to use, modify, and share with credit to the original author ([b]Mykyta Balakin / Neketek[/b]).
-This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, balance thoughts, and bug reports are always welcome[/b] — leave a comment or file a bug report if you run into any issues!
+That's all folks.
+I still playtest it when I have time and make some tweaks. You are welcome to post your suggestions and bug reports.
