@@ -1,0 +1,4 @@
+- Fixed Player bare-fist damage being inflated by the shared HumanRace unarmed weapon (000C2C27 UnarmedHuman):
+  * Lowered UnarmedHuman (000C2C27) base damage in NHWR_CreatureRobotMelee.ini from 40 to 16 so Player bare fists scale properly (24 @ STR 5, 72 @ STR 10 + Iron Fist 5 — below Boxing Glove and Knuckles).
+  * Added +24 UnarmedDamage (000002DF) to Human & Non-Feral Ghoul NPCs (excluding Player 00000007) in NHWR_CreatureMelee_NPCs.ini so Human NPC fists still hit for 40 raw (+20% AP).
+- Zero ESP changes (pure RobCo Patcher INI hotfix; 100% drop-in safe over v1.3.0).

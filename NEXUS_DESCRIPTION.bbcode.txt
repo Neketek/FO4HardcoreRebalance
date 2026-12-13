@@ -129,7 +129,7 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 
 [b]General Combat (NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp)[/b]
 [list]
-[*][b]Bloody Mess (4 ranks):[/b] Sole limb-crippling perk (+15/30/45/60% limb damage) + vanilla gore and R4 chain explosion.
+[*][b]Bloody Mess (4 ranks):[/b] Limb-crippling perk (+15/30/45/60% limb damage) + vanilla gore and R4 chain explosion.
 [*][b]Black Widow / Lady Killer (3 ranks):[/b] +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex, plus vanilla dialogue persuasion and intimidation.
 [*][b]Nerd Rage! (3 ranks, below 20% HP):[/b] Vanilla slow-time and R3 heal-on-kill, +25/50/75 DR and ER, -5/15/25% incoming damage, and -5/15/25% VATS AP cost.
 [/list]

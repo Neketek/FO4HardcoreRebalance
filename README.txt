@@ -202,7 +202,7 @@ Values show Base Damage (Vanilla -> Modified) and light hit at STR 5 (1.5x, no p
 | Vanilla    | Sledgehammer            | 2H          | 23 -> 69              |         104 |
 | Vanilla    | Grognak's Axe           | 2H          | 25 -> 75              |         113 |
 | Vanilla    | Super Sledge            | 2H          | 40 -> 120             |         180 |
-| Vanilla    | Bare Fists (+4 Race)    | Unarmed     | 0+4 -> 16+4 (20)      |          30 |
+| Vanilla    | Bare Fists (UnarmedHuman)| Unarmed     | 8 -> 16               |          24 |
 | Vanilla    | Boxing Glove            | Unarmed     | 9 -> 27               |          41 |
 | Vanilla    | Knuckles                | Unarmed     | 10 -> 30              |          45 |
 | Vanilla    | Power Fist              | Unarmed     | 20 -> 60              |          90 |
@@ -256,7 +256,7 @@ NHWR_CreatureMelee_NPCs.ini zeroes broken level-scaled NPC UnarmedDamage (000002
 | Big Guys / Boss | Vanilla    | Swan's Anchor Hammer                 | 50                |      340 | 340              |
 | Big Guys / Boss | Vanilla    | Behemoth Fire Hydrant Bat            | 125               |      380 | 380-570 (1.5x)   |
 | Big Guys / Boss | Vanilla    | Mirelurk Queen                       | 150               |      380 | 228-570 (1.5x)   |
-| Humanoid Unarm. | Vanilla    | Human / Ghoul NPC Fists (20% AP)     | 8                 |       40 | 40               |
+| Humanoid Unarm. | Vanilla    | Human / Ghoul NPC Fists (20% AP)     | 8                 | 16+24=40 | 40               |
 | Humanoid Unarm. | Vanilla    | Synth Gen 1/2 Unarmed (25% AP)       | 15                |       90 | 90               |
 | Humanoid Unarm. | Vanilla    | Super Mutant Unarmed (30% AP)        | 5                 |      140 | 140              |
 | Humanoid Unarm. | Vanilla    | Power Armor Hydraulic Unarmed        | 10                |       55 | 55-110 (2.0x)    |
