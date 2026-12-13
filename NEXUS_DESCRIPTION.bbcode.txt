@@ -1,74 +1,34 @@
-[size=5][b]Neketek Hardcore Weapon Rebalance Patches[/b][/size]
-[i]Zero-ESP RobCo Patcher compatibility pack extending Neketek Hardcore Weapon Rebalance to Munitions and DegenerateDak / Commonwealth Weaponry mods.[/i]
+Neketek Hardcore Weapon Rebalance patch collection for mods that add weapons, armors, ammo. Patches are pure robco patcher files, so you won't need to resolve any conflicts and you won't need to use all of the mods listed here. Robco just skips records which it can't find. So even if you use one of them, install the patch.
 
-[size=4][b]Author's Note[/b][/size]
-[quote][i][ Write your own thoughts here ][/i][/quote]
-
-[line]
-[size=4][b]Requirements[/b][/size]
-[b]Hard Requirements:[/b]
+[b]Codeblackcrash & DegenerateDak:[/b]
 [list]
-[*][b]Neketek Hardcore Health Rebalance[/b]
-[*][b]Neketek Hardcore Weapon Rebalance[/b]
-[*]F4SE, Address Library, and RobCo Patcher (Ammo, Weapon, Armor, Explosion, and AimModel patching enabled)
+[*][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - Ammo Expansion Project[/url]
 [/list]
 
-[b]Optional Supported Mods (zero hard masters — RobCo skips any mod you don't have installed):[/b]
+[b]DegenerateDak (Commonwealth Weaponry) — Explosives:[/b]
 [list]
-[*][b]Codeblackcrash & DegenerateDak:[/b] Munitions - An Ammo Expansion Project
-[*][b]DegenerateDak (Commonwealth Weaponry):[/b] Dak's Explosive Pack, 11 melee weapon mods (Weed Wacker, Kukri, Paladin Sword, Tool Pack, Rebar Axe, Pickaxe, Wratchet, Militia Sabre, Hatchet REDUX, Chopper, Makeshift Baton), 4 custom-AimModel shotgun mods (AA-12, Winchester 1887, Marine Burst Shotgun, CW Shotgun Revolver), and armored outfits from The Minutemen Outfit Pack (Militia), Vintage Revolver (Schofield), The Light Machine Gun (FNV LMG), and The Wratchet.
-[/list]
-[i](Other Dak ballistic/energy/shotgun mods using standard keywords or vanilla Aim Models work automatically with the core mod + Munitions patch.)[/i]
-
-[line]
-[size=4][b]What Changed & Why[/b][/size]
-[list]
-[*][b]Munitions Calibers & Launchers:[/b] Applies the exact core kinetic-energy formula across all 39 Munitions ammos (with 1.5× shotgun shells), normalizes SEC/ECP/Plasma Core energy tiers, and buffs 25mm / 40mm / Rocket explosions — [i]so modded guns hit with the same consistency as vanilla calibers.[/i]
-[*][b]Dak's Explosive Pack:[/b] Rebalances Nail Bombs + shrapnel, Demo Charges, Dynamite Bundles / Time Bombs, and Throwing Knives/Axes, and restores Sticky Grenade's missing [code]WeaponTypeExplosive[/code] keyword — [i]so throwables aren't wildly overpowered or ignored by perks.[/i]
-[*][b]DegenerateDak Melee Mods (24 weapons):[/b] Explicitly applies the 3.0× melee balance across 11 mods — [i]guaranteeing consistent melee lethality even for modded weapons missing vanilla keywords.[/i]
-[*][b]Custom Shotgun Aim Models (4 mods):[/b] Tightens custom 12°–16° shotgun cones down to 4.5°–6.5° (3.4°–4.9° ADS) — [i]matching the core mod's crisp 10m shotgun patterns.[/i]
-[*][b]Armored Outfits Keyword Patch (4 mods, 13 items):[/b] Tags armored outfits/headgear from The Minutemen Outfit Pack (8 Militia outfits), Vintage Revolver (Gunslinger Duster & Hat), FNV LMG (Gnasher's Armor & Mask), and The Wratchet (Armored Letterman's Jacket) with [code]ObjectTypeArmor[/code] — [i]so Toughness & Refractor halve consistently with DirectHit's 3× scaling.[/i]
+[*][url=https://www.nexusmods.com/fallout4/mods/92935]Dak's Explosive Pack[/url]
 [/list]
 
-[b]Install:[/b] Install with your mod manager [b]below[/b] Neketek Hardcore Weapon Rebalance. Pure INI files — zero ESPs.
-
-[spoiler="Full Munitions & DegenerateDak Patch Tables (Optional Reference)"]
-[code]
-=== MUNITIONS AMMO (26 + round(0.025 * KE); Shotguns x1.5) ===
-Pistol/Rimfire : .25 (28) | .22 LR (30) | .32 (30) | .455 (34) | 5.7mm (35) | 9mm (38)
-                 7.62 Tok / .40 (40) | Gyrojet (42) | .357 (44) | .44-40 (47) | 12.7mm (75) | 14mm (106)
-Rifle          : 9x39 (43) | .30 Carb (59) | 5.45 (60) | 4.7mm (62) | .223 (68) | .50 Ball (69)
-                 .30-30 (90) | .280 (94) | 6.5mm (103) | .303 (104) | 7.62R (116) | 8mm (119)
-                 .30-06 (121) | .300 Mag (145) | .500 Exp (224) | 20mm (1076)
-Shotguns (x1.5): .410 (81) | 20ga (122) | 8ga (246) | 4ga (357)
-Specialty      : BB (8) | Dart (15) | Nail (22) | Needler (25) | Arrow (45) | Bolt (55)
-Energy/Launch  : SEC 45E | ECP 60E | Plasma Core/Fuse 40+40 | 25mm 95 | 40mm 140 | Rocket 220
-
-=== DEGENERATEDAK MELEE (3.0x Base) ===
-Weed Wacker 9 | Screwdriver Shiv 30 | Claw Hammer 39 | Chopper 39-42 | Tonfa 39
-Kukri 42 | Tomahawk 42-48 | Hatchet 48 | Militia Sabre 48-51 | Paladin Sword 54
-Rebar Axe 60 | Heavy Wrench 63 | Pickaxe 69
-
-=== DAK'S EXPLOSIVE PACK & CUSTOM SHOTGUN SPREAD ===
-- Throwing Knife 35 | Throwing Axe 55 | Sticky Grenade +WeaponTypeExplosive
-- Nail Bomb 100 + 24x12 | Demo Charge 260 | Dynamite Bundle/Time Bomb 240 | Military Bundle 300
-- AA-12: 5.0/6.5 deg | 1887: 4.5/6.0 deg | Marine Burst: 5.0/7.0 deg | Shotgun Revolver: 6.5/8.0 deg
-
-=== DEGENERATEDAK ARMORED OUTFITS (+ObjectTypeArmor) ===
-- Minutemen Outfit Pack (8): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
-- Vintage Revolver (2): Gunslinger Duster, Gunslinger Hat | FNV LMG (2): Gnasher's Armor, Welding Mask | Wratchet (1): Armored Letterman's Jacket
-[/code]
-[/spoiler]
-
-[line]
-[size=4][b]Credits & Inspiration[/b][/size]
+[b]DegenerateDak (Commonwealth Weaponry) — Melee Weapons (11 mods):[/b]
 [list]
-[*][b]Codeblackcrash & DegenerateDak[/b] — Munitions - An Ammo Expansion Project.
-[*][b]DegenerateDak & Commonwealth Weaponry[/b] — Melee, shotgun, and explosive mods.
-[*][b]Zzyxzz[/b] — RobCo Patcher framework.
+[*][url=https://www.nexusmods.com/fallout4/mods/111098]Makeshift Baton - A Scrappy Raider Tonfa[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/106622]Militia Sabre - A Minuteman Melee Weapon[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/96599]Paladin Sword - A Brotherhood of Steel Melee Weapon[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/96060]The Bush Knife - Kukri[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/109427]The Chopper - A Raider Melee Weapon[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/108198]The Hatchet (REDUX)[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/102640]The Pickaxe[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/101688]The Rebar Axe[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/97354]The Tool Pack - Garage Melee Weapons[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/94655]The Weed Wacker[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url]
 [/list]
 
-[line]
-[size=4][b]License, Disclaimer & Feedback[/b][/size]
-Licensed under [url=https://creativecommons.org/licenses/by/4.0/]CC BY 4.0[/url] — free to use, modify, and share with credit to the original author ([b]Mykyta Balakin / Neketek[/b]).
-This mod is provided [b]as is[/b], with no guarantees of compatibility with every mod list. That said, [b]feedback, patch requests, and bug reports are always welcome[/b] — drop a comment or open a bug report if anything needs attention!
+[b]DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods):[/b]
+[list]
+[*][url=https://www.nexusmods.com/fallout4/mods/94268]Commonwealth Weaponry Shotgun Revolver[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/84092]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/78898]The Assault Shotgun (Prototype AA12)[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/97161]The Marine Shotgun - Prototype SW Burst Shotgun[/url]
+[/list]
