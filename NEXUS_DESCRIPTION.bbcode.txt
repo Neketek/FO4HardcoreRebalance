@@ -34,7 +34,7 @@ Neketek Hardcore Weapon Rebalance patch collection for third-party mods that add
 [/list]
 
 [b]DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods):[/b]
-[i]Tags 13 armored outfits and headgear with [code]ObjectTypeArmor[/code] so Toughness and Refractor halve consistently when wearing them.[/i]
+[i]Tags 13 armored outfits and headgear with ObjectTypeArmor so Toughness and Refractor halve consistently when wearing them.[/i]
 [list]
 [*][url=https://www.nexusmods.com/fallout4/mods/97011]The Minutemen Outfit Pack (Militia)[/url] — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues)
 [*][url=https://www.nexusmods.com/fallout4/mods/95859]Vintage Revolver - Smith and Wesson Schofield Model 3[/url] — Gunslinger Duster & Gunslinger Hat
