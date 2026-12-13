@@ -113,15 +113,15 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 [size=4][b]Perk Changes[/b][/size]
 [i]Each perk change is packaged in its own standalone ESL plugin and can be disabled individually.[/i]
 [list]
-[*][b]Life Giver ([code]NeketekHardcoreHealthRebalance_LifeGiverPerk.esp[/code], END 3, levels 1 / 8 / 20):[/b] Triples the Max HP bonus from +20 to +60 per rank (+60 / +120 / +180 Max HP total). Rank 3 keeps vanilla out-of-combat health regeneration (0.5% Max HP/s).
-[*][b]Lone Wanderer ([code]NeketekHardcoreHealthRebalance_LoneWandererPerk.esp[/code], CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo). Removes vanilla incoming damage reduction, flat damage bonus, and Far Harbor R4 AP bonus, replacing them with:
+[*][b]Life Giver (NeketekHardcoreHealthRebalance_LifeGiverPerk.esp, END 3, levels 1 / 8 / 20):[/b] Triples the Max HP bonus from +20 to +60 per rank (+60 / +120 / +180 Max HP total). Rank 3 keeps vanilla out-of-combat health regeneration (0.5% Max HP/s).
+[*][b]Lone Wanderer (NeketekHardcoreHealthRebalance_LoneWandererPerk.esp, CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo). Removes vanilla incoming damage reduction, flat damage bonus, and Far Harbor R4 AP bonus, replacing them with:
 [list]
 [*]Rank 1 (Lv 1): +25 Max HP, +50 Carry Weight
 [*]Rank 2 (Lv 10): +50 Max HP, +100 Carry Weight
 [*]Rank 3 (Lv 20): +75 Max HP, +150 Carry Weight
 [*]Rank 4 (Lv 30): +100 Max HP, +200 Carry Weight
 [/list]
-[*][b]Cannibal ([code]NeketekHardcoreHealthRebalance_CannibalPerk.esp[/code], END 8):[/b] Extends corpse-eating heal duration for steady out-of-combat recovery without turning it into burst combat healing:
+[*][b]Cannibal (NeketekHardcoreHealthRebalance_CannibalPerk.esp, END 8):[/b] Extends corpse-eating heal duration for steady out-of-combat recovery without turning it into burst combat healing:
 [list]
 [*]Rank 1: 5 HP/s for 10s = 50 HP (vanilla: 25 HP over 5s)
 [*]Rank 2: 5 HP/s for 15s = 75 HP (vanilla: 25 HP over 5s)
