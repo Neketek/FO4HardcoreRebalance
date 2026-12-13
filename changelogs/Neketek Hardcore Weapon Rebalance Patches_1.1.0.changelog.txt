@@ -1,4 +1,4 @@
-- Added RobCo armor patch (NHWRP_DegenerateDak_ArmoredOutfits.ini) tagging 13 armored outfits and headgear from DegenerateDak / Commonwealth Weaponry mods with ObjectTypeArmor for compatibility with unarmored-only Toughness & Refractor:
+- Added RobCo armor patch (NHWRP_DegenerateDak_ArmoredOutfits.ini) tagging 13 armored outfits and headgear from DegenerateDak / Commonwealth Weaponry mods with ObjectTypeArmor so Toughness & Refractor halve consistently when armored:
   * The Minutemen Outfit Pack (Militia): 8 full-body Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues)
   * Vintage Revolver (Schofield): Gunslinger Duster & Gunslinger Hat
   * The Light Machine Gun (FNV LMG): Gnasher's Armor & Gnasher's Welding Mask

@@ -27,7 +27,7 @@
 [*][b]Dak's Explosive Pack:[/b] Rebalances Nail Bombs + shrapnel, Demo Charges, Dynamite Bundles / Time Bombs, and Throwing Knives/Axes, and restores Sticky Grenade's missing [code]WeaponTypeExplosive[/code] keyword — [i]so throwables aren't wildly overpowered or ignored by perks.[/i]
 [*][b]DegenerateDak Melee Mods (24 weapons):[/b] Explicitly applies the 3.0× melee balance across 11 mods — [i]guaranteeing consistent melee lethality even for modded weapons missing vanilla keywords.[/i]
 [*][b]Custom Shotgun Aim Models (4 mods):[/b] Tightens custom 12°–16° shotgun cones down to 4.5°–6.5° (3.4°–4.9° ADS) — [i]matching the core mod's crisp 10m shotgun patterns.[/i]
-[*][b]Armored Outfits Keyword Patch (4 mods, 13 items):[/b] Tags armored outfits/headgear from The Minutemen Outfit Pack (8 Militia outfits), Vintage Revolver (Gunslinger Duster & Hat), FNV LMG (Gnasher's Armor & Mask), and The Wratchet (Armored Letterman's Jacket) with [code]ObjectTypeArmor[/code] — [i]so unarmored-only Toughness & Refractor treat them as armor consistently with DirectHit's 3× scaling.[/i]
+[*][b]Armored Outfits Keyword Patch (4 mods, 13 items):[/b] Tags armored outfits/headgear from The Minutemen Outfit Pack (8 Militia outfits), Vintage Revolver (Gunslinger Duster & Hat), FNV LMG (Gnasher's Armor & Mask), and The Wratchet (Armored Letterman's Jacket) with [code]ObjectTypeArmor[/code] — [i]so Toughness & Refractor halve consistently with DirectHit's 3× scaling.[/i]
 [/list]
 
 [b]Install:[/b] Install with your mod manager [b]below[/b] Neketek Hardcore Weapon Rebalance. Pure INI files — zero ESPs.

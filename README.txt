@@ -175,8 +175,8 @@ DegenerateDak Custom Shotgun Spread (NHWRP_DegenerateDak_ShotgunSpread.ini)
 
 DegenerateDak Armored Outfits (NHWRP_DegenerateDak_ArmoredOutfits.ini — +ObjectTypeArmor)
 -----------------------------------------------------------------------------------------
-Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) so unarmored-only Toughness &
-Refractor exclude them consistently with DirectHit's 3.0x armor scaling:
+Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) so Toughness & Refractor halve
+consistently with DirectHit's 3.0x armor scaling:
 - The Minutemen Outfit Pack (DakMinmenOutfits.esp): Militia Trench Coat, Recon, Officer, Grunt,
   Provisioner, Diplomat, Scout, and Fatigues outfits (8 items; tiny DR 1-4 masks/caps stay unarmored)
 - Vintage Revolver (CWSchofeild.esp): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
