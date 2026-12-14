@@ -20,9 +20,9 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 [list]
 [*][b]Humans & Non-Feral Ghouls:[/b] 200–350 HP | 0 DR | 0 ER
 [*][b]Children (Human & Ghoul):[/b] 60–100 HP | 0 DR | 0 ER
-[*][b]Feral Ghouls:[/b] 100–200 HP | 0–15 DR | 5–25 ER
-[*][b]Feral Ghoul Glowing Ones:[/b] 300–400 HP | 15–25 DR | 50–75 ER
-[*][b]Super Mutants:[/b] 400–500 HP | 20–25 DR | 10–25 ER
+[*][b]Feral Ghouls:[/b] 400–500 HP | 0–15 DR | 5–25 ER
+[*][b]Feral Ghoul Glowing Ones:[/b] 550–650 HP | 15–25 DR | 50–75 ER
+[*][b]Super Mutants:[/b] 600–700 HP | 20–25 DR | 10–25 ER
 [*][b]Mutant Hounds (FEV Hounds):[/b] 225–300 HP | 15–25 DR | 10–50 ER
 [*][b]Super Mutant Behemoths:[/b] 3000–3400 HP | 50–60 DR | 50–75 ER
 [/list]
