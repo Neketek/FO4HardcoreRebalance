@@ -23,36 +23,36 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 [*][b]Feral Ghouls:[/b] 400–500 HP | 0–15 DR | 5–25 ER
 [*][b]Feral Ghoul Glowing Ones:[/b] 550–650 HP | 15–25 DR | 50–75 ER
 [*][b]Super Mutants:[/b] 600–700 HP | 20–25 DR | 10–25 ER
-[*][b]Mutant Hounds (FEV Hounds):[/b] 225–300 HP | 15–25 DR | 10–50 ER
-[*][b]Super Mutant Behemoths:[/b] 3000–3400 HP | 50–60 DR | 50–75 ER
+[*][b]Mutant Hounds (FEV Hounds):[/b] 350–450 HP | 20–30 DR | 15–50 ER
+[*][b]Super Mutant Behemoths:[/b] 4000–4800 HP | 75–100 DR | 75–100 ER
 [/list]
 
 [b]Wasteland Animals & Apex Creatures[/b]
 [list]
-[*][b]Deathclaws:[/b] 1250–1750 HP | 100–200 DR | 100–200 ER
-[*][b]Yao Guai:[/b] 350–900 HP | 20–35 DR | 15–50 ER
-[*][b]Radstags:[/b] 50–350 HP | 0–15 DR | 0–25 ER
-[*][b]Brahmin:[/b] 200–225 HP | 0 DR | 0 ER
-[*][b]Mole Rats:[/b] 25–150 HP | 0–25 DR | 0–25 ER
-[*][b]Raider / Guard Dogs:[/b] 80–130 HP | 0–15 DR | 0–15 ER
-[*][b]Vicious Dogs / Mongrels:[/b] 90–170 HP | 0–15 DR | 0–35 ER
+[*][b]Deathclaws:[/b] 2200–2800 HP | 125–200 DR | 125–200 ER
+[*][b]Yao Guai:[/b] 1000–1500 HP | 40–60 DR | 30–60 ER
+[*][b]Radstags:[/b] 200–450 HP | 0–15 DR | 0–25 ER
+[*][b]Brahmin:[/b] 350–400 HP | 0 DR | 0 ER
+[*][b]Mole Rats:[/b] 75–200 HP | 0–25 DR | 0–25 ER
+[*][b]Raider / Guard Dogs:[/b] 150–225 HP | 0–15 DR | 0–15 ER
+[*][b]Vicious Dogs / Mongrels:[/b] 175–275 HP | 0–15 DR | 0–35 ER
 [*][b]Dogmeat:[/b] 130 HP | 15 DR | 15 ER
-[*][b]Synth Gorillas:[/b] 300–400 HP | 25–75 DR | 25–100 ER
+[*][b]Synth Gorillas:[/b] 650–850 HP | 25–75 DR | 25–100 ER
 [*][b]Cats:[/b] 20 HP | 0 DR | 0 ER
 [*][b]Alien (Zetan):[/b] 100 HP | 0 DR | 0 ER
 [/list]
 
 [b]Insects, Arachnids & Mirelurks[/b]
 [list]
-[*][b]Radroaches:[/b] 25–35 HP | 0 DR | 0 ER
-[*][b]Bloatflies:[/b] 25–75 HP | 15–25 DR | 5–45 ER
-[*][b]Bloodbugs:[/b] 20–125 HP | 0–15 DR | 5–35 ER
-[*][b]Stingwings:[/b] 50–125 HP | 25 DR | 25–50 ER
-[*][b]Radscorpions:[/b] 250–425 HP | 50–100 DR | 50–100 ER
-[*][b]Mirelurks (Standard):[/b] 120–300 HP | 20–50 DR | 30–75 ER
-[*][b]Mirelurk Hunters:[/b] 210–360 HP | 50–75 DR | 50–100 ER
-[*][b]Mirelurk Kings:[/b] 350–500 HP | 25 DR | 50–75 ER
-[*][b]Mirelurk Queens:[/b] 3250–3750 HP | 75 DR | 75–100 ER
+[*][b]Radroaches:[/b] 35–50 HP | 0 DR | 0 ER
+[*][b]Bloatflies:[/b] 50–125 HP | 15–25 DR | 5–45 ER
+[*][b]Bloodbugs:[/b] 60–175 HP | 0–15 DR | 5–35 ER
+[*][b]Stingwings:[/b] 100–200 HP | 25 DR | 25–50 ER
+[*][b]Radscorpions:[/b] 600–950 HP | 60–100 DR | 60–100 ER
+[*][b]Mirelurks (Standard):[/b] 400–650 HP | 35–65 DR | 40–75 ER
+[*][b]Mirelurk Hunters:[/b] 550–800 HP | 60–85 DR | 60–100 ER
+[*][b]Mirelurk Kings:[/b] 700–950 HP | 40 DR | 60–85 ER
+[*][b]Mirelurk Queens:[/b] 4500–5500 HP | 100 DR | 100–125 ER
 [/list]
 
 [b]Synths, Robots, Turrets & Vertibirds[/b]
@@ -78,26 +78,26 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 
 [b]DLC — Far Harbor[/b]
 [list]
-[*][b]Anglers:[/b] 700–800 HP | 25–50 DR | 75–125 ER
-[*][b]Fog Crawlers:[/b] 1325–1725 HP | 125–175 DR | 125–175 ER
-[*][b]Hermit Crabs:[/b] 2400–3000 HP | 125 DR | 125–175 ER
-[*][b]Gulpers (Small / Young):[/b] 250–400 HP | 0–15 DR | 15–50 ER
-[*][b]Gulpers (Adult / Devourer):[/b] 600–1000 HP | 15–25 DR | 50–75 ER
-[*][b]Mutated Wolves:[/b] 100–175 HP | 5–15 DR | 5–25 ER
+[*][b]Anglers:[/b] 950–1200 HP | 40–60 DR | 75–125 ER
+[*][b]Fog Crawlers:[/b] 2200–2800 HP | 150–200 DR | 150–200 ER
+[*][b]Hermit Crabs:[/b] 3200–4000 HP | 150 DR | 150–175 ER
+[*][b]Gulpers (Small / Young):[/b] 450–650 HP | 0–15 DR | 15–50 ER
+[*][b]Gulpers (Adult / Devourer):[/b] 1000–1400 HP | 15–25 DR | 50–75 ER
+[*][b]Mutated Wolves:[/b] 200–300 HP | 5–15 DR | 5–25 ER
 [*][b]Rad Chickens & Rad Rabbits:[/b] 15–25 HP | 0 DR | 0 ER
 [/list]
 
 [b]DLC — Nuka-World[/b]
 [list]
-[*][b]Bloodworms:[/b] 20–120 HP | 0 DR | 0 ER
-[*][b]Cave Crickets:[/b] 400–475 HP | 15–25 DR | 15–50 ER
+[*][b]Bloodworms:[/b] 60–175 HP | 0 DR | 0 ER
+[*][b]Cave Crickets:[/b] 450–600 HP | 20–30 DR | 20–50 ER
 [*][b]Flying Ant Swarms:[/b] 50 HP | 0 DR | 0 ER
-[*][b]Rad-Rats:[/b] 50–150 HP | 0–15 DR | 0–15 ER
-[*][b]Rad-Ants:[/b] 55–155 HP | 15–25 DR | 50 ER
-[*][b]Quantum Deathclaw:[/b] 1500 HP | 125 DR | 175 ER
-[*][b]Gatorclaws:[/b] 1250–1350 HP | 100–125 DR | 100–125 ER
-[*][b]Brahmiluffs:[/b] 200 HP | 0 DR | 0 ER
-[*][b]Ghoulrillas:[/b] 350–650 HP | 30–35 DR | 35–60 ER
+[*][b]Rad-Rats:[/b] 100–200 HP | 0–15 DR | 0–15 ER
+[*][b]Rad-Ants:[/b] 100–225 HP | 15–25 DR | 50 ER
+[*][b]Quantum Deathclaw:[/b] 2800 HP | 150 DR | 200 ER
+[*][b]Gatorclaws:[/b] 2000–2400 HP | 125–150 DR | 125–150 ER
+[*][b]Brahmiluffs:[/b] 450 HP | 0 DR | 0 ER
+[*][b]Ghoulrillas:[/b] 750–1050 HP | 30–35 DR | 35–60 ER
 [*][b]Animatronic Aliens:[/b] 260–320 HP | 50 DR | 20 ER
 [/list]
 
@@ -105,7 +105,7 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 [list]
 [*][b]Synth Coursers:[/b] 350–390 HP | 50 DR | 50 ER
 [*][b]Lorenzo Cabot:[/b] 350 HP | 25 DR | 100 ER
-[*][b]Shipbreaker (Far Harbor):[/b] 1675 HP | 200 DR | 200 ER
+[*][b]Shipbreaker (Far Harbor):[/b] 3200 HP | 200 DR | 200 ER
 [*][b]The Red Death (Far Harbor):[/b] 35 HP | 10 DR | 10 ER
 [/list]
 [/spoiler]
