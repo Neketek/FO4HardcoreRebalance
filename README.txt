@@ -63,43 +63,43 @@ What's Included
 
 Munitions Caliber Table (NHWRP_Munitions_Ammo.ini)
 --------------------------------------------------
-Formula: Ammo = 26 + round(0.025 * KE_Joules); Shotgun Shells x1.5 pellet-vs-DR boost.
+Formula: Ammo = 40 + round(0.025 * KE_Joules); Shotgun Shells x1.5 pellet-vs-DR boost.
 
 | Caliber              | KE (J) | Ammo Damage |
 |----------------------|-------:|------------:|
-| .25 Round            |     90 |          28 |
-| .22 Round [ANCHOR]   |    160 |          30 |
-| .32 Round            |    180 |          30 |
-| .455 Round           |    340 |          34 |
-| 5.7mm Round          |    350 |          35 |
-| 9mm Round            |    480 |          38 |
-| 7.62mm Tokarev       |    540 |          40 |
-| .40 Round            |    540 |          40 |
-| Gyrojet Round        |    650 |          42 |
-| 9x39mm Round         |    690 |          43 |
-| .357 Round           |    740 |          44 |
-| .44-40 Round         |    850 |          47 |
-| .30 Carbine          |  1,310 |          59 |
-| 5.45mm Round         |  1,350 |          60 |
-| 4.7mm Caseless       |  1,430 |          62 |
-| .223 Round           |  1,690 |          68 |
-| .50 Caliber Ball     |  1,720 |          69 |
-| 12.7mm Round         |  1,960 |          75 |
-| .410 Gauge (x1.5)    |  1,100 |          81 |
-| .30-30 Round         |  2,580 |          90 |
-| .280 Round           |  2,700 |          94 |
-| 6.5mm Round          |  3,070 |         103 |
-| .303 Round           |  3,110 |         104 |
-| 14mm Round           |  3,200 |         106 |
-| 7.62mm Rimmed        |  3,580 |         116 |
-| 8mm Round (7.92)     |  3,720 |         119 |
-| .30-06 Round         |  3,800 |         121 |
-| 20 Gauge (x1.5)      |  2,200 |         122 |
-| .300 Magnum          |  4,750 |         145 |
-| .500 Express         |  7,940 |         224 |
-| 8 Gauge (x1.5)       |  5,500 |         246 |
-| 4 Gauge (x1.5)       |  8,500 |         357 |
-| 20mm Round           | 42,000 |        1076 |
+| .25 Round            |     90 |          42 |
+| .22 Round [ANCHOR]   |    160 |          44 |
+| .32 Round            |    180 |          44 |
+| .455 Round           |    340 |          48 |
+| 5.7mm Round          |    350 |          49 |
+| 9mm Round            |    480 |          52 |
+| 7.62mm Tokarev       |    540 |          54 |
+| .40 Round            |    540 |          54 |
+| Gyrojet Round        |    650 |          56 |
+| 9x39mm Round         |    690 |          57 |
+| .357 Round           |    740 |          58 |
+| .44-40 Round         |    850 |          61 |
+| .30 Carbine          |  1,310 |          73 |
+| 5.45mm Round         |  1,350 |          74 |
+| 4.7mm Caseless       |  1,430 |          76 |
+| .223 Round           |  1,690 |          82 |
+| .50 Caliber Ball     |  1,720 |          83 |
+| 12.7mm Round         |  1,960 |          89 |
+| .410 Gauge (x1.5)    |  1,100 |         102 |
+| .30-30 Round         |  2,580 |         104 |
+| .280 Round           |  2,700 |         108 |
+| 6.5mm Round          |  3,070 |         117 |
+| .303 Round           |  3,110 |         118 |
+| 14mm Round           |  3,200 |         120 |
+| 7.62mm Rimmed        |  3,580 |         130 |
+| 8mm Round (7.92)     |  3,720 |         133 |
+| .30-06 Round         |  3,800 |         135 |
+| 20 Gauge (x1.5)      |  2,200 |         142 |
+| .300 Magnum          |  4,750 |         159 |
+| .500 Express         |  7,940 |         238 |
+| 8 Gauge (x1.5)       |  5,500 |         267 |
+| 4 Gauge (x1.5)       |  8,500 |         378 |
+| 20mm Round           | 42,000 |        1090 |
 | BB Pellet            |     10 |           8 |
 | Dart                 |     25 |          15 |
 | Nail                 |     90 |          22 |
@@ -109,9 +109,9 @@ Formula: Ammo = 26 + round(0.025 * KE_Joules); Shotgun Shells x1.5 pellet-vs-DR 
 
 Munitions Energy & Launcher Explosives (NHWRP_Munitions_Energy.ini + Explosives.ini)
 ------------------------------------------------------------------------------------
-- Small Energy Cell Lasers (excludes WeaponTypePlasma): 45 Energy (~= 10mm)
-- Electron Charge Pack (Laser RCW):                     60 Energy
-- Heavy/Rapid Plasma (Plasma Core / Plasma Fuse):       40 Ballistic + 40 Energy = 80 Total
+- Small Energy Cell Lasers (excludes WeaponTypePlasma): 59 Energy (~= 10mm)
+- Electron Charge Pack (Laser RCW):                     74 Energy
+- Heavy/Rapid Plasma (Plasma Core / Plasma Fuse):       47 Ballistic + 47 Energy = 94 Total
 - 25mm Grenade Explosion:                               67 -> 95
 - 40mm Grenade Explosion:                               107 -> 140
 - Munitions Rocket Explosion:                           65 -> 220

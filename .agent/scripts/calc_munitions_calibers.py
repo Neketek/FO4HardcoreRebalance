@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Purpose: Compute kinetic-energy ammo damage (26 + round(0.025 * KE), shotguns 1.5x, non-firearms round(0.025 * KE)) for all 39 Munitions calibers.
+Purpose: Compute kinetic-energy ammo damage (40 + round(0.025 * KE), shotguns 1.5x, non-firearms round(0.025 * KE)) for all 39 Munitions calibers.
 Prereqs: None (self-contained).
 Outputs: Formatted Munitions caliber damage table to stdout.
 Usage:   python .agent/scripts/calc_munitions_calibers.py
@@ -50,7 +50,7 @@ MUNITIONS_CALIBERS = [
 ]
 
 def calc_ammo(ke: float, is_firearm: bool, is_shotgun: bool) -> int:
-    base = (26 + round(ke * 0.025)) if is_firearm else max(1, round(ke * 0.025))
+    base = (40 + round(ke * 0.025)) if is_firearm else max(1, round(ke * 0.025))
     return round(base * 1.5) if is_shotgun else base
 
 if __name__ == "__main__":
