@@ -1,4 +1,4 @@
-perk_plugin: "NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp"
+perk_plugin: "NHWR_Core_Perks_NPCMelee.esp"
 
 perks:
   human:

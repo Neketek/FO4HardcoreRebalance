@@ -15,15 +15,15 @@ files:
   - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/weapons.ini
   - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/weapons_exotics.ini
   - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/weapons_turret_robot_ranged.ini
-  - NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp
-  - NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp
-  - NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp
-  - NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp
-  - NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp
-  - NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp
+  - NHWR_Core_Perks_Combat.esp
+  - NHWR_Core_Perks_DLCFactions.esp
+  - NHWR_Core_Perks_Explosives.esp
+  - NHWR_Core_Perks_Melee.esp
+  - NHWR_Core_Perks_NPCMelee.esp
+  - NHWR_Core_Perks_Ranged.esp
+  - NHWR_Core_Perks_Stealth.esp
+  - NHWR_Core_Perks_Unarmored.esp
+  - NHWR_Opt_GMST_DamageFormula.esp
+  - NHWR_Opt_GMST_Experience.esp
+  - NHWR_Opt_Perk_Rooted.esp
+  - NHWR_Opt_Vehicles.esp

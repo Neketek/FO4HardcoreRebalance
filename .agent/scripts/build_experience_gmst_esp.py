@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp (optional XP GMSTs: fXPModBase=2.0, fXPModMult=0.05 [5% per INT], ESL 0x0200).
+Purpose: Rebuild and binary-verify NHWR_Opt_GMST_Experience.esp (optional XP GMSTs: fXPModBase=2.0, fXPModMult=0.05 [5% per INT], ESL 0x0200).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs embedded).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp
+Outputs: <mod_root>/NHWR_Opt_GMST_Experience.esp
 Usage:   python .agent/scripts/build_experience_gmst_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp"
+OUT_ESP = MOD_DIR / "NHWR_Opt_GMST_Experience.esp"
 
 def pack_sub(tag: str, data: bytes) -> bytes:
     return tag.encode("latin1") + struct.pack("<H", len(data)) + data

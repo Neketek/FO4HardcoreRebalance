@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp (4 hidden non-playable NPC melee perks for Humans, Feral Ghouls, Synths, and Super Mutants; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NHWR_Core_Perks_NPCMelee.esp (4 hidden non-playable NPC melee perks for Humans, Feral Ghouls, Synths, and Super Mutants; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; distributed via RobCo Patcher NHWR_NPCMeleePerks.ini).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp
+Outputs: <mod_root>/NHWR_Core_Perks_NPCMelee.esp
 Usage:   python .agent/scripts/build_npc_melee_perks_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp"
+OUT_ESP = MOD_DIR / "NHWR_Core_Perks_NPCMelee.esp"
 
 # Vanilla Fallout4.esm WeaponType keywords (covers all vanilla, DLC & modded melee/unarmed)
 KW_UNARMED = 0x0005240E  # WeaponTypeUnarmed (also present on UnarmedFeralGhoul, UnarmedSuperMutant, SynthMelee)

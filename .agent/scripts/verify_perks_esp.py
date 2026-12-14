@@ -10,12 +10,12 @@ import struct
 MOD_DIR = Path(__file__).resolve().parents[2]
 
 EXPECTED_ESLS = [
-    ("NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp",      1, 20, 0),
-    ("NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp",       1, 10, 0),
-    ("NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp",     1,  6, 0),
-    ("NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp",  1,  4, 0),
-    ("NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp",      1, 13, 1),
-    ("NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp", 3,  4, 0),
+    ("NHWR_Core_Perks_Ranged.esp",      1, 20, 0),
+    ("NHWR_Core_Perks_Melee.esp",       1, 10, 0),
+    ("NHWR_Core_Perks_Stealth.esp",     1,  6, 0),
+    ("NHWR_Core_Perks_Explosives.esp",  1,  4, 0),
+    ("NHWR_Core_Perks_Combat.esp",      1, 13, 1),
+    ("NHWR_Core_Perks_DLCFactions.esp", 3,  4, 0),
 ]
 
 def read_subs(d: bytes):
@@ -114,7 +114,7 @@ for fname, exp_masters, exp_perks, exp_spels in EXPECTED_ESLS:
     assert spel_cnt == exp_spels, f"{fname}: expected {exp_spels} SPELs, got {spel_cnt}"
     print(f"  OK {fname:58s} | {len(raw):6,d} B | masters={len(masters)} | PERK={perk_cnt:2d} SPEL={spel_cnt} | CTDAs={sorted(our_fns)}")
 
-old_mono = MOD_DIR / "NeketekHardcoreWeaponRebalance_Perks.esp"
+old_mono = MOD_DIR / "NHWR_Perks.esp"
 if old_mono.exists():
     print(f"\nWARNING: Old monolithic {old_mono.name} still exists — remove it to avoid duplicate perk overrides!")
 

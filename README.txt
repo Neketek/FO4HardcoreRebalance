@@ -43,7 +43,7 @@ Core Formulas
   This scales 100% of vanilla, DLC, and modded armors — including Light/Sturdy/Heavy tiers,
   material upgrades, linings, and Ballistic Weave — universally on impact (Pip-Boy still shows
   familiar 1x numbers while combat applies the 3.0x formula cleanly; easy to edit in DirectHit.ini).
-- Revised Armor Damage Formula (NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp):
+- Revised Armor Damage Formula (NHWR_Opt_GMST_DamageFormula.esp):
   Steepens Fallout 4's flat vanilla resistance curve (Factor 0.15 / Exp 0.365) to Factor 0.344 /
   Exp 0.65 across all 8 resistance channels (Physical, Energy, Fire, Frost, Poison, Rads, Shock,
   and Limb; 16 GMSTs). Preserves 50% mitigation when DR == Damage (0.344^0.65 = 0.50), reduces
@@ -93,34 +93,34 @@ What's Included (Core Vanilla + DLC Only)
       iPowerArmorNegation=1) — universally scales all vanilla, DLC & modded armor + material
       upgrades on impact and blocks health bleed-through while Power Armor plates are intact.
 14. Core Perk Overhaul ESLs (6 modular ESL-flagged plugins, 57 PERK + 1 SPEL, zero scripts):
-    - NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp (20 PERKs: Gunslinger, Rifleman, Commando, Heavy Gunner)
-    - NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp (10 PERKs: Big Leagues, Iron Fist)
-    - NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp (6 PERKs: Ninja, Mister Sandman)
-    - NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp (4 PERKs: Demolition Expert)
-    - NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp (13 PERKs + AbPerkNerdRage SPEL: Bloody Mess, Black Widow/Lady Killer, Nerd Rage!)
-    - NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp (4 PERKs: Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
-15. NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp (ESL-flagged, 2 SPEL + 10 PERK records, zero scripts)
+    - NHWR_Core_Perks_Ranged.esp (20 PERKs: Gunslinger, Rifleman, Commando, Heavy Gunner)
+    - NHWR_Core_Perks_Melee.esp (10 PERKs: Big Leagues, Iron Fist)
+    - NHWR_Core_Perks_Stealth.esp (6 PERKs: Ninja, Mister Sandman)
+    - NHWR_Core_Perks_Explosives.esp (4 PERKs: Demolition Expert)
+    - NHWR_Core_Perks_Combat.esp (13 PERKs + AbPerkNerdRage SPEL: Bloody Mess, Black Widow/Lady Killer, Nerd Rage!)
+    - NHWR_Core_Perks_DLCFactions.esp (4 PERKs: Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
+15. NHWR_Core_Perks_Unarmored.esp (ESL-flagged, 2 SPEL + 10 PERK records, zero scripts)
     - Rebalances Toughness and Refractor (level reqs 1/5/10/15/20) to +16/32/48/64/80 DR/ER while
       unarmored, halved to +8/16/24/32/40 while wearing armor (modular pieces, 29 full-body armored
       outfits, Ballistic Weave, or Power Armor/frame) via WornHasKeyword conditions on AbPerkToughness
       & AbPerkRefractor.
-16. NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
+16. NHWR_Opt_Vehicles.esp (ESL-flagged, 75 MSTT records, zero scripts)
     - Reinforces all 75 destructible vanilla vehicles (48 Cars: 500 -> 1000 HP; 27 Vans, Pickups
       & Trucks: 800-1200 -> 1800 HP) and adds 30% Physical & 25% Energy resistance (DAMC) so
       vehicles serve as viable cover instead of exploding from 1-2 kinetic-energy rifle shots.
-17. NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
+17. NHWR_Opt_GMST_DamageFormula.esp (ESL-flagged, 16 GMST records, zero scripts)
     - Revises all 8 damage-resistance curve GMST pairs (Physical, Energy, Fire, Frost, Poison,
       Rads, Shock, Limb) from vanilla (0.15 / 0.365) to (0.344 / 0.65) for stronger small-arms
       mitigation on heavy armor and cleaner high-caliber punch-through on light armor.
-18. NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
+18. NHWR_Core_Perks_NPCMelee.esp (ESL-flagged, 4 hidden PERK records, zero scripts)
     + F4SE\Plugins\RobCo_Patcher\npc\Neketek Hardcore Weapon Rebalance\NHWR_NPCMeleePerks.ini
     - Grants non-player melee/unarmed damage & armor penetration perks (no disarm, no Player effect):
       Humans/Non-Feral Ghouls (+85% dmg / 20% AP), Feral Ghouls & Glowing Ones (+90% / 15% AP),
       Synths & Coursers (+100% / 25% AP), Super Mutants (+150% / 30% AP).
-19. NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
+19. NHWR_Opt_GMST_Experience.esp (ESL-flagged, optional, 2 GMST records, zero scripts)
     - Overrides fXPModBase = 2.0 (vanilla: 1.0, 2x base XP) and fXPModMult = 0.05 (vanilla: 0.03,
       5% XP bonus per Intelligence point).
-20. NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp (ESL-flagged, optional, 2 PERK records, zero scripts)
+20. NHWR_Opt_Perk_Rooted.esp (ESL-flagged, optional, 2 PERK records, zero scripts)
     - Description-only fix for Rooted Ranks 1 & 2 to accurately mention both Damage and Energy Resistance
       (vanilla AbPerkRooted already grants +25/+50 DR & ER while standing still; zero gameplay changes).
 
@@ -137,11 +137,11 @@ Installation Notes
   * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
     fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0 & iPowerArmorNegation=1, and DISABLE any
     separate "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
-- Enable all 6 NeketekHardcoreWeaponRebalance_Core_Perks_*.esp plugins (Ranged, Melee, Stealth, Explosives,
-  Combat, DLCFactions), NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp,
-  NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp, NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp,
-  NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp, and (optionally)
-  NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
+- Enable all 6 NHWR_Core_Perks_*.esp plugins (Ranged, Melee, Stealth, Explosives,
+  Combat, DLCFactions), NHWR_Core_Perks_Unarmored.esp,
+  NHWR_Core_Perks_NPCMelee.esp, NHWR_Opt_Vehicles.esp,
+  NHWR_Opt_GMST_DamageFormula.esp, and (optionally)
+  NHWR_Opt_GMST_Experience.esp in MO2's Plugins tab (all ESL-flagged;
   only _Core_Perks_DLCFactions.esp requires DLCCoast.esm and DLCNukaWorld.esm — all other ESLs require
   Fallout4.esm only; load below other perk/vehicle/GMST mods).
 - If you previously used True Damage (including its Perk Module), disable True Damage so its

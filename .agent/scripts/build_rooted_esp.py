@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp (description-only fix on Rooted01 & Rooted02 to accurately mention both Damage and Energy Resistance, preserving all vanilla effects byte-for-byte; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NHWR_Opt_Perk_Rooted.esp (description-only fix on Rooted01 & Rooted02 to accurately mention both Damage and Energy Resistance, preserving all vanilla effects byte-for-byte; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm subrecord bytes embedded).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp
+Outputs: <mod_root>/NHWR_Opt_Perk_Rooted.esp
 Usage:   python .agent/scripts/build_rooted_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp"
+OUT_ESP = MOD_DIR / "NHWR_Opt_Perk_Rooted.esp"
 
 # Exact vanilla Fallout4.esm Rooted01 & Rooted02 subrecords (only FULL and DESC replaced with ASCII)
 ROOTED_RECS = [

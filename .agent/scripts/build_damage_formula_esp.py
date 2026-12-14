@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp (16 GMSTs across all 8 resistance channels: Factor=0.344, Exp=0.65, ESL 0x0200).
+Purpose: Rebuild and binary-verify NHWR_Opt_GMST_DamageFormula.esp (16 GMSTs across all 8 resistance channels: Factor=0.344, Exp=0.65, ESL 0x0200).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs embedded).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp
+Outputs: <mod_root>/NHWR_Opt_GMST_DamageFormula.esp
 Usage:   python .agent/scripts/build_damage_formula_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp"
+OUT_ESP = MOD_DIR / "NHWR_Opt_GMST_DamageFormula.esp"
 
 def pack_sub(tag: str, data: bytes) -> bytes:
     return tag.encode("latin1") + struct.pack("<H", len(data)) + data

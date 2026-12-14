@@ -1,7 +1,7 @@
 """
 Purpose: Rebuild all 6 modular Core Perk ESLs for Neketek Hardcore Weapon Rebalance (57 PERK records + 1 SPEL AbPerkNerdRage across Ranged, Melee, Stealth, Explosives, Combat, and DLCFactions; ESL 0x0200, zero scripts).
 Prereqs: .agent/scripts/.cache/vanilla_perks.pkl (run extract_vanilla_perks.py first).
-Outputs: <mod_root>/NeketekHardcoreWeaponRebalance_Core_Perks_{Ranged,Melee,Stealth,Explosives,Combat,DLCFactions}.esp (run verify_perks_esp.py afterwards).
+Outputs: <mod_root>/NHWR_Core_Perks_{Ranged,Melee,Stealth,Explosives,Combat,DLCFactions}.esp (run verify_perks_esp.py afterwards).
 Usage:   python .agent/scripts/build_perks_esp.py
 """
 from pathlib import Path
@@ -298,7 +298,7 @@ for ed, nxt, acc_p, ap_p, rng_p, pen_p in [
     ranged_recs.append(build_perk(ed, "Heavy Gunner", desc, ef))
 
 write_esl(
-    'NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp',
+    'NHWR_Core_Perks_Ranged.esp',
     'Core ranged proficiency perks (Gunslinger, Rifleman, Commando, Heavy Gunner; ESL-flagged, zero scripts).',
     ['Fallout4.esm'],
     ranged_recs,
@@ -360,7 +360,7 @@ for ed, nxt, dmg_p, pen_p, inc_p, ap_p, dis_p, keep_sweep in [
     melee_recs.append(build_perk(ed, "Big Leagues", desc, ef, keep_eps=({50} if keep_sweep else None)))
 
 write_esl(
-    'NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp',
+    'NHWR_Core_Perks_Melee.esp',
     'Core melee & unarmed proficiency perks (Big Leagues, Iron Fist; ESL-flagged, zero scripts).',
     ['Fallout4.esm'],
     melee_recs,
@@ -405,7 +405,7 @@ for ed, nxt, r_add, m_add, desc in [
     stealth_recs.append(build_perk(ed, "Ninja", desc, ef))
 
 write_esl(
-    'NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp',
+    'NHWR_Core_Perks_Stealth.esp',
     'Core stealth perks (Ninja, Mister Sandman; ESL-flagged, zero scripts).',
     ['Fallout4.esm'],
     stealth_recs,
@@ -433,7 +433,7 @@ for ed, nxt, mult, keep_eps, desc in [
     explosives_recs.append(build_perk(ed, "Demolition Expert", desc, ef, keep_eps=keep_eps))
 
 write_esl(
-    'NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp',
+    'NHWR_Core_Perks_Explosives.esp',
     'Core explosives perk (Demolition Expert: R1 crafting unlock, R2-R4 +25/50/75% dmg; ESL-flagged, zero scripts).',
     ['Fallout4.esm'],
     explosives_recs,
@@ -528,7 +528,7 @@ for idx, (rank_fid, nxt_fid, res_mag) in enumerate([
 nr_spel_rec = pack_rec('SPEL', 0x00000000, 0x0004D884, 131, nr_spel_subs)
 
 write_esl(
-    'NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp',
+    'NHWR_Core_Perks_Combat.esp',
     'Core general combat perks (Bloody Mess, Black Widow/Lady Killer, Nerd Rage!; ESL-flagged, zero scripts).',
     ['Fallout4.esm'],
     combat_recs,
@@ -583,7 +583,7 @@ for ed, title in [
     ))
 
 write_esl(
-    'NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp',
+    'NHWR_Core_Perks_DLCFactions.esp',
     'Core DLC faction perks (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom; ESL-flagged, zero scripts).',
     DLC_MASTERS,
     dlc_recs,
