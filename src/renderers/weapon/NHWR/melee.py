@@ -7,8 +7,8 @@ from typing import Any
 if __package__:
     from ...common import PatchPaths, render_patch, run_cli
 else:
-    import sys
     from pathlib import Path
+    import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from common import PatchPaths, render_patch, run_cli
@@ -39,7 +39,10 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
                 if "vanilla_energy" in entry:
                     edmg = round(entry["vanilla_energy"] * mult)
                     parts.append(f"changeDamageTypes={energy_dt}={edmg}")
-                    detail = f"{entry['vanilla_damage']} Phys + {entry['vanilla_energy']} Energy -> {dmg} Phys + {edmg} Energy = {dmg + edmg} Base"
+                    detail = (
+                        f"{entry['vanilla_damage']} Phys + {entry['vanilla_energy']} Energy -> "
+                        f"{dmg} Phys + {edmg} Energy = {dmg + edmg} Base"
+                    )
 
                 note = f"; {entry['note']}" if entry.get("note") else ""
                 entries.append(

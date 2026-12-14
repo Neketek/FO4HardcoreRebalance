@@ -7,8 +7,8 @@ from typing import Any
 if __package__:
     from ...common import PatchPaths, render_patch, run_cli
 else:
-    import sys
     from pathlib import Path
+    import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from common import PatchPaths, render_patch, run_cli

@@ -7,8 +7,8 @@ from typing import Any
 if __package__:
     from ...common import PatchPaths, render_patch, run_cli
 else:
-    import sys
     from pathlib import Path
+    import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from common import PatchPaths, render_patch, run_cli
@@ -18,10 +18,7 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
     tiers = cfg["tiers"]
     sections = []
     for sec in cfg["sections"]:
-        rules = [
-            {**r, "bash_damage": tiers[r["tier"]]}
-            for r in sec["rules"]
-        ]
+        rules = [{**r, "bash_damage": tiers[r["tier"]]} for r in sec["rules"]]
         sections.append({"title": sec["title"], "rules": rules})
     return {**cfg, "sections": sections}
 
