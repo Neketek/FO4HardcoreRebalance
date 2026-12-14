@@ -1,0 +1,36 @@
+sections:
+  - title: "The Assault Shotgun (Prototype AA12) (DakProtoAA12.esp, ESL)"
+    entries:
+      - name: "00DakAA12_AM"
+        note: "12/12 -> 5.0/6.5"
+        aim_models:
+          - DakProtoAA12.esp|00000502  # 00DakAA12_AM
+        min_cone_degrees: 5.0
+        max_cone_degrees: 6.5
+
+  - title: "Lever Action Shotgun (Winchester 1887 Terminator Shotgun) (Dak1887.esp)"
+    entries:
+      - name: "00Dak1887Shotgun_AM"
+        note: "12/12 -> 4.5/6.0"
+        aim_models:
+          - Dak1887.esp|0000AE8F  # 00Dak1887Shotgun_AM
+        min_cone_degrees: 4.5
+        max_cone_degrees: 6.0
+
+  - title: "The Marine Shotgun - Prototype SW Burst Shotgun (CWBurstShotgun.esp, ESL)"
+    entries:
+      - name: "00CWBurstShotgun_AM"
+        note: "12/14 -> 5.0/7.0"
+        aim_models:
+          - CWBurstShotgun.esp|00000176  # 00CWBurstShotgun_AM
+        min_cone_degrees: 5.0
+        max_cone_degrees: 7.0
+
+  - title: "Commonwealth Weaponry Shotgun Revolver (CWShotgunRevolver.esp, ESL)"
+    entries:
+      - name: "00CWShotgunRevolver_AM"
+        note: "16/16 -> 6.5/8.0; short-barrel revolver spread"
+        aim_models:
+          - CWShotgunRevolver.esp|00000EF7  # 00CWShotgunRevolver_AM
+        min_cone_degrees: 6.5
+        max_cone_degrees: 8.0

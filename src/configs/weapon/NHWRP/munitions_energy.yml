@@ -1,0 +1,33 @@
+target_plugin: "Munitions - An Ammo Expansion.esl"
+
+damage_types:
+  energy: Fallout4.esm|00060A81  # dtEnergy
+
+entries:
+  - name: "Small Energy Cell Lasers -> 59 Energy (matches 10mm)"
+    note: "Excludes WeaponTypePlasma (00092A85) so Plasma Defender keeps full 65+65 Plasma damage"
+    ammos:
+      - Munitions - An Ammo Expansion.esl|00000FD3  # Munitions_AmmoSmallEnergyCell (Energy Cell)
+    excluded_keywords:
+      - Fallout4.esm|00092A85  # WeaponTypePlasma
+    attack_damage: 0
+    typed_damage:
+      energy: 59
+    out_of_range_damage_mult: "0.60"
+
+  - name: "Electron Charge Pack (Laser RCW / rapid laser) -> 74 Energy"
+    ammos:
+      - Munitions - An Ammo Expansion.esl|00000FA8  # Munitions_AmmoElectronChargePack (Electron Charge Pack)
+    attack_damage: 0
+    typed_damage:
+      energy: 74
+    out_of_range_damage_mult: "0.70"
+
+  - name: "Rapid-Fire / Heavy Plasma Core & Plasma Fuse -> 47 Ballistic + 47 Energy = 94 Total"
+    ammos:
+      - Munitions - An Ammo Expansion.esl|000006DD  # Munitions_AmmoPlasmaCore (Plasma Core)
+      - Munitions - An Ammo Expansion.esl|00000075  # Munitions_AmmoPlasmaFuse (Plasma Fuse)
+    attack_damage: 47
+    typed_damage:
+      energy: 47
+    out_of_range_damage_mult: "0.70"

@@ -19,6 +19,14 @@ All reusable validation and balance-calculation scripts for this compatibility p
 5. **Commit scripts, ignore caches only:** Never add `.agent/scripts/*.py` to `.gitignore`. Only `.agent/scripts/.cache/`, `__pycache__/`, and `*.pyc` are ignored.
 6. **Validate after every edit:** Always run `python .agent/scripts/validate_patches.py` after changing any patch INI.
 
+## RobCo Patcher Template, Config & Packaging Workflow (`uv`)
+- **Mirrored 1:1 layout:** Every RobCo patch at `F4SE/Plugins/RobCo_Patcher/<rel>.ini` is rendered from `src/configs/<rel>.yml` + `src/templates/<rel>.j2` via `src/renderers/<rel>.py`.
+- **Never edit rendered `.ini` files directly:** Always treat `F4SE/Plugins/RobCo_Patcher/**/*.ini` as generated build artifacts (still committed to Git for MO2).
+- **Do not modify `src/templates/**/*.j2` unless necessary:** Only edit templates when adding new RobCo syntax or structural mechanics. For all balance/value tweaks, modify **only** `src/configs/**/*.yml`.
+- **Always comment raw FormIDs in YAML configs:** Every `Plugin|FormID` entry in `src/configs/**/*.yml` (especially exclusions, keywords, and mod FormIDs) must carry an inline `# <EDID> (<Name>)` comment so intent stays readable.
+- **Render & validate after config edits:** Run `uv run scripts/render_all.py`, verify with `uv run scripts/render_all.py --check`, then run `uv run .agent/scripts/validate_patches.py`.
+- **Packaging (`config/package.yml`):** `scripts/package.py` packages strictly the explicit file list in `config/package.yml`. Whenever adding or renaming a patch INI, update `config/package.yml`, then run `uv run scripts/package.py <version>`.
+
 ## Mod-Specific Invariants
 - **Zero ESPs / zero hard masters:** All compatibility patches here are pure RobCo Patcher INIs grouped by mod author (e.g., `NHWRP_Munitions_*.ini`, `NHWRP_DegenerateDak_*.ini`).
 - **RobCo Patcher rules:** Never combine two positive `filterBy*` keys on one Weapon INI line (`OR`, not `AND`). Use 3-digit local FormIDs (`00000XXX`) for ESL-flagged plugins and 6-digit (`00XXXXXX`) for full ESP/ESMs. Keep ammo comments/tables strictly `KE (J) -> Ammo Damage` only.

@@ -1,0 +1,31 @@
+keyword_to_add: Fallout4.esm|000F4AE9  # ObjectTypeArmor
+
+groups:
+  - name: "The Minutemen Outfit Pack (Militia)"
+    note: "8 full-body armored outfits (DR 6-16 / ER 8-14): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues"
+    armors:
+      - DakMinmenOutfits.esp|00000224  # 00CWMinMenTrench (Militia Trench Coat)
+      - DakMinmenOutfits.esp|00000686  # 00CWMinMenRecon (Militia Recon Outfit)
+      - DakMinmenOutfits.esp|0000068B  # 00CWMinMenOfficer (Militia Officer Outfit)
+      - DakMinmenOutfits.esp|00000737  # 00CWMinMenGrunt (Militia Grunt Outfit)
+      - DakMinmenOutfits.esp|00000C1D  # 00CWMinMenProvisioner (Militia Provisioner Outfit)
+      - DakMinmenOutfits.esp|00000E2F  # 00CWMinMenDiplomat (Militia Diplomat Outfit)
+      - DakMinmenOutfits.esp|00000ED3  # 00CWMinMenScout (Militia Scout Outfit)
+      - DakMinmenOutfits.esp|00000F9B  # 00CWMinMenFatigues (Militia Fatigues)
+
+  - name: "Vintage Revolver (S&W Schofield Model 3)"
+    note: "Gunslinger Duster (35/35) & Gunslinger Hat (10/10)"
+    armors:
+      - CWSchofeild.esp|00000069  # 00CWSchofeildArmor_GunslingerDuster (Gunslinger Duster)
+      - CWSchofeild.esp|00000068  # 00CWSchofeildArmor_GunslingerHat (Gunslinger Hat)
+
+  - name: "The Light Machine Gun (FNV LMG)"
+    note: "Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)"
+    armors:
+      - CW-NVLMG.esp|000001A9  # 00CWGnasherArmor_Playable (Gnasher's Armor)
+      - CW-NVLMG.esp|000001A8  # 00CWGnasherHat_Playable (Gnasher's Welding Mask)
+
+  - name: "The Wratchet (Makeshift Tomahawk)"
+    note: "Armored Letterman's Jacket (12/22)"
+    armors:
+      - CWWratchet.esp|000006D6  # 00CWWratchetArmoredLetterman (Armored Letterman's Jacket)

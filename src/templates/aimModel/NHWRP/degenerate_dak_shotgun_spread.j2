@@ -1,0 +1,16 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance Patches - DegenerateDak Shotgun Spread
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Author: DegenerateDak (Commonwealth Weaponry)
+// =============================================================================
+// Safe to keep installed if any individual mod below is not loaded.
+// =============================================================================
+{% for section in sections %}
+
+// --- {{ section.title }} ---
+{% for entry in section.entries %}
+// {{ entry.name }}{% if entry.note is defined and entry.note %} ({{ entry.note }}){% endif %}
+
+filterByAimModels={{ entry.aim_models | comma }}:aimModelMinConeDegrees={{ entry.min_cone_degrees }}:aimModelMaxConeDegrees={{ entry.max_cone_degrees }}
+{% endfor %}
+{% endfor %}

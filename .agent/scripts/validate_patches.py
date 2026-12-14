@@ -12,7 +12,7 @@ PLUGIN_RE = re.compile(r'([A-Za-z0-9 _\-\(\)]+\.(?:esm|esp|esl))\|([0-9A-Fa-f]{8
 ROBCO_ROOT = MOD_DIR / "F4SE" / "Plugins" / "RobCo_Patcher"
 
 errors = []
-ini_files = sorted(p for p in MOD_DIR.rglob("*.ini") if p.name.lower() != "meta.ini")
+ini_files = sorted((MOD_DIR / "F4SE").rglob("*.ini"))
 
 print(f"=== {MOD_DIR.name} ({len(ini_files)} INI files) ===")
 if not ini_files:

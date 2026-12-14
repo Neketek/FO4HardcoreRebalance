@@ -1,0 +1,155 @@
+melee_mult: 3.0
+
+mods:
+  - title: "The Weed Wacker (CWWeedWacker.esp, ESL)"
+    entries:
+      - name: "Weed Wacker"
+        note: "2H Auto-Melee"
+        weapons:
+          - CWWeedWacker.esp|00000736  # 00CWWeedwacker (Weed Wacker)
+        vanilla_damage: 3
+      - name: "Rip And Tear [Unique]"
+        note: "2H Auto-Melee"
+        weapons:
+          - CWWeedWacker.esp|00000EE9  # 00CWWeedwackerUnique (Rip And Tear)
+        vanilla_damage: 3
+
+  - title: "The Bush Knife - Kukri (CWBushKnife.esp, ESL)"
+    entries:
+      - name: "Bush Knife / Kukri"
+        note: "1H"
+        weapons:
+          - CWBushKnife.esp|00000F9C  # 00CWBushKnife (Bush Knife)
+        vanilla_damage: 14
+      - name: "Bush Knife / Kukri [Unique]"
+        note: "1H"
+        weapons:
+          - CWBushKnife.esp|00000757  # 00CWBushKnifeUnique (Last Hope)
+        vanilla_damage: 14
+
+  - title: "Paladin Sword - A Brotherhood of Steel Melee Weapon (CWBOSSword.esp, ESL)"
+    entries:
+      - name: "Paladin Sword"
+        note: "1H"
+        weapons:
+          - CWBOSSword.esp|00000F9D  # 00CWBOSOfficerSword (Brotherhood Paladin Sword)
+        vanilla_damage: 18
+      - name: "Paladin Sword [Unique]"
+        note: "1H"
+        weapons:
+          - CWBOSSword.esp|00000EF4  # 00CWBOSOfficerSwordUnique (Danse's Requiem)
+        vanilla_damage: 18
+
+  - title: "The Tool Pack - Garage Melee Weapons (CWToolPack.esp, ESL)"
+    entries:
+      - name: "Screwdriver Shiv"
+        note: "1H Fast"
+        weapons:
+          - CWToolPack.esp|00000F9B  # 00CWScrewdriverShiv (Screwdriver Shiv)
+        vanilla_damage: 10
+      - name: "Claw Hammer"
+        note: "1H"
+        weapons:
+          - CWToolPack.esp|00000F9F  # 00CWClawHammer (Claw Hammer)
+        vanilla_damage: 13
+      - name: "Claw Hammer [Unique]"
+        note: "1H"
+        weapons:
+          - CWToolPack.esp|00000FC4  # 00CWClawHammerunique (Nail Driver)
+        vanilla_damage: 13
+      - name: "Heavy Wrench"
+        note: "2H"
+        weapons:
+          - CWToolPack.esp|00000FA3  # 00CWHeavyWrench (Heavy Wrench)
+        vanilla_damage: 21
+
+  - title: "The Rebar Axe (CWRebarAxe.esp, ESL)"
+    entries:
+      - name: "Rebar Axe"
+        note: "2H"
+        weapons:
+          - CWRebarAxe.esp|00000F9B  # 00CWRebarAxe (Rebar Axe)
+        vanilla_damage: 20
+      - name: "Scrap Heap [Unique]"
+        note: "2H"
+        weapons:
+          - CWRebarAxe.esp|00000FC2  # 00CWRebarAxeUnique (Scrap Heap)
+        vanilla_damage: 20
+
+  - title: "The Pickaxe (CWPickaxe.esp, ESL)"
+    entries:
+      - name: "Pickaxe"
+        note: "2H"
+        weapons:
+          - CWPickaxe.esp|000003C9  # 00CWPickaxe (Pickaxe)
+        vanilla_damage: 23
+      - name: "Pickaxe [Unique]"
+        note: "2H"
+        weapons:
+          - CWPickaxe.esp|000003D4  # 00CWPickaxeUnique (Bedrock Breaker)
+        vanilla_damage: 23
+
+  - title: "The Wratchet - A Makeshift Tomahawk (CWWratchet.esp, ESL)"
+    entries:
+      - name: "Wratchet Tomahawk"
+        note: "1H"
+        weapons:
+          - CWWratchet.esp|00000F9D  # 00CWWratchet (Wratchet)
+        vanilla_damage: 14
+      - name: "Wratchet Tomahawk [Unique]"
+        note: "1H"
+        weapons:
+          - CWWratchet.esp|00000691  # 00CWWratchetUnique (Forged Wratchet)
+        vanilla_damage: 16
+
+  - title: "Militia Sabre - A Minuteman Melee Weapon (CWMilitiaSabre.esp, ESL)"
+    entries:
+      - name: "Militia Sabre"
+        note: "1H"
+        weapons:
+          - CWMilitiaSabre.esp|00000F9B  # 00CWMilitiaSabre (Militia Sabre)
+        vanilla_damage: 16
+      - name: "Militia Sabre [Unique]"
+        note: "1H"
+        weapons:
+          - CWMilitiaSabre.esp|00000743  # 00CWMilitiaSabreUnique (Liberty)
+        vanilla_damage: 17
+
+  - title: "The Hatchet (REDUX) (CWHatchetRedux.esp, ESL)"
+    entries:
+      - name: "Hatchet"
+        note: "1H"
+        weapons:
+          - CWHatchetRedux.esp|00000F9D  # 00CWHatchet (Hatchet)
+        vanilla_damage: 16
+      - name: "Hatchet [Unique]"
+        note: "1H"
+        weapons:
+          - CWHatchetRedux.esp|00000766  # 00CWHatchetUnique (Splitter)
+        vanilla_damage: 16
+
+  - title: "The Chopper - A Raider Melee Weapon (CWChopper.esp, ESL)"
+    entries:
+      - name: "Chopper"
+        note: "1H"
+        weapons:
+          - CWChopper.esp|00000F9E  # 00CWChopper (Chopper)
+        vanilla_damage: 13
+      - name: "Chopper [Unique]"
+        note: "1H"
+        weapons:
+          - CWChopper.esp|000004D1  # 00CWChopperUnique (Sawtooth)
+        vanilla_damage: 14
+
+  - title: "Makeshift Baton - A Scrappy Raider Tonfa (CWTonfa.esp, ESL)"
+    entries:
+      - name: "Makeshift Baton / Tonfa"
+        note: "Unarmed"
+        weapons:
+          - CWTonfa.esp|00000F9B  # 00CWMakeshiftBaton (Makeshift Baton)
+        vanilla_damage: 13
+      - name: "Makeshift Baton / Tonfa [Unique]"
+        note: "Unarmed"
+        weapons:
+          - CWTonfa.esp|00000FB9  # 00CWMakeshiftBatonUnique (Iron Mike)
+        vanilla_damage: 13
