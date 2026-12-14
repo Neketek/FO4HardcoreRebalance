@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp (rebalances Medic ranks 1-4 to 35%/45%/50%/55% Stimpak & RadAway over 6s/8s/9s/10s with reduced level requirements 1/12/24/36, and updates PerkBobbleheadMedicine to a clean x1.10 multiplier; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NHHR_Opt_Perk_Medic.esp (rebalances Medic ranks 1-4 to 35%/45%/50%/55% Stimpak & RadAway over 6s/8s/9s/10s with reduced level requirements 1/12/24/36, and updates PerkBobbleheadMedicine to a clean x1.10 multiplier; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs and vanilla subrecord bytes embedded).
-Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp
+Outputs: <mod_root>/NHHR_Opt_Perk_Medic.esp
 Usage:   python -B .agent/scripts/build_medic_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp"
+OUT_ESP = MOD_DIR / "NHHR_Opt_Perk_Medic.esp"
 
 # Exact Fallout4.esm FormIDs (verified directly from Fallout4.esm)
 PERK_MEDIC_01   = 0x0004C926  # Medic01

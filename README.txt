@@ -26,7 +26,7 @@ What's Included
    - Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions,
      mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 
-3. NeketekHardcoreHealthRebalance_Core_GMST.esp (ESL-flagged, zero NPC edits)
+3. NHHR_Core_GMST.esp (ESL-flagged, zero NPC edits)
    - Sets 4 Game Settings so leveling up never adds bullet-sponge health:
        * fNPCHealthLevelBonus   = 0.0   (vanilla: 5.0)
        * fAVDHealthStartEndMult = 10.0  (vanilla: 5.0 -> +10 HP per Endurance)
@@ -37,7 +37,7 @@ What's Included
        * 10 END = 290 HP
        * 10 END + Life Giver Rank 3 (+180 with _Opt_Perk_LifeGiver.esp) = 470 HP
 
-4. NeketekHardcoreHealthRebalance_Opt_Limbs.esp (ESL-flagged, zero NPC edits)
+4. NHHR_Opt_Limbs.esp (ESL-flagged, zero NPC edits)
    - Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health,
      dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:
        * Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = 2.5x (never reduced below vanilla)
@@ -49,26 +49,26 @@ What's Included
        * Unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted.
    - Fully compatible with DirectHit and Bastion.
 
-5. NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp (ESL-flagged, optional, zero scripts)
+5. NHHR_Opt_Perk_Cannibal.esp (ESL-flagged, optional, zero scripts)
    - Rebalances PerkCannibalHeal (SPEL:0005B2E0) for our 200-350 HP pool by extending heal duration
      rather than burst magnitude (steady out-of-combat regen, no mid-firefight exploit):
        * Rank 1:  5 HP/s x 10s =  50 HP (vanilla: 25 HP)
        * Rank 2:  5 HP/s x 15s =  75 HP (vanilla: 25 HP)
        * Rank 3: 10 HP/s x 15s = 150 HP (vanilla: 50 HP)
 
-6. NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
+6. NHHR_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
    - Triples Life Giver's Max HP bonus (AbPerkLifeGiver01..03) from +20/+20/+20 to +60/+60/+60
      (+180 Max HP total; END 3 -> 400 HP, END 10 -> 470 HP), lowers Rank 3 out-of-combat health
      regeneration from 0.5% to 0.1% Max HP/s (~0.4-0.5 HP/s), and preserves vanilla level
      requirements (1 / 8 / 20), with updated in-game Perk Chart descriptions.
 
-7. NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
+7. NHHR_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
    - Complete remake of Lone Wanderer across all 4 ranks (Fallout4.esm + DLCCoast.esm, level reqs
      1 / 10 / 20 / 30): replaces vanilla incoming DR, flat damage, and R4 AP bonuses with pure
      +25 / +50 / +75 / +100 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring
      without a companion (via AbPerkLoneWandererCarryWeight SPEL:00248901).
 
-8. NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
+8. NHHR_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
    - Rebalances Medic (INT 2, reduced level reqs 1 / 12 / 24 / 36) so Stimpaks and RadAway scale
      more moderately over longer durations instead of turning into a 3-second full-heal burst
      (keeping food and Cannibal relevant):
@@ -82,7 +82,7 @@ What's Included
 Installation & Notes
 --------------------
 - Requirements: F4SE, Address Library, RobCo Patcher (iEnableNPCPatching=1 and iEnableRacePatching=1).
-- Place NeketekHardcoreHealthRebalance_Core_GMST.esp near the bottom of your plugin load order so nothing
+- Place NHHR_Core_GMST.esp near the bottom of your plugin load order so nothing
   overwrites the 4 health GMSTs (if using Game Configuration Menu, ensure GCM does not overwrite them).
 - Installing mid-save:
   * To refresh the Player's max HP on an existing save, open the console and toggle Endurance:

@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp (remakes Lone Wanderer across all 4 ranks to grant +25/+50/+75/+100 Max HP and +50/+100/+150/+200 Carry Weight while solo, removing vanilla incoming DR, flat damage, and R4 AP bonuses; level reqs 1/10/20/30; ESL 0x0200, zero scripts).
+Purpose: Rebuild and binary-verify NHHR_Core_Perk_LoneWanderer.esp (remakes Lone Wanderer across all 4 ranks to grant +25/+50/+75/+100 Max HP and +50/+100/+150/+200 Carry Weight while solo, removing vanilla incoming DR, flat damage, and R4 AP bonuses; level reqs 1/10/20/30; ESL 0x0200, zero scripts).
 Prereqs: None (self-contained; exact Fallout4.esm + DLCCoast.esm FormIDs and vanilla subrecord bytes embedded).
-Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp
+Outputs: <mod_root>/NHHR_Core_Perk_LoneWanderer.esp
 Usage:   python .agent/scripts/build_lonewanderer_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp"
+OUT_ESP = MOD_DIR / "NHHR_Core_Perk_LoneWanderer.esp"
 
 # Masters: 00 = Fallout4.esm, 01 = DLCCoast.esm
 MASTERS = ["Fallout4.esm", "DLCCoast.esm"]

@@ -1,14 +1,14 @@
 """
-Purpose: Rebuild and binary-verify NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp (rebalances SPEL:0005B2E0 PerkCannibalHeal to R1 5/s x 10s = 50 HP, R2 5/s x 15s = 75 HP, R3 10/s x 15s = 150 HP; ESL 0x0200).
+Purpose: Rebuild and binary-verify NHHR_Opt_Perk_Cannibal.esp (rebalances SPEL:0005B2E0 PerkCannibalHeal to R1 5/s x 10s = 50 HP, R2 5/s x 15s = 75 HP, R3 10/s x 15s = 150 HP; ESL 0x0200).
 Prereqs: None (self-contained; exact Fallout4.esm FormIDs and SPIT bytes embedded).
-Outputs: <mod_root>/NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp
+Outputs: <mod_root>/NHHR_Opt_Perk_Cannibal.esp
 Usage:   python .agent/scripts/build_cannibal_esp.py
 """
 from pathlib import Path
 import struct
 
 MOD_DIR = Path(__file__).resolve().parents[2]
-OUT_ESP = MOD_DIR / "NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp"
+OUT_ESP = MOD_DIR / "NHHR_Opt_Perk_Cannibal.esp"
 
 # Exact Fallout4.esm FormIDs (verified directly from Fallout4.esm)
 SPEL_CANNIBAL_HEAL = 0x0005B2E0  # PerkCannibalHeal
