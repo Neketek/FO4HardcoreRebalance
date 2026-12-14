@@ -7,8 +7,8 @@ from typing import Any
 if __package__:
     from ...common import PatchPaths, format_human_range, format_range, render_patch, run_cli
 else:
-    import sys
     from pathlib import Path
+    import sys
 
     sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
     from common import PatchPaths, format_human_range, format_range, render_patch, run_cli
@@ -46,7 +46,10 @@ def _build_rule(entry: dict[str, Any], avifs: dict[str, str]) -> str:
 def _build_comment(entry: dict[str, Any]) -> str:
     if not entry.get("enabled", True):
         return entry["name"]
-    stats = f"{format_human_range(entry['hp'])} HP, {format_human_range(entry['dr'])} DR, {format_human_range(entry['er'])} ER"
+    hp_s = format_human_range(entry["hp"])
+    dr_s = format_human_range(entry["dr"])
+    er_s = format_human_range(entry["er"])
+    stats = f"{hp_s} HP, {dr_s} DR, {er_s} ER"
     note = f" ({entry['note']})" if entry.get("note") else ""
     return f"{entry['name']}: {stats}{note}"
 

@@ -26,6 +26,7 @@ All reusable build, extraction, validation, and calculation scripts for this mod
 - **Always comment raw FormIDs in YAML configs:** Every `Plugin|FormID` entry in `src/configs/**/*.yml` (especially exclusions, keywords, and races) must carry an inline `# <EDID> (<Name>)` comment so intent stays readable.
 - **Render & validate after config edits:** Run `uv run scripts/render_all.py`, verify with `uv run scripts/render_all.py --check`, then run `uv run .agent/scripts/validate_nhhr.py`.
 - **Packaging (`config/package.yml`):** `scripts/package.py` packages strictly the explicit file list in `config/package.yml`. Whenever adding or renaming an INI/ESP, update `config/package.yml`, then run `uv run scripts/package.py <version>`.
+- **Code formatting & linting (`ruff`):** After generating or editing any non-agent Python script (`src/`, `scripts/`), always run `uv run ruff check` and `uv run ruff format --check` (`line-length = 120`, `.agent` excluded).
 
 ## Mod-Specific Invariants
 - Keep `race/NHHR/races.yml` and `npc/NHHR/npcs.yml` in sync (every race normalized in `npcs.ini` must have its innate Health/DR/ER zeroed in `races.ini`, and Player `00000007` must stay the last rule in `npcs.ini`).
