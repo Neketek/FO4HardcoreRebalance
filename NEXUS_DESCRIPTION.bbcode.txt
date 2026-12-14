@@ -20,35 +20,35 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 [size=4][b]Weapon & Caliber Reference[/b][/size]
 
 [spoiler="Ballistic Calibers (Kinetic Energy → Ammo Damage)"]
-[i]Formula: Ammo = 26 + round(0.025 × KE in Joules); 12 Gauge gets 1.5x to offset per-pellet DR. Guns add +5 Pistol / +10 Rifle & Shotgun base (Minigun base = 0).[/i]
+[i]Formula: Ammo = 40 + round(0.025 × KE in Joules); 12 Gauge gets 1.5x to offset per-pellet DR. Guns add +5 Pistol / +10 Rifle & Shotgun base (Minigun base = 0).[/i]
 [list]
-[*][b].38 Round:[/b] 340 J → [b]34[/b] dmg
-[*][b].45 Round:[/b] 500 J → [b]38[/b] dmg
-[*][b]10mm Round:[/b] 750 J → [b]45[/b] dmg
-[*][b]5mm Round:[/b] 1,100 J → [b]54[/b] dmg
-[*][b].44 Round:[/b] 1,320 J → [b]59[/b] dmg
-[*][b]5.56mm Round:[/b] 1,740 J → [b]70[/b] dmg
-[*][b]7.62mm Round (Nuka-World):[/b] 2,120 J → [b]79[/b] dmg
-[*][b].45-70 Round (Far Harbor):[/b] 3,190 J → [b]106[/b] dmg
-[*][b].308 Round:[/b] 3,590 J → [b]116[/b] dmg
-[*][b]Railway Spike:[/b] 4,500 J → [b]138[/b] dmg
-[*][b]12 Gauge (1.5x):[/b] 3,200 J → [b]159[/b] dmg
-[*][b]Harpoon (Far Harbor):[/b] 7,500 J → [b]214[/b] dmg
-[*][b]2mm EC (Gauss):[/b] 15,000 J → [b]401[/b] dmg
-[*][b].50 Caliber BMG:[/b] 16,800 J → [b]446[/b] dmg
-[*][b]Cannonball:[/b] 25,000 J → [b]651[/b] dmg
+[*][b].38 Round:[/b] 340 J → [b]48[/b] dmg
+[*][b].45 Round:[/b] 500 J → [b]52[/b] dmg
+[*][b]10mm Round:[/b] 750 J → [b]59[/b] dmg
+[*][b]5mm Round:[/b] 1,100 J → [b]68[/b] dmg
+[*][b].44 Round:[/b] 1,320 J → [b]73[/b] dmg
+[*][b]5.56mm Round:[/b] 1,740 J → [b]84[/b] dmg
+[*][b]7.62mm Round (Nuka-World):[/b] 2,120 J → [b]93[/b] dmg
+[*][b].45-70 Round (Far Harbor):[/b] 3,190 J → [b]120[/b] dmg
+[*][b].308 Round:[/b] 3,590 J → [b]130[/b] dmg
+[*][b]Railway Spike:[/b] 4,500 J → [b]152[/b] dmg
+[*][b]12 Gauge (1.5x):[/b] 3,200 J → [b]180[/b] dmg
+[*][b]Harpoon (Far Harbor):[/b] 7,500 J → [b]228[/b] dmg
+[*][b]2mm EC (Gauss):[/b] 15,000 J → [b]415[/b] dmg
+[*][b].50 Caliber BMG:[/b] 16,800 J → [b]460[/b] dmg
+[*][b]Cannonball:[/b] 25,000 J → [b]665[/b] dmg
 [/list]
 [/spoiler]
 
 [spoiler="Laser, Plasma & Energy Base Damage"]
 [i]Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.[/i]
 [list]
-[*][b]Standard Laser (Pistol / Base):[/b] 70 Energy
-[*][b]Standard Laser (Rifle):[/b] 80 Energy
-[*][b]Gatling Laser (Fusion Core):[/b] 60 Energy
-[*][b]Alien Blaster:[/b] 70 Energy
-[*][b]Standard Plasma (Pistol / Base):[/b] 58 Physical + 58 Energy (116 total)
-[*][b]Standard Plasma (Rifle):[/b] 63 Physical + 63 Energy (126 total)
+[*][b]Standard Laser (Pistol / Base):[/b] 84 Energy
+[*][b]Standard Laser (Rifle):[/b] 94 Energy
+[*][b]Gatling Laser (Fusion Core):[/b] 74 Energy
+[*][b]Alien Blaster:[/b] 84 Energy
+[*][b]Standard Plasma (Pistol / Base):[/b] 65 Physical + 65 Energy (130 total)
+[*][b]Standard Plasma (Rifle):[/b] 70 Physical + 70 Energy (140 total)
 [*][b]Flamer:[/b] 18 Energy / tick
 [*][b]Cryolator:[/b] 25 Energy / tick
 [/list]
@@ -89,7 +89,7 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 
 [b]Unarmed[/b]
 [list]
-[*][b]Bare Fists (+4 Race):[/b] 0+4 → [b]16+4 (20)[/b]
+[*][b]Bare Fists:[/b] 8 → [b]16[/b]
 [*][b]Boxing Glove:[/b] 9 → [b]27[/b]
 [*][b]Knuckles:[/b] 10 → [b]30[/b]
 [*][b]Power Fist:[/b] 20 → [b]60[/b]
