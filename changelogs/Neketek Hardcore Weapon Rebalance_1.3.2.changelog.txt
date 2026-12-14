@@ -1,0 +1,7 @@
+- Raised the firearm kinetic-energy ammo damage floor from 26 to 40 (new formula: 40 + 0.025 * KE_Joules; shotguns remain x1.5) so low-caliber firearms bleed through moderate DR/ER at a respectable rate (+14 on all Vanilla & DLC calibers, +21 on 12 Gauge -> 180 ammo / 190 shotgun).
+- Matched playable Energy weapons (+14) to their updated ballistic anchors:
+  * Laser Pistol / Rifle: 70 / 80 -> 84 / 94 Energy (matches 5.56mm)
+  * Gatling Laser: 60 -> 74 Energy; Alien Blaster: 70 -> 84 Energy
+  * Plasma Pistol / Rifle: 58+58 / 63+63 -> 65+65 (130) / 70+70 (140) (matches .308)
+- Matched turret and robot laser tiers (+14) in lockstep (Eyebot 49E, Protectron / Scattered 59E, Handy / Auto 69E, Laser Turrets / Sentry 74E, Mr. Gutsy 84E, Automatron Sniper 94E).
+- Safe to update mid-save (pure RobCo Patcher INI update, zero ESP changes). If you use the Munitions patch, update Neketek Hardcore Weapons Rebalance Patches to v1.1.1 as well.

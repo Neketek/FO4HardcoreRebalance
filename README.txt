@@ -11,9 +11,9 @@ shotgun mods), install the companion mod: Neketek Hardcore Weapons Rebalance Pat
 
 Core Formulas
 -------------
-- Firearm Caliber Damage:  Ammo = 26 + round(0.025 * KE_Joules)   [1 dmg per 40 J + 26 floor]
+- Firearm Caliber Damage:  Ammo = 40 + round(0.025 * KE_Joules)   [1 dmg per 40 J + 40 floor]
     * Shotgun Shells (12ga): x1.5 ammo multiplier to counteract per-pellet DR mitigation
-      against high armor (12ga = 159 ammo).
+      against high armor (12ga = 180 ammo).
 - Ballistic Weapon Base:   Pistols = +5   |   Rifles / Assault Rifles / Shotguns = +10
 - Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers
   are left unpatched! Because Fallout 4 applies OMOD MUL+ADD only to Weapon Base Damage
@@ -27,10 +27,10 @@ Core Formulas
     * Energy capacitors and barrels remain unpatched — Overcharged capacitors and Sniper /
       Charging barrels meaningfully boost output while Automatic barrels trade per-shot
       damage for rate of fire. Base values:
-    * Standard Laser (MFC / WeaponTypeLaser):  70 Energy (Pistol/Base) / 80 Energy (Rifle)  [~= 5.56mm]
-    * Rapid Laser (Fusion Core Gatling Laser): 60 Energy
-    * Alien Blaster:                           70 Energy
-    * Standard Plasma (Cartridge / Plasma):    58+58 = 116 (Pistol/Base) / 63+63 = 126 (Rifle) [~= .308]
+    * Standard Laser (MFC / WeaponTypeLaser):  84 Energy (Pistol/Base) / 94 Energy (Rifle)  [~= 5.56mm]
+    * Rapid Laser (Fusion Core Gatling Laser): 74 Energy
+    * Alien Blaster:                           84 Energy
+    * Standard Plasma (Cartridge / Plasma):    65+65 = 130 (Pistol/Base) / 70+70 = 140 (Rifle) [~= .308]
 - Playable Melee & Unarmed:  3.0x Base Damage (scales with STR [1 + 0.1*STR], Perks, and 1.5x Power Attacks)
     * Universal QuickkeyMelee 3.0x fallback automatically covers mod-added melee weapons while
       excluding grenades/throwables and robot/creature attacks.
@@ -58,7 +58,7 @@ What's Included (Core Vanilla + DLC Only)
     - Ballistic weapon base (+5 Pistols, +10 Rifles/ARs/Shotguns), out-of-range dropoff,
       shotgun 0.75x ADS tightening, and Vanilla Laser & Plasma balance.
 3.  F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapon Rebalance\NHWR_Weapons_Exotics.ini
-    - Loads after NHWR_Weapons.ini: Minigun (pure 54 from 5mm), Flamer (9 -> 18 Energy/tick),
+    - Loads after NHWR_Weapons.ini: Minigun (pure 68 from 5mm), Flamer (9 -> 18 Energy/tick),
       Cryolator (20 -> 25 Energy/tick), Junk Jet (40 -> 65), Acid Soaker (5 -> 20 Poison).
 4.  F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapon Rebalance\NHWR_Weapons_TurretRobotRanged.ini
     - Loads after NHWR_Weapons.ini: normalizes 117 turret, Vertibird, and robot ranged weapons
@@ -159,21 +159,21 @@ Vanilla & DLC Caliber Table (NHWR_Ammo.ini)
 
 | Source   | Caliber            | KE (J) | Ammo Damage |
 |----------|--------------------|-------:|------------:|
-| Vanilla  | .38 Round          |    340 |          34 |
-| Vanilla  | .45 Round          |    500 |          38 |
-| Vanilla  | 10mm Round         |    750 |          45 |
-| Vanilla  | 5mm Round          |  1,100 |          54 |
-| Vanilla  | .44 Round          |  1,320 |          59 |
-| Vanilla  | 5.56mm Round       |  1,740 |          70 |
-| DLC (NW) | 7.62mm Round       |  2,120 |          79 |
-| DLC (FH) | .45-70 Round       |  3,190 |         106 |
-| Vanilla  | .308 Round         |  3,590 |         116 |
-| Vanilla  | Railway Spike      |  4,500 |         138 |
-| Vanilla  | 12 Gauge (x1.5)    |  3,200 |         159 |
-| DLC (FH) | Harpoon            |  7,500 |         214 |
-| Vanilla  | 2mm EC (Gauss)     | 15,000 |         401 |
-| Vanilla  | .50 Caliber BMG    | 16,800 |         446 |
-| Vanilla  | Cannonball         | 25,000 |         651 |
+| Vanilla  | .38 Round          |    340 |          48 |
+| Vanilla  | .45 Round          |    500 |          52 |
+| Vanilla  | 10mm Round         |    750 |          59 |
+| Vanilla  | 5mm Round          |  1,100 |          68 |
+| Vanilla  | .44 Round          |  1,320 |          73 |
+| Vanilla  | 5.56mm Round       |  1,740 |          84 |
+| DLC (NW) | 7.62mm Round       |  2,120 |          93 |
+| DLC (FH) | .45-70 Round       |  3,190 |         120 |
+| Vanilla  | .308 Round         |  3,590 |         130 |
+| Vanilla  | Railway Spike      |  4,500 |         152 |
+| Vanilla  | 12 Gauge (x1.5)    |  3,200 |         180 |
+| DLC (FH) | Harpoon            |  7,500 |         228 |
+| Vanilla  | 2mm EC (Gauss)     | 15,000 |         415 |
+| Vanilla  | .50 Caliber BMG    | 16,800 |         460 |
+| Vanilla  | Cannonball         | 25,000 |         665 |
 
 Vanilla & DLC Melee / Unarmed Table (NHWR_Melee.ini — 3.0x Base)
 ----------------------------------------------------------------
@@ -281,14 +281,14 @@ Explosives, Bash, Exotics, Turrets & Shotgun Spread Summary
 - Launcher Explosives (NHWR_Explosives.ini): Vanilla Missile Launcher Warhead 135 -> 250.
 - Ranged Weapon Bash (NHWR_Bash.ini): Pistols 15 (23 @ STR 5), Rifles/ARs/Shotguns 25 (38 @ STR 5),
   Heavy Guns 35 (53 @ STR 5) — unified across Ballistic, Laser, Plasma, and Heavy guns.
-- Playable Exotics (NHWR_Weapons_Exotics.ini): Minigun 0 base (pure 54/5mm), Flamer 9 -> 18E/tick,
+- Playable Exotics (NHWR_Weapons_Exotics.ini): Minigun 0 base (pure 68/5mm), Flamer 9 -> 18E/tick,
   Cryolator 20 -> 25E/tick, Junk Jet 40 -> 65, Acid Soaker 5 -> 20 Poison.
 - Shotgun Spread (NHWR_ShotgunSpread.ini + NHWR_Weapons.ini): CombatShotgun_AM & DoubleBarrelShotgun_AM
   12/12 deg -> 4.5/6.0 deg with 0.75x ADS tightening (3.4 deg aimed).
 - Turret & Robot Ranged (NHWR_Weapons_TurretRobotRanged.ini — 117 weapons): Zeroes extra base
   stacking on ballistic turrets/miniguns/nail guns, fixes Nuka-World CompanionAmmo10mm robot bug,
-  normalizes robot/turret energy tiers (Eyebot 35E, Protectron 45/60E, Handy 55E, Turrets/Sentry 60E,
-  Gutsy 70E, Automatron Sniper 80E, Flamers/Codsworth 18E [Sentry 25E], Cryo 22E).
+  normalizes robot/turret energy tiers (Eyebot 49E, Protectron 59/74E, Handy 69E, Turrets/Sentry 74E,
+  Gutsy 84E, Automatron Sniper 94E, Flamers/Codsworth 18E [Sentry 25E], Cryo 22E).
 
 Perk Overhaul Summary (6 Modular _Core_Perks_*.esp ESLs)
 --------------------------------------------------------
