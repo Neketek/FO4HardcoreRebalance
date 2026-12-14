@@ -1,0 +1,10 @@
+mod_name: "Neketek Hardcore Health Rebalance"
+files:
+  - F4SE/Plugins/RobCo_Patcher/npc/NHHR/npcs.ini
+  - F4SE/Plugins/RobCo_Patcher/race/NHHR/races.ini
+  - NeketekHardcoreHealthRebalance_Core_GMST.esp
+  - NeketekHardcoreHealthRebalance_Core_Perk_LoneWanderer.esp
+  - NeketekHardcoreHealthRebalance_Opt_Limbs.esp
+  - NeketekHardcoreHealthRebalance_Opt_Perk_Cannibal.esp
+  - NeketekHardcoreHealthRebalance_Opt_Perk_LifeGiver.esp
+  - NeketekHardcoreHealthRebalance_Opt_Perk_Medic.esp

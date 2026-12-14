@@ -1,0 +1,41 @@
+// =============================================================================
+// Neketek Hardcore Health Rebalance - NPC, Creature & Player Normalization
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Based on Hardcore Health Overhaul v1.5.1 (Nexus #68655)
+// =============================================================================
+// Actor Value Reference (Fallout4.esm):
+//   000002D4 = Health
+//   000002E3 = DamageResist (DR)
+//   000002EB = EnergyResist (ER)
+//
+// Paired with:
+//   1. race/NHHR/races.ini (zeroes innate RACE Health/DR/ER so values below are exact)
+//   2. NeketekHardcoreHealthRebalance_Core_GMST.esp (ESL-flagged, 4 GMSTs only):
+//        fNPCHealthLevelBonus   = 0.0
+//        fAVDHealthStartEndMult = 10.0
+//        fHealthEnduranceMult   = 0.0
+//        fHealthEnduranceOffset = 0.0
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. GLOBAL LEVEL SCALING STRIP
+// -----------------------------------------------------------------------------
+filterByNpcsExcluded={{ global_strip.excluded_npcs | comma }}:setPcLevelMult={{ global_strip.pc_level_mult }}:setAutoCalcStats={{ 'true' if global_strip.auto_calc_stats else 'false' }}
+{% for section in sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% if section.note is defined and section.note %}
+// {{ section.note }}
+{% endif %}
+{% for entry in section.entries %}
+
+// {{ entry.comment }}
+{{ entry.prefix }}{{ entry.rule }}
+{% endfor %}
+{% endfor %}
+
+// PLAYER CHARACTER ({{ player.npc }})
+// Total Player Health = {{ player.hp }} + (END * fAVDHealthStartEndMult) + Perks
+{{ player_rule }}

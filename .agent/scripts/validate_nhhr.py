@@ -1,16 +1,16 @@
 """
-Purpose: Validate NHHR_Races.ini, NHHR_NPCs.ini (RobCo keys, FormIDs, race zeroing coverage, Player-last rule) and ESL 0x0200 headers on all mod ESPs.
+Purpose: Validate race/NHHR/races.ini, npc/NHHR/npcs.ini (RobCo keys, FormIDs, race zeroing coverage, Player-last rule) and ESL 0x0200 headers on all mod ESPs.
 Prereqs: None (auto-checks RobCo_Patcher.dll keys if sibling RobCo Patcher mod exists).
 Outputs: Validation report to stdout (exit code 0 on pass).
-Usage:   python .agent/scripts/validate_nhhr.py
+Usage:   uv run .agent/scripts/validate_nhhr.py
 """
 from pathlib import Path
 import re, struct
 
 MOD_DIR   = Path(__file__).resolve().parents[2]
 MODS_ROOT = MOD_DIR.parent
-RACE_INI  = MOD_DIR / r"F4SE\Plugins\RobCo_Patcher\race\Neketek Hardcore Health Rebalance\NHHR_Races.ini"
-NPC_INI   = MOD_DIR / r"F4SE\Plugins\RobCo_Patcher\npc\Neketek Hardcore Health Rebalance\NHHR_NPCs.ini"
+RACE_INI  = MOD_DIR / r"F4SE\Plugins\RobCo_Patcher\race\NHHR\races.ini"
+NPC_INI   = MOD_DIR / r"F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini"
 DLL_PATH  = MODS_ROOT / r"RobCo Patcher\F4SE\Plugins\RobCo_Patcher.dll"
 
 dll_strings = None
