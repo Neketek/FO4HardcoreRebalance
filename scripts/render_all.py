@@ -47,7 +47,10 @@ def main() -> None:
         "--only",
         nargs="+",
         default=None,
-        help="Optional filter: patch stem (e.g. 'munitions_ammo') or relative key (e.g. 'weapon/NHWRP/degenerate_dak_explosive_pack').",
+        help=(
+            "Optional filter: patch stem (e.g. 'munitions_ammo') or relative key "
+            "(e.g. 'weapon/NHWRP/degenerate_dak_explosive_pack')."
+        ),
     )
     args = parser.parse_args()
 
@@ -58,18 +61,14 @@ def main() -> None:
 
     if args.only:
         wanted = set(args.only)
-        selected = [
-            (key, mod)
-            for key, mod in renderers
-            if key in wanted or Path(key).name in wanted
-        ]
+        selected = [(key, mod) for key, mod in renderers if key in wanted or Path(key).name in wanted]
         if not selected:
             print(f"No renderers matched --only {args.only}", file=sys.stderr)
             sys.exit(1)
         renderers = selected
 
     failed = 0
-    for rel_key, mod_name in renderers:
+    for _rel_key, mod_name in renderers:
         module = importlib.import_module(mod_name)
         paths, ok = module.render(check=args.check)
         rel_out = paths.output_path.relative_to(MOD_DIR).as_posix()

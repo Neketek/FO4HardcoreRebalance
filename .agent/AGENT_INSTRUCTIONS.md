@@ -26,6 +26,7 @@ All reusable validation and balance-calculation scripts for this compatibility p
 - **Always comment raw FormIDs in YAML configs:** Every `Plugin|FormID` entry in `src/configs/**/*.yml` (especially exclusions, keywords, and mod FormIDs) must carry an inline `# <EDID> (<Name>)` comment so intent stays readable.
 - **Render & validate after config edits:** Run `uv run scripts/render_all.py`, verify with `uv run scripts/render_all.py --check`, then run `uv run .agent/scripts/validate_patches.py`.
 - **Packaging (`config/package.yml`):** `scripts/package.py` packages strictly the explicit file list in `config/package.yml`. Whenever adding or renaming a patch INI, update `config/package.yml`, then run `uv run scripts/package.py <version>`.
+- **Code formatting & linting (`ruff`):** After generating or editing any non-agent Python script (`src/`, `scripts/`), always run `uv run ruff check` and `uv run ruff format --check` (`line-length = 120`, `.agent` excluded).
 
 ## Mod-Specific Invariants
 - **Zero ESPs / zero hard masters:** All compatibility patches here are pure RobCo Patcher INIs grouped by mod author (e.g., `NHWRP_Munitions_*.ini`, `NHWRP_DegenerateDak_*.ini`).
