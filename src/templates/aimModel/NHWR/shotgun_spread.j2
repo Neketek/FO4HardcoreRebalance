@@ -1,0 +1,14 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Shotgun Spread Rebalance (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Core Vanilla + DLC Only
+// =============================================================================
+{% for section in sections %}
+
+// --- {{ section.title }} ---
+{% for entry in section.entries %}
+// {{ entry.name }}{% if entry.note is defined and entry.note %} ({{ entry.note }}){% endif %}
+
+filterByAimModels={{ entry.aim_models | comma }}:aimModelMinConeDegrees={{ entry.min_cone_degrees }}:aimModelMaxConeDegrees={{ entry.max_cone_degrees }}
+{% endfor %}
+{% endfor %}

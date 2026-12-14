@@ -1,0 +1,193 @@
+melee_mult: 3.0
+
+damage_types:
+  energy: Fallout4.esm|00060A81  # dtEnergy
+
+universal_fallback:
+  keyword: Fallout4.esm|0010C89B  # QuickkeyMelee
+  excluded_keywords:
+    - Fallout4.esm|0010C415  # WeaponTypeGrenade
+    - Fallout4.esm|0004C922  # WeaponTypeExplosive
+  excluded_weapons:
+    - Fallout4.esm|0024A3AE  # VRWorkshopShared_Sledgehammer_NonPlayable
+    - Fallout4.esm|0024A3AF  # VRWorkshopShared_SuperSledge_NonPlayable
+    - DLCRobot.esm|00010A59  # DLC01BotMeleeHammerSawLeft
+    - DLCRobot.esm|00010A5A  # DLC01BotMeleeHammerSawRight
+    - DLCRobot.esm|0001010E  # DLC01BotMeleeShishkebabLeft
+    - DLCRobot.esm|0001010F  # DLC01BotMeleeShishkebabRight
+
+sections:
+  - title: "2. VANILLA FALLOUT 4 PLAYABLE MELEE & UNARMED (Fallout4.esm)"
+    groups:
+      - title: "Fast 1H Knives & Auto-Melee"
+        entries:
+          - name: "Ripper"
+            note: "continuous ticks"
+            weapons:
+              - Fallout4.esm|000FA2F6  # Ripper
+            vanilla_damage: 4
+          - name: "Switchblade"
+            weapons:
+              - Fallout4.esm|000FDC81  # Switchblade
+            vanilla_damage: 8
+          - name: "Combat Knife"
+            weapons:
+              - Fallout4.esm|000913CA  # Knife
+            vanilla_damage: 9
+
+      - title: "Medium 1H Blunt & Blades"
+        entries:
+          - name: "Walking Cane"
+            weapons:
+              - Fallout4.esm|000FDC7D  # WalkingCane
+            vanilla_damage: 10
+          - name: "Security Baton"
+            weapons:
+              - Fallout4.esm|0008C14D  # Baton
+            vanilla_damage: 11
+          - name: "Lead Pipe"
+            weapons:
+              - Fallout4.esm|000FC9C3  # LeadPipe
+            vanilla_damage: 11
+          - name: "Rolling Pin"
+            weapons:
+              - Fallout4.esm|00142FAB  # RollingPin
+            vanilla_damage: 11
+          - name: "Tire Iron"
+            weapons:
+              - Fallout4.esm|00185D25  # TireIron
+            vanilla_damage: 12
+          - name: "Pipe Wrench"
+            weapons:
+              - Fallout4.esm|000D83BF  # PipeWrench
+            vanilla_damage: 13
+          - name: "Shishkebab"
+            weapons:
+              - Fallout4.esm|000FA2FB  # Shishkebab
+            vanilla_damage: 13
+            vanilla_energy: 13
+          - name: "Board"
+            note: "lacks QuickkeyMelee in vanilla"
+            weapons:
+              - Fallout4.esm|0005C250  # Board
+            vanilla_damage: 14
+          - name: "Machete"
+            weapons:
+              - Fallout4.esm|00033FE0  # Machete
+            vanilla_damage: 14
+          - name: "Chinese Officer Sword"
+            weapons:
+              - Fallout4.esm|00147BE4  # ChineseOfficerSword
+            vanilla_damage: 16
+          - name: "Revolutionary Sword"
+            weapons:
+              - Fallout4.esm|00143AB5  # RevolutionarySword
+            vanilla_damage: 16
+
+      - title: "Heavy 2H Weapons"
+        entries:
+          - name: "Pool Cue"
+            weapons:
+              - Fallout4.esm|000FA3E8  # PoolCue
+            vanilla_damage: 13
+          - name: "Baseball Bat"
+            weapons:
+              - Fallout4.esm|0008E736  # BaseballBat
+            vanilla_damage: 16
+          - name: "Sledgehammer"
+            weapons:
+              - Fallout4.esm|000E7AB9  # Sledgehammer
+            vanilla_damage: 23
+          - name: "Grognak's Axe"
+            weapons:
+              - Fallout4.esm|00183FCD  # DN160_GrognakAxe
+            vanilla_damage: 25
+          - name: "Super Sledge"
+            weapons:
+              - Fallout4.esm|000FF964  # SuperSledge
+            vanilla_damage: 40
+
+      - title: "Unarmed"
+        entries:
+          - name: "Bare Fists / UnarmedDefault fallback"
+            note: "16 base; Player HumanRace uses UnarmedHuman 000C2C27 = 16 in creature_robot_melee.ini"
+            weapons:
+              - Fallout4.esm|000001F4  # UnarmedDefault
+            damage_override: 16
+          - name: "Boxing Glove"
+            weapons:
+              - Fallout4.esm|0016498F  # BoxingGlove
+            vanilla_damage: 9
+          - name: "Knuckles"
+            weapons:
+              - Fallout4.esm|0005524B  # Knuckles
+            vanilla_damage: 10
+          - name: "Power Fist"
+            weapons:
+              - Fallout4.esm|0011B336  # PowerFist
+            vanilla_damage: 20
+          - name: "Deathclaw Gauntlet"
+            note: "lacks QuickkeyMelee in vanilla"
+            weapons:
+              - Fallout4.esm|000D8576  # DeathclawGauntlet
+            vanilla_damage: 25
+
+      - title: "Companion Default Melee Weapons"
+        entries:
+          - name: "Hancock's Knife"
+            weapons:
+              - Fallout4.esm|00062AA3  # CompHancockKnife
+            vanilla_damage: 10
+          - name: "Strong's Sledgehammer"
+            weapons:
+              - Fallout4.esm|0005DF2E  # CompStrongSledgehammer
+            vanilla_damage: 15
+
+  - title: "3. DLC PLAYABLE MELEE & UNARMED (Automatron, Far Harbor, Nuka-World)"
+    groups:
+      - title: "Automatron (DLCRobot.esm)"
+        entries:
+          - name: "[Automatron] Mr. Handy Buzz Blade"
+            note: "continuous ticks"
+            weapons:
+              - DLCRobot.esm|000020F8  # DLC01MrHandyBuzzBlade
+            vanilla_damage: 5
+          - name: "[Automatron] Assaultron Blade"
+            weapons:
+              - DLCRobot.esm|00008B8E  # DLC01_AssaultronBlade
+            vanilla_damage: 17
+
+      - title: "Far Harbor (DLCCoast.esm)"
+        entries:
+          - name: "[Far Harbor] Meat Hook"
+            weapons:
+              - DLCCoast.esm|0004B5F4  # DLC03_MeatHook
+            vanilla_damage: 20
+          - name: "[Far Harbor] Pole Hook"
+            weapons:
+              - DLCCoast.esm|00009582  # DLC03_PoleHook
+            vanilla_damage: 30
+
+      - title: "Nuka-World (DLCNukaWorld.esm)"
+        entries:
+          - name: "[Nuka-World] Commie Whacker"
+            weapons:
+              - DLCNukaWorld.esm|00052926  # DLC04_CommieWhacker
+            vanilla_damage: 10
+          - name: "[Nuka-World] Pack Board"
+            note: "lacks QuickkeyMelee in vanilla"
+            weapons:
+              - DLCNukaWorld.esm|00052215  # DLC04_Board_Pack
+            vanilla_damage: 14
+          - name: "[Nuka-World] Pack Baseball Bat"
+            weapons:
+              - DLCNukaWorld.esm|000396A7  # DLC04_BaseballBat_Pack
+            vanilla_damage: 16
+          - name: "[Nuka-World] Disciples Blade"
+            weapons:
+              - DLCNukaWorld.esm|0001AABC  # DLC04_DisciplesBlade
+            vanilla_damage: 20
+          - name: "[Nuka-World] Pack Sledgehammer"
+            weapons:
+              - DLCNukaWorld.esm|00046A29  # DLC04_Sledgehammer_Pack
+            vanilla_damage: 23

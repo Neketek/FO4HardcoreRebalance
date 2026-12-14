@@ -1,0 +1,125 @@
+formula:
+  floor: 40
+  ke_mult: 0.025
+  shotgun_mult: 1.5
+
+sections:
+  - title: "1. VANILLA FALLOUT 4 BALLISTIC & PHYSICAL AMMO (Fallout4.esm)"
+    entries:
+      - name: ".38 Round"
+        ke_joules: 340
+        category: pistol
+        ammos:
+          - Fallout4.esm|0004CE87  # Ammo38Caliber
+
+      - name: ".45 Round"
+        ke_joules: 500
+        category: pistol
+        ammos:
+          - Fallout4.esm|0001F66A  # Ammo45Caliber
+          - Fallout4.esm|00245D6B  # CompanionAmmo45Caliber
+
+      - name: "10mm Round"
+        ke_joules: 750
+        category: pistol
+        ammos:
+          - Fallout4.esm|0001F276  # Ammo10mm
+          - Fallout4.esm|00245D6A  # CompanionAmmo10mm
+
+      - name: ".44 Round"
+        ke_joules: 1320
+        category: pistol
+        ammos:
+          - Fallout4.esm|0009221C  # Ammo44
+
+      - name: "5mm Round"
+        ke_joules: 1100
+        category: rifle
+        ammos:
+          - Fallout4.esm|0001F66C  # Ammo5mm
+          - Fallout4.esm|001943D0  # Ammo5mm_NonPlayable
+
+      - name: "5.56mm Round"
+        ke_joules: 1740
+        category: rifle
+        ammos:
+          - Fallout4.esm|0001F278  # Ammo556
+
+      - name: "12 Gauge Shotgun Shell"
+        ke_joules: 3200
+        shotgun: true
+        category: rifle
+        ammos:
+          - Fallout4.esm|0001F673  # AmmoShotgunShell
+          - Fallout4.esm|00245D68  # CompanionAmmoShotgunShell
+
+      - name: ".308 Round"
+        ke_joules: 3590
+        category: rifle
+        ammos:
+          - Fallout4.esm|0001F66B  # Ammo308Caliber
+          - Fallout4.esm|00245D53  # CompanionAmmo308Caliber
+
+      - name: ".50 Caliber BMG"
+        ke_joules: 16800
+        category: rifle
+        ammos:
+          - Fallout4.esm|0001F279  # Ammo50Caliber
+
+      - name: "Railway Spike"
+        ke_joules: 4500
+        category: rifle
+        ammos:
+          - Fallout4.esm|000FE269  # AmmoRRSpike
+
+      - name: "2mm Electromagnetic Cartridge"
+        ke_joules: 15000
+        category: rifle
+        ammos:
+          - Fallout4.esm|0018ABDF  # Ammo2mmEC
+
+      - name: "Cannonball"
+        ke_joules: 25000
+        category: rifle
+        ammos:
+          - Fallout4.esm|000FD11C  # AmmoCannonBall
+
+  - title: "2. DLC AMMO (Automatron, Far Harbor, Nuka-World)"
+    entries:
+      - name: "DLCRobot - Bot 5.56mm"
+        ke_joules: 1740
+        category: rifle
+        ammos:
+          - DLCRobot.esm|00000A15  # DLC01BotAmmo556
+
+      - name: "DLCRobot - Bot Railway Spike"
+        ke_joules: 4500
+        category: rifle
+        ammos:
+          - DLCRobot.esm|000009F8  # DLC01BotAmmoRRSpike
+
+      - name: "DLCCoast - .38 Teammate"
+        ke_joules: 340
+        category: pistol
+        ammos:
+          - DLCCoast.esm|00054449  # DLC03WorkshopTeammate_Ammo38Caliber
+
+      - name: "DLCCoast - .45-70 Round"
+        ke_joules: 3190
+        category: rifle
+        ammos:
+          - DLCCoast.esm|0002C8B1  # DLC03_Ammo4570
+          - DLCCoast.esm|0004D39C  # DLC03_CompAmmo4570
+
+      - name: "DLCCoast - Harpoon"
+        ke_joules: 7500
+        category: rifle
+        ammos:
+          - DLCCoast.esm|00010B80  # DLC03_AmmoHarpoon
+
+      - name: "DLCNukaWorld - 7.62x39mm Handmade Round"
+        ke_joules: 2120
+        category: rifle
+        ammos:
+          - DLCNukaWorld.esm|00037897  # DLC04_Ammo_HandmadeRound
+          - DLCNukaWorld.esm|000496EB  # DLC04_COM_Ammo_HandmadeRound

@@ -1,0 +1,12 @@
+[project]
+name = "neketek-hardcore-weapon-rebalance"
+version = "1.3.2"
+description = "RobCo Patcher template, config, and packaging toolchain for Neketek Hardcore Weapon Rebalance"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.4",
+    "pyyaml>=6.0.2",
+]
+
+[tool.uv]
+package = false

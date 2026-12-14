@@ -1,0 +1,371 @@
+damage_types:
+  energy: Fallout4.esm|00060A81  # dtEnergy
+
+sections:
+  - title: "1. TINY PESTS & VERMIN (Vanilla + DLC)"
+    entries:
+      - name: "Radroach"
+        note: "Vanilla 2-7 -> 25; ATKD 0.1/0.25/1.0"
+        weapons:
+          - Fallout4.esm|000C2C34  # UnarmedRadRoach
+        attack_damage: 25
+      - name: "[Nuka-World] Rad-Ant"
+        note: "Vanilla 12-77 -> 35; ATKD 0.33/0.67/1.0"
+        weapons:
+          - DLCNukaWorld.esm|000138ED  # DLC04_UnarmedRadAnt
+        attack_damage: 35
+      - name: "[Nuka-World] Flying Ant Swarm"
+        note: "Vanilla 100-250 -> 35"
+        weapons:
+          - DLCNukaWorld.esm|000138C8  # DLC04_UnarmedSwarm
+        attack_damage: 35
+      - name: "[Nuka-World] Rad-Rat"
+        note: "Vanilla 50-200 -> 35"
+        weapons:
+          - DLCNukaWorld.esm|000138F9  # DLC04_UnarmedRadRat
+        attack_damage: 35
+      - name: "[Nuka-World] Bloodworm"
+        note: "Vanilla 5-75 -> 45"
+        weapons:
+          - DLCNukaWorld.esm|000138C6  # DLC04_UnarmedBloodworm
+        attack_damage: 45
+      - name: "Mole Rat"
+        note: "Vanilla 1-35 -> 45"
+        weapons:
+          - Fallout4.esm|000C2C31  # UnarmedMolerat
+        attack_damage: 45
+      - name: "Bloodbug"
+        note: "Vanilla 8-60 -> 55"
+        weapons:
+          - Fallout4.esm|000C2C28  # UnarmedBloodbug
+        attack_damage: 55
+      - name: "Stingwing"
+        note: "Vanilla 20-70 -> 55; + venom"
+        weapons:
+          - Fallout4.esm|000C2C36  # UnarmedStingwing
+          - Fallout4.esm|000C9799  # UnarmedStingwingNoPoison
+        attack_damage: 55
+
+  - title: "2. SMALL PREDATORS, FERAL GHOULS & LIVESTOCK (Vanilla + DLC)"
+    entries:
+      - name: "[Nuka-World] Cave Cricket"
+        note: "Vanilla 60-130 -> 75; ATKD 1.0/2.0 = 75-150"
+        weapons:
+          - DLCNukaWorld.esm|000138C7  # DLC04_UnarmedCaveCricket
+        attack_damage: 75
+      - name: "Vicious Dog / [Far Harbor] Mutated Wolf"
+        note: "Vanilla 5-80 -> 80"
+        weapons:
+          - Fallout4.esm|000C2C39  # UnarmedViciousDog
+          - DLCCoast.esm|00043224  # DLC03_UnarmedWolf
+        attack_damage: 80
+      - name: "Dogmeat / Raider Attack Dog"
+        note: "Vanilla 15-35 -> 80; ATKD 1.0/1.5/2.0 = 80-160"
+        weapons:
+          - Fallout4.esm|000C2C2B  # UnarmedDogmeat
+        attack_damage: 80
+      - name: "Radstag"
+        note: "Vanilla 5-80 -> 85; ATKD 0.5/1.0/1.5 = 43-128"
+        weapons:
+          - Fallout4.esm|000C2C33  # UnarmedRadStag
+        attack_damage: 85
+      - name: "Brahmin"
+        note: "Vanilla 4 -> 85"
+        weapons:
+          - Fallout4.esm|000C2C29  # UnarmedBrahmin
+        attack_damage: 85
+      - name: "Feral Ghoul"
+        note: "direct 85 raw; receives 15% AP from NHWR_NPCMelee_Ghoul"
+        weapons:
+          - Fallout4.esm|000C2C2C  # UnarmedFeralGhoul
+        attack_damage: 85
+      - name: "Glowing One"
+        note: "direct 125 raw; receives 15% AP from NHWR_NPCMelee_Ghoul; + rads"
+        weapons:
+          - Fallout4.esm|001C403B  # UnarmedGlowingOne
+        attack_damage: 125
+
+  - title: "3. MEDIUM MONSTERS (4-6 HTK vs Full Endgame Armor)"
+    entries:
+      - name: "Mutant Hound"
+        note: "Vanilla 35-50 -> 145; ATKD 1.0/1.5 = 145-218"
+        weapons:
+          - Fallout4.esm|000C2C2D  # UnarmedMutantHound
+        attack_damage: 145
+      - name: "[Nuka-World] Brahmiluff"
+        note: "mutated two-headed buffalo; Vanilla 75 -> 150"
+        weapons:
+          - DLCNukaWorld.esm|00023434  # DLC04_UnarmedBrahmiluff
+        attack_damage: 150
+      - name: "Mirelurk"
+        note: "Vanilla 25-150 -> 150"
+        weapons:
+          - Fallout4.esm|000C2C30  # UnarmedMirelurk
+        attack_damage: 150
+      - name: "Mirelurk King"
+        note: "Vanilla 35-75 -> 160"
+        weapons:
+          - Fallout4.esm|000C2C2F  # UnarmedMirelurkKing
+        attack_damage: 160
+      - name: "Radscorpion"
+        note: "Vanilla 30-115 -> 160; + venom"
+        weapons:
+          - Fallout4.esm|000C2C35  # UnarmedRadScorpion
+        attack_damage: 160
+      - name: "[Far Harbor] Gulper"
+        note: "Vanilla 70-130 -> 160; ATKD 1.0/1.5 = 160-240"
+        weapons:
+          - DLCCoast.esm|00048C0D  # DLC03_UnarmedGulper
+        attack_damage: 160
+      - name: "Mirelurk Hunter"
+        note: "Vanilla 40-135 -> 165"
+        weapons:
+          - Fallout4.esm|000C2C2E  # UnarmedMirelurkHunter
+        attack_damage: 165
+      - name: "[Far Harbor] Angler"
+        note: "Vanilla 90-140 -> 165; ATKD 1.0/2.0 = 165-330"
+        weapons:
+          - DLCCoast.esm|00028203  # DLC03_UnarmedAngler
+        attack_damage: 165
+      - name: "Synth Gorilla / Ghoulrilla"
+        note: "Vanilla 50 -> 175; ATKD 1.0/1.5 = 175-263"
+        weapons:
+          - Fallout4.esm|000ED6E4  # UnarmedGorilla
+        attack_damage: 175
+      - name: "Yao Guai"
+        note: "Vanilla 50-200 -> 185"
+        weapons:
+          - Fallout4.esm|000C2C38  # UnarmedYaoGuai
+        attack_damage: 185
+
+  - title: "4. BIG MONSTERS & APEX BOSSES (1-2 HTK Max vs Full Endgame Armor)"
+    entries:
+      - name: "Deathclaw / Quantum Deathclaw / Gatorclaw"
+        note: "Vanilla 60-175 -> 275; ATKD 1.0/2.0 = 275-550"
+        weapons:
+          - Fallout4.esm|000C2C2A  # UnarmedDeathclaw
+        attack_damage: 275
+      - name: "[Far Harbor] Fog Crawler"
+        note: "Vanilla 60-140 -> 280"
+        weapons:
+          - DLCCoast.esm|00017ECB  # DLC03_UnarmedFogCrawler
+        attack_damage: 280
+      - name: "[Far Harbor] Hermit Crab"
+        note: "Vanilla 85-185 -> 300; ATKD 1.0/1.5 = 300-450"
+        weapons:
+          - DLCCoast.esm|000180A6  # DLC03_UnarmedHermitCrab
+        attack_damage: 300
+      - name: "Super Mutant Behemoth Unarmed"
+        note: "Vanilla 50 -> 300; ATKD 1.0/1.5 = 300-450"
+        weapons:
+          - Fallout4.esm|000C2C37  # UnarmedBehemoth
+        attack_damage: 300
+      - name: "Swan's Anchor Hammer"
+        note: "Vanilla 50 -> 340"
+        weapons:
+          - Fallout4.esm|00144A6C  # AnchorHammer
+        attack_damage: 340
+      - name: "Super Mutant Behemoth Fire Hydrant Bat"
+        note: "Vanilla 125 -> 380; ATKD 1.0/1.5 = 380-570"
+        weapons:
+          - Fallout4.esm|000DF621  # FireHydrantBat
+        attack_damage: 380
+      - name: "Mirelurk Queen"
+        note: "Vanilla 150 -> 380; ATKD 0.6/1.0/1.2/1.5 = 228-570"
+        weapons:
+          - Fallout4.esm|00102796  # UnarmedMirelurkQueen
+        attack_damage: 380
+
+  - title: "5. HUMANOID, POWER ARMOR, SUPER MUTANT & SYNTH UNARMED"
+    entries:
+      - name: "Human / Non-Feral Ghoul Bare Fists (UnarmedHuman)"
+        note: "shared by Player & Human NPCs = 16 base; NPCs get +24 AV in creature_melee_npcs.ini -> 40 total + 20% AP"
+        weapons:
+          - Fallout4.esm|000C2C27  # UnarmedHuman
+        attack_damage: 16
+      - name: "Synth Gen 1/2 Unarmed Melee"
+        note: "direct 90 raw; receives 25% AP from NHWR_NPCMelee_Synth"
+        weapons:
+          - Fallout4.esm|0023F492  # SynthMelee
+        attack_damage: 90
+      - name: "Super Mutant Unarmed"
+        note: "direct 140 raw; receives 30% AP from NHWR_NPCMelee_SuperMutant"
+        weapons:
+          - Fallout4.esm|000EB340  # UnarmedSuperMutant
+        attack_damage: 140
+      - name: "Power Armor Hydraulic Unarmed"
+        note: "Vanilla 10 -> 55; ATKD 1.0/2.0 = 55-110"
+        weapons:
+          - Fallout4.esm|000C2C32  # UnarmedPowerArmor
+        attack_damage: 55
+
+  - title: "6. BASE GAME & DLC ROBOTS (Small / Medium / Big Melee Tiers)"
+    entries:
+      - name: "Mr. Handy Pinchers - Base Game"
+        note: "Small; Vanilla 20 -> 85"
+        weapons:
+          - Fallout4.esm|00092A60  # HandyPincherMiddle
+          - Fallout4.esm|000EDCEA  # HandyPincherLeft
+          - Fallout4.esm|000EDCEB  # HandyPincherRight
+        attack_damage: 85
+      - name: "[Automatron] Mr. Handy Pinchers & Optional Arms"
+        note: "Small; Vanilla 5-20 -> 85"
+        weapons:
+          - DLCRobot.esm|00001970  # MrHandy_Pincher_Left
+          - DLCRobot.esm|00001971  # MrHandy_Pincher_Middle
+          - DLCRobot.esm|00001972  # MrHandy_Pincher_Right
+          - DLCRobot.esm|0000295E  # DLC01BotMeleeMrHandy_Pincer_Middle
+          - DLCRobot.esm|00002961  # DLC01BotMeleeMrHandy_Pincer_Left
+          - DLCRobot.esm|00002962  # DLC01BotMeleeMrHandy_Pincer_Right
+          - DLCRobot.esm|00002E1B  # DLC01UnarmedMrHandyLMOptional
+          - DLCRobot.esm|00002E1C  # DLC01UnarmedMrHandyRMOptional
+        attack_damage: 85
+      - name: "[Nuka-World] N.I.R.A. Claws"
+        note: "Small; Vanilla 20 -> 85"
+        weapons:
+          - DLCNukaWorld.esm|00047DFF  # DLC04Bot_Melee_Nira_Left
+          - DLCNukaWorld.esm|00047E00  # DLC04Bot_Melee_Nira_Right
+        attack_damage: 85
+      - name: "Protectron Unarmed"
+        note: "Medium; Vanilla 5 -> 140"
+        weapons:
+          - Fallout4.esm|001BD15B  # UnarmedProtectron
+        attack_damage: 140
+      - name: "[Automatron] Robobrain Unarmed"
+        note: "Medium; Vanilla 25 -> 150"
+        weapons:
+          - DLCRobot.esm|00002775  # DLC01UnarmedRoboBrain
+        attack_damage: 150
+      - name: "Mr. Handy Buzzsaws - Base Game & Automatron"
+        note: "Medium; Vanilla 20 -> 155"
+        weapons:
+          - Fallout4.esm|00092A61  # HandySawLeft
+          - Fallout4.esm|000EDCEC  # HandySawRight
+          - Fallout4.esm|000EDCED  # HandySawMiddle
+          - Fallout4.esm|001E0953  # MrHandy_Hand_Left_Saw
+          - Fallout4.esm|001E0954  # MrHandy_Hand_Right_Saw
+          - Fallout4.esm|001E0955  # MrHandy_Hand_Middle_Saw
+          - Fallout4.esm|00148B42  # Gutsy01RightArmSawOBSOLETE
+          - Fallout4.esm|001AD8CA  # Gutsy01LeftArmSawOBSOLETE
+          - DLCRobot.esm|0000295D  # DLC01BotMeleeMrHandy_Hand_Left_Saw
+          - DLCRobot.esm|0000295F  # DLC01BotMeleeMrHandy_Hand_Middle_Saw
+          - DLCRobot.esm|00002960  # DLC01BotMeleeMrHandy_Hand_Right_Saw
+        attack_damage: 155
+      - name: "Mr. Gutsy Military Saws"
+        note: "Medium; Vanilla 25 -> 170"
+        weapons:
+          - Fallout4.esm|002216CF  # MrGutsy_Saw_Middle
+          - Fallout4.esm|002216D0  # MrGutsy_Saw_Right
+          - Fallout4.esm|002216D1  # MrGutsy_Saw_Left
+        attack_damage: 170
+      - name: "Assaultron Unarmed & Claws"
+        note: "Medium; Vanilla 45-75 -> 170"
+        weapons:
+          - Fallout4.esm|001BD15A  # UnarmedAssaultron
+          - Fallout4.esm|000DF259  # AssaultronRightClaw
+          - Fallout4.esm|000DF25A  # AssaultronLeftClaw
+        attack_damage: 170
+      - name: "Assaultron Blades - Base Game & Automatron"
+        note: "Big; Vanilla 50-75 -> 260"
+        weapons:
+          - Fallout4.esm|00210B62  # AssaultronLeftBlade
+          - Fallout4.esm|00210B63  # AssaultronRightBlade
+          - DLCRobot.esm|0000272B  # DLC01BotMeleeAssaultronBladeLeft
+          - DLCRobot.esm|0000272C  # DLC01BotMeleeAssaultronBladeRight
+        attack_damage: 260
+      - name: "Sentry Bot Melee Bash"
+        note: "Big; Vanilla 25 -> 285"
+        weapons:
+          - Fallout4.esm|0010FFFD  # UnarmedSentryBot
+        attack_damage: 285
+
+  - title: "7. AUTOMATRON MODULAR BOT MELEE ARMS (DLCRobot.esm)"
+    entries:
+      - name: "Protectron Claw"
+        note: "Medium; Vanilla 12 -> 140"
+        weapons:
+          - DLCRobot.esm|0001111B  # DLC01BotMeleeProtectronClawLeft
+          - DLCRobot.esm|0001111C  # DLC01BotMeleeProtectronClawRight
+        attack_damage: 140
+      - name: "Baton"
+        note: "Medium; Vanilla 13 -> 145"
+        weapons:
+          - DLCRobot.esm|0001110F  # DLC01BotMeleeBatonLeft
+          - DLCRobot.esm|00011110  # DLC01BotMeleeBatonRight
+        attack_damage: 145
+      - name: "Vice"
+        note: "Medium; Vanilla 15 -> 150"
+        weapons:
+          - DLCRobot.esm|00002E28  # DLC01BotMeleeViceLeft
+          - DLCRobot.esm|00002E29  # DLC01BotMeleeViceRight
+        attack_damage: 150
+      - name: "Stun Baton"
+        note: "Medium; Vanilla 0 + 18 Energy -> 0 + 150 Energy"
+        weapons:
+          - DLCRobot.esm|00001248  # DLC01BotMeleeStunLeft
+          - DLCRobot.esm|00001249  # DLC01BotMeleeStunRight
+        attack_damage: 0
+        typed_damage:
+          energy: 150
+      - name: "Hook"
+        note: "Medium; Vanilla 22 -> 160"
+        weapons:
+          - DLCRobot.esm|00011115  # DLC01BotMeleeHookLeft
+          - DLCRobot.esm|00011116  # DLC01BotMeleeHookRight
+        attack_damage: 160
+      - name: "Skull"
+        note: "Medium; Vanilla 25 -> 165"
+        weapons:
+          - DLCRobot.esm|00011119  # DLC01BotMeleeSkullLeft
+          - DLCRobot.esm|0001111A  # DLC01BotMeleeSkullRight
+        attack_damage: 165
+      - name: "Saw"
+        note: "Medium; Vanilla 30 -> 175"
+        weapons:
+          - DLCRobot.esm|00011117  # DLC01BotMeleeSawLeft
+          - DLCRobot.esm|00011118  # DLC01BotMeleeSawRight
+        attack_damage: 175
+      - name: "Axe"
+        note: "Medium; Vanilla 31 -> 180"
+        weapons:
+          - DLCRobot.esm|0001110D  # DLC01BotMeleeAxeLeft
+          - DLCRobot.esm|0001110E  # DLC01BotMeleeAxeRight
+        attack_damage: 180
+      - name: "Assaultron Claw"
+        note: "Medium; Vanilla 32 -> 180"
+        weapons:
+          - DLCRobot.esm|00000A66  # DLC01BotMeleeAssaultronClawLeft
+          - DLCRobot.esm|00000A67  # DLC01BotMeleeAssaultronClawRight
+        attack_damage: 180
+      - name: "Hammer"
+        note: "Medium; Vanilla 34 -> 185"
+        weapons:
+          - DLCRobot.esm|00011113  # DLC01BotMeleeHammerLeft
+          - DLCRobot.esm|00011114  # DLC01BotMeleeHammerRight
+        attack_damage: 185
+      - name: "Shishkebab Arm"
+        note: "Medium; Vanilla 35 Phys + 20 Energy -> 115 Phys + 85 Energy = 200 Total"
+        weapons:
+          - DLCRobot.esm|0001010E  # DLC01BotMeleeShishkebabLeft
+          - DLCRobot.esm|0001010F  # DLC01BotMeleeShishkebabRight
+        attack_damage: 115
+        typed_damage:
+          energy: 85
+      - name: "Construction Claw"
+        note: "Heavy; Vanilla 36 -> 210"
+        weapons:
+          - DLCRobot.esm|0001111D  # DLC01BotMeleeConstructionRight
+          - DLCRobot.esm|0001111E  # DLC01BotMeleeConstructionLeft
+        attack_damage: 210
+      - name: "Drill"
+        note: "Heavy; Vanilla 38 -> 220"
+        weapons:
+          - DLCRobot.esm|00011111  # DLC01BotMeleeDrillLeft
+          - DLCRobot.esm|00011112  # DLC01BotMeleeDrillRight
+        attack_damage: 220
+      - name: "Hammer Saw"
+        note: "Big; Vanilla 52 -> 250"
+        weapons:
+          - DLCRobot.esm|00010A59  # DLC01BotMeleeHammerSawLeft
+          - DLCRobot.esm|00010A5A  # DLC01BotMeleeHammerSawRight
+        attack_damage: 250

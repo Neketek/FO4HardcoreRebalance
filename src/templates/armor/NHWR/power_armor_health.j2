@@ -1,0 +1,12 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Power Armor Piece Durability (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Multiplies base piece health ({{ health_mult }}x) on all vanilla, DLC, and modded Power Armor
+// pieces (ArmorTypePower = {{ keyword }}):
+{% for s in scaled_sets %}
+//   - {{ "%-9s" | format(s.name) }} : {{ "%3d" | format(s.vanilla_limbs) }} limbs / {{ "%3d" | format(s.vanilla_torso) }} torso -> {{ "%4d" | format(s.scaled_limbs) }} limbs / {{ "%4d" | format(s.scaled_torso) }} torso
+{% endfor %}
+// =============================================================================
+
+filterByKeywords={{ keyword }}:healthMult={{ health_mult }}

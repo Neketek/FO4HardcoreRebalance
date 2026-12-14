@@ -1,0 +1,8 @@
+sections:
+  - title: "Base Game (Fallout4.esm)"
+    entries:
+      - name: "Missile Launcher Warhead"
+        note: "Vanilla 135 -> 250; true anti-armor / anti-monster rocket"
+        explosions:
+          - Fallout4.esm|000FD3AA  # ExplosionMissileShell
+        damage: 250

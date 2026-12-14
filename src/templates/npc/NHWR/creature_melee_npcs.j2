@@ -1,0 +1,17 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Creature & Robot UnarmedDamage Normalizer
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Actor Value Reference: {{ unarmed_damage_av }} = UnarmedDamage
+// Zeroes NPC UnarmedDamage across creatures/robots so melee damage is controlled
+// deterministically by weapon/NHWR/creature_robot_melee.ini, and adds Human/Ghoul
+// NPC unarmed offset excluding Player.
+// =============================================================================
+{% for group in groups %}
+
+// --- {{ group.title }} ---
+{% if group.note is defined and group.note %}
+// {{ group.note }}
+{% endif %}
+filterByRaces={{ group.races | comma }}{% if group.excluded_npcs is defined and group.excluded_npcs %}:filterByNpcsExcluded={{ group.excluded_npcs | comma }}{% endif %}:changeAVIFS={{ unarmed_damage_av }}={{ group.unarmed_damage }}
+{% endfor %}

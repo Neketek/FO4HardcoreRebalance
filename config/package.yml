@@ -1,0 +1,29 @@
+mod_name: "Neketek Hardcore Weapon Rebalance"
+files:
+  - F4SE/Plugins/DirectHit.ini
+  - F4SE/Plugins/RobCo_Patcher/aimModel/NHWR/shotgun_spread.ini
+  - F4SE/Plugins/RobCo_Patcher/ammo/NHWR/ammo.ini
+  - F4SE/Plugins/RobCo_Patcher/armor/NHWR/armored_outfits.ini
+  - F4SE/Plugins/RobCo_Patcher/armor/NHWR/power_armor_health.ini
+  - F4SE/Plugins/RobCo_Patcher/explosion/NHWR/explosives.ini
+  - F4SE/Plugins/RobCo_Patcher/npc/NHWR/creature_melee_npcs.ini
+  - F4SE/Plugins/RobCo_Patcher/npc/NHWR/npc_melee_perks.ini
+  - F4SE/Plugins/RobCo_Patcher/objectModification/NHWR/receivers.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/bash.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/creature_robot_melee.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/melee.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/weapons.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/weapons_exotics.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWR/weapons_turret_robot_ranged.ini
+  - NeketekHardcoreWeaponRebalance_Core_Perks_Combat.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_DLCFactions.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_Explosives.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_Melee.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_NPCMelee.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_Ranged.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_Stealth.esp
+  - NeketekHardcoreWeaponRebalance_Core_Perks_Unarmored.esp
+  - NeketekHardcoreWeaponRebalance_Opt_GMST_DamageFormula.esp
+  - NeketekHardcoreWeaponRebalance_Opt_GMST_Experience.esp
+  - NeketekHardcoreWeaponRebalance_Opt_Perk_Rooted.esp
+  - NeketekHardcoreWeaponRebalance_Opt_Vehicles.esp

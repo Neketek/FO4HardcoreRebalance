@@ -1,0 +1,16 @@
+sections:
+  - title: "Base Game Shotguns (Fallout4.esm)"
+    entries:
+      - name: "CombatShotgun_AM"
+        note: "12/12 -> 4.5/6.0; also covers any mod shotgun reusing CombatShotgun_AM"
+        aim_models:
+          - Fallout4.esm|0019967C  # CombatShotgun_AM
+        min_cone_degrees: 4.5
+        max_cone_degrees: 6.0
+
+      - name: "DoubleBarrelShotgun_AM"
+        note: "12/12 -> 4.5/6.0; also covers any mod shotgun reusing DoubleBarrelShotgun_AM"
+        aim_models:
+          - Fallout4.esm|0001F63E  # DoubleBarrelShotgun_AM
+        min_cone_degrees: 4.5
+        max_cone_degrees: 6.0

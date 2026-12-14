@@ -1,0 +1,13 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Armored Full-Body Outfits Keyword Patch
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Tags all {{ total_armors }} playable vanilla + DLC full-body armored outfits with
+// ObjectTypeArmor ({{ keyword_to_add }}) so Toughness & Refractor treat them
+// as armor rather than plain clothing.
+// =============================================================================
+{% for group in groups %}
+
+// {{ group.name }} ({{ group.armors | length }}): {{ group.note }}
+filterByArmors={{ group.armors | comma }}:keywordsToAdd={{ keyword_to_add }}
+{% endfor %}

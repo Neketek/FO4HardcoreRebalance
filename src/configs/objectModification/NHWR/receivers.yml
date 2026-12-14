@@ -1,0 +1,6 @@
+rules:
+  - note: "Zero attackDamage on caliber-conversion OMODs (Ammo property) so caliber swaps do not double-dip"
+    properties_and:
+      - Ammo
+    float_properties:
+      attackDamage: 0

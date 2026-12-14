@@ -19,6 +19,14 @@ All reusable build, extraction, validation, and balance-calculator scripts for t
 5. **Commit scripts, ignore caches only:** Never add `.agent/scripts/*.py` to `.gitignore`. Only `.agent/scripts/.cache/`, `__pycache__/`, and `*.pyc` are ignored.
 6. **Validate after every edit:** Always run `python .agent/scripts/validate_nhwr.py` after changing any INI or rebuilding any ESP (and `verify_perks_esp.py` after rebuilding `_Perks.esp`).
 
+## RobCo Patcher Template, Config & Packaging Workflow (`uv`)
+- **Mirrored 1:1 layout:** Every RobCo patch at `F4SE/Plugins/RobCo_Patcher/<rel>.ini` is rendered from `src/configs/<rel>.yml` + `src/templates/<rel>.j2` via `src/renderers/<rel>.py`. (`F4SE/Plugins/DirectHit.ini` is an F4SE DLL config and remains static.)
+- **Never edit rendered `.ini` files directly:** Always treat `F4SE/Plugins/RobCo_Patcher/**/*.ini` as generated build artifacts (still committed to Git for MO2).
+- **Do not modify `src/templates/**/*.j2` unless necessary:** Only edit templates when adding new RobCo syntax or structural mechanics. For all balance/value tweaks (including ammo KE formula params and melee multipliers), modify **only** `src/configs/**/*.yml`.
+- **Always comment raw FormIDs in YAML configs:** Every `Plugin|FormID` entry in `src/configs/**/*.yml` (especially exclusions, keywords, and weapons) must carry an inline `# <EDID> (<Name>)` comment so intent stays readable.
+- **Render & validate after config edits:** Run `uv run scripts/render_all.py`, verify with `uv run scripts/render_all.py --check`, then run `uv run .agent/scripts/validate_nhwr.py`.
+- **Packaging (`config/package.yml`):** `scripts/package.py` packages strictly the explicit file list in `config/package.yml`. Whenever adding or renaming an INI/ESP, update `config/package.yml`, then run `uv run scripts/package.py <version>`.
+
 ## Mod-Specific Invariants
 - **Pure Vanilla + DLC only:** Never reference third-party plugins in this mod; put all third-party compatibility patches in `Neketek Hardcore Weapon Rebalance Patches`.
 - **RobCo Patcher rules:** Never combine two positive `filterBy*` keys on a single Weapon INI line (`RobCo_Patcher.dll` evaluates them as `OR`, not `AND`). Keep ammo INI comments/tables strictly `KE (J) -> Ammo Damage` only.
