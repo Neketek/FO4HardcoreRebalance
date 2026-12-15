@@ -127,7 +127,7 @@ sections:
         typed_damage:
           energy: 115
 
-      - name: "Protectron Cryo Arms (22 Energy/tick)"
+      - name: "Protectron Cryo Arms"
         weapons:
           - Fallout4.esm|001D77A5  # Protectron02LeftArmCryo01
           - Fallout4.esm|001D77A6  # Protectron02RightArmCryo01
@@ -135,9 +135,9 @@ sections:
           - DLCRobot.esm|00011157  # DLC01BotWeapProtectron02ArmCryo01Right
         attack_damage: 0
         typed_damage:
-          energy: 22
+          energy: 50
 
-      - name: "Protectron Flamer Arms (18 Energy/tick)"
+      - name: "Protectron Flamer Arms"
         weapons:
           - Fallout4.esm|0015B0DA  # Protectron02LeftArmFlamer
           - Fallout4.esm|0015B0DB  # Protectron02RightArmFlamer
@@ -145,7 +145,7 @@ sections:
           - DLCRobot.esm|00011159  # DLC01BotWeapProtectron02ArmFlamerRight
         attack_damage: 0
         typed_damage:
-          energy: 18
+          energy: 50
 
   - title: "5. MR. HANDY & MR. GUTSY LASERS & FLAMETHROWERS"
     entries:
@@ -174,7 +174,7 @@ sections:
         typed_damage:
           energy: 130
 
-      - name: "Mr. Handy & Codsworth Flamethrowers (1-6 -> 18 Energy/tick)"
+      - name: "Mr. Handy & Codsworth Flamethrowers"
         weapons:
           - Fallout4.esm|000EDCE8  # HandyFlamethrowerLeft
           - Fallout4.esm|000EDCE9  # HandyFlamethrowerMiddle
@@ -185,7 +185,7 @@ sections:
           - DLCRobot.esm|00001975  # DLC01BotWeapMrHandy_Flamethrower_Right
         attack_damage: 0
         typed_damage:
-          energy: 18
+          energy: 50
 
   - title: "6. SENTRY BOT & AUTOMATRON MODULAR ENERGY WEAPONS"
     entries:
@@ -226,13 +226,13 @@ sections:
         new_ammo: DLCNukaWorld.esm|00032F5F  # DLC04_Ammo_Nukatron_Quantum
         attack_damage: 10
 
-      - name: "Sentry Bot Heavy Flamers (25 Energy/tick)"
+      - name: "Sentry Bot Heavy Flamers"
         weapons:
           - DLCRobot.esm|0000F58F  # DLC01BotWeapSentryBotLeftFlamer
           - DLCRobot.esm|0000F590  # DLC01BotWeapSentryBotRightFlamer
         attack_damage: 0
         typed_damage:
-          energy: 25
+          energy: 60
 
       - name: "Automatron Scattered Laser (87 Energy — multi-beam)"
         weapons:

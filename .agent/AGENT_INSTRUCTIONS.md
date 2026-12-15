@@ -16,7 +16,7 @@ Shared code and tooling live at the monorepo root:
 - **Single root `uv` environment:** Run all commands from the monorepo root (`uv sync`, `uv run ...`). Root `src/` is installed editably via `hatchling`, so `from src.common... import ...` works from any script with no `sys.path` hacks.
 - **Mirrored 1:1 layout per mod:** Every RobCo patch at `mods/<ModSlug>/F4SE/Plugins/RobCo_Patcher/<rel>.ini` is rendered from `mods/<ModSlug>/src/configs/<rel>.yml` + `mods/<ModSlug>/src/templates/<rel>.j2` via `mods/<ModSlug>/src/renderers/<rel>.py`. (`F4SE/Plugins/DirectHit.ini` in NHWR is a static F4SE DLL config.)
 - **Never edit rendered `.ini` files directly:** Treat all `F4SE/Plugins/RobCo_Patcher/**/*.ini` files as generated artifacts (still tracked in Git for diff review and `--check`).
-- **Do not modify `src/templates/**/*.j2` unless structurally necessary:** For all balance/value tweaks, modify **only** `mods/<ModSlug>/src/configs/**/*.yml`.
+- **Do not modify `src/templates/**/*.j2` unless structurally necessary:** For all balance/value tweaks, modify **only** `mods/<ModSlug>/src/configs/**/*.yml`. Never hardcode numeric balance values inside `.j2` templates — keep all balance numbers and formulas in configs or `src/compute/` scripts, and keep per-entry comments concise (no per-entry calculation math).
 - **Always comment raw FormIDs in YAML configs:** Every `Plugin|FormID` entry in `src/configs/**/*.yml` (especially exclusions, keywords, races, and weapons) must carry an inline `# <EDID> (<Name>)` comment.
 - **Render & check:**
   - `uv run scripts/render_all.py` (all 3 mods) or `--mod NHHR|NHWR|NHWRP` / `--only <stem>`

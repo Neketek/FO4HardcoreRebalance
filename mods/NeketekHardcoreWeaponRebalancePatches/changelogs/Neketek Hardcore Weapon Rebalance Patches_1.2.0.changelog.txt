@@ -3,5 +3,9 @@
   * Small Energy Cell Lasers: 59 -> 87 Energy (matches 10mm)
   * Electron Charge Pack (Laser RCW): 74 -> 115 Energy (matches Gatling Laser)
   * Heavy / Rapid Plasma (Plasma Core & Fuse): 47+47 -> 68+68 (136 total)
+- Synced Munitions & DegenerateDak explosives to the Frag-anchored (520) explosives table:
+  * Munitions: 25mm Grenade 290, 40mm Grenade 445, Rocket 780.
+  * DegenerateDak Explosive Pack: Nail Bomb 260 (+ 30/nail), Demolition Charge / Dynamite Bundle / Time Bomb 780, Military Dynamite Bundle 1040; Throwing Knife 65, Throwing Axe 95.
+- Bumped DegenerateDak Melee Pack (24 weapons across 11 mods) multiplier from 3.0x to 5.0x to match the new NHWR v1.4.0 melee fallback.
 - Streamlined RobCo Patcher INI paths to <type>/NHWRP/*.ini.
 - Safe to update mid-save (pure RobCo Patcher INI update, zero ESPs): replace the mod folder cleanly so old INI filenames are not left behind.

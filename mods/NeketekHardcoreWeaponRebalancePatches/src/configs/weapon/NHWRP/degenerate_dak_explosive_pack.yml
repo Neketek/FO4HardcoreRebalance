@@ -2,21 +2,19 @@ target_plugin: "CWThrowables.esp"
 
 entries:
   - name: "Throwing Knife & Poisoned Throwing Knife"
-    note: "52 -> 35; 88 headshot, 79 body w/ Big Leagues R5"
     weapons:
       - CWThrowables.esp|00000010  # 00CWThrowingKnife (Throwing Knife)
       - CWThrowables.esp|00000015  # 00CWThrowingKnifePoison (Poisoned Throwing Knife)
-    attack_damage: 35
+    attack_damage: 65
 
   - name: "Throwing Axe & Poisoned Throwing Axe"
-    note: "96 -> 55; 138 headshot, 124 body w/ Big Leagues R5"
     weapons:
       - CWThrowables.esp|00000011  # 00CWThrowingAxe (Throwing Axe)
       - CWThrowables.esp|00000014  # 00CWThrowingAxePoison (Poisoned Throwing Axe)
-    attack_damage: 55
+    attack_damage: 95
 
   - name: "Sticky Grenade"
-    note: "add missing WeaponTypeExplosive (0004C922) so Demolition Expert applies"
+    note: "adds WeaponTypeExplosive for Demolition Expert"
     weapons:
       - CWThrowables.esp|00000013  # 00CWStickyGrenade (Sticky Grenade)
     keywords_to_add:

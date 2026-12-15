@@ -1,10 +1,10 @@
 {
   "basis": {
-    "human_health_max": 470,
+    "human_health_max": 470.0,
     "human_health_min": 352.5,
-    "human_dr_max": 5,
+    "human_dr_max": 5.0,
     "human_dr_min": 3.75,
-    "human_er_max": 5,
+    "human_er_max": 5.0,
     "human_er_min": 3.75,
     "min_ratio": 0.75,
     "round_step": 5,

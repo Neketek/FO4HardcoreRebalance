@@ -1,0 +1,13 @@
+# Third-party patch explosives (Munitions & DegenerateDak) scaled relative to Frag Grenade (root balance.yml).
+explosives:
+  # DegenerateDak Explosive Pack (CWThrowables.esp)
+  - { name: "Dak Nail Bomb Shrapnel (per nail, x24)", frag_rel: 0.05 }
+  - { name: "Dak Nail Bomb Primary Blast", frag_rel: 0.50 }
+  - { name: "Dak Demolition Charge Mine", frag_rel: 1.50 }
+  - { name: "Dak Dynamite Bundle & Time Bomb", frag_rel: 1.50 }
+  - { name: "Dak Military Dynamite Bundle", frag_rel: 2.00 }
+
+  # Munitions (Munitions - An Ammo Expansion.esl)
+  - { name: "Munitions 25mm Grenade", frag_rel: 0.55 }
+  - { name: "Munitions 40mm Grenade", frag_rel: 0.85 }
+  - { name: "Munitions Rocket", frag_rel: 1.50 }

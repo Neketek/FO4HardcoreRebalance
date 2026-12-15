@@ -2,19 +2,16 @@ target_plugin: "Munitions - An Ammo Expansion.esl"
 
 entries:
   - name: "25mm Grenade"
-    note: "Orig 67 -> 95"
     explosions:
       - Munitions - An Ammo Expansion.esl|00000FEF  # Munitions_Explosion25mmGrenade (25mm Grenade Explosion)
-    damage: 95
+    damage: 290
 
   - name: "40mm Grenade"
-    note: "Orig 107 -> 140; matches hand-thrown Frag Grenade lethality"
     explosions:
       - Munitions - An Ammo Expansion.esl|00000FEE  # Munitions_Explosion40mmGrenade (40mm Grenade Explosion)
-    damage: 140
+    damage: 445
 
   - name: "Munitions Rocket"
-    note: "Orig 65 -> 220; true anti-armor rocket"
     explosions:
       - Munitions - An Ammo Expansion.esl|000006C5  # Munitions_ExplosionRocket (Rocket Explosion)
-    damage: 220
+    damage: 780

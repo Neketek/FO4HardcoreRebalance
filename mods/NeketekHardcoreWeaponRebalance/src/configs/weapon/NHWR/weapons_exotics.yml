@@ -4,43 +4,43 @@ damage_types:
 
 entries:
   - name: "Minigun"
-    note: "remove +10 rifle-list base bonus so it deals pure caliber damage per 5mm round"
+    note: "pure 5mm caliber damage"
     weapons:
       - Fallout4.esm|0001F669  # Minigun
     attack_damage: 0
 
   - name: "Gauss Rifle"
-    note: "+100 base damage on top of 2mm EC (part-energy weapon; lets capacitor OMODs scale cleanly)"
+    note: "hybrid energy-electromagnetic base on top of 2mm EC"
     weapons:
       - Fallout4.esm|000D1EB0  # GaussRifle
     attack_damage: 100
 
   - name: "Flamer"
-    note: "9 -> 18 Energy/tick (2x vanilla; cuts through DirectHit Armor at close range)"
+    note: "continuous stream"
     weapons:
       - Fallout4.esm|000E5881  # Flamer
     attack_damage: 0
     typed_damage:
-      energy: 18
+      energy: 50
 
   - name: "Cryolator"
-    note: "20 -> 25 Energy/tick (+ freeze effect)"
+    note: "continuous stream + freeze"
     weapons:
       - Fallout4.esm|00171B2B  # Cryolator
     attack_damage: 0
     typed_damage:
-      energy: 25
+      energy: 55
 
   - name: "Junk Jet"
-    note: "40 -> 65 Ballistic (heavy physical projectile launch)"
+    note: "heavy single-shot projectile"
     weapons:
       - Fallout4.esm|000E942B  # JunkJet
-    attack_damage: 65
+    attack_damage: 150
 
   - name: "[Nuka-World] Acid Soaker"
-    note: "5 -> 20 Poison (+ acid DoT; makes it actually viable)"
+    note: "poison + acid DoT"
     weapons:
       - DLCNukaWorld.esm|00007BC6  # DLC04_AcidSoaker
     attack_damage: 0
     typed_damage:
-      poison: 20
+      poison: 45

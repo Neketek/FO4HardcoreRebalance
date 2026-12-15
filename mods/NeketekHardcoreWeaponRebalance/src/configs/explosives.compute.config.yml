@@ -1,0 +1,27 @@
+# Vanilla + DLC explosives scaled relative to Frag Grenade (frag_hp_rel * human_health_max from root balance.yml).
+explosives:
+  # Submunitions / Light
+  - { name: "Sentry Bot Shoulder Cluster Missile", frag_rel: 0.20 }
+  - { name: "Molotov Cocktail (+ fire DoT)", frag_rel: 0.35 }
+  - { name: "Broadsider Cannonball Splash", frag_rel: 0.50 }
+  - { name: "Frag Grenade MIRV Child", frag_rel: 0.65 }
+
+  # Standard Thrown / Planted
+  - { name: "Baseball Grenade", frag_rel: 0.75 }
+  - { name: "Cryo Grenade & Cryo Mine", frag_rel: 0.75 }
+  - { name: "Frag Mine", frag_rel: 0.85 }
+  - { name: "Frag Grenade (Anchor)", frag_rel: 1.00 }
+  - { name: "Plasma Grenade & Mine (Phys + 150E)", frag_rel: 1.00 }
+  - { name: "Nuka-Cherry Grenade", frag_rel: 1.25 }
+
+  # Launchers, Vehicles & Artillery
+  - { name: "Exploding Cars & Vertibird Crash", frag_rel: 1.50 }
+  - { name: "Missile Launcher Warhead", frag_rel: 1.75 }
+  - { name: "Nuka Grenade & Nuka Mine", frag_rel: 2.00 }
+  - { name: "Bottlecap Mine", frag_rel: 2.00 }
+  - { name: "Nuka-Quantum Grenade", frag_rel: 2.00 }
+  - { name: "Fat Man MIRV Child (x6 warheads)", frag_rel: 2.00 }
+  - { name: "Thirst Zapper Quantum", frag_rel: 2.25 }
+  - { name: "Minutemen Artillery", frag_rel: 3.00 }
+  - { name: "Fat Man Mini Nuke", frag_rel: 4.00 }
+  - { name: "Nuka-Nuke (Nuka-World)", frag_rel: 6.00 }

@@ -17,30 +17,28 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
         for grp in sec["groups"]:
             entries = []
             for entry in grp["entries"]:
-                if "damage_override" in entry:
+                if "attack_damage" in entry:
+                    dmg = int(entry["attack_damage"])
+                elif "damage_override" in entry:
                     dmg = int(entry["damage_override"])
-                    detail = f"{dmg}"
                 else:
                     dmg = round(entry["vanilla_damage"] * mult)
-                    detail = f"{entry['vanilla_damage']} -> {dmg}"
 
                 parts = [
                     f"filterByWeapons={','.join(entry['weapons'])}",
                     f"attackDamage={dmg}",
                 ]
 
-                if "vanilla_energy" in entry:
+                if "energy_damage" in entry:
+                    parts.append(f"changeDamageTypes={energy_dt}={int(entry['energy_damage'])}")
+                elif "vanilla_energy" in entry:
                     edmg = round(entry["vanilla_energy"] * mult)
                     parts.append(f"changeDamageTypes={energy_dt}={edmg}")
-                    detail = (
-                        f"{entry['vanilla_damage']} Phys + {entry['vanilla_energy']} Energy -> "
-                        f"{dmg} Phys + {edmg} Energy = {dmg + edmg} Base"
-                    )
 
-                note = f"; {entry['note']}" if entry.get("note") else ""
+                note = f" ({entry['note']})" if entry.get("note") else ""
                 entries.append(
                     {
-                        "comment": f"{entry['name']} ({detail}{note})",
+                        "comment": f"{entry['name']}{note}",
                         "line": ":".join(parts),
                     }
                 )

@@ -1,0 +1,48 @@
+# Target hits-to-kill vs a max-armored human with Human NPC melee perk (basis from root balance.yml).
+perk_dmg_mult: 1.75  # NHWR_NPCMelee_Human / BigLeagues03
+perk_ap: 0.30
+super_mutant_perk_mult: 2.25  # NHWR_NPCMelee_SuperMutant / BigLeagues05
+super_mutant_perk_ap: 0.50
+
+weapons:
+  # Auto-Melee (continuous ticks)
+  - { name: "Ripper", category: "Auto-Melee", vanilla: 4, htk: 22.0 }
+  - { name: "[Automatron] Mr. Handy Buzz Blade", category: "Auto-Melee", vanilla: 5, htk: 18.0 }
+
+  # Unarmed
+  - { name: "Bare Fists (UnarmedDefault / Human)", category: "Unarmed", vanilla: 4, htk: 50.0 }
+  - { name: "Boxing Glove", category: "Unarmed", vanilla: 9, htk: 6.0 }
+  - { name: "Knuckles", category: "Unarmed", vanilla: 10, htk: 5.5 }
+  - { name: "[Far Harbor] Meat Hook", category: "Unarmed", vanilla: 20, htk: 3.5 }
+  - { name: "Power Fist", category: "Unarmed", vanilla: 20, htk: 3.0 }
+  - { name: "Deathclaw Gauntlet", category: "Unarmed", vanilla: 25, htk: 2.5 }
+
+  # Fast 1H Knives
+  - { name: "Switchblade", category: "Fast 1H", vanilla: 8, htk: 6.0 }
+  - { name: "Combat Knife", category: "Fast 1H", vanilla: 9, htk: 5.5 }
+  - { name: "Hancock's Knife", category: "Fast 1H", vanilla: 10, htk: 5.5 }
+  - { name: "[Nuka-World] Disciples Blade", category: "Fast 1H", vanilla: 20, htk: 5.0 }
+
+  # Medium 1H Blunt & Blades
+  - { name: "[Nuka-World] Commie Whacker", category: "Medium 1H", vanilla: 10, htk: 5.5 }
+  - { name: "Walking Cane", category: "Medium 1H", vanilla: 10, htk: 5.5 }
+  - { name: "Rolling Pin", category: "Medium 1H", vanilla: 11, htk: 5.5 }
+  - { name: "Security Baton", category: "Medium 1H", vanilla: 11, htk: 5.0 }
+  - { name: "Lead Pipe", category: "Medium 1H", vanilla: 11, htk: 5.0 }
+  - { name: "Tire Iron", category: "Medium 1H", vanilla: 12, htk: 4.5 }
+  - { name: "Pipe Wrench", category: "Medium 1H", vanilla: 13, htk: 4.5 }
+  - { name: "Board / Pack Board", category: "Medium 1H", vanilla: 14, htk: 4.0 }
+  - { name: "Machete", category: "Medium 1H", vanilla: 14, htk: 4.0 }
+  - { name: "Chinese Officer Sword", category: "Medium 1H", vanilla: 16, htk: 3.5 }
+  - { name: "Revolutionary Sword", category: "Medium 1H", vanilla: 16, htk: 3.5 }
+  - { name: "[Automatron] Assaultron Blade", category: "Medium 1H", vanilla: 17, htk: 3.5 }
+  - { name: "Shishkebab (50% Phys + 50% Energy)", category: "Medium 1H", vanilla: 26, htk: 3.5, split_energy: true }
+
+  # Heavy 2H Weapons
+  - { name: "Pool Cue", category: "Heavy 2H", vanilla: 13, htk: 3.5 }
+  - { name: "Strong's Sledgehammer", category: "Heavy 2H", vanilla: 15, htk: 3.0 }
+  - { name: "Baseball Bat / Pack Baseball Bat", category: "Heavy 2H", vanilla: 16, htk: 3.0 }
+  - { name: "Sledgehammer / Pack Sledgehammer", category: "Heavy 2H", vanilla: 23, htk: 2.5 }
+  - { name: "Grognak's Axe", category: "Heavy 2H", vanilla: 25, htk: 2.5 }
+  - { name: "[Far Harbor] Pole Hook", category: "Heavy 2H", vanilla: 30, htk: 2.2 }
+  - { name: "Super Sledge", category: "Heavy 2H", vanilla: 40, htk: 2.0 }

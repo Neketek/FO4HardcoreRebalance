@@ -1,0 +1,50 @@
+# Target hits-to-kill vs a max-armored human (human_health_max & max_dr from root balance.yml).
+# kind: unarmed (WEAP = dmg_min, NPC AV UnarmedDamage = 0~diff) | weapon (dedicated WEAP = dmg_mid)
+creatures:
+  # 1. Tiny Pests & Vermin
+  - { name: "Radroach", tier: "Tiny", kind: "unarmed", htk: [50, 100] }
+  - { name: "Rad-Ant", tier: "Tiny", kind: "unarmed", htk: [45, 70] }
+  - { name: "Flying Ant Swarm", tier: "Tiny", kind: "unarmed", htk: [45, 70] }
+  - { name: "Rad-Rat", tier: "Tiny", kind: "unarmed", htk: [45, 70] }
+  - { name: "Bloodworm", tier: "Tiny", kind: "unarmed", htk: [35, 55] }
+  - { name: "Mole Rat", tier: "Tiny", kind: "unarmed", htk: [35, 55] }
+  - { name: "Bloodbug", tier: "Tiny", kind: "unarmed", htk: [25, 40] }
+  - { name: "Stingwing", tier: "Tiny", kind: "unarmed", htk: [25, 40] }
+
+  # 2. Small Predators, Feral Ghouls & Livestock
+  - { name: "Vicious Dog / Mutated Wolf", tier: "Small", kind: "unarmed", htk: [40, 50] }
+  - { name: "Dogmeat / Raider Attack Dog", tier: "Small", kind: "unarmed", htk: [40, 50] }
+  - { name: "Cave Cricket", tier: "Small", kind: "unarmed", htk: [20, 30] }
+  - { name: "Radstag", tier: "Small", kind: "unarmed", htk: [18, 28] }
+  - { name: "Brahmin", tier: "Small", kind: "unarmed", htk: [18, 28] }
+  - { name: "Mr. Handy Pinchers / N.I.R.A.", tier: "Robot/Small", kind: "weapon", htk: [15, 25] }
+  - { name: "Feral Ghoul", tier: "Small", kind: "unarmed", htk: [12, 20] }
+  - { name: "Glowing One", tier: "Small", kind: "unarmed", htk: [8, 12] }
+
+  # 3. Medium & Heavy Monsters & Robots
+  - { name: "Mutant Hound", tier: "Medium", kind: "unarmed", htk: [5, 10] }
+  - { name: "Protectron Unarmed", tier: "Robot/Medium", kind: "unarmed", htk: [6, 10] }
+  - { name: "Robobrain Unarmed", tier: "Robot/Medium", kind: "unarmed", htk: [6, 9] }
+  - { name: "Brahmiluff", tier: "Medium", kind: "unarmed", htk: [5, 8] }
+  - { name: "Mirelurk", tier: "Medium", kind: "unarmed", htk: [5, 8] }
+  - { name: "Mr. Handy Buzzsaws", tier: "Robot/Medium", kind: "weapon", htk: [5, 8] }
+  - { name: "Mirelurk King", tier: "Medium", kind: "unarmed", htk: [4, 7] }
+  - { name: "Radscorpion", tier: "Medium", kind: "unarmed", htk: [4, 7] }
+  - { name: "Gulper", tier: "Medium", kind: "unarmed", htk: [4, 7] }
+  - { name: "Mirelurk Hunter", tier: "Medium", kind: "unarmed", htk: [4, 6] }
+  - { name: "Mr. Gutsy Military Saws", tier: "Robot/Medium", kind: "weapon", htk: [4, 6] }
+  - { name: "Assaultron Unarmed & Claws", tier: "Robot/Medium", kind: "unarmed", htk: [4, 6] }
+  - { name: "Angler", tier: "Medium", kind: "unarmed", htk: [3.5, 5.5] }
+  - { name: "Synth Gorilla / Ghoulrilla", tier: "Heavy", kind: "unarmed", htk: [3, 5] }
+  - { name: "Yao Guai", tier: "Heavy", kind: "unarmed", htk: [2.5, 4] }
+
+  # 4. Big Monsters, Elite Robots & Apex Bosses
+  - { name: "Assaultron Blades", tier: "Robot/Big", kind: "weapon", htk: [2, 3] }
+  - { name: "Sentry Bot Melee Bash", tier: "Robot/Big", kind: "unarmed", htk: [1.8, 2.5] }
+  - { name: "Deathclaw / Quantum / Gatorclaw", tier: "Apex", kind: "unarmed", htk: [1.5, 2] }
+  - { name: "Fog Crawler", tier: "Apex", kind: "unarmed", htk: [1.5, 2] }
+  - { name: "Hermit Crab", tier: "Apex", kind: "unarmed", htk: [1.2, 1.8] }
+  - { name: "Super Mutant Behemoth Unarmed", tier: "Apex", kind: "unarmed", htk: [1.2, 1.8] }
+  - { name: "Swan's Anchor Hammer", tier: "Apex", kind: "weapon", htk: [1.1, 1.1] }
+  - { name: "Behemoth Fire Hydrant Bat", tier: "Boss", kind: "weapon", htk: [1, 1] }
+  - { name: "Mirelurk Queen", tier: "Boss", kind: "unarmed", htk: [1, 1.2] }

@@ -1,8 +1,8 @@
 """
-Purpose: Rebuild and binary-verify NHWR_Core_Perks_NPCMelee.esp (4 hidden non-playable NPC melee perks for Humans, Feral Ghouls, Synths, and Super Mutants; ESL 0x0200, zero scripts).
-Prereqs: None (self-contained; distributed via RobCo Patcher NHWR_NPCMeleePerks.ini).
+Purpose: Rebuild and binary-verify NHWR_Core_Perks_NPCMelee.esp (3 hidden non-playable NPC melee perks for Humans, Synths, and Super Mutants; ESL 0x0200, zero scripts).
+Prereqs: None (self-contained; distributed via RobCo Patcher npc/NHWR/npc_melee_perks.ini).
 Outputs: <mod_root>/NHWR_Core_Perks_NPCMelee.esp
-Usage:   python .agent/scripts/build_npc_melee_perks_esp.py
+Usage:   uv run .agent/scripts/nhwr/build_npc_melee_perks_esp.py
 """
 from pathlib import Path
 import struct
@@ -53,17 +53,15 @@ def ep_float(ep: int, val: float, kw_conds: list[bytes]) -> list[bytes]:
     ]
 
 # (FormID, EDID, FULL, DESC, DmgMult [1H/2H melee only], TargetDRMult [1H/2H melee + unarmed])
-# Unarmed base damage is controlled directly in NHWR_CreatureRobotMelee.ini; perks only grant AP to unarmed.
-# Note: top byte 0x01 because Fallout4.esm is master index 0x00 (ESL local IDs 00000800..00000803)
+# Unarmed base damage is controlled directly in creature_melee_attack.ini; perks only grant AP to unarmed.
+# Note: top byte 0x01 because Fallout4.esm is master index 0x00 (0x01000801 retired when Feral Ghouls moved off NPCMelee)
 SPECS = [
     (0x01000800, "NHWR_NPCMelee_Human", "NPC Melee Training (Human)",
-     "Hidden NPC melee bonus: +85% melee weapon damage; melee & unarmed ignore 20% armor.", 1.85, 0.80),
-    (0x01000801, "NHWR_NPCMelee_Ghoul", "NPC Melee Ferocity (Ghoul)",
-     "Hidden NPC melee bonus: +90% melee weapon damage; melee & unarmed ignore 15% armor.", 1.90, 0.85),
+     "Hidden NPC melee bonus: +75% melee weapon damage; melee & unarmed ignore 30% armor.", 1.75, 0.70),
     (0x01000802, "NHWR_NPCMelee_Synth", "NPC Melee Precision (Synth)",
-     "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 25% armor.", 2.00, 0.75),
+     "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 40% armor.", 2.00, 0.60),
     (0x01000803, "NHWR_NPCMelee_SuperMutant", "NPC Melee Might (Super Mutant)",
-     "Hidden NPC melee bonus: +150% melee weapon damage; melee & unarmed ignore 30% armor.", 2.50, 0.70),
+     "Hidden NPC melee bonus: +125% melee weapon damage; melee & unarmed ignore 50% armor.", 2.25, 0.50),
 ]
 
 rec_blobs = []
@@ -132,7 +130,7 @@ while p < len(raw):
     verified.append((f"0x{rfid:08X}", ed, [eps[0]["val"], eps[1]["val"]]))
     p += 24 + rsz
 
-assert len(verified) == 4
+assert len(verified) == 3
 print(f"Built {OUT_ESP} ({len(raw)} bytes, ESL 0x0200, {len(verified)} PERKs)")
 for v in verified:
     print(" ", v)

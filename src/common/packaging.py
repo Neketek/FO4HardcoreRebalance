@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import glob
 import os
 from pathlib import Path
 import shutil
@@ -30,19 +31,33 @@ def load_manifest(mod: ModInfo) -> tuple[str, list[Path]]:
     files: list[Path] = []
     seen: set[Path] = set()
 
-    for entry in cfg["files"]:
+    for raw_entry in cfg["files"]:
+        entry = str(raw_entry)
         rel = Path(entry)
         if rel.is_absolute():
             raise ValueError(f"Manifest path must be relative: {entry}")
-        resolved = (mod_root / rel).resolve()
-        if mod_root not in resolved.parents:
-            raise ValueError(f"Manifest path escapes mod root: {entry}")
-        if not resolved.is_file():
-            raise FileNotFoundError(f"Manifest file missing ({mod.slug}): {entry}")
-        if resolved in seen:
-            raise ValueError(f"Duplicate entry in manifest ({mod.slug}): {entry}")
-        seen.add(resolved)
-        files.append(resolved)
+
+        if glob.has_magic(entry):
+            matches = sorted(p for p in mod_root.glob(entry) if p.is_file())
+            if not matches:
+                raise FileNotFoundError(f"Manifest glob matched no files ({mod.slug}): {entry}")
+            for match in matches:
+                resolved = match.resolve()
+                if mod_root not in resolved.parents:
+                    raise ValueError(f"Manifest path escapes mod root: {entry}")
+                if resolved not in seen:
+                    seen.add(resolved)
+                    files.append(resolved)
+        else:
+            resolved = (mod_root / rel).resolve()
+            if mod_root not in resolved.parents:
+                raise ValueError(f"Manifest path escapes mod root: {entry}")
+            if not resolved.is_file():
+                raise FileNotFoundError(f"Manifest file missing ({mod.slug}): {entry}")
+            if resolved in seen:
+                raise ValueError(f"Duplicate entry in manifest ({mod.slug}): {entry}")
+            seen.add(resolved)
+            files.append(resolved)
 
     return mod_name, files
 

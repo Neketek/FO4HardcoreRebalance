@@ -1,0 +1,25 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - NPC Creature Unarmed Attack Scaling
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Actor Value Reference: {{ unarmed_damage_av }} = UnarmedDamage
+// Formula:
+//   Base Melee Damage = WEAP.attackDamage + NPC AV UnarmedDamage
+//
+// Paired with: weapon/NHWR/creature_melee_attack.ini
+//   - Unarmed creatures/robots carry dmg_min on their WEAP record and scale the
+//     remaining (dmg_max - dmg_min) across levelRange via UnarmedDamage AV.
+//   - Dedicated equipped melee weapons (e.g. Behemoth Fire Hydrant Bat, Swan's
+//     Anchor Hammer, Handy Saws, Assaultron Blades) are tuned directly in
+//     weapon/NHWR/creature_melee_attack.ini.
+// =============================================================================
+{% for section in sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for entry in section.entries %}
+// {{ entry.comment }}
+{{ entry.rule }}
+{% endfor %}
+{% endfor %}

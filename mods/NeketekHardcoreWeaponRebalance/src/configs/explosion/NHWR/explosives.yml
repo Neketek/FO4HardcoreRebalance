@@ -1,8 +1,117 @@
 sections:
-  - title: "Base Game (Fallout4.esm)"
+  - title: "1. Grenades & Mines (Fallout4.esm)"
     entries:
+      - name: "Molotov Cocktail"
+        explosions:
+          - Fallout4.esm|001D412E  # ExplosionMolotovCocktail
+        damage: 185
+
+      - name: "Frag Grenade MIRV Child"
+        explosions:
+          - Fallout4.esm|001A43EF  # fragGrenadeChildExplosion
+        damage: 340
+
+      - name: "Baseball Grenade"
+        explosions:
+          - Fallout4.esm|00245F21  # BaseballGrenadeExplosion
+        damage: 390
+
+      - name: "Cryo Grenade & Cryo Mine"
+        explosions:
+          - Fallout4.esm|0017A57F  # cryoGrenadeExplosion
+          - Fallout4.esm|0017B3B3  # cryoMineExplosion
+        damage: 390
+
+      - name: "Frag Mine & Trap Frag Grenades"
+        explosions:
+          - Fallout4.esm|000EECE9  # fragMineExplosion
+          - Fallout4.esm|001C037C  # TrapfragGrenadeExplosion2
+          - Fallout4.esm|001C037B  # TrapfragGrenadeExplosion3
+        damage: 445
+
+      - name: "Frag Grenade"
+        explosions:
+          - Fallout4.esm|000E574F  # fragGrenadeExplosion
+        damage: 520
+
+      - name: "Plasma Grenade & Plasma Mine"
+        explosions:
+          - Fallout4.esm|0017B3B2  # plasmaGrenadeExplosion
+        damage: 520
+
+      - name: "Bottlecap Mine"
+        explosions:
+          - Fallout4.esm|0023D535  # BottleCapMineExplosion
+        damage: 1040
+
+      - name: "Nuka Grenade & Nuka Mine"
+        explosions:
+          - Fallout4.esm|000E5752  # nukaGrenadeExplosion
+        damage: 1040
+
+  - title: "2. Launchers, Artillery & Vehicles (Fallout4.esm)"
+    entries:
+      - name: "Sentry Bot Shoulder Cluster Missile"
+        explosions:
+          - Fallout4.esm|00216359  # ExplosionMissileShellSmallSentry
+        damage: 105
+
+      - name: "Broadsider Cannonball Splash"
+        explosions:
+          - Fallout4.esm|00118615  # ExplosionBroadsiderBase
+        damage: 260
+
+      - name: "Exploding Cars & Vertibird Crash"
+        explosions:
+          - Fallout4.esm|00023D3B  # CarNukeLargeVehicles
+          - Fallout4.esm|00248435  # CarNukeSmallVehicles
+          - Fallout4.esm|00020023  # VertibirdDeathExplosion
+        damage: 780
+
       - name: "Missile Launcher Warhead"
-        note: "Vanilla 135 -> 250; true anti-armor / anti-monster rocket"
         explosions:
           - Fallout4.esm|000FD3AA  # ExplosionMissileShell
-        damage: 250
+        damage: 910
+
+      - name: "Fat Man MIRV Child"
+        explosions:
+          - Fallout4.esm|00246741  # FatManExplosionMIRVchild
+        damage: 1040
+
+      - name: "Minutemen Artillery"
+        explosions:
+          - Fallout4.esm|000AE812  # MinArtilleryExplosion
+        damage: 1560
+
+      - name: "Fat Man Mini Nuke"
+        explosions:
+          - Fallout4.esm|001A7FF2  # FatManExplosion
+        damage: 2080
+
+  - title: "3. Nuka-World Explosives (DLCNukaWorld.esm)"
+    entries:
+      - name: "Frag Grenade MIRV & Raider Overboss Frag"
+        explosions:
+          - DLCNukaWorld.esm|00033904  # DLC04_FragGrenadeMIRVExplosion
+          - DLCNukaWorld.esm|0004A61B  # DLC04RaiderOverboss_FragGrenadeSingleExplosion
+        damage: 520
+
+      - name: "Nuka-Cherry Grenade"
+        explosions:
+          - DLCNukaWorld.esm|00040CDF  # DLC04NukaCherryGrenadeExplosion
+        damage: 650
+
+      - name: "Nuka-Quantum Grenade"
+        explosions:
+          - DLCNukaWorld.esm|00040CE1  # DLC04NukaQuantumGrenadeExplosion
+        damage: 1040
+
+      - name: "Thirst Zapper Quantum"
+        explosions:
+          - DLCNukaWorld.esm|0005710D  # DLC04_ThirstZapperQuantumExplosion
+        damage: 1170
+
+      - name: "Nuka-Nuke"
+        explosions:
+          - DLCNukaWorld.esm|00019418  # DLC04NukaNukeExplosion
+        damage: 3120

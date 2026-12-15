@@ -4,19 +4,15 @@ perks:
   human:
     form_id: "00000800"
     edid: "NHWR_NPCMelee_Human"
-    summary: "+85% melee weapon dmg, 20% melee/unarmed AP"
-  ghoul:
-    form_id: "00000801"
-    edid: "NHWR_NPCMelee_Ghoul"
-    summary: "+90% melee weapon dmg, 15% melee/unarmed AP"
+    summary: "+75% melee weapon dmg, 30% melee/unarmed AP"
   synth:
     form_id: "00000802"
     edid: "NHWR_NPCMelee_Synth"
-    summary: "+100% melee weapon dmg, 25% melee/unarmed AP"
+    summary: "+100% melee weapon dmg, 40% melee/unarmed AP"
   super_mutant:
     form_id: "00000803"
     edid: "NHWR_NPCMelee_SuperMutant"
-    summary: "+150% melee weapon dmg, 30% melee/unarmed AP"
+    summary: "+125% melee weapon dmg, 50% melee/unarmed AP"
 
 shared_lists:
   player:
@@ -45,13 +41,7 @@ rules:
     exclude_npc_lists: ["player", "coursers"]
     perk: human
 
-  - comment: "2. Feral Ghouls & Glowing Ones"
-    races:
-      - Fallout4.esm|0006B4EC  # FeralGhoulRace
-      - Fallout4.esm|000A96BF  # FeralGhoulGlowingRace
-    perk: ghoul
-
-  - comment: "3. Synths (Gen 1, Gen 2, Nick Valentine, DiMA)"
+  - comment: "2. Synths (Gen 1, Gen 2, Nick Valentine, DiMA)"
     races:
       - Fallout4.esm|000E8D09  # SynthGen1Race
       - Fallout4.esm|0010BD65  # SynthGen2Race
@@ -59,11 +49,11 @@ rules:
       - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
     perk: synth
 
-  - comment: "4. Synth Coursers (Gen-3 human-race synths)"
+  - comment: "3. Synth Coursers (Gen-3 human-race synths)"
     npc_lists: ["coursers"]
     perk: synth
 
-  - comment: "5. Super Mutants (excludes Super Mutant Behemoths)"
+  - comment: "4. Super Mutants (excludes Super Mutant Behemoths)"
     races:
       - Fallout4.esm|0001A009  # SuperMutantRace
     excluded_races:

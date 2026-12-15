@@ -1,0 +1,891 @@
+{
+  "basis": {
+    "human_health_max": 470.0,
+    "max_dr": 165.0,
+    "damage_factor": 0.344,
+    "scaling_exp": 0.65,
+    "round_step": 5
+  },
+  "creatures": [
+    {
+      "name": "Radroach",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        50,
+        100
+      ],
+      "dmg_min": 30,
+      "dmg_max": 45,
+      "dmg_mid": 40,
+      "weap_dmg": 30,
+      "av_bonus_max": 15,
+      "final_vs_max_dr": [
+        5.0,
+        9.7
+      ],
+      "htk_at_max_dr": [
+        49,
+        95
+      ]
+    },
+    {
+      "name": "Flying Ant Swarm",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        45,
+        70
+      ],
+      "dmg_min": 40,
+      "dmg_max": 50,
+      "dmg_mid": 45,
+      "weap_dmg": 40,
+      "av_bonus_max": 10,
+      "final_vs_max_dr": [
+        8.0,
+        11.5
+      ],
+      "htk_at_max_dr": [
+        41,
+        60
+      ]
+    },
+    {
+      "name": "Rad-Ant",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        45,
+        70
+      ],
+      "dmg_min": 40,
+      "dmg_max": 50,
+      "dmg_mid": 45,
+      "weap_dmg": 40,
+      "av_bonus_max": 10,
+      "final_vs_max_dr": [
+        8.0,
+        11.5
+      ],
+      "htk_at_max_dr": [
+        41,
+        60
+      ]
+    },
+    {
+      "name": "Rad-Rat",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        45,
+        70
+      ],
+      "dmg_min": 40,
+      "dmg_max": 50,
+      "dmg_mid": 45,
+      "weap_dmg": 40,
+      "av_bonus_max": 10,
+      "final_vs_max_dr": [
+        8.0,
+        11.5
+      ],
+      "htk_at_max_dr": [
+        41,
+        60
+      ]
+    },
+    {
+      "name": "Dogmeat / Raider Attack Dog",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        40,
+        50
+      ],
+      "dmg_min": 45,
+      "dmg_max": 50,
+      "dmg_mid": 50,
+      "weap_dmg": 45,
+      "av_bonus_max": 5,
+      "final_vs_max_dr": [
+        9.7,
+        11.5
+      ],
+      "htk_at_max_dr": [
+        41,
+        49
+      ]
+    },
+    {
+      "name": "Vicious Dog / Mutated Wolf",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        40,
+        50
+      ],
+      "dmg_min": 45,
+      "dmg_max": 50,
+      "dmg_mid": 50,
+      "weap_dmg": 45,
+      "av_bonus_max": 5,
+      "final_vs_max_dr": [
+        9.7,
+        11.5
+      ],
+      "htk_at_max_dr": [
+        41,
+        49
+      ]
+    },
+    {
+      "name": "Bloodworm",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        35,
+        55
+      ],
+      "dmg_min": 45,
+      "dmg_max": 55,
+      "dmg_mid": 50,
+      "weap_dmg": 45,
+      "av_bonus_max": 10,
+      "final_vs_max_dr": [
+        9.7,
+        13.5
+      ],
+      "htk_at_max_dr": [
+        35,
+        49
+      ]
+    },
+    {
+      "name": "Mole Rat",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        35,
+        55
+      ],
+      "dmg_min": 45,
+      "dmg_max": 55,
+      "dmg_mid": 50,
+      "weap_dmg": 45,
+      "av_bonus_max": 10,
+      "final_vs_max_dr": [
+        9.7,
+        13.5
+      ],
+      "htk_at_max_dr": [
+        35,
+        49
+      ]
+    },
+    {
+      "name": "Bloodbug",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        25,
+        40
+      ],
+      "dmg_min": 50,
+      "dmg_max": 70,
+      "dmg_mid": 60,
+      "weap_dmg": 50,
+      "av_bonus_max": 20,
+      "final_vs_max_dr": [
+        11.5,
+        20.0
+      ],
+      "htk_at_max_dr": [
+        24,
+        41
+      ]
+    },
+    {
+      "name": "Stingwing",
+      "tier": "Tiny",
+      "kind": "unarmed",
+      "htk_target": [
+        25,
+        40
+      ],
+      "dmg_min": 50,
+      "dmg_max": 70,
+      "dmg_mid": 60,
+      "weap_dmg": 50,
+      "av_bonus_max": 20,
+      "final_vs_max_dr": [
+        11.5,
+        20.0
+      ],
+      "htk_at_max_dr": [
+        24,
+        41
+      ]
+    },
+    {
+      "name": "Cave Cricket",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        20,
+        30
+      ],
+      "dmg_min": 60,
+      "dmg_max": 80,
+      "dmg_mid": 70,
+      "weap_dmg": 60,
+      "av_bonus_max": 20,
+      "final_vs_max_dr": [
+        15.5,
+        25.0
+      ],
+      "htk_at_max_dr": [
+        19,
+        31
+      ]
+    },
+    {
+      "name": "Brahmin",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        18,
+        28
+      ],
+      "dmg_min": 65,
+      "dmg_max": 85,
+      "dmg_mid": 75,
+      "weap_dmg": 65,
+      "av_bonus_max": 20,
+      "final_vs_max_dr": [
+        17.7,
+        27.6
+      ],
+      "htk_at_max_dr": [
+        18,
+        27
+      ]
+    },
+    {
+      "name": "Radstag",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        18,
+        28
+      ],
+      "dmg_min": 65,
+      "dmg_max": 85,
+      "dmg_mid": 75,
+      "weap_dmg": 65,
+      "av_bonus_max": 20,
+      "final_vs_max_dr": [
+        17.7,
+        27.6
+      ],
+      "htk_at_max_dr": [
+        18,
+        27
+      ]
+    },
+    {
+      "name": "Mr. Handy Pinchers / N.I.R.A.",
+      "tier": "Robot/Small",
+      "kind": "weapon",
+      "htk_target": [
+        15,
+        25
+      ],
+      "dmg_min": 70,
+      "dmg_max": 95,
+      "dmg_mid": 80,
+      "weap_dmg": 80,
+      "av_bonus_max": 0,
+      "final_vs_max_dr": [
+        25.0,
+        25.0
+      ],
+      "htk_at_max_dr": [
+        19,
+        19
+      ]
+    },
+    {
+      "name": "Feral Ghoul",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        12,
+        20
+      ],
+      "dmg_min": 80,
+      "dmg_max": 105,
+      "dmg_mid": 95,
+      "weap_dmg": 80,
+      "av_bonus_max": 25,
+      "final_vs_max_dr": [
+        25.0,
+        39.1
+      ],
+      "htk_at_max_dr": [
+        13,
+        19
+      ]
+    },
+    {
+      "name": "Glowing One",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        8,
+        12
+      ],
+      "dmg_min": 105,
+      "dmg_max": 135,
+      "dmg_mid": 120,
+      "weap_dmg": 105,
+      "av_bonus_max": 30,
+      "final_vs_max_dr": [
+        39.1,
+        59.2
+      ],
+      "htk_at_max_dr": [
+        8,
+        13
+      ]
+    },
+    {
+      "name": "Protectron Unarmed",
+      "tier": "Robot/Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        6,
+        10
+      ],
+      "dmg_min": 120,
+      "dmg_max": 160,
+      "dmg_mid": 140,
+      "weap_dmg": 120,
+      "av_bonus_max": 40,
+      "final_vs_max_dr": [
+        48.8,
+        78.4
+      ],
+      "htk_at_max_dr": [
+        6,
+        10
+      ]
+    },
+    {
+      "name": "Robobrain Unarmed",
+      "tier": "Robot/Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        6,
+        9
+      ],
+      "dmg_min": 125,
+      "dmg_max": 160,
+      "dmg_mid": 145,
+      "weap_dmg": 125,
+      "av_bonus_max": 35,
+      "final_vs_max_dr": [
+        52.2,
+        78.4
+      ],
+      "htk_at_max_dr": [
+        6,
+        10
+      ]
+    },
+    {
+      "name": "Mutant Hound",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        5,
+        10
+      ],
+      "dmg_min": 120,
+      "dmg_max": 180,
+      "dmg_mid": 150,
+      "weap_dmg": 120,
+      "av_bonus_max": 60,
+      "final_vs_max_dr": [
+        48.8,
+        95.2
+      ],
+      "htk_at_max_dr": [
+        5,
+        10
+      ]
+    },
+    {
+      "name": "Brahmiluff",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        5,
+        8
+      ],
+      "dmg_min": 135,
+      "dmg_max": 180,
+      "dmg_mid": 160,
+      "weap_dmg": 135,
+      "av_bonus_max": 45,
+      "final_vs_max_dr": [
+        59.2,
+        95.2
+      ],
+      "htk_at_max_dr": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "Mirelurk",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        5,
+        8
+      ],
+      "dmg_min": 135,
+      "dmg_max": 180,
+      "dmg_mid": 160,
+      "weap_dmg": 135,
+      "av_bonus_max": 45,
+      "final_vs_max_dr": [
+        59.2,
+        95.2
+      ],
+      "htk_at_max_dr": [
+        5,
+        8
+      ]
+    },
+    {
+      "name": "Mr. Handy Buzzsaws",
+      "tier": "Robot/Medium",
+      "kind": "weapon",
+      "htk_target": [
+        5,
+        8
+      ],
+      "dmg_min": 135,
+      "dmg_max": 180,
+      "dmg_mid": 160,
+      "weap_dmg": 160,
+      "av_bonus_max": 0,
+      "final_vs_max_dr": [
+        78.4,
+        78.4
+      ],
+      "htk_at_max_dr": [
+        6,
+        6
+      ]
+    },
+    {
+      "name": "Gulper",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        4,
+        7
+      ],
+      "dmg_min": 145,
+      "dmg_max": 205,
+      "dmg_mid": 175,
+      "weap_dmg": 145,
+      "av_bonus_max": 60,
+      "final_vs_max_dr": [
+        66.6,
+        118.0
+      ],
+      "htk_at_max_dr": [
+        4,
+        8
+      ]
+    },
+    {
+      "name": "Mirelurk King",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        4,
+        7
+      ],
+      "dmg_min": 145,
+      "dmg_max": 205,
+      "dmg_mid": 175,
+      "weap_dmg": 145,
+      "av_bonus_max": 60,
+      "final_vs_max_dr": [
+        66.6,
+        118.0
+      ],
+      "htk_at_max_dr": [
+        4,
+        8
+      ]
+    },
+    {
+      "name": "Radscorpion",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        4,
+        7
+      ],
+      "dmg_min": 145,
+      "dmg_max": 205,
+      "dmg_mid": 175,
+      "weap_dmg": 145,
+      "av_bonus_max": 60,
+      "final_vs_max_dr": [
+        66.6,
+        118.0
+      ],
+      "htk_at_max_dr": [
+        4,
+        8
+      ]
+    },
+    {
+      "name": "Assaultron Unarmed & Claws",
+      "tier": "Robot/Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        4,
+        6
+      ],
+      "dmg_min": 160,
+      "dmg_max": 205,
+      "dmg_mid": 185,
+      "weap_dmg": 160,
+      "av_bonus_max": 45,
+      "final_vs_max_dr": [
+        78.4,
+        118.0
+      ],
+      "htk_at_max_dr": [
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Mirelurk Hunter",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        4,
+        6
+      ],
+      "dmg_min": 160,
+      "dmg_max": 205,
+      "dmg_mid": 185,
+      "weap_dmg": 160,
+      "av_bonus_max": 45,
+      "final_vs_max_dr": [
+        78.4,
+        118.0
+      ],
+      "htk_at_max_dr": [
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Mr. Gutsy Military Saws",
+      "tier": "Robot/Medium",
+      "kind": "weapon",
+      "htk_target": [
+        4,
+        6
+      ],
+      "dmg_min": 160,
+      "dmg_max": 205,
+      "dmg_mid": 185,
+      "weap_dmg": 185,
+      "av_bonus_max": 0,
+      "final_vs_max_dr": [
+        99.6,
+        99.6
+      ],
+      "htk_at_max_dr": [
+        5,
+        5
+      ]
+    },
+    {
+      "name": "Angler",
+      "tier": "Medium",
+      "kind": "unarmed",
+      "htk_target": [
+        3.5,
+        5.5
+      ],
+      "dmg_min": 170,
+      "dmg_max": 225,
+      "dmg_mid": 195,
+      "weap_dmg": 170,
+      "av_bonus_max": 55,
+      "final_vs_max_dr": [
+        86.6,
+        137.6
+      ],
+      "htk_at_max_dr": [
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Synth Gorilla / Ghoulrilla",
+      "tier": "Heavy",
+      "kind": "unarmed",
+      "htk_target": [
+        3,
+        5
+      ],
+      "dmg_min": 180,
+      "dmg_max": 245,
+      "dmg_mid": 215,
+      "weap_dmg": 180,
+      "av_bonus_max": 65,
+      "final_vs_max_dr": [
+        95.2,
+        158.3
+      ],
+      "htk_at_max_dr": [
+        3,
+        5
+      ]
+    },
+    {
+      "name": "Yao Guai",
+      "tier": "Heavy",
+      "kind": "unarmed",
+      "htk_target": [
+        2.5,
+        4
+      ],
+      "dmg_min": 205,
+      "dmg_max": 275,
+      "dmg_mid": 240,
+      "weap_dmg": 205,
+      "av_bonus_max": 70,
+      "final_vs_max_dr": [
+        118.0,
+        191.6
+      ],
+      "htk_at_max_dr": [
+        3,
+        4
+      ]
+    },
+    {
+      "name": "Assaultron Blades",
+      "tier": "Robot/Big",
+      "kind": "weapon",
+      "htk_target": [
+        2,
+        3
+      ],
+      "dmg_min": 245,
+      "dmg_max": 315,
+      "dmg_mid": 280,
+      "weap_dmg": 280,
+      "av_bonus_max": 0,
+      "final_vs_max_dr": [
+        197.3,
+        197.3
+      ],
+      "htk_at_max_dr": [
+        3,
+        3
+      ]
+    },
+    {
+      "name": "Sentry Bot Melee Bash",
+      "tier": "Robot/Big",
+      "kind": "unarmed",
+      "htk_target": [
+        1.8,
+        2.5
+      ],
+      "dmg_min": 275,
+      "dmg_max": 335,
+      "dmg_mid": 305,
+      "weap_dmg": 275,
+      "av_bonus_max": 60,
+      "final_vs_max_dr": [
+        191.6,
+        265.3
+      ],
+      "htk_at_max_dr": [
+        2,
+        3
+      ]
+    },
+    {
+      "name": "Deathclaw / Quantum / Gatorclaw",
+      "tier": "Apex",
+      "kind": "unarmed",
+      "htk_target": [
+        1.5,
+        2
+      ],
+      "dmg_min": 315,
+      "dmg_max": 370,
+      "dmg_mid": 340,
+      "weap_dmg": 315,
+      "av_bonus_max": 55,
+      "final_vs_max_dr": [
+        239.7,
+        312.6
+      ],
+      "htk_at_max_dr": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "Fog Crawler",
+      "tier": "Apex",
+      "kind": "unarmed",
+      "htk_target": [
+        1.5,
+        2
+      ],
+      "dmg_min": 315,
+      "dmg_max": 370,
+      "dmg_mid": 340,
+      "weap_dmg": 315,
+      "av_bonus_max": 55,
+      "final_vs_max_dr": [
+        239.7,
+        312.6
+      ],
+      "htk_at_max_dr": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "Hermit Crab",
+      "tier": "Apex",
+      "kind": "unarmed",
+      "htk_target": [
+        1.2,
+        1.8
+      ],
+      "dmg_min": 335,
+      "dmg_max": 425,
+      "dmg_mid": 380,
+      "weap_dmg": 335,
+      "av_bonus_max": 90,
+      "final_vs_max_dr": [
+        265.3,
+        392.9
+      ],
+      "htk_at_max_dr": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "Super Mutant Behemoth Unarmed",
+      "tier": "Apex",
+      "kind": "unarmed",
+      "htk_target": [
+        1.2,
+        1.8
+      ],
+      "dmg_min": 335,
+      "dmg_max": 425,
+      "dmg_mid": 380,
+      "weap_dmg": 335,
+      "av_bonus_max": 90,
+      "final_vs_max_dr": [
+        265.3,
+        392.9
+      ],
+      "htk_at_max_dr": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "Swan's Anchor Hammer",
+      "tier": "Apex",
+      "kind": "weapon",
+      "htk_target": [
+        1.1,
+        1.1
+      ],
+      "dmg_min": 450,
+      "dmg_max": 450,
+      "dmg_mid": 450,
+      "weap_dmg": 450,
+      "av_bonus_max": 0,
+      "final_vs_max_dr": [
+        431.7,
+        431.7
+      ],
+      "htk_at_max_dr": [
+        2,
+        2
+      ]
+    },
+    {
+      "name": "Mirelurk Queen",
+      "tier": "Boss",
+      "kind": "unarmed",
+      "htk_target": [
+        1,
+        1.2
+      ],
+      "dmg_min": 425,
+      "dmg_max": 475,
+      "dmg_mid": 450,
+      "weap_dmg": 425,
+      "av_bonus_max": 50,
+      "final_vs_max_dr": [
+        392.9,
+        470.2
+      ],
+      "htk_at_max_dr": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "Behemoth Fire Hydrant Bat",
+      "tier": "Boss",
+      "kind": "weapon",
+      "htk_target": [
+        1,
+        1
+      ],
+      "dmg_min": 475,
+      "dmg_max": 475,
+      "dmg_mid": 475,
+      "weap_dmg": 475,
+      "av_bonus_max": 0,
+      "final_vs_max_dr": [
+        470.2,
+        470.2
+      ],
+      "htk_at_max_dr": [
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,9 +1,13 @@
 // =============================================================================
-// Neketek Hardcore Weapon Rebalance - Creature & Robot Melee (RobCo Patcher)
+// Neketek Hardcore Weapon Rebalance - Creature & Robot Melee Attacks (RobCo Patcher)
 // Auto-generated from {{ _meta.config }} + {{ _meta.template }}
 // =============================================================================
-// Paired with: npc/NHWR/creature_melee_npcs.ini
-// Liberty Prime (500) & Suicider/Self-Destruct triggers are untouched.
+// Paired with: npc/NHWR/npc_creature_unarmed_attack.ini
+//   - Unarmed creatures/robots: WEAP.attackDamage = dmg_min; level scaling
+//     (0 ~ dmg_max - dmg_min) is applied via NPC AV UnarmedDamage (000002DF).
+//   - Dedicated melee weapons (Behemoth Hydrant, Swan's Anchor, robot saws/blades):
+//     full damage is set directly here.
+// Liberty Prime & Suicider/Self-Destruct triggers are untouched.
 // =============================================================================
 {% for section in rendered_sections %}
 

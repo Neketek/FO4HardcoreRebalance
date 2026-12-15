@@ -1,8 +1,11 @@
 """Compute the full NPC/creature HP, DR, and ER table from direct human base values.
 
+Reads race relations and table parameters from src/configs/health_table.compute.config.yml and
+the shared human_health_max / round_step basis from root balance.yml.
+
 Usage:
-  uv run src/compute/health_table.py
-  uv run src/compute/health_table.py --human-hp 470 --human-dr 5 --human-er 5
+  uv run mods/NeketekHardcoreHealthRebalance/src/compute/health_table.py
+  uv run mods/NeketekHardcoreHealthRebalance/src/compute/health_table.py --human-hp 470
 """
 
 from __future__ import annotations
@@ -14,100 +17,18 @@ from typing import Any
 
 from tabulate import tabulate
 
-# -----------------------------------------------------------------------------
-# DEFAULT HUMAN BASE VALUES
-# -----------------------------------------------------------------------------
-DEFAULT_HUMAN_HEALTH_MAX = 470
-DEFAULT_HUMAN_DR_MAX = 5
-DEFAULT_HUMAN_ER_MAX = 5
-DEFAULT_MIN_RATIO = 0.75
-DEFAULT_ROUND_STEP = 5
-RELATION_STEP = 0.1
+from src.common.balance import DEFAULT_HUMAN_HEALTH_MAX, DEFAULT_ROUND_STEP, round_value
+from src.common.paths import mod_from_path
+from src.common.robco import load_config
 
-# -----------------------------------------------------------------------------
-# RACE-TO-HUMAN RELATION TABLE (sorted asc by hp_rel; multiples of 0.1)
-# Each entry: (name, tier, hp_rel, dr_rel, er_rel, leveled)
-# -----------------------------------------------------------------------------
-RACE_RELATIONS: list[tuple[str, str, float, float, float, bool]] = [
-    ("Cats", "Small", 0.1, 0.0, 0.0, False),
-    ("Rad Chickens & Rad Rabbits", "Small", 0.1, 0.0, 0.0, True),
-    ("The Red Death", "Small", 0.1, 2.0, 2.0, False),
-    ("Flying Ant Swarms", "Small", 0.2, 0.0, 0.0, False),
-    ("Radroaches", "Small", 0.2, 0.0, 0.0, True),
-    ("Alien (Zetan)", "Small", 0.3, 0.0, 0.0, False),
-    ("Bloatflies", "Small", 0.3, 5.0, 9.0, True),
-    ("Children (Human & Ghoul)", "Humanoid", 0.3, 0.0, 0.0, True),
-    ("Bloodbugs", "Small", 0.4, 3.0, 7.0, True),
-    ("Bloodworms", "Small", 0.4, 0.0, 0.0, True),
-    ("Dogmeat", "Small", 0.4, 3.0, 3.0, False),
-    ("Turrets (Bubble / Ceiling)", "Robot/Tech", 0.4, 10.0, 3.0, True),
-    ("Eyebots", "Robot/Tech", 0.6, 10.0, 3.0, False),
-    ("Mole Rats", "Small", 0.6, 5.0, 5.0, True),
-    ("Rad-Rats", "Small", 0.6, 3.0, 3.0, True),
-    ("Stingwings", "Small", 0.6, 5.0, 10.0, True),
-    ("Rad-Ants", "Small", 0.7, 5.0, 10.0, True),
-    ("Raider / Guard Dogs", "Small", 0.7, 3.0, 3.0, True),
-    ("Animatronic Aliens", "Robot/Tech", 0.9, 10.0, 4.0, True),
-    ("Mutated Wolves", "Small", 0.9, 3.0, 5.0, True),
-    ("Synth Gen 1", "Robot/Tech", 0.9, 15.0, 5.0, True),
-    ("Synth Gen 2", "Robot/Tech", 0.9, 30.0, 5.0, True),
-    ("Turrets (Tripod / Mounted)", "Robot/Tech", 0.9, 20.0, 5.0, True),
-    ("Turrets (Workshop / Settlement)", "Robot/Tech", 0.9, 15.0, 5.0, True),
-    ("Vicious Dogs / Mongrels", "Small", 0.9, 3.0, 7.0, True),
-    ("Humans & Non-Feral Ghouls", "Humanoid", 1.0, 0.0, 0.0, True),
-    ("Lorenzo Cabot", "Special", 1.0, 5.0, 20.0, False),
-    ("Brahmin", "Small", 1.1, 0.0, 0.0, True),
-    ("Synth Coursers", "Humanoid", 1.1, 10.0, 10.0, True),
-    ("Create-a-Bot Handys", "Robot/Tech", 1.3, 35.0, 14.0, True),
-    ("Radstags", "Small", 1.3, 3.0, 5.0, True),
-    ("Feral Ghouls", "Humanoid", 1.4, 3.0, 5.0, True),
-    ("Protectrons", "Robot/Tech", 1.4, 40.0, 12.0, True),
-    ("Brahmiluffs", "Medium", 1.7, 0.0, 0.0, False),
-    ("Mr. Handys & Mr. Gutsies", "Robot/Tech", 1.7, 45.0, 9.0, True),
-    ("Mutant Hounds", "Medium", 1.7, 6.0, 10.0, True),
-    ("Robobrains", "Robot/Tech", 1.7, 36.0, 13.0, True),
-    ("Feral Ghoul Glowing Ones", "Humanoid", 1.9, 5.0, 15.0, True),
-    ("Assaultrons", "Robot/Tech", 2.1, 50.0, 15.0, True),
-    ("Cave Crickets", "Medium", 2.1, 6.0, 10.0, True),
-    ("Gulpers (Small / Young)", "Medium", 2.4, 3.0, 10.0, True),
-    ("Standard Mirelurks", "Medium", 2.4, 13.0, 15.0, True),
-    ("Super Mutants", "Humanoid", 2.5, 5.0, 5.0, True),
-    ("Mirelurk Hunters", "Medium", 2.9, 17.0, 20.0, True),
-    ("Synth Gorillas", "Medium", 3.0, 15.0, 20.0, True),
-    ("Mirelurk Kings", "Medium", 3.4, 8.0, 17.0, True),
-    ("Radscorpions", "Medium", 3.4, 20.0, 20.0, True),
-    ("Ghoulrillas", "Heavy", 3.9, 7.0, 12.0, True),
-    ("Anglers", "Heavy", 4.3, 12.0, 25.0, True),
-    ("Gulpers (Adult / Devourer)", "Heavy", 5.0, 5.0, 15.0, True),
-    ("Yao Guai", "Heavy", 5.4, 12.0, 12.0, True),
-    ("Sentry Bots", "Robot/Tech", 5.7, 70.0, 15.0, True),
-    ("Gatorclaws", "Apex", 8.6, 30.0, 30.0, True),
-    ("Vertibirds", "Robot/Tech", 8.6, 65.0, 30.0, True),
-    ("Deathclaws", "Apex", 10.0, 40.0, 40.0, True),
-    ("Fog Crawlers", "Apex", 10.0, 40.0, 40.0, True),
-    ("Quantum Deathclaw", "Apex", 10.0, 30.0, 40.0, False),
-    ("Shipbreaker", "Apex", 11.4, 40.0, 40.0, False),
-    ("Hermit Crabs", "Apex", 14.3, 30.0, 35.0, True),
-    ("Super Mutant Behemoths", "Apex", 17.1, 20.0, 20.0, True),
-    ("Mirelurk Queens", "Apex", 20.0, 20.0, 25.0, True),
-]
-
+DEFAULT_CONFIG = mod_from_path(__file__).configs_dir / "health_table.compute.config.yml"
 DEFAULT_JSON_OUT = Path(__file__).resolve().parent / "health_table.json"
 
 
-def _validate_relation_step(name: str, field: str, rel: float) -> None:
-    scaled = rel / RELATION_STEP
+def _validate_relation_step(name: str, field: str, rel: float, step: float) -> None:
+    scaled = rel / step
     if abs(scaled - round(scaled)) > 1e-9:
-        raise ValueError(f"{name}.{field}={rel} is not a multiple of {RELATION_STEP}")
-
-
-def round_value(original: float, step: int = DEFAULT_ROUND_STEP) -> int:
-    """Round up int(original) to the next multiple of step."""
-    s = max(1, int(step))
-    val = int(original)
-    if val <= 0:
-        return 0
-    return (val // s) * s + s if (val % s) != 0 else val
+        raise ValueError(f"{name}.{field}={rel} is not a multiple of {step}")
 
 
 def calc_stat(
@@ -133,26 +54,39 @@ def _collapse(bounds: tuple[int, int]) -> int | list[int]:
 
 
 def build_health_table(
+    cfg: dict[str, Any],
     *,
     human_health_max: float = DEFAULT_HUMAN_HEALTH_MAX,
-    human_dr_max: float = DEFAULT_HUMAN_DR_MAX,
-    human_er_max: float = DEFAULT_HUMAN_ER_MAX,
-    min_ratio: float = DEFAULT_MIN_RATIO,
+    human_dr_max: float | None = None,
+    human_er_max: float | None = None,
+    min_ratio: float | None = None,
     round_step: int = DEFAULT_ROUND_STEP,
 ) -> dict[str, Any]:
-    human_health_min = human_health_max * min_ratio
-    human_dr_min = human_dr_max * min_ratio
-    human_er_min = human_er_max * min_ratio
+    dr_max = float(cfg["human_dr_max"]) if human_dr_max is None else human_dr_max
+    er_max = float(cfg["human_er_max"]) if human_er_max is None else human_er_max
+    ratio = float(cfg["min_ratio"]) if min_ratio is None else min_ratio
+    rel_step = float(cfg["relation_step"])
+
+    human_health_min = human_health_max * ratio
+    human_dr_min = dr_max * ratio
+    human_er_min = er_max * ratio
 
     rows: list[dict[str, Any]] = []
-    for name, tier, hp_rel, dr_rel, er_rel, leveled in RACE_RELATIONS:
-        _validate_relation_step(name, "hp_rel", hp_rel)
-        _validate_relation_step(name, "dr_rel", dr_rel)
-        _validate_relation_step(name, "er_rel", er_rel)
+    for entry in cfg["races"]:
+        name = str(entry["name"])
+        tier = str(entry["tier"])
+        hp_rel = float(entry["hp"])
+        dr_rel = float(entry["dr"])
+        er_rel = float(entry["er"])
+        leveled = bool(entry["leveled"])
+
+        _validate_relation_step(name, "hp_rel", hp_rel, rel_step)
+        _validate_relation_step(name, "dr_rel", dr_rel, rel_step)
+        _validate_relation_step(name, "er_rel", er_rel, rel_step)
 
         hp_bounds = calc_stat(human_health_max, human_health_min, hp_rel, leveled=leveled, step=round_step)
-        dr_bounds = calc_stat(human_dr_max, human_dr_min, dr_rel, leveled=leveled, step=round_step)
-        er_bounds = calc_stat(human_er_max, human_er_min, er_rel, leveled=leveled, step=round_step)
+        dr_bounds = calc_stat(dr_max, human_dr_min, dr_rel, leveled=leveled, step=round_step)
+        er_bounds = calc_stat(er_max, human_er_min, er_rel, leveled=leveled, step=round_step)
 
         rows.append(
             {
@@ -174,13 +108,13 @@ def build_health_table(
         "basis": {
             "human_health_max": human_health_max,
             "human_health_min": human_health_min,
-            "human_dr_max": human_dr_max,
+            "human_dr_max": dr_max,
             "human_dr_min": human_dr_min,
-            "human_er_max": human_er_max,
+            "human_er_max": er_max,
             "human_er_min": human_er_min,
-            "min_ratio": min_ratio,
+            "min_ratio": ratio,
             "round_step": round_step,
-            "relation_step": RELATION_STEP,
+            "relation_step": rel_step,
         },
         "races": rows,
     }
@@ -194,15 +128,18 @@ def _fmt_stat(val: int | list[int]) -> str:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Compute and print human-basis health/DR/ER table.")
+    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
     parser.add_argument("--human-hp", type=float, default=DEFAULT_HUMAN_HEALTH_MAX)
-    parser.add_argument("--human-dr", type=float, default=DEFAULT_HUMAN_DR_MAX)
-    parser.add_argument("--human-er", type=float, default=DEFAULT_HUMAN_ER_MAX)
-    parser.add_argument("--min-ratio", type=float, default=DEFAULT_MIN_RATIO)
+    parser.add_argument("--human-dr", type=float, default=None)
+    parser.add_argument("--human-er", type=float, default=None)
+    parser.add_argument("--min-ratio", type=float, default=None)
     parser.add_argument("--round-step", type=int, default=DEFAULT_ROUND_STEP)
     parser.add_argument("--json-out", type=Path, default=DEFAULT_JSON_OUT)
     args = parser.parse_args()
 
+    cfg = load_config(args.config)
     result = build_health_table(
+        cfg,
         human_health_max=args.human_hp,
         human_dr_max=args.human_dr,
         human_er_max=args.human_er,

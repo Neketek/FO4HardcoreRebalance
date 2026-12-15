@@ -95,22 +95,26 @@ def render_patch(
     renderer_file: str | Path,
     transform: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     *,
+    config_path: str | Path | None = None,
     check: bool = False,
 ) -> tuple[PatchPaths, bool]:
     """Render one RobCo Patcher INI from its mirrored config & template.
+
+    Pass config_path to read from a shared YAML config instead of the default mirrored path.
 
     Returns (paths, up_to_date_or_written):
       - When check=False: writes output and returns True.
       - When check=True: compares against disk without writing; returns True if identical.
     """
     paths = resolve_paths(renderer_file)
-    context = load_config(paths.config_path)
+    effective_config = Path(config_path).resolve() if config_path is not None else paths.config_path
+    context = load_config(effective_config)
     if transform is not None:
         context = transform(context)
     context = {
         **context,
         "_meta": {
-            "config": paths.config_path.relative_to(paths.mod.root).as_posix(),
+            "config": effective_config.relative_to(paths.mod.root).as_posix(),
             "template": f"src/templates/{paths.template_rel}",
             "output": paths.output_path.relative_to(paths.mod.root).as_posix(),
         },

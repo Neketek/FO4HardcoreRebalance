@@ -1,0 +1,77 @@
+{
+  "basis": {
+    "human_health_max": 470.0,
+    "frag_hp_rel": 1.1,
+    "frag_damage": 520,
+    "max_dr": 165.0,
+    "damage_factor": 0.344,
+    "scaling_exp": 0.65,
+    "round_step": 5
+  },
+  "explosives": [
+    {
+      "name": "Dak Nail Bomb Shrapnel (per nail, x24)",
+      "frag_rel": 0.05,
+      "damage": 30,
+      "final_epicenter": 5.0,
+      "final_half_radius": 1.6,
+      "htk_center": 95
+    },
+    {
+      "name": "Dak Nail Bomb Primary Blast",
+      "frag_rel": 0.5,
+      "damage": 260,
+      "final_epicenter": 174.6,
+      "final_half_radius": 55.6,
+      "htk_center": 3
+    },
+    {
+      "name": "Munitions 25mm Grenade",
+      "frag_rel": 0.55,
+      "damage": 290,
+      "final_epicenter": 209.1,
+      "final_half_radius": 66.6,
+      "htk_center": 3
+    },
+    {
+      "name": "Munitions 40mm Grenade",
+      "frag_rel": 0.85,
+      "damage": 445,
+      "final_epicenter": 423.8,
+      "final_half_radius": 135.0,
+      "htk_center": 2
+    },
+    {
+      "name": "Dak Demolition Charge Mine",
+      "frag_rel": 1.5,
+      "damage": 780,
+      "final_epicenter": 772.2,
+      "final_half_radius": 340.9,
+      "htk_center": 1
+    },
+    {
+      "name": "Dak Dynamite Bundle & Time Bomb",
+      "frag_rel": 1.5,
+      "damage": 780,
+      "final_epicenter": 772.2,
+      "final_half_radius": 340.9,
+      "htk_center": 1
+    },
+    {
+      "name": "Munitions Rocket",
+      "frag_rel": 1.5,
+      "damage": 780,
+      "final_epicenter": 772.2,
+      "final_half_radius": 340.9,
+      "htk_center": 1
+    },
+    {
+      "name": "Dak Military Dynamite Bundle",
+      "frag_rel": 2.0,
+      "damage": 1040,
+      "final_epicenter": 1029.6,
+      "final_half_radius": 514.8,
+      "htk_center": 1
+    }
+  ]
+}
