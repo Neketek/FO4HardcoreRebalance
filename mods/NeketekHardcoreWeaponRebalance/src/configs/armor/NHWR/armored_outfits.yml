@@ -1,0 +1,47 @@
+keyword_to_add: Fallout4.esm|000F4AE9  # ObjectTypeArmor
+
+groups:
+  - name: "Vanilla"
+    note: "Railroad Coats (01-05 + Armored Coat), Silver Shroud (Lv15-45), Minuteman General, Maxson's Coat, Kellogg's, Courser Uniform"
+    armors:
+      - Fallout4.esm|001BBCB5  # Armor_Railroad01
+      - Fallout4.esm|001BBCB6  # Armor_Railroad02
+      - Fallout4.esm|001BBCB7  # Armor_Railroad03
+      - Fallout4.esm|001BBCB8  # Armor_Railroad04
+      - Fallout4.esm|001BBCB9  # Armor_Railroad05
+      - Fallout4.esm|0013BCD1  # RailroadArmoredCoat
+      - Fallout4.esm|0002F525  # MS04_SilverShroudArmor_15
+      - Fallout4.esm|000DED27  # MS04_SilverShroudArmor_25
+      - Fallout4.esm|000DED28  # MS04_SilverShroudArmor_35
+      - Fallout4.esm|000DED29  # MS04_SilverShroudArmor_45
+      - Fallout4.esm|001C2214  # ArmorMinutemanGeneral
+      - Fallout4.esm|001FE1A6  # ClothesMaxsonCoat
+      - Fallout4.esm|001153DB  # ArmorKellogg
+      - Fallout4.esm|0012A332  # ClothesCourserJacket
+
+  - name: "Automatron"
+    note: "Mechanist's Armor"
+    armors:
+      - DLCRobot.esm|00008BC1  # DLC01_ClothesMechanistArmor
+
+  - name: "Far Harbor"
+    note: "Longfellow's Coat, Erikson's, Chase's, High Confessor Robes, Coastal & Hunter Trapper Suits"
+    armors:
+      - DLCCoast.esm|00046027  # DLC03_Clothes_OldLongfellow_Outfit
+      - DLCCoast.esm|0002E026  # DLC03_Armor_EriksonOutfit
+      - DLCCoast.esm|00048234  # DLC03_ClothesChaseJacket
+      - DLCCoast.esm|000391E6  # DLC03_Armor_HighConfessorRobes
+      - DLCCoast.esm|0004FA88  # DLC03_Armor_Trapper_Suit_Coastal
+      - DLCCoast.esm|0004E698  # DLC03_Armor_Trapper_Suit_Hunter
+
+  - name: "Nuka-World"
+    note: "Operators Heavy/Light, Space Suit, Nuka-Girl, Pack Underarmors (Light/Mason), Western Armored (03/05)"
+    armors:
+      - DLCNukaWorld.esm|00039568  # DLC04_Armor_Operators_Heavy_TorsoLegsUnderarmorSkirt
+      - DLCNukaWorld.esm|00039562  # DLC04_Armor_Operators_Light_TorsoLegsUnderarmorSkirt
+      - DLCNukaWorld.esm|0000D2AE  # DLC04_Armor_SpaceSuit
+      - DLCNukaWorld.esm|00029C0D  # DLC04_Armor_NukaGirlOutfit
+      - DLCNukaWorld.esm|000520CF  # DLC04_Armor_Pack_Light_LegsUnderarmor
+      - DLCNukaWorld.esm|0004A6A1  # DLC04_Armor_Pack_Mason
+      - DLCNukaWorld.esm|00029C0A  # DLC04_Armor_Western_03
+      - DLCNukaWorld.esm|00042325  # DLC04_Armor_Western_05

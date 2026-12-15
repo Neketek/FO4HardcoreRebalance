@@ -1,0 +1,15 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Playable Exotic & Heavy Weapons (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Named weapons_exotics.ini so it loads alphabetically AFTER weapons.ini.
+// Damage Types Reference:
+{% for k, form in damage_types.items() %}
+//   {{ form }} = {{ k }}
+{% endfor %}
+// =============================================================================
+{% for entry in rendered_entries %}
+
+// {{ entry.name }} — {{ entry.note }}
+{{ entry.line }}
+{% endfor %}

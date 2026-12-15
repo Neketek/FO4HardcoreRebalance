@@ -1,0 +1,19 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Kinetic Energy Caliber Damage (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Core Vanilla + DLC Only (Third-party ammo mods are in Neketek Hardcore Weapon Rebalance Patches)
+// =============================================================================
+// Formula (Firearms):
+//   Ammo Damage = {{ formula.floor }} + round({{ formula.ke_mult }} * KE_Joules^{{ formula.ke_exp }})
+//   Shotgun Shells: x{{ formula.shotgun_mult }} ammo multiplier to counteract per-pellet DR mitigation.
+// =============================================================================
+{% for section in sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for entry in section.entries %}
+// {{ entry.comment }}
+filterByAmmos={{ entry.ammos | comma }}:ammoCategory={{ entry.category }}:attackDamage={{ entry.damage }}
+{% endfor %}
+{% endfor %}

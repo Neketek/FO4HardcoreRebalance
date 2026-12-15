@@ -1,0 +1,9 @@
+- Switched ballistic ammunition scaling from linear (40 + 0.025 * KE) to a square-root kinetic energy curve: Ammo = 5 + round(3.0 * KE^0.5) (shotguns remain x1.5). This separates sidearms cleanly (.38: 60, .45: 72, 10mm: 87, .44 Magnum: 114), strengthens intermediate rifles (5.56mm: 130, 7.62mm: 143), keeps .308 controllable on automatic rifles (185), and preserves .50 BMG (394) / 2mm EC (372) anti-armor punch.
+- Added +100 base damage to the Gauss Rifle (000D1EB0) on top of 2mm EC (472 base before charge/capacitor mods) to reflect its hybrid energy-electromagnetic design.
+- Synced playable Energy weapons and turret/robot laser tiers to the updated ballistic anchors:
+  * Laser Pistol & Alien Blaster: 130 Energy; Laser Rifle: 140 Energy; Gatling Laser: 115 Energy.
+  * Plasma Pistol: 93+93 (186 total); Plasma Rifle: 98+98 (196 total).
+  * Turret & robot lasers: Eyebot 65E, Protectron / Scattered 87E, Handy / Auto Bot 105E, Laser Turrets / Sentry Bot 115E, Mr. Gutsy 130E, Automatron Sniper 140E.
+- Reworked Ranged proficiency perks (NHWR_Core_Perks_Ranged.esp — Gunslinger, Rifleman, Commando, Heavy Gunner): removed all armor penetration effects and replaced them with +10% / +20% / +30% / +40% / +50% faster reload speed for each perk's weapon class (implemented cleanly via vanilla ReloadSpeedMult abilities, zero scripts, stacks with Quick Hands).
+- Renamed all ESL plugins from NeketekHardcoreWeaponRebalance_* to the shorter NHWR_* prefix and streamlined RobCo Patcher paths to <type>/NHWR/*.ini.
+- Updating mid-save: replace the mod folder cleanly (do not merge over old files), then enable the renamed NHWR_*.esp plugins in your mod manager. If you already took ranks of Gunslinger/Rifleman/Commando/Heavy Gunner on an existing save, taking the next rank (or a one-time removeperk/addperk on your highest rank) activates the new reload speed ability. If using Munitions, also update Neketek Hardcore Weapon Rebalance Patches to v1.2.0.

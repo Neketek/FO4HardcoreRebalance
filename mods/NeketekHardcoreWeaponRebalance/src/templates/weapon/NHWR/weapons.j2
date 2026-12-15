@@ -1,0 +1,24 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Ballistic & Energy Weapons (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Execution is strictly top-to-bottom within this file:
+//   1. Ammo-list fallbacks (catches mod weapons missing standard keywords)
+//   2. Explicit Ballistic Pistol & Rifle/Shotgun overrides
+//   3. Energy Weapons (Laser & Plasma)
+// =============================================================================
+{% for section in rendered_sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for rule in section.rules %}
+{% if rule.comment %}
+{% if not loop.first %}
+
+{% endif %}
+// {{ rule.comment }}
+{% endif %}
+{{ rule.line }}
+{% endfor %}
+{% endfor %}

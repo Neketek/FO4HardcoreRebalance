@@ -1,0 +1,29 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Playable Melee & Unarmed (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Scaling Philosophy: {{ melee_mult }}x Base Melee Damage
+//   1. Universal {{ melee_mult }}x fallback via QuickkeyMelee (catches modded melee weapons)
+//   2. Explicit Vanilla & DLC melee/unarmed overrides
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// 1. UNIVERSAL FALLBACK FOR ANY MOD-ADDED MELEE/UNARMED WEAPON ({{ melee_mult }}x)
+// -----------------------------------------------------------------------------
+filterByKeywords={{ universal_fallback.keyword }}:filterByKeywordsExcluded={{ universal_fallback.excluded_keywords | comma }}:filterByWeaponsExcluded={{ universal_fallback.excluded_weapons | comma }}:attackDamageMult={{ melee_mult }}
+{% for section in rendered_sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for group in section.groups %}
+// --- {{ group.title }} ---
+{% for entry in group.entries %}
+// {{ entry.comment }}
+{{ entry.line }}
+{% endfor %}
+{% if not loop.last %}
+
+{% endif %}
+{% endfor %}
+{% endfor %}

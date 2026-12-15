@@ -1,0 +1,19 @@
+keyword: Fallout4.esm|0004D8A1  # ArmorTypePower
+health_mult: 3
+
+reference_sets:
+  - name: "Raider PA"
+    vanilla_limbs: 50
+    vanilla_torso: 150
+  - name: "T-45"
+    vanilla_limbs: 50
+    vanilla_torso: 200
+  - name: "T-51"
+    vanilla_limbs: 70
+    vanilla_torso: 280
+  - name: "T-60"
+    vanilla_limbs: 100
+    vanilla_torso: 400
+  - name: "X-01"
+    vanilla_limbs: 150
+    vanilla_torso: 600

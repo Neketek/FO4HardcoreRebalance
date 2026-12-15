@@ -1,0 +1,48 @@
+excluded_melee_keywords:
+  - Fallout4.esm|0010C89B  # QuickkeyMelee
+  - Fallout4.esm|0004A0A4  # WeaponTypeMelee1H
+  - Fallout4.esm|0004A0A5  # WeaponTypeMelee2H
+  - Fallout4.esm|0005240E  # WeaponTypeUnarmed
+
+tiers:
+  pistol: 15
+  rifle: 25
+  heavy: 35
+
+sections:
+  - title: "1. Fallbacks by ammo category & base energy type (catches mod guns & base Laser/Plasma pistols)"
+    rules:
+      - filter_key: filterByHasAmmoFromWeaponList
+        filter_values: ["pistol"]
+        tier: pistol
+      - filter_key: filterByHasAmmoFromWeaponList
+        filter_values: ["rifle"]
+        tier: rifle
+      - filter_key: filterByKeywordsOr
+        filter_values:
+          - Fallout4.esm|00092A84  # WeaponTypeLaser
+          - Fallout4.esm|00092A85  # WeaponTypePlasma
+        tier: pistol
+
+  - title: "2. Explicit Pistols (Ballistic, Laser, Plasma, Specialty)"
+    rules:
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|0004A0A0  # WeaponTypePistol
+        tier: pistol
+
+  - title: "3. Explicit Rifles, Assault Rifles & Shotguns (Ballistic, Laser, Plasma)"
+    rules:
+      - filter_key: filterByKeywordsOr
+        filter_values:
+          - Fallout4.esm|0004A0A1  # WeaponTypeRifle
+          - Fallout4.esm|00226455  # WeaponTypeAssaultRifle
+          - Fallout4.esm|00226454  # WeaponTypeShotgun
+        tier: rifle
+
+  - title: "4. Explicit Heavy Guns (Minigun, Gatling Laser, Missile Launcher, Fat Man, Broadsider)"
+    rules:
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|0004A0A2  # WeaponTypeAutomatic
+        tier: heavy

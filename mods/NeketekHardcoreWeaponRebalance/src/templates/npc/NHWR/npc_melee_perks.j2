@@ -1,0 +1,14 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Hidden NPC Melee Perk Distribution
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Paired with: {{ perk_plugin }} (ESL, {{ perks | length }} PERKs)
+{% for key, p in perks.items() %}
+//   {{ p.form_id }} = {{ p.edid }} ({{ p.summary }})
+{% endfor %}
+// =============================================================================
+{% for rule in rendered_rules %}
+
+// {{ rule.comment }}
+{{ rule.line }}
+{% endfor %}

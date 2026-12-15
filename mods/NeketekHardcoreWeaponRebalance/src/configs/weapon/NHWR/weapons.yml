@@ -1,0 +1,129 @@
+damage_types:
+  energy: Fallout4.esm|00060A81  # dtEnergy
+
+sections:
+  - title: "1. BALLISTIC FALLBACK BY AMMO CATEGORY (runs first; overridden by keywords)"
+    rules:
+      - filter_key: filterByHasAmmoFromWeaponList
+        filter_values: ["pistol"]
+        attack_damage: 5
+        out_of_range_damage_mult: 0.57
+      - filter_key: filterByHasAmmoFromWeaponList
+        filter_values: ["rifle"]
+        attack_damage: 10
+        out_of_range_damage_mult: 0.75
+
+  - title: "2. EXPLICIT BALLISTIC WEAPON CLASS OVERRIDES (+5 Pistol / +10 Rifle & Shotgun)"
+    rules:
+      - comment: "Ballistic Pistols: +5 weapon base (enables subtle natural receiver scaling)"
+        filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A86  # WeaponTypeBallistic
+          - Fallout4.esm|0004A0A0  # WeaponTypePistol
+        attack_damage: 5
+        out_of_range_damage_mult: 0.57
+
+      - comment: "Ballistic Rifles, Assault Rifles & Shotguns: +10 weapon base"
+        filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A86  # WeaponTypeBallistic
+          - Fallout4.esm|0004A0A1  # WeaponTypeRifle
+        attack_damage: 10
+        out_of_range_damage_mult: 0.75
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A86  # WeaponTypeBallistic
+          - Fallout4.esm|00226455  # WeaponTypeAssaultRifle
+        attack_damage: 10
+        out_of_range_damage_mult: 0.75
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A86  # WeaponTypeBallistic
+          - Fallout4.esm|00226454  # WeaponTypeShotgun
+        attack_damage: 10
+        out_of_range_damage_mult: 0.5
+
+      - comment: "Shotguns out-of-range dropoff (0.50) & ADS cone tightening (0.75) even if lacking WeaponTypeBallistic"
+        filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00226454  # WeaponTypeShotgun
+        out_of_range_damage_mult: 0.5
+        cone_iron_sights_multiplier: 0.75
+
+  - title: "3. ENERGY WEAPONS (Laser ~= 5.56mm [130/140], Plasma ~= .308 [186/196])"
+    rules:
+      - comment: "Standard Laser Weapons (MFC / WeaponTypeLaser): Pistol/Base = 130 Energy, Rifle = 140 Energy"
+        filter_key: filterByAmmos
+        filter_values:
+          - Fallout4.esm|000C1897  # AmmoFusionCell
+        attack_damage: 0
+        typed_damage:
+          energy: 130
+        out_of_range_damage_mult: 0.65
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A84  # WeaponTypeLaser
+        attack_damage: 0
+        typed_damage:
+          energy: 130
+        out_of_range_damage_mult: 0.65
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A84  # WeaponTypeLaser
+          - Fallout4.esm|0004A0A1  # WeaponTypeRifle
+        attack_damage: 0
+        typed_damage:
+          energy: 140
+        out_of_range_damage_mult: 0.75
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A84  # WeaponTypeLaser
+          - Fallout4.esm|00226455  # WeaponTypeAssaultRifle
+        attack_damage: 0
+        typed_damage:
+          energy: 140
+        out_of_range_damage_mult: 0.75
+
+      - comment: "Rapid-Fire / Heavy Laser Cells (Fusion Core Gatling Laser -> 115 Energy)"
+        filter_key: filterByAmmos
+        filter_values:
+          - Fallout4.esm|00075FE4  # AmmoFusionCore
+        attack_damage: 0
+        typed_damage:
+          energy: 115
+        out_of_range_damage_mult: "0.70"
+
+      - comment: "Alien Blaster (matches Laser Pistol / 5.56 -> 130 Energy)"
+        filter_key: filterByAmmos
+        filter_values:
+          - Fallout4.esm|001025AA  # AmmoAlienBlaster
+        attack_damage: 0
+        typed_damage:
+          energy: 130
+        out_of_range_damage_mult: 0.65
+
+      - comment: "Base / Pistol Plasma: 93 Ballistic + 93 Energy = 186 Total (matches .308 Pistol)"
+        filter_key: filterByAmmos
+        filter_values:
+          - Fallout4.esm|0001DBB7  # AmmoPlasmaCartridge
+        attack_damage: 93
+        typed_damage:
+          energy: 93
+        out_of_range_damage_mult: 0.65
+      - filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A85  # WeaponTypePlasma
+        attack_damage: 93
+        typed_damage:
+          energy: 93
+        out_of_range_damage_mult: 0.65
+
+      - comment: "Rifle Plasma: 98 Ballistic + 98 Energy = 196 Total (matches .308 Rifle)"
+        filter_key: filterByKeywords
+        filter_values:
+          - Fallout4.esm|00092A85  # WeaponTypePlasma
+          - Fallout4.esm|0004A0A1  # WeaponTypeRifle
+        attack_damage: 98
+        typed_damage:
+          energy: 98
+        out_of_range_damage_mult: 0.75

@@ -1,0 +1,15 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - OMOD Damage Normalization (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Ballistic receivers & energy capacitors/barrels are intentionally left
+// unpatched so natural MUL+ADD scaling applies to weapon base damage.
+// Only caliber-conversion OMODs (Ammo property) are zeroed here.
+// =============================================================================
+{% for rule in rules %}
+
+{% if rule.note is defined and rule.note %}
+// {{ rule.note }}
+{% endif %}
+filterByPropertiesAnd={{ rule.properties_and | comma }}:changeOModPropertiesFloat={{ rule.float_expr }}
+{% endfor %}

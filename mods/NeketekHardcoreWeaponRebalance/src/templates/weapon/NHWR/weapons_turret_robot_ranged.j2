@@ -1,0 +1,19 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Turrets & Robot Ranged Weapons (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Named weapons_turret_robot_ranged.ini so it loads alphabetically AFTER weapons.ini.
+// Note: Assaultron Head Deathbeam (100 Energy/tick) & Liberty Prime are left untouched.
+// =============================================================================
+{% for section in rendered_sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for entry in section.entries %}
+{% if entry.name %}
+// {{ entry.name }}
+{% endif %}
+{{ entry.line }}
+{% endfor %}
+{% endfor %}

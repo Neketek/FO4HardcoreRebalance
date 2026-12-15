@@ -1,0 +1,17 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Ranged Weapon Bash (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Tiers (Base):
+//   - Pistols:                 {{ tiers.pistol }}
+//   - Rifles / ARs / Shotguns: {{ tiers.rifle }}
+//   - Heavy Guns:              {{ tiers.heavy }}
+// Execution is strictly top-to-bottom (fallbacks -> pistols -> rifles -> heavy guns last).
+// =============================================================================
+{% for section in sections %}
+
+// {{ section.title }}
+{% for rule in section.rules %}
+{{ rule.filter_key }}={{ rule.filter_values | comma }}:filterByKeywordsExcluded={{ excluded_melee_keywords | comma }}:bashDamage={{ rule.bash_damage }}
+{% endfor %}
+{% endfor %}

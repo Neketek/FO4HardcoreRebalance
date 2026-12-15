@@ -1,0 +1,266 @@
+damage_types:
+  energy: Fallout4.esm|00060A81  # dtEnergy
+
+sections:
+  - title: "1. BALLISTIC TURRETS, VERTIBIRDS & ROBOT BALLISTIC GUNS (Zero extra base dmg)"
+    entries:
+      - name: "Tripod Machinegun Turrets MkI/III/V/VII (5.56mm -> pure 130/shot)"
+        weapons:
+          - Fallout4.esm|000BB6C0  # TurretTripodMachineGunMkI
+          - Fallout4.esm|001B5ED8  # TurretTripodMachineGunMkIII
+          - Fallout4.esm|001B5EDA  # TurretTripodMachineGunMkV
+          - Fallout4.esm|001B5EDD  # TurretTripodMachineGunMkVII
+        attack_damage: 0
+
+      - name: "Mounted & Bubble 10mm Turrets (10mm -> pure 87/shot)"
+        weapons:
+          - Fallout4.esm|001BBF98  # TurretMountedBallistic
+          - Fallout4.esm|001BBF99  # TurretBubbleBallistic3shot
+        attack_damage: 0
+
+      - name: "Mounted Shotgun Turret (12ga -> pure 262/blast)"
+        weapons:
+          - Fallout4.esm|0022B18B  # TurretMountedShotgun01
+        attack_damage: 0
+
+      - name: "Vertibird Miniguns (5mm -> pure 104/shot)"
+        weapons:
+          - Fallout4.esm|001299A6  # Minigun_Vertibird
+          - Fallout4.esm|00064B87  # Minigun_Vertibird_Player
+          - Fallout4.esm|000E27A3  # VertibirdGunLeft
+          - Fallout4.esm|000E27A4  # VertibirdGunRight
+        attack_damage: 0
+
+      - name: "Sentry Bot Miniguns - Base & Automatron (5.56mm -> pure 130/shot)"
+        weapons:
+          - Fallout4.esm|000B0F56  # SentryBotLeftMinigun
+          - Fallout4.esm|000CFB49  # SentryBotRightMinigun
+          - DLCRobot.esm|00011162  # DLC01BotWeapSentryBotLeftMinigun
+          - DLCRobot.esm|00011163  # DLC01BotWeapSentryBotRightMinigun
+          - DLCRobot.esm|00007B27  # DLC01_Unstable_Weap_SentryExplosiveMinigunLeft
+          - DLCRobot.esm|00007B28  # DLC01_Unstable_Weap_SentryExplosiveMinigunRight
+        attack_damage: 0
+
+      - name: "Protectron Nail Guns - Base & Automatron (Railway Spike -> pure 206)"
+        weapons:
+          - Fallout4.esm|001B3137  # Protectron01LeftArmNailGun
+          - Fallout4.esm|001B3139  # Protectron01RightArmNailGun
+          - DLCRobot.esm|00010320  # DLC01BotWeapProtectron01ArmNailGunLeft
+          - DLCRobot.esm|00010321  # DLC01BotWeapProtectron01ArmNailGunRight
+        attack_damage: 0
+
+      - name: "Mr. Gutsy Ballistic Rifles (.45 -> pure 72) & .44 Revolvers (.44 -> pure 114)"
+        weapons:
+          - Fallout4.esm|00148B47  # Gutsy02LeftArmCombatRifle
+          - Fallout4.esm|001E0951  # MrGutsy_CombatRifle_Right
+          - Fallout4.esm|001E0957  # MrGutsy_CombatRifle_Middle
+          - Fallout4.esm|001E0959  # MrGutsy_CombatRifle_Left
+          - Fallout4.esm|00148B40  # MrGutsy_44_Left
+          - Fallout4.esm|00148B45  # MrGutsy_44_Right
+        attack_damage: 0
+
+  - title: "2. LASER & LIGHTNING TURRETS (115 Energy — rapid-fire automatic laser tier)"
+    entries:
+      - weapons:
+          - Fallout4.esm|000BB6C1  # TurretMountedLaserGun01
+          - Fallout4.esm|00019B47  # TurretMountedLaserGun02
+          - Fallout4.esm|00019B4E  # TurretMountedLaserGun03
+          - Fallout4.esm|001BBF9E  # TurretMountedLaserGun6shot
+          - Fallout4.esm|001262F3  # TurretMountedLaserGunLtBlue
+          - Fallout4.esm|00019B52  # TurretBubbleLaserGun04
+          - DLCRobot.esm|00008B24  # DLC01_TurretMountedLightningGun
+          - DLCNukaWorld.esm|0004BEFC  # DLC04_TurretMountedLaserGunSpaceBlue
+        attack_damage: 0
+        typed_damage:
+          energy: 115
+
+  - title: "3. EYEBOT SCOUT LASERS (65 Energy — light drone laser, ~.38 tier)"
+    entries:
+      - weapons:
+          - Fallout4.esm|000A7DA4  # WeapEyebot
+          - Fallout4.esm|0015E649  # WeapEyebotMM
+          - DLCRobot.esm|00007940  # DLC01Sparks_WeapLightningGun
+          - DLCCoast.esm|00007524  # DLC03WeapEyebot
+          - DLCNukaWorld.esm|00040676  # DLC04_WeapSpaceEyebot
+        attack_damage: 0
+        typed_damage:
+          energy: 65
+
+  - title: "4. PROTECTRON LASERS, FLAMERS & CRYO ARMS"
+    entries:
+      - name: "Standard Protectron Arm Lasers (87 Energy — matches light SEC / 10mm)"
+        weapons:
+          - Fallout4.esm|001B9AF3  # Protectron01LeftArmLaserGun
+          - Fallout4.esm|001B3182  # Protectron01LeftArmLaserGunBlue
+          - Fallout4.esm|000FCDC7  # Protectron01RightArmLaserGun
+          - Fallout4.esm|00144FAB  # Protectron02LeftArmLaserGun
+          - Fallout4.esm|001B9AF4  # Protectron02RightArmLaserGun
+          - Fallout4.esm|00144FAE  # Protectron03LeftArmLaserGun
+          - Fallout4.esm|00144FAF  # Protectron03RightArmLaserGun
+          - DLCRobot.esm|0001115A  # DLC01BotWeapProtectron01LaserGunLeft
+          - DLCRobot.esm|0001115B  # DLC01BotWeapProtectron01LaserGunRight
+          - DLCRobot.esm|00011154  # DLC01BotWeapProtectron03LaserGunAutoLeft
+          - DLCRobot.esm|00011155  # DLC01BotWeapProtectron03LaserGunAutoRight
+          - DLCNukaWorld.esm|0001FAAC  # DLC04Protectron01LeftArmLaserGun
+          - DLCNukaWorld.esm|0001FAAF  # DLC04Protectron01RightArmLaserGun
+        attack_damage: 0
+        typed_damage:
+          energy: 87
+
+      - name: "[Nuka-World Fix] Protectron Arm Lasers wired to CompanionAmmo10mm -> switch to MFC + 87 Energy"
+        weapons:
+          - DLCNukaWorld.esm|00044C60  # DLC04Bot_Weap_Protectron01LeftArmLaserGun
+          - DLCNukaWorld.esm|0004A1BD  # DLC04Bot_Weap_Protectron01LeftArmLaserGun_Blue
+          - DLCNukaWorld.esm|00044C61  # DLC04Bot_Weap_Protectron01RightArmLaserGun
+          - DLCNukaWorld.esm|0004A1BE  # DLC04Bot_Weap_Protectron01RightArmLaserGun_Blue
+        new_ammo: Fallout4.esm|000C1897  # AmmoFusionCell
+        attack_damage: 0
+        typed_damage:
+          energy: 87
+
+      - name: "Protectron Head Lasers (115 Energy)"
+        weapons:
+          - Fallout4.esm|000E07C4  # Protectron01HeadLaser
+          - Fallout4.esm|00144FAA  # Protectron02HeadLaser
+          - Fallout4.esm|00144FAD  # Protectron03HeadLaser
+        attack_damage: 0
+        typed_damage:
+          energy: 115
+
+      - name: "Protectron Cryo Arms (22 Energy/tick)"
+        weapons:
+          - Fallout4.esm|001D77A5  # Protectron02LeftArmCryo01
+          - Fallout4.esm|001D77A6  # Protectron02RightArmCryo01
+          - DLCRobot.esm|00011156  # DLC01BotWeapProtectron02ArmCryo01Left
+          - DLCRobot.esm|00011157  # DLC01BotWeapProtectron02ArmCryo01Right
+        attack_damage: 0
+        typed_damage:
+          energy: 22
+
+      - name: "Protectron Flamer Arms (18 Energy/tick)"
+        weapons:
+          - Fallout4.esm|0015B0DA  # Protectron02LeftArmFlamer
+          - Fallout4.esm|0015B0DB  # Protectron02RightArmFlamer
+          - DLCRobot.esm|00011158  # DLC01BotWeapProtectron02ArmFlamerLeft
+          - DLCRobot.esm|00011159  # DLC01BotWeapProtectron02ArmFlamerRight
+        attack_damage: 0
+        typed_damage:
+          energy: 18
+
+  - title: "5. MR. HANDY & MR. GUTSY LASERS & FLAMETHROWERS"
+    entries:
+      - name: "Mr. Handy & Automatron Handy Lasers (105 Energy)"
+        weapons:
+          - DLCRobot.esm|00001976  # MrHandy_LaserGun_Left
+          - DLCRobot.esm|00001977  # MrHandy_LaserGun_Middle
+          - DLCRobot.esm|00001978  # MrHandy_LaserGun_Right
+          - DLCRobot.esm|000009C4  # DLC01BotWeapMrHandy_LaserGun_Left
+          - DLCRobot.esm|000009C5  # DLC01BotWeapMrHandy_LaserGun_Middle
+          - DLCRobot.esm|000009D0  # DLC01BotWeapMrHandy_LaserGun_Right
+        attack_damage: 0
+        typed_damage:
+          energy: 105
+
+      - name: "Mr. Gutsy Military Lasers (130 Energy — matches 5.56 / Laser Pistol)"
+        weapons:
+          - Fallout4.esm|001E0956  # MrGutsy_LaserGun_Left
+          - Fallout4.esm|001E0952  # MrGutsy_LaserGun_Middle
+          - Fallout4.esm|001E0958  # MrGutsy_LaserGun_Right
+          - Fallout4.esm|00148B48  # Gutsy02LeftArmLaserGunAuto
+          - DLCNukaWorld.esm|0001FAAD  # DLC04MrGutsy_LaserGun_Left
+          - DLCNukaWorld.esm|0001FAAE  # DLC04MrGutsy_LaserGun_Middle
+          - DLCNukaWorld.esm|0001FAA9  # DLC04MrGutsy_LaserGun_Right
+        attack_damage: 0
+        typed_damage:
+          energy: 130
+
+      - name: "Mr. Handy & Codsworth Flamethrowers (1-6 -> 18 Energy/tick)"
+        weapons:
+          - Fallout4.esm|000EDCE8  # HandyFlamethrowerLeft
+          - Fallout4.esm|000EDCE9  # HandyFlamethrowerMiddle
+          - Fallout4.esm|00092A62  # HandyFlamethrowerRight
+          - Fallout4.esm|002491A8  # CompCodsworthFlamethrowerRight
+          - DLCRobot.esm|00001973  # DLC01BotWeapMrHandy_Flamethrower_Left
+          - DLCRobot.esm|00001974  # DLC01BotWeapMrHandy_Flamethrower_Middle
+          - DLCRobot.esm|00001975  # DLC01BotWeapMrHandy_Flamethrower_Right
+        attack_damage: 0
+        typed_damage:
+          energy: 18
+
+  - title: "6. SENTRY BOT & AUTOMATRON MODULAR ENERGY WEAPONS"
+    entries:
+      - name: "Sentry Bot Auto-Lasers & Automatron Gatling Lasers (115 Energy)"
+        weapons:
+          - DLCRobot.esm|00010E32  # DLC01BotWeapGatlingLaserRight
+          - DLCRobot.esm|00010E33  # DLC01BotWeapGatlingLaserLeft
+          - DLCRobot.esm|00007FFB  # DLC01_Unstable_Weap_SentryGatlingLaserLeft
+          - DLCRobot.esm|00007987  # DLC01_Unstable_Weap_SentryGatlingLaserRight
+          - DLCNukaWorld.esm|00019E6B  # DLC04SentryBotLeftAutoLaser
+          - DLCNukaWorld.esm|00019E6C  # DLC04SentryBotRightAutoLaser
+        attack_damage: 0
+        typed_damage:
+          energy: 115
+
+      - name: "[Nuka-World Fix] Sentry Bot Auto-Lasers wired to CompanionAmmo10mm -> switch to MFC + 115 Energy"
+        weapons:
+          - DLCNukaWorld.esm|00044F0D  # DLC04Bot_Weap_SentryBotLeftAutoLaser
+          - DLCNukaWorld.esm|0004A1BF  # DLC04Bot_Weap_SentryBotLeftAutoLaser_Blue
+          - DLCNukaWorld.esm|00044F0E  # DLC04Bot_Weap_SentryBotRightAutoLaser
+          - DLCNukaWorld.esm|0004A1C0  # DLC04Bot_Weap_SentryBotRightAutoLaser_Blue
+        new_ammo: Fallout4.esm|000C1897  # AmmoFusionCell
+        attack_damage: 0
+        typed_damage:
+          energy: 115
+
+      - name: "[Nuka-World Fix] Nukatron Thirst Zappers wired to CompanionAmmo10mm -> switch to Nukatron Cherry ammo"
+        weapons:
+          - DLCNukaWorld.esm|00044C65  # DLC04Bot_Weap_ThirstZapperCherryLeft
+          - DLCNukaWorld.esm|00044C66  # DLC04Bot_Weap_ThirstZapperCherryRight
+        new_ammo: DLCNukaWorld.esm|00032F5E  # DLC04_Ammo_Nukatron_Cherry
+        attack_damage: 10
+
+      - name: "[Nuka-World Fix] Nukatron Thirst Zappers wired to CompanionAmmo10mm -> switch to Nukatron Quantum ammo"
+        weapons:
+          - DLCNukaWorld.esm|00044C67  # DLC04Bot_Weap_ThirstZapperQuantumLeft
+          - DLCNukaWorld.esm|00044C68  # DLC04Bot_Weap_ThirstZapperQuantumRight
+        new_ammo: DLCNukaWorld.esm|00032F5F  # DLC04_Ammo_Nukatron_Quantum
+        attack_damage: 10
+
+      - name: "Sentry Bot Heavy Flamers (25 Energy/tick)"
+        weapons:
+          - DLCRobot.esm|0000F58F  # DLC01BotWeapSentryBotLeftFlamer
+          - DLCRobot.esm|0000F590  # DLC01BotWeapSentryBotRightFlamer
+        attack_damage: 0
+        typed_damage:
+          energy: 25
+
+      - name: "Automatron Scattered Laser (87 Energy — multi-beam)"
+        weapons:
+          - DLCRobot.esm|0001115C  # DLC01BotWeapLaserScatteredLeft
+          - DLCRobot.esm|0001115D  # DLC01BotWeapLaserScatteredRight
+        attack_damage: 0
+        typed_damage:
+          energy: 87
+
+      - name: "Automatron Standard & Auto Bot Laser / Lightning Guns (105 Energy)"
+        weapons:
+          - DLCRobot.esm|00002E2A  # DLC01BotWeapLaserGunAutoLeft
+          - DLCRobot.esm|00002E2B  # DLC01BotWeapLaserGunAutoRight
+          - DLCRobot.esm|00002E2C  # DLC01BotWeapLaserGunLeft
+          - DLCRobot.esm|00002E2D  # DLC01BotWeapLaserGunRight
+          - DLCRobot.esm|0000807D  # DLC01BotWeapLightningGunLeft
+          - DLCRobot.esm|0000807E  # DLC01BotWeapLightningGunRight
+          - DLCRobot.esm|0000807F  # DLC01BotWeapLightningGunMrHandyMiddle
+          - DLCRobot.esm|00008080  # DLC01BotWeapLightningGunMrHandyLeft
+          - DLCRobot.esm|00008081  # DLC01BotWeapLightningGunMrHandyRight
+        attack_damage: 0
+        typed_damage:
+          energy: 105
+
+      - name: "Automatron Sniper / Super Bot Laser (140 Energy — matches Laser Rifle)"
+        weapons:
+          - DLCRobot.esm|0001115E  # DLC01BotWeapLaserSuperLeft
+          - DLCRobot.esm|0001115F  # DLC01BotWeapLaserSuperRight
+        attack_damage: 0
+        typed_damage:
+          energy: 140
