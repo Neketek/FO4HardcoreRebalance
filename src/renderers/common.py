@@ -51,19 +51,23 @@ def load_config(config_path: Path) -> dict[str, Any]:
 
 
 def format_range(value: int | float | list[int | float]) -> str:
-    """Format scalar as 'X' or 2-element list as 'min~max' for RobCo Patcher."""
+    """Format scalar as 'X' or 2-element list as 'min~max' (collapsing equal bounds to 'X')."""
     if isinstance(value, (list, tuple)):
         if len(value) != 2:
             raise ValueError(f"Range must have exactly 2 elements, got {value!r}")
+        if value[0] == value[1]:
+            return str(value[0])
         return f"{value[0]}~{value[1]}"
     return str(value)
 
 
 def format_human_range(value: int | float | list[int | float]) -> str:
-    """Format scalar as 'X' or 2-element list as 'min-max' for readable comments."""
+    """Format scalar as 'X' or 2-element list as 'min-max' (collapsing equal bounds to 'X')."""
     if isinstance(value, (list, tuple)):
         if len(value) != 2:
             raise ValueError(f"Range must have exactly 2 elements, got {value!r}")
+        if value[0] == value[1]:
+            return str(value[0])
         return f"{value[0]}-{value[1]}"
     return str(value)
 
