@@ -1,19 +1,15 @@
-keyword: Fallout4.esm|0004D8A1  # ArmorTypePower
-health_mult: 3
+base_keyword: Fallout4.esm|0004D8A1  # ArmorTypePower
 
-reference_sets:
-  - name: "Raider PA"
-    vanilla_limbs: 50
-    vanilla_torso: 150
-  - name: "T-45"
-    vanilla_limbs: 50
-    vanilla_torso: 200
-  - name: "T-51"
-    vanilla_limbs: 70
-    vanilla_torso: 280
-  - name: "T-60"
-    vanilla_limbs: 100
-    vanilla_torso: 400
-  - name: "X-01"
-    vanilla_limbs: 150
-    vanilla_torso: 600
+slots:
+  - name: "Helmet"
+    keyword: Fallout4.esm|00182CD5  # ma_PA_Helmet
+    health_mult: 3.0
+  - name: "Torso"
+    keyword: Fallout4.esm|0018DFCE  # ma_PA_Torso
+    health_mult: 2.0
+  - name: "Arms"
+    keyword: Fallout4.esm|0018DFC6  # ma_PA_Arm
+    health_mult: 5.0
+  - name: "Legs"
+    keyword: Fallout4.esm|0018DFCD  # ma_PA_Leg
+    health_mult: 5.0
