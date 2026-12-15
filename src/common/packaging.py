@@ -1,0 +1,150 @@
+"""Shared manifest packaging and safe local MO2 deployment utilities."""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+import shutil
+import stat
+from typing import Any
+import zipfile
+
+import yaml
+
+from src.common.paths import DEPLOY_CONFIG, DIST_DIR, REPO_ROOT, ModInfo
+
+
+def load_manifest(mod: ModInfo) -> tuple[str, list[Path]]:
+    """Read and validate mods/<ModSlug>/package.yml."""
+    if not mod.package_config.is_file():
+        raise FileNotFoundError(f"Package manifest not found: {mod.package_config}")
+
+    with mod.package_config.open("r", encoding="utf-8") as fh:
+        cfg = yaml.safe_load(fh)
+
+    if not isinstance(cfg, dict) or not cfg.get("mod_name") or not cfg.get("files"):
+        raise ValueError(f"{mod.package_config} must define non-empty 'mod_name' and 'files'")
+
+    mod_name = str(cfg["mod_name"])
+    mod_root = mod.root.resolve()
+    files: list[Path] = []
+    seen: set[Path] = set()
+
+    for entry in cfg["files"]:
+        rel = Path(entry)
+        if rel.is_absolute():
+            raise ValueError(f"Manifest path must be relative: {entry}")
+        resolved = (mod_root / rel).resolve()
+        if mod_root not in resolved.parents:
+            raise ValueError(f"Manifest path escapes mod root: {entry}")
+        if not resolved.is_file():
+            raise FileNotFoundError(f"Manifest file missing ({mod.slug}): {entry}")
+        if resolved in seen:
+            raise ValueError(f"Duplicate entry in manifest ({mod.slug}): {entry}")
+        seen.add(resolved)
+        files.append(resolved)
+
+    return mod_name, files
+
+
+def package_mod(
+    mod: ModInfo,
+    *,
+    version: str = "",
+    out_zip: Path | None = None,
+    verbose: bool = True,
+) -> tuple[Path, int]:
+    """Package files declared in mod.package_config into a release zip archive."""
+    mod_name, files = load_manifest(mod)
+
+    if out_zip is None:
+        suffix = f"-v{version.lstrip('v')}" if version else ""
+        out_zip = DIST_DIR / f"{mod_name}{suffix}.zip"
+
+    out_zip.parent.mkdir(parents=True, exist_ok=True)
+    mod_root = mod.root.resolve()
+    with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        for p in files:
+            arcname = p.relative_to(mod_root).as_posix()
+            zf.write(p, arcname)
+            if verbose:
+                print(f"  + {arcname}")
+
+    return out_zip, len(files)
+
+
+def load_deploy_config(config_path: Path = DEPLOY_CONFIG) -> tuple[Path, set[str]]:
+    """Load target MO2 mods root and preserved filenames from deploy.yml."""
+    if not config_path.is_file():
+        raise FileNotFoundError(f"Deploy config not found: {config_path}")
+
+    with config_path.open("r", encoding="utf-8") as fh:
+        cfg: dict[str, Any] = yaml.safe_load(fh)
+
+    if not isinstance(cfg, dict) or not cfg.get("mo2_mods_dir"):
+        raise ValueError(f"{config_path} must define 'mo2_mods_dir'")
+
+    raw_dir = Path(str(cfg["mo2_mods_dir"]))
+    mo2_mods_dir = raw_dir.resolve() if raw_dir.is_absolute() else (REPO_ROOT / raw_dir).resolve()
+    preserve = {str(name).lower() for name in cfg.get("preserve_files", [])}
+    return mo2_mods_dir, preserve
+
+
+def _handle_remove_readonly(func: Any, path: str, _exc: BaseException) -> None:
+    """Clear read-only attribute on Windows (e.g. legacy .git pack files) and retry removal."""
+    os.chmod(path, stat.S_IWRITE)
+    func(path)
+
+
+def clear_and_unzip(
+    zip_path: Path,
+    target_dir: Path,
+    *,
+    expected_parent: Path,
+    preserve: set[str],
+    dry_run: bool = False,
+) -> tuple[list[str], list[str]]:
+    """Safely clear target_dir (keeping preserved files) and extract zip_path into it.
+
+    Returns (removed_names, extracted_names).
+    """
+    resolved_parent = expected_parent.resolve()
+    resolved_target = target_dir.resolve()
+    repo_resolved = REPO_ROOT.resolve()
+
+    if resolved_target.parent != resolved_parent:
+        raise ValueError(f"Refusing to clear {resolved_target}: not a direct child of {resolved_parent}")
+    if resolved_target == repo_resolved or repo_resolved in resolved_target.parents:
+        raise ValueError(f"Refusing to clear path inside monorepo: {resolved_target}")
+    if resolved_target in repo_resolved.parents:
+        raise ValueError(f"Refusing to clear ancestor of monorepo: {resolved_target}")
+
+    removed: list[str] = []
+    if resolved_target.exists():
+        for child in sorted(resolved_target.iterdir(), key=lambda p: p.name.lower()):
+            if child.name.lower() in preserve:
+                continue
+            removed.append(child.name)
+            if not dry_run:
+                if child.is_dir() and not child.is_symlink():
+                    shutil.rmtree(child, onexc=_handle_remove_readonly)
+                else:
+                    try:
+                        child.unlink()
+                    except PermissionError:
+                        os.chmod(child, stat.S_IWRITE)
+                        child.unlink()
+    elif not dry_run:
+        resolved_target.mkdir(parents=True, exist_ok=True)
+
+    extracted: list[str] = []
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        for info in zf.infolist():
+            dest = (resolved_target / info.filename).resolve()
+            if dest != resolved_target and resolved_target not in dest.parents:
+                raise ValueError(f"Refusing zip-slip entry {info.filename!r} in {zip_path}")
+            extracted.append(info.filename)
+        if not dry_run:
+            zf.extractall(resolved_target)
+
+    return removed, extracted

@@ -4,14 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-if __package__:
-    from ...common import PatchPaths, render_patch, run_cli
-else:
-    from pathlib import Path
-    import sys
-
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from common import PatchPaths, render_patch, run_cli
+from src.common.robco import PatchPaths, render_patch, run_cli
 
 
 def transform(cfg: dict[str, Any]) -> dict[str, Any]:

@@ -2,25 +2,12 @@
 
 from __future__ import annotations
 
-from typing import Any
-
-if __package__:
-    from ...common import PatchPaths, render_patch, run_cli
-else:
-    from pathlib import Path
-    import sys
-
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from common import PatchPaths, render_patch, run_cli
-
-
-def transform(cfg: dict[str, Any]) -> dict[str, Any]:
-    total = sum(len(g["armors"]) for g in cfg["groups"])
-    return {**cfg, "total_armors": total}
+from src.common.armor import transform_armored_outfits
+from src.common.robco import PatchPaths, render_patch, run_cli
 
 
 def render(*, check: bool = False) -> tuple[PatchPaths, bool]:
-    return render_patch(__file__, transform, check=check)
+    return render_patch(__file__, transform_armored_outfits, check=check)
 
 
 if __name__ == "__main__":

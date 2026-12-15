@@ -1,0 +1,6 @@
+# Local MO2 mods root for debug deployment (relative to monorepo root or absolute path).
+mo2_mods_dir: "../mods"
+
+# Top-level files inside each target MO2 mod directory preserved when clearing before unzip.
+preserve_files:
+  - "meta.ini"

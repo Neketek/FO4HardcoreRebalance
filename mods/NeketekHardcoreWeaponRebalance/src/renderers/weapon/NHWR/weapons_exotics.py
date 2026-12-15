@@ -4,14 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-if __package__:
-    from ...common import PatchPaths, render_patch, run_cli
-else:
-    from pathlib import Path
-    import sys
-
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-    from common import PatchPaths, render_patch, run_cli
+from src.common.robco import PatchPaths, format_damage_types, render_patch, run_cli
 
 
 def transform(cfg: dict[str, Any]) -> dict[str, Any]:
@@ -23,8 +16,7 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
             f"attackDamage={entry['attack_damage']}",
         ]
         if entry.get("typed_damage"):
-            dt_expr = ",".join(f"{dt_map[k]}={v}" for k, v in entry["typed_damage"].items())
-            parts.append(f"changeDamageTypes={dt_expr}")
+            parts.append(f"changeDamageTypes={format_damage_types(entry['typed_damage'], dt_map)}")
         rendered.append(
             {
                 "name": entry["name"],
