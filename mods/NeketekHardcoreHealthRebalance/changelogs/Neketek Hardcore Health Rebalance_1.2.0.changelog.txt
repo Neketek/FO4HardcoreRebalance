@@ -1,0 +1,2 @@
+- Added NeketekHardcoreHealthRebalance_LifeGiverPerk.esp (ESL): triples Life Giver's Max HP bonus to +60 / +60 / +60 (+180 HP total), keeping vanilla Rank 3 regeneration and level requirements (1 / 8 / 20), with updated perk descriptions.
+- Added NeketekHardcoreHealthRebalance_LoneWandererPerk.esp (ESL): complete 4-rank Lone Wanderer remake (levels 1 / 10 / 20 / 30) granting +25 / +50 / +75 / +100 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring without a companion (replaces vanilla incoming damage reduction, flat damage, and R4 AP bonuses).

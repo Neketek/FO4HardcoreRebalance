@@ -1,0 +1,1320 @@
+{
+  "basis": {
+    "human_health_max": 470,
+    "human_health_min": 352.5,
+    "human_dr_max": 5,
+    "human_dr_min": 3.75,
+    "human_er_max": 5,
+    "human_er_min": 3.75,
+    "min_ratio": 0.75,
+    "round_step": 5,
+    "relation_step": 0.1
+  },
+  "races": [
+    {
+      "name": "Cats",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.1,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": false,
+      "hp_min": 50,
+      "hp_max": 50,
+      "hp": 50,
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Rad Chickens & Rad Rabbits",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.1,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": true,
+      "hp_min": 35,
+      "hp_max": 50,
+      "hp": [
+        35,
+        50
+      ],
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "The Red Death",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.1,
+        "dr": 2.0,
+        "er": 2.0
+      },
+      "leveled": false,
+      "hp_min": 50,
+      "hp_max": 50,
+      "hp": 50,
+      "dr": 10,
+      "er": 10
+    },
+    {
+      "name": "Flying Ant Swarms",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.2,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": false,
+      "hp_min": 95,
+      "hp_max": 95,
+      "hp": 95,
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Radroaches",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.2,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": true,
+      "hp_min": 70,
+      "hp_max": 95,
+      "hp": [
+        70,
+        95
+      ],
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Alien (Zetan)",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.3,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": false,
+      "hp_min": 145,
+      "hp_max": 145,
+      "hp": 145,
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Bloatflies",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.3,
+        "dr": 5.0,
+        "er": 9.0
+      },
+      "leveled": true,
+      "hp_min": 105,
+      "hp_max": 145,
+      "hp": [
+        105,
+        145
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        35,
+        45
+      ]
+    },
+    {
+      "name": "Children (Human & Ghoul)",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 0.3,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": true,
+      "hp_min": 105,
+      "hp_max": 145,
+      "hp": [
+        105,
+        145
+      ],
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Bloodbugs",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.4,
+        "dr": 3.0,
+        "er": 7.0
+      },
+      "leveled": true,
+      "hp_min": 145,
+      "hp_max": 190,
+      "hp": [
+        145,
+        190
+      ],
+      "dr": 15,
+      "er": [
+        30,
+        35
+      ]
+    },
+    {
+      "name": "Bloodworms",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.4,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": true,
+      "hp_min": 145,
+      "hp_max": 190,
+      "hp": [
+        145,
+        190
+      ],
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Dogmeat",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.4,
+        "dr": 3.0,
+        "er": 3.0
+      },
+      "leveled": false,
+      "hp_min": 190,
+      "hp_max": 190,
+      "hp": 190,
+      "dr": 15,
+      "er": 15
+    },
+    {
+      "name": "Turrets (Bubble / Ceiling)",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.4,
+        "dr": 10.0,
+        "er": 3.0
+      },
+      "leveled": true,
+      "hp_min": 145,
+      "hp_max": 190,
+      "hp": [
+        145,
+        190
+      ],
+      "dr": [
+        40,
+        50
+      ],
+      "er": 15
+    },
+    {
+      "name": "Eyebots",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.6,
+        "dr": 10.0,
+        "er": 3.0
+      },
+      "leveled": false,
+      "hp_min": 285,
+      "hp_max": 285,
+      "hp": 285,
+      "dr": 50,
+      "er": 15
+    },
+    {
+      "name": "Mole Rats",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.6,
+        "dr": 5.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 215,
+      "hp_max": 285,
+      "hp": [
+        215,
+        285
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Rad-Rats",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.6,
+        "dr": 3.0,
+        "er": 3.0
+      },
+      "leveled": true,
+      "hp_min": 215,
+      "hp_max": 285,
+      "hp": [
+        215,
+        285
+      ],
+      "dr": 15,
+      "er": 15
+    },
+    {
+      "name": "Stingwings",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.6,
+        "dr": 5.0,
+        "er": 10.0
+      },
+      "leveled": true,
+      "hp_min": 215,
+      "hp_max": 285,
+      "hp": [
+        215,
+        285
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Rad-Ants",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.7,
+        "dr": 5.0,
+        "er": 10.0
+      },
+      "leveled": true,
+      "hp_min": 250,
+      "hp_max": 330,
+      "hp": [
+        250,
+        330
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Raider / Guard Dogs",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.7,
+        "dr": 3.0,
+        "er": 3.0
+      },
+      "leveled": true,
+      "hp_min": 250,
+      "hp_max": 330,
+      "hp": [
+        250,
+        330
+      ],
+      "dr": 15,
+      "er": 15
+    },
+    {
+      "name": "Animatronic Aliens",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.9,
+        "dr": 10.0,
+        "er": 4.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": [
+        40,
+        50
+      ],
+      "er": [
+        15,
+        20
+      ]
+    },
+    {
+      "name": "Mutated Wolves",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.9,
+        "dr": 3.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": 15,
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Synth Gen 1",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.9,
+        "dr": 15.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": [
+        60,
+        75
+      ],
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Synth Gen 2",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.9,
+        "dr": 30.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": [
+        115,
+        150
+      ],
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Turrets (Tripod / Mounted)",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.9,
+        "dr": 20.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": [
+        75,
+        100
+      ],
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Turrets (Workshop / Settlement)",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.9,
+        "dr": 15.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": [
+        60,
+        75
+      ],
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Vicious Dogs / Mongrels",
+      "tier": "Small",
+      "relations": {
+        "hp": 0.9,
+        "dr": 3.0,
+        "er": 7.0
+      },
+      "leveled": true,
+      "hp_min": 320,
+      "hp_max": 425,
+      "hp": [
+        320,
+        425
+      ],
+      "dr": 15,
+      "er": [
+        30,
+        35
+      ]
+    },
+    {
+      "name": "Humans & Non-Feral Ghouls",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 1.0,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": true,
+      "hp_min": 355,
+      "hp_max": 470,
+      "hp": [
+        355,
+        470
+      ],
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Lorenzo Cabot",
+      "tier": "Special",
+      "relations": {
+        "hp": 1.0,
+        "dr": 5.0,
+        "er": 20.0
+      },
+      "leveled": false,
+      "hp_min": 470,
+      "hp_max": 470,
+      "hp": 470,
+      "dr": 25,
+      "er": 100
+    },
+    {
+      "name": "Brahmin",
+      "tier": "Small",
+      "relations": {
+        "hp": 1.1,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": true,
+      "hp_min": 390,
+      "hp_max": 520,
+      "hp": [
+        390,
+        520
+      ],
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Synth Coursers",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 1.1,
+        "dr": 10.0,
+        "er": 10.0
+      },
+      "leveled": true,
+      "hp_min": 390,
+      "hp_max": 520,
+      "hp": [
+        390,
+        520
+      ],
+      "dr": [
+        40,
+        50
+      ],
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Create-a-Bot Handys",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 1.3,
+        "dr": 35.0,
+        "er": 14.0
+      },
+      "leveled": true,
+      "hp_min": 460,
+      "hp_max": 615,
+      "hp": [
+        460,
+        615
+      ],
+      "dr": [
+        135,
+        175
+      ],
+      "er": [
+        55,
+        70
+      ]
+    },
+    {
+      "name": "Radstags",
+      "tier": "Small",
+      "relations": {
+        "hp": 1.3,
+        "dr": 3.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 460,
+      "hp_max": 615,
+      "hp": [
+        460,
+        615
+      ],
+      "dr": 15,
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Feral Ghouls",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 1.4,
+        "dr": 3.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 495,
+      "hp_max": 660,
+      "hp": [
+        495,
+        660
+      ],
+      "dr": 15,
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Protectrons",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 1.4,
+        "dr": 40.0,
+        "er": 12.0
+      },
+      "leveled": true,
+      "hp_min": 495,
+      "hp_max": 660,
+      "hp": [
+        495,
+        660
+      ],
+      "dr": [
+        150,
+        200
+      ],
+      "er": [
+        45,
+        60
+      ]
+    },
+    {
+      "name": "Brahmiluffs",
+      "tier": "Medium",
+      "relations": {
+        "hp": 1.7,
+        "dr": 0.0,
+        "er": 0.0
+      },
+      "leveled": false,
+      "hp_min": 800,
+      "hp_max": 800,
+      "hp": 800,
+      "dr": 0,
+      "er": 0
+    },
+    {
+      "name": "Mr. Handys & Mr. Gutsies",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 1.7,
+        "dr": 45.0,
+        "er": 9.0
+      },
+      "leveled": true,
+      "hp_min": 600,
+      "hp_max": 800,
+      "hp": [
+        600,
+        800
+      ],
+      "dr": [
+        170,
+        225
+      ],
+      "er": [
+        35,
+        45
+      ]
+    },
+    {
+      "name": "Mutant Hounds",
+      "tier": "Medium",
+      "relations": {
+        "hp": 1.7,
+        "dr": 6.0,
+        "er": 10.0
+      },
+      "leveled": true,
+      "hp_min": 600,
+      "hp_max": 800,
+      "hp": [
+        600,
+        800
+      ],
+      "dr": [
+        25,
+        30
+      ],
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Robobrains",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 1.7,
+        "dr": 36.0,
+        "er": 13.0
+      },
+      "leveled": true,
+      "hp_min": 600,
+      "hp_max": 800,
+      "hp": [
+        600,
+        800
+      ],
+      "dr": [
+        135,
+        180
+      ],
+      "er": [
+        50,
+        65
+      ]
+    },
+    {
+      "name": "Feral Ghoul Glowing Ones",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 1.9,
+        "dr": 5.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 670,
+      "hp_max": 895,
+      "hp": [
+        670,
+        895
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        60,
+        75
+      ]
+    },
+    {
+      "name": "Assaultrons",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 2.1,
+        "dr": 50.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 740,
+      "hp_max": 990,
+      "hp": [
+        740,
+        990
+      ],
+      "dr": [
+        190,
+        250
+      ],
+      "er": [
+        60,
+        75
+      ]
+    },
+    {
+      "name": "Cave Crickets",
+      "tier": "Medium",
+      "relations": {
+        "hp": 2.1,
+        "dr": 6.0,
+        "er": 10.0
+      },
+      "leveled": true,
+      "hp_min": 740,
+      "hp_max": 990,
+      "hp": [
+        740,
+        990
+      ],
+      "dr": [
+        25,
+        30
+      ],
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Gulpers (Small / Young)",
+      "tier": "Medium",
+      "relations": {
+        "hp": 2.4,
+        "dr": 3.0,
+        "er": 10.0
+      },
+      "leveled": true,
+      "hp_min": 850,
+      "hp_max": 1130,
+      "hp": [
+        850,
+        1130
+      ],
+      "dr": 15,
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Standard Mirelurks",
+      "tier": "Medium",
+      "relations": {
+        "hp": 2.4,
+        "dr": 13.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 850,
+      "hp_max": 1130,
+      "hp": [
+        850,
+        1130
+      ],
+      "dr": [
+        50,
+        65
+      ],
+      "er": [
+        60,
+        75
+      ]
+    },
+    {
+      "name": "Super Mutants",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 2.5,
+        "dr": 5.0,
+        "er": 5.0
+      },
+      "leveled": true,
+      "hp_min": 885,
+      "hp_max": 1175,
+      "hp": [
+        885,
+        1175
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        20,
+        25
+      ]
+    },
+    {
+      "name": "Mirelurk Hunters",
+      "tier": "Medium",
+      "relations": {
+        "hp": 2.9,
+        "dr": 17.0,
+        "er": 20.0
+      },
+      "leveled": true,
+      "hp_min": 1025,
+      "hp_max": 1365,
+      "hp": [
+        1025,
+        1365
+      ],
+      "dr": [
+        65,
+        85
+      ],
+      "er": [
+        75,
+        100
+      ]
+    },
+    {
+      "name": "Synth Gorillas",
+      "tier": "Medium",
+      "relations": {
+        "hp": 3.0,
+        "dr": 15.0,
+        "er": 20.0
+      },
+      "leveled": true,
+      "hp_min": 1060,
+      "hp_max": 1410,
+      "hp": [
+        1060,
+        1410
+      ],
+      "dr": [
+        60,
+        75
+      ],
+      "er": [
+        75,
+        100
+      ]
+    },
+    {
+      "name": "Mirelurk Kings",
+      "tier": "Medium",
+      "relations": {
+        "hp": 3.4,
+        "dr": 8.0,
+        "er": 17.0
+      },
+      "leveled": true,
+      "hp_min": 1200,
+      "hp_max": 1600,
+      "hp": [
+        1200,
+        1600
+      ],
+      "dr": [
+        30,
+        40
+      ],
+      "er": [
+        65,
+        85
+      ]
+    },
+    {
+      "name": "Radscorpions",
+      "tier": "Medium",
+      "relations": {
+        "hp": 3.4,
+        "dr": 20.0,
+        "er": 20.0
+      },
+      "leveled": true,
+      "hp_min": 1200,
+      "hp_max": 1600,
+      "hp": [
+        1200,
+        1600
+      ],
+      "dr": [
+        75,
+        100
+      ],
+      "er": [
+        75,
+        100
+      ]
+    },
+    {
+      "name": "Ghoulrillas",
+      "tier": "Heavy",
+      "relations": {
+        "hp": 3.9,
+        "dr": 7.0,
+        "er": 12.0
+      },
+      "leveled": true,
+      "hp_min": 1375,
+      "hp_max": 1835,
+      "hp": [
+        1375,
+        1835
+      ],
+      "dr": [
+        30,
+        35
+      ],
+      "er": [
+        45,
+        60
+      ]
+    },
+    {
+      "name": "Anglers",
+      "tier": "Heavy",
+      "relations": {
+        "hp": 4.3,
+        "dr": 12.0,
+        "er": 25.0
+      },
+      "leveled": true,
+      "hp_min": 1515,
+      "hp_max": 2025,
+      "hp": [
+        1515,
+        2025
+      ],
+      "dr": [
+        45,
+        60
+      ],
+      "er": [
+        95,
+        125
+      ]
+    },
+    {
+      "name": "Gulpers (Adult / Devourer)",
+      "tier": "Heavy",
+      "relations": {
+        "hp": 5.0,
+        "dr": 5.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 1765,
+      "hp_max": 2350,
+      "hp": [
+        1765,
+        2350
+      ],
+      "dr": [
+        20,
+        25
+      ],
+      "er": [
+        60,
+        75
+      ]
+    },
+    {
+      "name": "Yao Guai",
+      "tier": "Heavy",
+      "relations": {
+        "hp": 5.4,
+        "dr": 12.0,
+        "er": 12.0
+      },
+      "leveled": true,
+      "hp_min": 1905,
+      "hp_max": 2540,
+      "hp": [
+        1905,
+        2540
+      ],
+      "dr": [
+        45,
+        60
+      ],
+      "er": [
+        45,
+        60
+      ]
+    },
+    {
+      "name": "Sentry Bots",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 5.7,
+        "dr": 70.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 2010,
+      "hp_max": 2680,
+      "hp": [
+        2010,
+        2680
+      ],
+      "dr": [
+        265,
+        350
+      ],
+      "er": [
+        60,
+        75
+      ]
+    },
+    {
+      "name": "Gatorclaws",
+      "tier": "Apex",
+      "relations": {
+        "hp": 8.6,
+        "dr": 30.0,
+        "er": 30.0
+      },
+      "leveled": true,
+      "hp_min": 3035,
+      "hp_max": 4045,
+      "hp": [
+        3035,
+        4045
+      ],
+      "dr": [
+        115,
+        150
+      ],
+      "er": [
+        115,
+        150
+      ]
+    },
+    {
+      "name": "Vertibirds",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 8.6,
+        "dr": 65.0,
+        "er": 30.0
+      },
+      "leveled": true,
+      "hp_min": 3035,
+      "hp_max": 4045,
+      "hp": [
+        3035,
+        4045
+      ],
+      "dr": [
+        245,
+        325
+      ],
+      "er": [
+        115,
+        150
+      ]
+    },
+    {
+      "name": "Deathclaws",
+      "tier": "Apex",
+      "relations": {
+        "hp": 10.0,
+        "dr": 40.0,
+        "er": 40.0
+      },
+      "leveled": true,
+      "hp_min": 3525,
+      "hp_max": 4700,
+      "hp": [
+        3525,
+        4700
+      ],
+      "dr": [
+        150,
+        200
+      ],
+      "er": [
+        150,
+        200
+      ]
+    },
+    {
+      "name": "Fog Crawlers",
+      "tier": "Apex",
+      "relations": {
+        "hp": 10.0,
+        "dr": 40.0,
+        "er": 40.0
+      },
+      "leveled": true,
+      "hp_min": 3525,
+      "hp_max": 4700,
+      "hp": [
+        3525,
+        4700
+      ],
+      "dr": [
+        150,
+        200
+      ],
+      "er": [
+        150,
+        200
+      ]
+    },
+    {
+      "name": "Quantum Deathclaw",
+      "tier": "Apex",
+      "relations": {
+        "hp": 10.0,
+        "dr": 30.0,
+        "er": 40.0
+      },
+      "leveled": false,
+      "hp_min": 4700,
+      "hp_max": 4700,
+      "hp": 4700,
+      "dr": 150,
+      "er": 200
+    },
+    {
+      "name": "Shipbreaker",
+      "tier": "Apex",
+      "relations": {
+        "hp": 11.4,
+        "dr": 40.0,
+        "er": 40.0
+      },
+      "leveled": false,
+      "hp_min": 5360,
+      "hp_max": 5360,
+      "hp": 5360,
+      "dr": 200,
+      "er": 200
+    },
+    {
+      "name": "Hermit Crabs",
+      "tier": "Apex",
+      "relations": {
+        "hp": 14.3,
+        "dr": 30.0,
+        "er": 35.0
+      },
+      "leveled": true,
+      "hp_min": 5040,
+      "hp_max": 6725,
+      "hp": [
+        5040,
+        6725
+      ],
+      "dr": [
+        115,
+        150
+      ],
+      "er": [
+        135,
+        175
+      ]
+    },
+    {
+      "name": "Super Mutant Behemoths",
+      "tier": "Apex",
+      "relations": {
+        "hp": 17.1,
+        "dr": 20.0,
+        "er": 20.0
+      },
+      "leveled": true,
+      "hp_min": 6030,
+      "hp_max": 8040,
+      "hp": [
+        6030,
+        8040
+      ],
+      "dr": [
+        75,
+        100
+      ],
+      "er": [
+        75,
+        100
+      ]
+    },
+    {
+      "name": "Mirelurk Queens",
+      "tier": "Apex",
+      "relations": {
+        "hp": 20.0,
+        "dr": 20.0,
+        "er": 25.0
+      },
+      "leveled": true,
+      "hp_min": 7050,
+      "hp_max": 9400,
+      "hp": [
+        7050,
+        9400
+      ],
+      "dr": [
+        75,
+        100
+      ],
+      "er": [
+        95,
+        125
+      ]
+    }
+  ]
+}

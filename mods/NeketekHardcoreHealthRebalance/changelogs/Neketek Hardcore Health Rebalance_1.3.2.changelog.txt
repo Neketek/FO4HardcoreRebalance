@@ -1,0 +1,3 @@
+- Increased Super Mutant Health from 400-500 to 600-700 HP (DR/ER, Behemoths, and Mutant Hounds unchanged).
+- Increased Feral Ghoul Health from 100-200 to 400-500 HP and Feral Ghoul Glowing One Health from 300-400 to 550-650 HP so melee-only ferals feel noticeably more durable (Non-Feral Ghouls remain matched with Humans at 200-350 HP).
+- Safe to update mid-save (pure RobCo Patcher INI update, zero ESP changes; newly spawned NPCs use the new HP immediately and loaded cells update on respawn).

@@ -1,0 +1,21 @@
+// =============================================================================
+// Neketek Hardcore Health Rebalance - Race Normalization (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Based on Hardcore Health Overhaul v1.5.1 (Nexus #68655)
+// =============================================================================
+// Zeroes out hidden innate RACE Health (000002D4), DamageResist (000002E3),
+// and EnergyResist (000002EB) so that every value in npcs.ini represents
+// the EXACT total in-game base stat.
+//
+// Equipped armor/Power Armor DR & ER are completely unaffected by this file.
+// LibertyPrimeRace (00108019) and DLC03VRDataRetrieverRace (0002E010) are
+// intentionally left untouched for quest safety.
+// =============================================================================
+{% for group in groups %}
+
+// --- {{ group.title }} ---
+{% if group.note %}
+// {{ group.note }}
+{% endif %}
+filterByRaces={{ group.races | comma }}{% if group.keywords_or is defined and group.keywords_or %}:filterByKeywordsOr={{ group.keywords_or | comma }}{% endif %}:changeAVIFS={{ zero_avifs_expr }}
+{% endfor %}
