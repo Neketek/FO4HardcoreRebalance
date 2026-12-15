@@ -1,0 +1,18 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance Patches - DegenerateDak Melee Weapons
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Author: DegenerateDak (Commonwealth Weaponry)
+// =============================================================================
+// Explicit {{ melee_mult }}x base melee damage overrides for {{ total_mods }} melee weapon mods
+// ({{ total_weapons }} weapons total). Uses absolute attackDamage= (never double-multiplies
+// with core weapon/NHWR/melee.ini's QuickkeyMelee fallback).
+// Safe to keep installed if any individual mod below is not loaded.
+// =============================================================================
+{% for mod in rendered_mods %}
+
+// --- {{ mod.title }} ---
+{% for entry in mod.entries %}
+// {{ entry.comment }}
+filterByWeapons={{ entry.weapons | comma }}:attackDamage={{ entry.damage }}
+{% endfor %}
+{% endfor %}

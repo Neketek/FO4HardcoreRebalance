@@ -1,0 +1,14 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance Patches - Dak's Explosive Pack (Explosions)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Author: DegenerateDak (Commonwealth Weaponry)
+// Target Plugin: {{ target_plugin }} (ESL)
+// =============================================================================
+// Safe to keep installed if {{ target_plugin }} is not loaded.
+// =============================================================================
+{% for entry in entries %}
+
+// {{ entry.name }}{% if entry.note is defined and entry.note %} ({{ entry.note }}){% endif %}
+
+filterByExplosions={{ entry.explosions | comma }}:damage={{ entry.damage }}
+{% endfor %}

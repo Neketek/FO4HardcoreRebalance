@@ -1,0 +1,19 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance Patches - Munitions Caliber Damage
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Author: Codeblackcrash & DegenerateDak
+// Target Plugin: {{ target_plugin }} (ESL)
+// =============================================================================
+// Formula: Ammo = {{ formula.floor }} + round({{ formula.ke_mult }} * KE_Joules^{{ formula.ke_exp }})  [Shotgun Shells x{{ formula.shotgun_mult }}]
+// Safe to keep installed if Munitions is not loaded (RobCo skips unloaded plugins).
+// =============================================================================
+{% for section in sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for entry in section.entries %}
+// {{ entry.comment }}
+filterByAmmos={{ entry.ammos | comma }}:ammoCategory={{ entry.category }}:attackDamage={{ entry.damage }}
+{% endfor %}
+{% endfor %}

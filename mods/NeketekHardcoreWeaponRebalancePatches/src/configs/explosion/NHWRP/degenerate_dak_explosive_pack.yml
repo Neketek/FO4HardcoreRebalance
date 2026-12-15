@@ -1,0 +1,32 @@
+target_plugin: "CWThrowables.esp"
+
+entries:
+  - name: "Nail Bomb primary blast"
+    note: "150 -> 100; spawns 24 bleeding nail shrapnel projectiles"
+    explosions:
+      - CWThrowables.esp|00000084  # 00CWNailBombExplosion
+    damage: 100
+
+  - name: "Nail Bomb shrapnel per nail"
+    note: "20 -> 12; keeps lethal ~150-200 close-range total + bleed"
+    explosions:
+      - CWThrowables.esp|00000086  # 00CWNailShrapnelExplosion
+    damage: 12
+
+  - name: "Demolition Charge Mine"
+    note: "140 -> 260; heavy planted anti-armor breaching charge"
+    explosions:
+      - CWThrowables.esp|00000FAA  # 00CWDemoChargeMineExplosion
+    damage: 260
+
+  - name: "Dynamite Bundle & Time Bomb"
+    note: "360 -> 240; 2x single Dynamite, below Nuka Grenade 300"
+    explosions:
+      - CWThrowables.esp|00000FA7  # 00CWDynamiteBundleExplosion
+    damage: 240
+
+  - name: "Military Dynamite Bundle"
+    note: "510 -> 300; matches Nuka Grenade/Bottlecap Mine, below Fat Man 450"
+    explosions:
+      - CWThrowables.esp|00000FA9  # 00CWDynamiteMilitaryBundleExplosion
+    damage: 300

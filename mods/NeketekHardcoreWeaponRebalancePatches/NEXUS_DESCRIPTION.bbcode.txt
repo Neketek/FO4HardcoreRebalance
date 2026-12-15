@@ -1,0 +1,43 @@
+Neketek Hardcore Weapon Rebalance patch collection for third-party mods that add weapons, armor, and ammo. All patches are pure RobCo Patcher INI files, so there are no plugin conflicts and you don't need every mod listed below — RobCo Patcher simply skips records it doesn't find. Even if you only use one of these mods, you can safely install this patch pack.
+
+[b]Codeblackcrash & DegenerateDak — Ammo & Explosives:[/b]
+[list]
+[*][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - Ammo Expansion Project[/url]
+[/list]
+
+[b]DegenerateDak (Commonwealth Weaponry) — Explosives:[/b]
+[list]
+[*][url=https://www.nexusmods.com/fallout4/mods/92935]Dak's Explosive Pack[/url]
+[/list]
+
+[b]DegenerateDak (Commonwealth Weaponry) — Melee Weapons (11 mods):[/b]
+[list]
+[*][url=https://www.nexusmods.com/fallout4/mods/111098]Makeshift Baton - A Scrappy Raider Tonfa[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/106622]Militia Sabre - A Minuteman Melee Weapon[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/96599]Paladin Sword - A Brotherhood of Steel Melee Weapon[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/96060]The Bush Knife - Kukri[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/109427]The Chopper - A Raider Melee Weapon[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/108198]The Hatchet (REDUX)[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/102640]The Pickaxe[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/101688]The Rebar Axe[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/97354]The Tool Pack - Garage Melee Weapons[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/94655]The Weed Wacker[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url]
+[/list]
+
+[b]DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods):[/b]
+[list]
+[*][url=https://www.nexusmods.com/fallout4/mods/94268]Commonwealth Weaponry Shotgun Revolver[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/84092]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/78898]The Assault Shotgun (Prototype AA12)[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/97161]The Marine Shotgun - Prototype SW Burst Shotgun[/url]
+[/list]
+
+[b]DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods):[/b]
+[i]Tags 13 armored outfits and headgear with ObjectTypeArmor so Toughness and Refractor halve consistently when wearing them.[/i]
+[list]
+[*][url=https://www.nexusmods.com/fallout4/mods/97011]The Minutemen Outfit Pack (Militia)[/url] — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues)
+[*][url=https://www.nexusmods.com/fallout4/mods/95859]Vintage Revolver - Smith and Wesson Schofield Model 3[/url] — Gunslinger Duster & Gunslinger Hat
+[*][url=https://www.nexusmods.com/fallout4/mods/95163]The Light Machine Gun - Fallout New Vegas LMG[/url] — Gnasher's Armor & Gnasher's Welding Mask
+[*][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url] — Armored Letterman's Jacket
+[/list]

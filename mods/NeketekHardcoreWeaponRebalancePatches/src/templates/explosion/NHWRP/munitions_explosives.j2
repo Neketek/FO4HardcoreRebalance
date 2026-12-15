@@ -1,0 +1,14 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance Patches - Munitions Launcher Explosives
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Author: Codeblackcrash & DegenerateDak
+// Target Plugin: {{ target_plugin }} (ESL)
+// =============================================================================
+// Safe to keep installed if Munitions is not loaded (RobCo skips unloaded plugins).
+// =============================================================================
+{% for entry in entries %}
+
+// {{ entry.name }}{% if entry.note is defined and entry.note %} ({{ entry.note }}){% endif %}
+
+filterByExplosions={{ entry.explosions | comma }}:damage={{ entry.damage }}
+{% endfor %}

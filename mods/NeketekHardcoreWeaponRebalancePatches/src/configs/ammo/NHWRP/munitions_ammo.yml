@@ -1,0 +1,227 @@
+target_plugin: "Munitions - An Ammo Expansion.esl"
+
+formula:
+  floor: 5
+  ke_mult: 3.0
+  ke_exp: 0.5
+  shotgun_mult: 1.5
+
+sections:
+  - title: "1. PISTOL & RIMFIRE"
+    entries:
+      - name: ".25 ACP"
+        ke_joules: 90
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000812  # Munitions_Ammo25Caliber (.25 Round)
+      - name: ".22 LR [ANCHOR]"
+        ke_joules: 160
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FB1  # Munitions_Ammo22Caliber (.22 Round)
+      - name: ".32 ACP"
+        ke_joules: 180
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FB0  # Munitions_Ammo32Caliber (.32 Round)
+      - name: ".455 Webley"
+        ke_joules: 340
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000716  # Munitions_Ammo455Caliber (.455 Round)
+      - name: "5.7x28mm"
+        ke_joules: 350
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000717  # Munitions_Ammo57mm (5.7mm Round)
+      - name: "9x19mm Parabellum"
+        ke_joules: 480
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FAF  # Munitions_Ammo9mm (9mm Round)
+      - name: "7.62x25mm Tokarev"
+        ke_joules: 540
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006CA  # Munitions_Ammo762mmTokarev (7.62mm Tokarev Round)
+      - name: ".40 S&W"
+        ke_joules: 540
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006EE  # Munitions_Ammo40Caliber (.40 Round)
+      - name: ".357 Magnum"
+        ke_joules: 740
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FB2  # Munitions_Ammo357Caliber (.357 Round)
+      - name: ".44-40 WCF"
+        ke_joules: 850
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FCA  # Munitions_Ammo4440Caliber (.44-40 Round)
+      - name: "12.7mm / .50 AE"
+        ke_joules: 1960
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FAE  # Munitions_Ammo127mm (12.7mm Round)
+      - name: "14mm Heavy Pistol"
+        ke_joules: 3200
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007EF  # Munitions_Ammo14mm (14mm Round)
+
+  - title: "2. INTERMEDIATE, FULL-POWER & ANTI-MATERIEL RIFLE"
+    entries:
+      - name: "9x39mm Subsonic"
+        ke_joules: 690
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000030  # Munitions_Ammo9x39mm (9x39mm Round)
+      - name: ".30 Carbine"
+        ke_joules: 1310
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006D6  # Munitions_Ammo30Caliber (.30 Carbine)
+      - name: "5.45x39mm"
+        ke_joules: 1350
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007A2  # Munitions_Ammo545mm (5.45mm Round)
+      - name: "4.7mm Caseless"
+        ke_joules: 1430
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006CB  # Munitions_Ammo47mmCaseless (4.7mm Caseless Round)
+      - name: ".223 Remington"
+        ke_joules: 1690
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FAA  # Munitions_Ammo223Caliber (.223 Round)
+      - name: ".30-30 Winchester"
+        ke_joules: 2580
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000022  # Munitions_Ammo3030Caliber (.30-30 Round)
+      - name: ".280 British"
+        ke_joules: 2700
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006D8  # Munitions_Ammo280Caliber (.280 Round)
+      - name: "6.5mm Creedmoor"
+        ke_joules: 3070
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007A1  # Munitions_Ammo65mm (6.5mm Round)
+      - name: ".303 British"
+        ke_joules: 3110
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006D7  # Munitions_Ammo303Caliber (.303 Round)
+      - name: "7.62x54mmR Rimmed"
+        ke_joules: 3580
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000029  # Munitions_Ammo762x54R (7.62mm Rimmed Round)
+      - name: "7.92x57mm / 8mm Mauser"
+        ke_joules: 3720
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006E3  # Munitions_Ammo792mm (8mm Round)
+      - name: ".30-06 Springfield"
+        ke_joules: 3800
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006E2  # Munitions_Ammo3006Caliber (.30-06 Round)
+      - name: ".300 Winchester Magnum"
+        ke_joules: 4750
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000000BB  # Munitions_Ammo300Magnum (300 Magnum Round)
+      - name: ".500 Nitro Express"
+        ke_joules: 7940
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007F3  # Munitions_Ammo500Express (.500 Express Round)
+      - name: "20mm Anti-Materiel"
+        ke_joules: 42000
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006E4  # Munitions_Ammo20mm (20mm Round)
+
+  - title: "3. SHOTGUN SHELLS (Total Energy x1.5 Pellet-vs-DR Compensation)"
+    entries:
+      - name: ".410 Gauge Shell"
+        ke_joules: 1100
+        shotgun: true
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000796  # Munitions_Ammo410GaugeShell (.410 Gauge Shell)
+      - name: "20 Gauge Shell"
+        ke_joules: 2200
+        shotgun: true
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000FAC  # Munitions_Ammo20GaugeShell (20 Gauge Shell)
+      - name: "8 Gauge Shell"
+        ke_joules: 5500
+        shotgun: true
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000001  # Munitions_Ammo8GaugeShell (8 Gauge Shell)
+      - name: "4 Gauge Shell"
+        ke_joules: 8500
+        shotgun: true
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000005  # Munitions_Ammo4GaugeShell (4 Gauge Shell)
+
+  - title: "4. SPECIAL PHYSICAL & BLACK POWDER"
+    entries:
+      - name: "BB Pellet"
+        ke_joules: 10
+        category: pistol
+        damage_override: 8
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006C8  # Munitions_AmmoBBPellet (BB Pellet)
+      - name: "Dart"
+        ke_joules: 25
+        category: pistol
+        damage_override: 15
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007EE  # Munitions_AmmoDart (Dart)
+      - name: "Nail"
+        ke_joules: 90
+        category: pistol
+        damage_override: 22
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006C9  # Munitions_AmmoNail (Nail)
+      - name: "Needler Cartridge"
+        ke_joules: 120
+        category: pistol
+        damage_override: 25
+        ammos:
+          - Munitions - An Ammo Expansion.esl|0000001C  # Munitions_AmmoNeedlerCartridge (Needler Cartridge)
+      - name: "Arrow"
+        ke_joules: 110
+        note: "broadhead cutting"
+        category: pistol
+        damage_override: 45
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007F0  # Munitions_AmmoArrow (Arrow)
+      - name: "Crossbow Bolt"
+        ke_joules: 165
+        note: "broadhead cutting"
+        category: pistol
+        damage_override: 55
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000007F4  # Munitions_AmmoBolt (Crossbow Bolt)
+      - name: "Gyrojet Round"
+        ke_joules: 650
+        category: pistol
+        ammos:
+          - Munitions - An Ammo Expansion.esl|00000061  # Munitions_AmmoGyrojetRound (Gyrojet Round)
+      - name: ".50 Caliber Black Powder Ball"
+        ke_joules: 1720
+        category: rifle
+        ammos:
+          - Munitions - An Ammo Expansion.esl|000006CC  # Munitions_Ammo50CaliberBall (.50 Caliber Ball)

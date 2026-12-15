@@ -1,0 +1,10 @@
+mod_name: "Neketek Hardcore Weapon Rebalance Patches"
+files:
+  - F4SE/Plugins/RobCo_Patcher/aimModel/NHWRP/degenerate_dak_shotgun_spread.ini
+  - F4SE/Plugins/RobCo_Patcher/ammo/NHWRP/munitions_ammo.ini
+  - F4SE/Plugins/RobCo_Patcher/armor/NHWRP/degenerate_dak_armored_outfits.ini
+  - F4SE/Plugins/RobCo_Patcher/explosion/NHWRP/degenerate_dak_explosive_pack.ini
+  - F4SE/Plugins/RobCo_Patcher/explosion/NHWRP/munitions_explosives.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWRP/degenerate_dak_explosive_pack.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWRP/degenerate_dak_melee.ini
+  - F4SE/Plugins/RobCo_Patcher/weapon/NHWRP/munitions_energy.ini

@@ -1,0 +1,5 @@
+- Synced Munitions firearm calibers to Neketek Hardcore Weapon Rebalance v1.3.2's raised floor formula.
+  * Small Energy Cell Lasers: 45 -> 59 Energy (matches 10mm)
+  * Electron Charge Pack (Laser RCW): 60 -> 74 Energy
+  * Heavy / Rapid Plasma (Plasma Core & Fuse): 40+40 -> 47+47 (94 total)
+- Safe to update mid-save (pure RobCo Patcher INI update, zero ESPs).
