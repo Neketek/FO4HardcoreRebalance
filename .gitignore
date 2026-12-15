@@ -1,0 +1,25 @@
+# Mod Organizer 2 metadata
+meta.ini
+
+# xEdit / Creation Kit backups & temp files
+FO4Edit Backups/
+*.esp.save
+*.bak
+*.orig
+
+# OS artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Python bytecode, Ruff cache & local ESM extraction caches (scripts themselves ARE tracked)
+__pycache__/
+*.pyc
+.ruff_cache/
+.agent/scripts/.cache/
+
+# Release archives built by scripts/package.py
+dist/
+
+# uv virtual environment
+.venv/
