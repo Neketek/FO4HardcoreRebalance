@@ -4,10 +4,16 @@ damage_types:
 
 entries:
   - name: "Minigun"
-    note: "remove +10 rifle-list base bonus so it deals pure 68 dmg per 5mm round"
+    note: "remove +10 rifle-list base bonus so it deals pure caliber damage per 5mm round"
     weapons:
       - Fallout4.esm|0001F669  # Minigun
     attack_damage: 0
+
+  - name: "Gauss Rifle"
+    note: "+100 base damage on top of 2mm EC (part-energy weapon; lets capacitor OMODs scale cleanly)"
+    weapons:
+      - Fallout4.esm|000D1EB0  # GaussRifle
+    attack_damage: 100
 
   - name: "Flamer"
     note: "9 -> 18 Energy/tick (2x vanilla; cuts through DirectHit Armor at close range)"

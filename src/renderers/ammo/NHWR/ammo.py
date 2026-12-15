@@ -18,7 +18,8 @@ def calc_ammo_damage(entry: dict[str, Any], formula: dict[str, Any]) -> int:
     if "damage_override" in entry:
         return int(entry["damage_override"])
     ke = entry["ke_joules"]
-    base = int(formula["floor"]) + round(ke * float(formula["ke_mult"]))
+    ke_exp = float(formula.get("ke_exp", 1.0))
+    base = int(formula["floor"]) + round(float(formula["ke_mult"]) * (ke**ke_exp))
     if entry.get("shotgun", False):
         return round(base * float(formula["shotgun_mult"]))
     return base

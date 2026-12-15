@@ -77,7 +77,7 @@ def ctda_melee_equipped() -> list[bytes]:
         ctda_worn_kw(0x0004A0A5, 1.0, False),  # WeaponTypeMelee2H (end of OR group)
     ]
 
-# Weapon keyword sets for PRKC weapon tab
+# Weapon keyword sets for PRKC weapon tab (HasKeyword 560)
 KW_PISTOL_NONAUTO = [ctda_has_kw(0x0004A0A0, 1.0), ctda_has_kw(0x0004A0A2, 0.0), ctda_has_kw(0x0004A0A3, 0.0)]
 KW_AUTO           = [ctda_has_kw(0x0004A0A2, 1.0), ctda_has_kw(0x0004A0A3, 0.0)]
 KW_RIFLE_NONAUTO  = [ctda_has_kw(0x0004A0A1, 1.0), ctda_has_kw(0x0004A0A2, 0.0), ctda_has_kw(0x0004A0A3, 0.0)]
@@ -86,6 +86,43 @@ KW_UNARMED        = [ctda_has_kw(0x0005240E, 1.0)]
 KW_MELEE          = [ctda_has_kw(0x0004A0A4, 1.0, True), ctda_has_kw(0x0004A0A5, 1.0, True)]
 KW_RANGED_NOT_MEL = [ctda_has_kw(0x0004A0A4, 0.0), ctda_has_kw(0x0004A0A5, 0.0), ctda_has_kw(0x0005240E, 0.0)]
 KW_SILENCED       = [ctda_has_kw(0x001E05D6, 1.0)]  # HasSilencer
+
+# Equipped weapon keyword sets for Ability SPELs (WornHasKeyword 682, pure AND)
+WORN_PISTOL_NONAUTO = [ctda_worn_kw(0x0004A0A0, 1.0), ctda_worn_kw(0x0004A0A2, 0.0), ctda_worn_kw(0x0004A0A3, 0.0)]
+WORN_RIFLE_NONAUTO  = [ctda_worn_kw(0x0004A0A1, 1.0), ctda_worn_kw(0x0004A0A2, 0.0), ctda_worn_kw(0x0004A0A3, 0.0)]
+WORN_AUTO           = [ctda_worn_kw(0x0004A0A2, 1.0), ctda_worn_kw(0x0004A0A3, 0.0)]
+WORN_HEAVY          = [ctda_worn_kw(0x0004A0A3, 1.0)]
+
+# Vanilla Quick Hands reload speed MGEF (AbFortifyReloadSpeedMult -> ReloadSpeedMult 0x2D3) & Ability SPIT
+MGEF_RELOAD_SPEED_MULT = 0x00127560
+ETYP_EITHER_HAND       = 0x00013F44
+VANILLA_ABILITY_SPIT   = bytes.fromhex("000000000000000004000000000000000000000000000000000000000000000000000000")
+
+def prke_ability(spel_fid: int) -> list[bytes]:
+    return [
+        pack_sub('PRKE', struct.pack('<BBB', 1, 0, 0)),
+        pack_sub('DATA', struct.pack('<I', spel_fid)),
+        pack_sub('PRKF', b''),
+    ]
+
+def build_reload_ability_spel(spel_fid: int, edid: str, full: str, rank_fids: list[int], worn_conds: list[bytes]) -> bytes:
+    """Build a 5-rank conditional Ability SPEL granting +10/20/30/40/50% reload speed for a weapon class."""
+    subs = [
+        pack_sub('EDID', edid.encode('ascii') + b'\x00'),
+        pack_sub('OBND', b'\x00' * 12),
+        pack_sub('FULL', full.encode('ascii') + b'\x00'),
+        pack_sub('ETYP', struct.pack('<I', ETYP_EITHER_HAND)),
+        pack_sub('DESC', b'\x00'),
+        pack_sub('SPIT', VANILLA_ABILITY_SPIT),
+    ]
+    for idx, pct in enumerate((10, 20, 30, 40, 50)):
+        subs.append(pack_sub('EFID', struct.pack('<I', MGEF_RELOAD_SPEED_MULT)))
+        subs.append(pack_sub('EFIT', struct.pack('<fII', pct / 100.0, 0, 0)))
+        subs.append(ctda_has_perk(rank_fids[idx], 1.0))
+        if idx + 1 < len(rank_fids):
+            subs.append(ctda_not_has_perk(rank_fids[idx + 1]))
+        subs.extend(worn_conds)
+    return pack_rec('SPEL', 0, spel_fid, 131, subs)
 
 def ep_float(ep: int, fn: int, tabs: int, val: float, conds: dict[int, list[bytes]], prio: int = 0) -> list[bytes]:
     out = [
@@ -168,7 +205,7 @@ def keep_specific_vanilla_eps(vanilla_subs, keep_eps: set[int]):
                 in_prke = False
     return out
 
-def write_esl(filename: str, summary: str, masters: list[str], perk_recs: list[bytes], spel_recs: list[bytes] = None) -> None:
+def write_esl(filename: str, summary: str, masters: list[str], perk_recs: list[bytes], spel_recs: list[bytes] = None, next_obj_id: int = 0x00000800) -> None:
     spel_recs = spel_recs or []
     grups = []
     num_records = 0
@@ -182,7 +219,7 @@ def write_esl(filename: str, summary: str, masters: list[str], perk_recs: list[b
         num_records += 1 + len(perk_recs)
 
     tes4_subs = [
-        pack_sub('HEDR', struct.pack('<fII', 0.95, num_records, 0x00000800)),
+        pack_sub('HEDR', struct.pack('<fII', 0.95, num_records, next_obj_id)),
         pack_sub('CNAM', b'Neketek\x00'),
         pack_sub('SNAM', summary.encode('ascii') + b'\x00'),
     ]
@@ -209,99 +246,103 @@ def build_perk(edid: str, full: str, desc: str, effect_subs: list[bytes], keep_n
     return pack_rec('PERK', p['flags'], fid, p['ver'], hdr + kept + effect_subs)
 
 # =============================================================================
-# GROUP 1: RANGED (Gunslinger, Commando, Rifleman, Heavy Gunner) — 20 PERKs
+# GROUP 1: RANGED (Gunslinger, Commando, Rifleman, Heavy Gunner) — 20 PERKs + 4 Reload SPELs
 # =============================================================================
 ranged_recs = []
+ranged_spels = []
 
-# 1a. GUNSLINGER (5 ranks — precision proficiency: 10..50% acc & VATS AP, +20..100% range, 5..25% armor pen)
+SPEL_RELOAD_GUNSLINGER = 0x01000800
+SPEL_RELOAD_RIFLEMAN   = 0x01000801
+SPEL_RELOAD_COMMANDO   = 0x01000802
+SPEL_RELOAD_HEAVYGUN   = 0x01000803
+
+# 1a. GUNSLINGER (5 ranks — precision proficiency: 10..50% acc, VATS AP & reload speed, +20..100% range)
 GS_FIDS = [0x0004A09F, 0x0004A0A9, 0x0004A0AA, 0x0006FA1E, 0x00065E24]
-for idx, (ed, nxt, acc_p, ap_p, rng_p, pen_p) in enumerate([
-    ('Gunslinger01', GS_FIDS[1], 10, 10,  20,  5),
-    ('Gunslinger02', GS_FIDS[2], 20, 20,  40, 10),
-    ('Gunslinger03', GS_FIDS[3], 30, 30,  60, 15),
-    ('Gunslinger04', GS_FIDS[4], 40, 40,  80, 20),
-    ('Gunslinger05', None,       50, 50, 100, 25),
-]):
+ranged_spels.append(build_reload_ability_spel(SPEL_RELOAD_GUNSLINGER, "NHWR_AbReload_Gunslinger", "Gunslinger Reload", GS_FIDS, WORN_PISTOL_NONAUTO))
+for ed, nxt, acc_p, ap_p, rng_p, rld_p in [
+    ('Gunslinger01', GS_FIDS[1], 10, 10,  20, 10),
+    ('Gunslinger02', GS_FIDS[2], 20, 20,  40, 20),
+    ('Gunslinger03', GS_FIDS[3], 30, 30,  60, 30),
+    ('Gunslinger04', GS_FIDS[4], 40, 40,  80, 40),
+    ('Gunslinger05', None,       50, 50, 100, 50),
+]:
     c0 = [ctda_not_has_perk(nxt)] if nxt else []
-    desc = f"Non-automatic pistols have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and ignore {pen_p}% of target armor."
+    desc = f"Non-automatic pistols have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and reload {rld_p}% faster."
     ef = (
-        ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_PISTOL_NONAUTO})
+        prke_ability(SPEL_RELOAD_GUNSLINGER)
+        + ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_PISTOL_NONAUTO})
         + ep_float(79,  3, 3, 1.0 - ap_p  / 100.0, {0: c0, 1: KW_PISTOL_NONAUTO})
         + ep_float(141, 3, 2, 1.0 + rng_p / 100.0, {0: c0, 1: KW_PISTOL_NONAUTO})
-        + ep_float(37,  3, 3, 1.0 - pen_p / 100.0, {0: c0, 1: KW_PISTOL_NONAUTO})
     )
     ranged_recs.append(build_perk(ed, "Gunslinger", desc, ef))
 
-# 1b. RIFLEMAN (5 ranks — precision proficiency: 10..50% acc, VATS AP & range, 5..25% armor pen)
+# 1b. RIFLEMAN (5 ranks — precision proficiency: 10..50% acc, VATS AP, range & reload speed)
 RF_FIDS = [0x0004A0B6, 0x0004A0B7, 0x0004A0B8, 0x0006FA20, 0x00065E52]
-for ed, nxt, acc_p, ap_p, rng_p, pen_p in [
-    ('Rifleman01', RF_FIDS[1], 10, 10, 10,  5),
-    ('Rifleman02', RF_FIDS[2], 20, 20, 20, 10),
-    ('Rifleman03', RF_FIDS[3], 30, 30, 30, 15),
-    ('Rifleman04', RF_FIDS[4], 40, 40, 40, 20),
-    ('Rifleman05', None,       50, 50, 50, 25),
+ranged_spels.append(build_reload_ability_spel(SPEL_RELOAD_RIFLEMAN, "NHWR_AbReload_Rifleman", "Rifleman Reload", RF_FIDS, WORN_RIFLE_NONAUTO))
+for ed, nxt, acc_p, ap_p, rng_p, rld_p in [
+    ('Rifleman01', RF_FIDS[1], 10, 10, 10, 10),
+    ('Rifleman02', RF_FIDS[2], 20, 20, 20, 20),
+    ('Rifleman03', RF_FIDS[3], 30, 30, 30, 30),
+    ('Rifleman04', RF_FIDS[4], 40, 40, 40, 40),
+    ('Rifleman05', None,       50, 50, 50, 50),
 ]:
     c0 = [ctda_not_has_perk(nxt)] if nxt else []
-    desc = f"Non-automatic rifles have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and ignore {pen_p}% of target armor."
+    desc = f"Non-automatic rifles have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and reload {rld_p}% faster."
     ef = (
-        ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_RIFLE_NONAUTO})
+        prke_ability(SPEL_RELOAD_RIFLEMAN)
+        + ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_RIFLE_NONAUTO})
         + ep_float(79,  3, 3, 1.0 - ap_p  / 100.0, {0: c0, 1: KW_RIFLE_NONAUTO})
         + ep_float(141, 3, 2, 1.0 + rng_p / 100.0, {0: c0, 1: KW_RIFLE_NONAUTO})
-        + ep_float(37,  3, 3, 1.0 - pen_p / 100.0, {0: c0, 1: KW_RIFLE_NONAUTO})
     )
     ranged_recs.append(build_perk(ed, "Rifleman", desc, ef))
 
-# 1c. COMMANDO (5 ranks — volume proficiency: 10..50% acc, VATS AP & range; 5/10% armor pen on R4-5)
+# 1c. COMMANDO (5 ranks — volume proficiency: 10..50% acc, VATS AP, range & reload speed)
 CM_FIDS = [0x0004A0C5, 0x0004A0C6, 0x0004A0C7, 0x0006FA24, 0x00065E0D]
-for ed, nxt, acc_p, ap_p, rng_p, pen_p in [
-    ('Commando01', CM_FIDS[1], 10, 10, 10,  0),
-    ('Commando02', CM_FIDS[2], 20, 20, 20,  0),
-    ('Commando03', CM_FIDS[3], 30, 30, 30,  0),
-    ('Commando04', CM_FIDS[4], 40, 40, 40,  5),
-    ('Commando05', None,       50, 50, 50, 10),
+ranged_spels.append(build_reload_ability_spel(SPEL_RELOAD_COMMANDO, "NHWR_AbReload_Commando", "Commando Reload", CM_FIDS, WORN_AUTO))
+for ed, nxt, acc_p, ap_p, rng_p, rld_p in [
+    ('Commando01', CM_FIDS[1], 10, 10, 10, 10),
+    ('Commando02', CM_FIDS[2], 20, 20, 20, 20),
+    ('Commando03', CM_FIDS[3], 30, 30, 30, 30),
+    ('Commando04', CM_FIDS[4], 40, 40, 40, 40),
+    ('Commando05', None,       50, 50, 50, 50),
 ]:
     c0 = [ctda_not_has_perk(nxt)] if nxt else []
-    if pen_p:
-        desc = f"Automatic weapons have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and ignore {pen_p}% of target armor."
-    else:
-        desc = f"Automatic weapons have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., and have +{rng_p}% range."
+    desc = f"Automatic weapons have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and reload {rld_p}% faster."
     ef = (
-        ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_AUTO})
+        prke_ability(SPEL_RELOAD_COMMANDO)
+        + ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_AUTO})
         + ep_float(79,  3, 3, 1.0 - ap_p  / 100.0, {0: c0, 1: KW_AUTO})
         + ep_float(141, 3, 2, 1.0 + rng_p / 100.0, {0: c0, 1: KW_AUTO})
     )
-    if pen_p:
-        ef += ep_float(37, 3, 3, 1.0 - pen_p / 100.0, {0: c0, 1: KW_AUTO})
     ranged_recs.append(build_perk(ed, "Commando", desc, ef))
 
-# 1d. HEAVY GUNNER (5 ranks — heavy proficiency: 10..50% acc, VATS AP & range; 5/10% armor pen on R4-5)
+# 1d. HEAVY GUNNER (5 ranks — heavy proficiency: 10..50% acc, VATS AP, range & reload speed)
 HG_FIDS = [0x0004A0D6, 0x0004A0D7, 0x0004A0D8, 0x00065E2A, 0x00065E2B]
-for ed, nxt, acc_p, ap_p, rng_p, pen_p in [
-    ('HeavyGunner01', HG_FIDS[1], 10, 10, 10,  0),
-    ('HeavyGunner02', HG_FIDS[2], 20, 20, 20,  0),
-    ('HeavyGunner03', HG_FIDS[3], 30, 30, 30,  0),
-    ('HeavyGunner04', HG_FIDS[4], 40, 40, 40,  5),
-    ('HeavyGunner05', None,       50, 50, 50, 10),
+ranged_spels.append(build_reload_ability_spel(SPEL_RELOAD_HEAVYGUN, "NHWR_AbReload_HeavyGunner", "Heavy Gunner Reload", HG_FIDS, WORN_HEAVY))
+for ed, nxt, acc_p, ap_p, rng_p, rld_p in [
+    ('HeavyGunner01', HG_FIDS[1], 10, 10, 10, 10),
+    ('HeavyGunner02', HG_FIDS[2], 20, 20, 20, 20),
+    ('HeavyGunner03', HG_FIDS[3], 30, 30, 30, 30),
+    ('HeavyGunner04', HG_FIDS[4], 40, 40, 40, 40),
+    ('HeavyGunner05', None,       50, 50, 50, 50),
 ]:
     c0 = [ctda_not_has_perk(nxt)] if nxt else []
-    if pen_p:
-        desc = f"Heavy guns have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and ignore {pen_p}% of target armor."
-    else:
-        desc = f"Heavy guns have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., and have +{rng_p}% range."
+    desc = f"Heavy guns have {acc_p}% better accuracy, cost {ap_p}% less AP in V.A.T.S., have +{rng_p}% range, and reload {rld_p}% faster."
     ef = (
-        ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_HEAVY})
+        prke_ability(SPEL_RELOAD_HEAVYGUN)
+        + ep_float(134, 3, 2, 1.0 - acc_p / 100.0, {0: c0, 1: KW_HEAVY})
         + ep_float(79,  3, 3, 1.0 - ap_p  / 100.0, {0: c0, 1: KW_HEAVY})
         + ep_float(141, 3, 2, 1.0 + rng_p / 100.0, {0: c0, 1: KW_HEAVY})
     )
-    if pen_p:
-        ef += ep_float(37, 3, 3, 1.0 - pen_p / 100.0, {0: c0, 1: KW_HEAVY})
     ranged_recs.append(build_perk(ed, "Heavy Gunner", desc, ef))
 
 write_esl(
     'NHWR_Core_Perks_Ranged.esp',
-    'Core ranged proficiency perks (Gunslinger, Rifleman, Commando, Heavy Gunner; ESL-flagged, zero scripts).',
+    'Core ranged proficiency perks (Gunslinger, Rifleman, Commando, Heavy Gunner; reload speed +10..50%, ESL-flagged, zero scripts).',
     ['Fallout4.esm'],
     ranged_recs,
+    ranged_spels,
+    next_obj_id=0x00000804,
 )
 
 # =============================================================================

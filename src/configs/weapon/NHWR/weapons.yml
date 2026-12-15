@@ -50,22 +50,22 @@ sections:
         out_of_range_damage_mult: 0.5
         cone_iron_sights_multiplier: 0.75
 
-  - title: "3. ENERGY WEAPONS (Laser ~= 5.56mm [84/94], Plasma ~= .308 [130/140])"
+  - title: "3. ENERGY WEAPONS (Laser ~= 5.56mm [130/140], Plasma ~= .308 [186/196])"
     rules:
-      - comment: "Standard Laser Weapons (MFC / WeaponTypeLaser): Pistol/Base = 84 Energy, Rifle = 94 Energy"
+      - comment: "Standard Laser Weapons (MFC / WeaponTypeLaser): Pistol/Base = 130 Energy, Rifle = 140 Energy"
         filter_key: filterByAmmos
         filter_values:
           - Fallout4.esm|000C1897  # AmmoFusionCell
         attack_damage: 0
         typed_damage:
-          energy: 84
+          energy: 130
         out_of_range_damage_mult: 0.65
       - filter_key: filterByKeywords
         filter_values:
           - Fallout4.esm|00092A84  # WeaponTypeLaser
         attack_damage: 0
         typed_damage:
-          energy: 84
+          energy: 130
         out_of_range_damage_mult: 0.65
       - filter_key: filterByKeywords
         filter_values:
@@ -73,7 +73,7 @@ sections:
           - Fallout4.esm|0004A0A1  # WeaponTypeRifle
         attack_damage: 0
         typed_damage:
-          energy: 94
+          energy: 140
         out_of_range_damage_mult: 0.75
       - filter_key: filterByKeywords
         filter_values:
@@ -81,49 +81,49 @@ sections:
           - Fallout4.esm|00226455  # WeaponTypeAssaultRifle
         attack_damage: 0
         typed_damage:
-          energy: 94
+          energy: 140
         out_of_range_damage_mult: 0.75
 
-      - comment: "Rapid-Fire / Heavy Laser Cells (Fusion Core Gatling Laser -> 74 Energy)"
+      - comment: "Rapid-Fire / Heavy Laser Cells (Fusion Core Gatling Laser -> 115 Energy)"
         filter_key: filterByAmmos
         filter_values:
           - Fallout4.esm|00075FE4  # AmmoFusionCore
         attack_damage: 0
         typed_damage:
-          energy: 74
+          energy: 115
         out_of_range_damage_mult: "0.70"
 
-      - comment: "Alien Blaster (matches Laser Pistol / 5.56 -> 84 Energy)"
+      - comment: "Alien Blaster (matches Laser Pistol / 5.56 -> 130 Energy)"
         filter_key: filterByAmmos
         filter_values:
           - Fallout4.esm|001025AA  # AmmoAlienBlaster
         attack_damage: 0
         typed_damage:
-          energy: 84
+          energy: 130
         out_of_range_damage_mult: 0.65
 
-      - comment: "Base / Pistol Plasma: 65 Ballistic + 65 Energy = 130 Total (matches .308 Pistol)"
+      - comment: "Base / Pistol Plasma: 93 Ballistic + 93 Energy = 186 Total (matches .308 Pistol)"
         filter_key: filterByAmmos
         filter_values:
           - Fallout4.esm|0001DBB7  # AmmoPlasmaCartridge
-        attack_damage: 65
+        attack_damage: 93
         typed_damage:
-          energy: 65
+          energy: 93
         out_of_range_damage_mult: 0.65
       - filter_key: filterByKeywords
         filter_values:
           - Fallout4.esm|00092A85  # WeaponTypePlasma
-        attack_damage: 65
+        attack_damage: 93
         typed_damage:
-          energy: 65
+          energy: 93
         out_of_range_damage_mult: 0.65
 
-      - comment: "Rifle Plasma: 70 Ballistic + 70 Energy = 140 Total (matches .308 Rifle)"
+      - comment: "Rifle Plasma: 98 Ballistic + 98 Energy = 196 Total (matches .308 Rifle)"
         filter_key: filterByKeywords
         filter_values:
           - Fallout4.esm|00092A85  # WeaponTypePlasma
           - Fallout4.esm|0004A0A1  # WeaponTypeRifle
-        attack_damage: 70
+        attack_damage: 98
         typed_damage:
-          energy: 70
+          energy: 98
         out_of_range_damage_mult: 0.75

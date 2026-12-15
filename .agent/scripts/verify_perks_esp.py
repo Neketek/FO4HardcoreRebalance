@@ -10,7 +10,7 @@ import struct
 MOD_DIR = Path(__file__).resolve().parents[2]
 
 EXPECTED_ESLS = [
-    ("NHWR_Core_Perks_Ranged.esp",      1, 20, 0),
+    ("NHWR_Core_Perks_Ranged.esp",      1, 20, 4),
     ("NHWR_Core_Perks_Melee.esp",       1, 10, 0),
     ("NHWR_Core_Perks_Stealth.esp",     1,  6, 0),
     ("NHWR_Core_Perks_Explosives.esp",  1,  4, 0),
@@ -55,7 +55,9 @@ for fname, exp_masters, exp_perks, exp_spels in EXPECTED_ESLS:
             rt = raw[q:q+4]
             rsz, rfl, rfid, rts, rver, runk = struct.unpack_from('<IIIIHH', raw, q+4)
             assert rt == g_lbl, f"{fname}: record {rt} inside GRUP {g_lbl}"
-            assert (rfid >> 24) < len(masters), f"{fname}: bad master idx in FID {rfid:08X}"
+            assert (rfid >> 24) <= len(masters), f"{fname}: bad master idx in FID {rfid:08X}"
+            if (rfid >> 24) == len(masters):
+                assert 0x000800 <= (rfid & 0xFFFFFF) <= 0x000FFF, f"{fname}: local ESL FID out of range {rfid:08X}"
             body = raw[q+24:q+24+rsz]
             q += 24 + rsz
 
@@ -95,15 +97,19 @@ for fname, exp_masters, exp_perks, exp_spels in EXPECTED_ESLS:
 
             assert not in_ef, f"{fname} {edid}: unclosed PRKE"
             assert has_full and has_desc, f"{fname} {edid}: missing FULL or DESC"
-            # Normalize FormID key with actual master plugin name to detect cross-file duplicates
-            key = (masters[rfid >> 24], rfid & 0xFFFFFF)
+            # Normalize FormID key with actual owning plugin name to detect cross-file duplicates
+            owner = fname if (rfid >> 24) == len(masters) else masters[rfid >> 24]
+            key = (owner, rfid & 0xFFFFFF)
             if rt == b'PERK':
                 assert key not in global_perks, f"Duplicate PERK {edid} in {fname} and {global_perks[key]}"
                 global_perks[key] = fname
                 perk_cnt += 1
             elif rt == b'SPEL':
                 assert key not in global_spels, f"Duplicate SPEL {edid} in {fname} and {global_spels[key]}"
-                assert ef_cnt == 7, f"{fname} {edid}: expected 7 effects on AbPerkNerdRage, got {ef_cnt}"
+                if edid.startswith("NHWR_AbReload_"):
+                    assert ef_cnt == 5, f"{fname} {edid}: expected 5 effects on reload SPEL, got {ef_cnt}"
+                else:
+                    assert ef_cnt == 7, f"{fname} {edid}: expected 7 effects on AbPerkNerdRage, got {ef_cnt}"
                 global_spels[key] = fname
                 spel_cnt += 1
         assert q == g_end

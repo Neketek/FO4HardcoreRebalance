@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Purpose: Calculate Vanilla + DLC kinetic-energy caliber damage (40 + round(0.025 * KE), shotguns 1.5x) and unarmored shots-to-kill across 200/350/500/1500 HP.
+Purpose: Calculate Vanilla + DLC kinetic-energy caliber damage (5 + round(3.0 * KE^0.5), shotguns 1.5x) and unarmored shots-to-kill.
 Prereqs: None (self-contained).
 Outputs: Formatted caliber damage & STK table to stdout.
 Usage:   python .agent/scripts/calc_calibers.py
 
 Core Formula:
-  Firearm Ammo  = 40 + round(0.025 * KE_Joules)    [1 dmg per 40 J + 40 floor]
+  Firearm Ammo  = 5 + round(3.0 * KE_Joules^0.5)   [square-root KE curve + 5 floor]
   Shotgun Shell = round(Firearm Ammo * 1.5)        [counteracts per-pellet DR mitigation]
-  Weapon Base   = +5 Pistols  |  +10 Rifles / ARs / Shotguns  |  0 Minigun
+  Weapon Base   = +5 Pistols  |  +10 Rifles / ARs / Shotguns  |  +100 Gauss Rifle  |  0 Minigun
   Headshot BPM  = 2.5x
 """
 
@@ -38,7 +38,7 @@ CALIBERS = [
 ]
 
 def calc_ammo(ke: float, is_firearm: bool = True, is_shotgun: bool = False) -> int:
-    base = (40 + round(ke * 0.025)) if is_firearm else max(1, round(ke * 0.025))
+    base = (5 + round(3.0 * (ke ** 0.5))) if is_firearm else max(1, round(3.0 * (ke ** 0.5)))
     return round(base * 1.5) if is_shotgun else base
 
 def stk(hp: float, dmg: float, mult: float = 1.0) -> int:
