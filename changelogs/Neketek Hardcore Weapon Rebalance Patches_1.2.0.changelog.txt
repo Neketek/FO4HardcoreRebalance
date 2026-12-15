@@ -1,0 +1,7 @@
+- Synced all Munitions firearm and shotgun calibers to Neketek Hardcore Weapon Rebalance v1.4.0's new square-root kinetic energy curve: Ammo = 5 + round(3.0 * KE^0.5) (shotguns x1.5; non-firearm special physical projectiles unchanged).
+- Synced Munitions Energy weapons to the updated ballistic anchors:
+  * Small Energy Cell Lasers: 59 -> 87 Energy (matches 10mm)
+  * Electron Charge Pack (Laser RCW): 74 -> 115 Energy (matches Gatling Laser)
+  * Heavy / Rapid Plasma (Plasma Core & Fuse): 47+47 -> 68+68 (136 total)
+- Streamlined RobCo Patcher INI paths to <type>/NHWRP/*.ini.
+- Safe to update mid-save (pure RobCo Patcher INI update, zero ESPs): replace the mod folder cleanly so old INI filenames are not left behind.

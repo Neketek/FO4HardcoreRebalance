@@ -1,8 +1,9 @@
 target_plugin: "Munitions - An Ammo Expansion.esl"
 
 formula:
-  floor: 40
-  ke_mult: 0.025
+  floor: 5
+  ke_mult: 3.0
+  ke_exp: 0.5
   shotgun_mult: 1.5
 
 sections:
