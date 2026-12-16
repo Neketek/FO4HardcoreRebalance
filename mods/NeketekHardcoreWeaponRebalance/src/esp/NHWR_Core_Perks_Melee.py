@@ -65,7 +65,7 @@ class Builder(PerkBuilder):
                         {PRKC_OWNER: c0 + [cond_random_le(float(r["disarm"]))], PRKC_WEAPON_OR_SPELL: tab},
                     )
                 desc = fam["texts"][r.get("text", "base")].format_map(r)
-                self.perk(r["edid"], fam["name"], desc, effects, keep_eps=r.get("keep_eps", ()))
+                self.perk(r["edid"], fam["name"], desc, effects, level=r.get("level"), keep_eps=r.get("keep_eps", ()))
         return self.perk_groups()
 
 

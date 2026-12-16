@@ -91,6 +91,18 @@ def get_jinja_env(templates_dir: Path) -> jinja2.Environment:
     return env
 
 
+def _prune_empty_dirs(directory: Path, stop_at: Path) -> None:
+    """Remove empty parent directories created for a disabled patch up to (not including) stop_at."""
+    current = directory.resolve()
+    limit = stop_at.resolve()
+    while current != limit and limit in current.parents:
+        try:
+            current.rmdir()
+        except OSError:
+            break
+        current = current.parent
+
+
 def render_patch(
     renderer_file: str | Path,
     transform: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
@@ -100,15 +112,23 @@ def render_patch(
 ) -> tuple[PatchPaths, bool]:
     """Render one RobCo Patcher INI from its mirrored config & template.
 
+    Configs with ``enabled: false`` are skipped and any existing output INI is removed.
     Pass config_path to read from a shared YAML config instead of the default mirrored path.
 
     Returns (paths, up_to_date_or_written):
-      - When check=False: writes output and returns True.
-      - When check=True: compares against disk without writing; returns True if identical.
+      - When check=False: writes (or removes if disabled) output and returns True.
+      - When check=True: compares against disk without writing; returns True if identical (or absent when disabled).
     """
     paths = resolve_paths(renderer_file)
     effective_config = Path(config_path).resolve() if config_path is not None else paths.config_path
     context = load_config(effective_config)
+    if not context.get("enabled", True):
+        if check:
+            return paths, not paths.output_path.exists()
+        if paths.output_path.is_file():
+            paths.output_path.unlink()
+            _prune_empty_dirs(paths.output_path.parent, paths.mod.robco_out_dir)
+        return paths, True
     if transform is not None:
         context = transform(context)
     context = {
@@ -189,10 +209,12 @@ def render_mods(
         paths, ok = module.render(check=check)
         rel_out = paths.output_path.relative_to(REPO_ROOT).as_posix()
         if check:
-            status = "OK" if ok else "OUT OF DATE"
+            status = ("DISABLED" if not paths.output_path.is_file() else "OK") if ok else "OUT OF DATE"
             print(f"[{status}] {rel_out}")
             if not ok:
                 failed += 1
+        elif not paths.output_path.is_file():
+            print(f"[DISABLED] {rel_out}")
         else:
             print(f"[RENDERED] {rel_out}")
 
@@ -210,9 +232,11 @@ def run_cli(render_fn: Callable[..., tuple[PatchPaths, bool]]) -> None:
     paths, ok = render_fn(check=args.check)
     rel_out = paths.output_path.relative_to(REPO_ROOT).as_posix()
     if args.check:
-        status = "OK" if ok else "OUT OF DATE"
+        status = ("DISABLED" if not paths.output_path.is_file() else "OK") if ok else "OUT OF DATE"
         print(f"[{status}] {rel_out}")
         if not ok:
             sys.exit(1)
+    elif not paths.output_path.is_file():
+        print(f"[DISABLED] {rel_out}")
     else:
         print(f"[RENDERED] {rel_out}")

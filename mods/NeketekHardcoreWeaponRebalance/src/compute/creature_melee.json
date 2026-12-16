@@ -1,7 +1,7 @@
 {
   "basis": {
-    "human_health_max": 470.0,
-    "max_dr": 165.0,
+    "human_health_max": 160.0,
+    "max_dr": 55.0,
     "damage_factor": 0.344,
     "scaling_exp": 0.65,
     "round_step": 5
@@ -15,18 +15,18 @@
         50,
         100
       ],
-      "dmg_min": 30,
-      "dmg_max": 45,
-      "dmg_mid": 40,
-      "weap_dmg": 30,
-      "av_bonus_max": 15,
+      "dmg_min": 10,
+      "dmg_max": 15,
+      "dmg_mid": 15,
+      "weap_dmg": 10,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        5.0,
-        9.7
+        1.7,
+        3.2
       ],
       "htk_at_max_dr": [
-        49,
-        95
+        50,
+        97
       ]
     },
     {
@@ -37,18 +37,18 @@
         45,
         70
       ],
-      "dmg_min": 40,
-      "dmg_max": 50,
-      "dmg_mid": 45,
-      "weap_dmg": 40,
-      "av_bonus_max": 10,
+      "dmg_min": 15,
+      "dmg_max": 15,
+      "dmg_mid": 15,
+      "weap_dmg": 15,
+      "av_bonus_max": 0,
       "final_vs_max_dr": [
-        8.0,
-        11.5
+        3.2,
+        3.2
       ],
       "htk_at_max_dr": [
-        41,
-        60
+        50,
+        50
       ]
     },
     {
@@ -59,18 +59,18 @@
         45,
         70
       ],
-      "dmg_min": 40,
-      "dmg_max": 50,
-      "dmg_mid": 45,
-      "weap_dmg": 40,
-      "av_bonus_max": 10,
+      "dmg_min": 15,
+      "dmg_max": 15,
+      "dmg_mid": 15,
+      "weap_dmg": 15,
+      "av_bonus_max": 0,
       "final_vs_max_dr": [
-        8.0,
-        11.5
+        3.2,
+        3.2
       ],
       "htk_at_max_dr": [
-        41,
-        60
+        50,
+        50
       ]
     },
     {
@@ -81,62 +81,18 @@
         45,
         70
       ],
-      "dmg_min": 40,
-      "dmg_max": 50,
-      "dmg_mid": 45,
-      "weap_dmg": 40,
-      "av_bonus_max": 10,
+      "dmg_min": 15,
+      "dmg_max": 15,
+      "dmg_mid": 15,
+      "weap_dmg": 15,
+      "av_bonus_max": 0,
       "final_vs_max_dr": [
-        8.0,
-        11.5
+        3.2,
+        3.2
       ],
       "htk_at_max_dr": [
-        41,
-        60
-      ]
-    },
-    {
-      "name": "Dogmeat / Raider Attack Dog",
-      "tier": "Small",
-      "kind": "unarmed",
-      "htk_target": [
-        40,
+        50,
         50
-      ],
-      "dmg_min": 45,
-      "dmg_max": 50,
-      "dmg_mid": 50,
-      "weap_dmg": 45,
-      "av_bonus_max": 5,
-      "final_vs_max_dr": [
-        9.7,
-        11.5
-      ],
-      "htk_at_max_dr": [
-        41,
-        49
-      ]
-    },
-    {
-      "name": "Vicious Dog / Mutated Wolf",
-      "tier": "Small",
-      "kind": "unarmed",
-      "htk_target": [
-        40,
-        50
-      ],
-      "dmg_min": 45,
-      "dmg_max": 50,
-      "dmg_mid": 50,
-      "weap_dmg": 45,
-      "av_bonus_max": 5,
-      "final_vs_max_dr": [
-        9.7,
-        11.5
-      ],
-      "htk_at_max_dr": [
-        41,
-        49
       ]
     },
     {
@@ -147,18 +103,40 @@
         35,
         55
       ],
-      "dmg_min": 45,
-      "dmg_max": 55,
-      "dmg_mid": 50,
-      "weap_dmg": 45,
-      "av_bonus_max": 10,
+      "dmg_min": 15,
+      "dmg_max": 20,
+      "dmg_mid": 20,
+      "weap_dmg": 15,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        9.7,
-        13.5
+        3.2,
+        5.2
       ],
       "htk_at_max_dr": [
-        35,
-        49
+        31,
+        50
+      ]
+    },
+    {
+      "name": "Dogmeat / Raider Attack Dog",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        40,
+        50
+      ],
+      "dmg_min": 15,
+      "dmg_max": 20,
+      "dmg_mid": 20,
+      "weap_dmg": 15,
+      "av_bonus_max": 5,
+      "final_vs_max_dr": [
+        3.2,
+        5.2
+      ],
+      "htk_at_max_dr": [
+        31,
+        50
       ]
     },
     {
@@ -169,18 +147,40 @@
         35,
         55
       ],
-      "dmg_min": 45,
-      "dmg_max": 55,
-      "dmg_mid": 50,
-      "weap_dmg": 45,
-      "av_bonus_max": 10,
+      "dmg_min": 15,
+      "dmg_max": 20,
+      "dmg_mid": 20,
+      "weap_dmg": 15,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        9.7,
-        13.5
+        3.2,
+        5.2
       ],
       "htk_at_max_dr": [
-        35,
-        49
+        31,
+        50
+      ]
+    },
+    {
+      "name": "Vicious Dog / Mutated Wolf",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        40,
+        50
+      ],
+      "dmg_min": 15,
+      "dmg_max": 20,
+      "dmg_mid": 20,
+      "weap_dmg": 15,
+      "av_bonus_max": 5,
+      "final_vs_max_dr": [
+        3.2,
+        5.2
+      ],
+      "htk_at_max_dr": [
+        31,
+        50
       ]
     },
     {
@@ -191,18 +191,18 @@
         25,
         40
       ],
-      "dmg_min": 50,
-      "dmg_max": 70,
-      "dmg_mid": 60,
-      "weap_dmg": 50,
-      "av_bonus_max": 20,
+      "dmg_min": 20,
+      "dmg_max": 25,
+      "dmg_mid": 20,
+      "weap_dmg": 20,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        11.5,
-        20.0
+        5.2,
+        7.5
       ],
       "htk_at_max_dr": [
-        24,
-        41
+        22,
+        31
       ]
     },
     {
@@ -213,18 +213,18 @@
         25,
         40
       ],
-      "dmg_min": 50,
-      "dmg_max": 70,
-      "dmg_mid": 60,
-      "weap_dmg": 50,
-      "av_bonus_max": 20,
+      "dmg_min": 20,
+      "dmg_max": 25,
+      "dmg_mid": 20,
+      "weap_dmg": 20,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        11.5,
-        20.0
+        5.2,
+        7.5
       ],
       "htk_at_max_dr": [
-        24,
-        41
+        22,
+        31
       ]
     },
     {
@@ -235,17 +235,17 @@
         20,
         30
       ],
-      "dmg_min": 60,
-      "dmg_max": 80,
-      "dmg_mid": 70,
-      "weap_dmg": 60,
-      "av_bonus_max": 20,
+      "dmg_min": 20,
+      "dmg_max": 30,
+      "dmg_mid": 25,
+      "weap_dmg": 20,
+      "av_bonus_max": 10,
       "final_vs_max_dr": [
-        15.5,
-        25.0
+        5.2,
+        10.1
       ],
       "htk_at_max_dr": [
-        19,
+        16,
         31
       ]
     },
@@ -257,40 +257,18 @@
         18,
         28
       ],
-      "dmg_min": 65,
-      "dmg_max": 85,
-      "dmg_mid": 75,
-      "weap_dmg": 65,
-      "av_bonus_max": 20,
+      "dmg_min": 25,
+      "dmg_max": 30,
+      "dmg_mid": 25,
+      "weap_dmg": 25,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        17.7,
-        27.6
+        7.5,
+        10.1
       ],
       "htk_at_max_dr": [
-        18,
-        27
-      ]
-    },
-    {
-      "name": "Radstag",
-      "tier": "Small",
-      "kind": "unarmed",
-      "htk_target": [
-        18,
-        28
-      ],
-      "dmg_min": 65,
-      "dmg_max": 85,
-      "dmg_mid": 75,
-      "weap_dmg": 65,
-      "av_bonus_max": 20,
-      "final_vs_max_dr": [
-        17.7,
-        27.6
-      ],
-      "htk_at_max_dr": [
-        18,
-        27
+        16,
+        22
       ]
     },
     {
@@ -301,18 +279,40 @@
         15,
         25
       ],
-      "dmg_min": 70,
-      "dmg_max": 95,
-      "dmg_mid": 80,
-      "weap_dmg": 80,
+      "dmg_min": 25,
+      "dmg_max": 30,
+      "dmg_mid": 30,
+      "weap_dmg": 30,
       "av_bonus_max": 0,
       "final_vs_max_dr": [
-        25.0,
-        25.0
+        10.1,
+        10.1
       ],
       "htk_at_max_dr": [
-        19,
-        19
+        16,
+        16
+      ]
+    },
+    {
+      "name": "Radstag",
+      "tier": "Small",
+      "kind": "unarmed",
+      "htk_target": [
+        18,
+        28
+      ],
+      "dmg_min": 25,
+      "dmg_max": 30,
+      "dmg_mid": 25,
+      "weap_dmg": 25,
+      "av_bonus_max": 5,
+      "final_vs_max_dr": [
+        7.5,
+        10.1
+      ],
+      "htk_at_max_dr": [
+        16,
+        22
       ]
     },
     {
@@ -323,18 +323,18 @@
         12,
         20
       ],
-      "dmg_min": 80,
-      "dmg_max": 105,
-      "dmg_mid": 95,
-      "weap_dmg": 80,
-      "av_bonus_max": 25,
+      "dmg_min": 30,
+      "dmg_max": 35,
+      "dmg_mid": 30,
+      "weap_dmg": 30,
+      "av_bonus_max": 5,
       "final_vs_max_dr": [
-        25.0,
-        39.1
+        10.1,
+        13.0
       ],
       "htk_at_max_dr": [
         13,
-        19
+        16
       ]
     },
     {
@@ -345,17 +345,17 @@
         8,
         12
       ],
-      "dmg_min": 105,
-      "dmg_max": 135,
-      "dmg_mid": 120,
-      "weap_dmg": 105,
-      "av_bonus_max": 30,
+      "dmg_min": 35,
+      "dmg_max": 45,
+      "dmg_mid": 40,
+      "weap_dmg": 35,
+      "av_bonus_max": 10,
       "final_vs_max_dr": [
-        39.1,
-        59.2
+        13.0,
+        19.7
       ],
       "htk_at_max_dr": [
-        8,
+        9,
         13
       ]
     },
@@ -367,14 +367,14 @@
         6,
         10
       ],
-      "dmg_min": 120,
-      "dmg_max": 160,
-      "dmg_mid": 140,
-      "weap_dmg": 120,
-      "av_bonus_max": 40,
+      "dmg_min": 40,
+      "dmg_max": 55,
+      "dmg_mid": 50,
+      "weap_dmg": 40,
+      "av_bonus_max": 15,
       "final_vs_max_dr": [
-        48.8,
-        78.4
+        16.3,
+        27.5
       ],
       "htk_at_max_dr": [
         6,
@@ -389,18 +389,18 @@
         6,
         9
       ],
-      "dmg_min": 125,
-      "dmg_max": 160,
-      "dmg_mid": 145,
-      "weap_dmg": 125,
-      "av_bonus_max": 35,
+      "dmg_min": 45,
+      "dmg_max": 55,
+      "dmg_mid": 50,
+      "weap_dmg": 45,
+      "av_bonus_max": 10,
       "final_vs_max_dr": [
-        52.2,
-        78.4
+        19.7,
+        27.5
       ],
       "htk_at_max_dr": [
         6,
-        10
+        9
       ]
     },
     {
@@ -411,17 +411,17 @@
         5,
         10
       ],
-      "dmg_min": 120,
-      "dmg_max": 180,
-      "dmg_mid": 150,
-      "weap_dmg": 120,
-      "av_bonus_max": 60,
+      "dmg_min": 40,
+      "dmg_max": 60,
+      "dmg_mid": 50,
+      "weap_dmg": 40,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        48.8,
-        95.2
+        16.3,
+        31.7
       ],
       "htk_at_max_dr": [
-        5,
+        6,
         10
       ]
     },
@@ -433,18 +433,18 @@
         5,
         8
       ],
-      "dmg_min": 135,
-      "dmg_max": 180,
-      "dmg_mid": 160,
-      "weap_dmg": 135,
-      "av_bonus_max": 45,
+      "dmg_min": 45,
+      "dmg_max": 60,
+      "dmg_mid": 55,
+      "weap_dmg": 45,
+      "av_bonus_max": 15,
       "final_vs_max_dr": [
-        59.2,
-        95.2
+        19.7,
+        31.7
       ],
       "htk_at_max_dr": [
-        5,
-        8
+        6,
+        9
       ]
     },
     {
@@ -455,18 +455,18 @@
         5,
         8
       ],
-      "dmg_min": 135,
-      "dmg_max": 180,
-      "dmg_mid": 160,
-      "weap_dmg": 135,
-      "av_bonus_max": 45,
+      "dmg_min": 45,
+      "dmg_max": 60,
+      "dmg_mid": 55,
+      "weap_dmg": 45,
+      "av_bonus_max": 15,
       "final_vs_max_dr": [
-        59.2,
-        95.2
+        19.7,
+        31.7
       ],
       "htk_at_max_dr": [
-        5,
-        8
+        6,
+        9
       ]
     },
     {
@@ -477,14 +477,14 @@
         5,
         8
       ],
-      "dmg_min": 135,
-      "dmg_max": 180,
-      "dmg_mid": 160,
-      "weap_dmg": 160,
+      "dmg_min": 45,
+      "dmg_max": 60,
+      "dmg_mid": 55,
+      "weap_dmg": 55,
       "av_bonus_max": 0,
       "final_vs_max_dr": [
-        78.4,
-        78.4
+        27.5,
+        27.5
       ],
       "htk_at_max_dr": [
         6,
@@ -499,18 +499,18 @@
         4,
         7
       ],
-      "dmg_min": 145,
-      "dmg_max": 205,
-      "dmg_mid": 175,
-      "weap_dmg": 145,
-      "av_bonus_max": 60,
+      "dmg_min": 50,
+      "dmg_max": 70,
+      "dmg_mid": 60,
+      "weap_dmg": 50,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        66.6,
-        118.0
+        23.5,
+        40.9
       ],
       "htk_at_max_dr": [
         4,
-        8
+        7
       ]
     },
     {
@@ -521,18 +521,18 @@
         4,
         7
       ],
-      "dmg_min": 145,
-      "dmg_max": 205,
-      "dmg_mid": 175,
-      "weap_dmg": 145,
-      "av_bonus_max": 60,
+      "dmg_min": 50,
+      "dmg_max": 70,
+      "dmg_mid": 60,
+      "weap_dmg": 50,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        66.6,
-        118.0
+        23.5,
+        40.9
       ],
       "htk_at_max_dr": [
         4,
-        8
+        7
       ]
     },
     {
@@ -543,18 +543,18 @@
         4,
         7
       ],
-      "dmg_min": 145,
-      "dmg_max": 205,
-      "dmg_mid": 175,
-      "weap_dmg": 145,
-      "av_bonus_max": 60,
+      "dmg_min": 50,
+      "dmg_max": 70,
+      "dmg_mid": 60,
+      "weap_dmg": 50,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        66.6,
-        118.0
+        23.5,
+        40.9
       ],
       "htk_at_max_dr": [
         4,
-        8
+        7
       ]
     },
     {
@@ -565,14 +565,14 @@
         4,
         6
       ],
-      "dmg_min": 160,
-      "dmg_max": 205,
-      "dmg_mid": 185,
-      "weap_dmg": 160,
-      "av_bonus_max": 45,
+      "dmg_min": 55,
+      "dmg_max": 70,
+      "dmg_mid": 65,
+      "weap_dmg": 55,
+      "av_bonus_max": 15,
       "final_vs_max_dr": [
-        78.4,
-        118.0
+        27.5,
+        40.9
       ],
       "htk_at_max_dr": [
         4,
@@ -587,14 +587,14 @@
         4,
         6
       ],
-      "dmg_min": 160,
-      "dmg_max": 205,
-      "dmg_mid": 185,
-      "weap_dmg": 160,
-      "av_bonus_max": 45,
+      "dmg_min": 55,
+      "dmg_max": 70,
+      "dmg_mid": 65,
+      "weap_dmg": 55,
+      "av_bonus_max": 15,
       "final_vs_max_dr": [
-        78.4,
-        118.0
+        27.5,
+        40.9
       ],
       "htk_at_max_dr": [
         4,
@@ -609,14 +609,14 @@
         4,
         6
       ],
-      "dmg_min": 160,
-      "dmg_max": 205,
-      "dmg_mid": 185,
-      "weap_dmg": 185,
+      "dmg_min": 55,
+      "dmg_max": 70,
+      "dmg_mid": 65,
+      "weap_dmg": 65,
       "av_bonus_max": 0,
       "final_vs_max_dr": [
-        99.6,
-        99.6
+        36.2,
+        36.2
       ],
       "htk_at_max_dr": [
         5,
@@ -631,14 +631,14 @@
         3.5,
         5.5
       ],
-      "dmg_min": 170,
-      "dmg_max": 225,
-      "dmg_mid": 195,
-      "weap_dmg": 170,
-      "av_bonus_max": 55,
+      "dmg_min": 60,
+      "dmg_max": 75,
+      "dmg_mid": 65,
+      "weap_dmg": 60,
+      "av_bonus_max": 15,
       "final_vs_max_dr": [
-        86.6,
-        137.6
+        31.7,
+        45.9
       ],
       "htk_at_max_dr": [
         4,
@@ -653,18 +653,18 @@
         3,
         5
       ],
-      "dmg_min": 180,
-      "dmg_max": 245,
-      "dmg_mid": 215,
-      "weap_dmg": 180,
-      "av_bonus_max": 65,
+      "dmg_min": 60,
+      "dmg_max": 85,
+      "dmg_mid": 75,
+      "weap_dmg": 60,
+      "av_bonus_max": 25,
       "final_vs_max_dr": [
-        95.2,
-        158.3
+        31.7,
+        56.4
       ],
       "htk_at_max_dr": [
         3,
-        5
+        6
       ]
     },
     {
@@ -675,14 +675,14 @@
         2.5,
         4
       ],
-      "dmg_min": 205,
-      "dmg_max": 275,
-      "dmg_mid": 240,
-      "weap_dmg": 205,
-      "av_bonus_max": 70,
+      "dmg_min": 70,
+      "dmg_max": 95,
+      "dmg_mid": 80,
+      "weap_dmg": 70,
+      "av_bonus_max": 25,
       "final_vs_max_dr": [
-        118.0,
-        191.6
+        40.9,
+        67.7
       ],
       "htk_at_max_dr": [
         3,
@@ -697,14 +697,14 @@
         2,
         3
       ],
-      "dmg_min": 245,
-      "dmg_max": 315,
-      "dmg_mid": 280,
-      "weap_dmg": 280,
+      "dmg_min": 85,
+      "dmg_max": 105,
+      "dmg_mid": 95,
+      "weap_dmg": 95,
       "av_bonus_max": 0,
       "final_vs_max_dr": [
-        197.3,
-        197.3
+        67.7,
+        67.7
       ],
       "htk_at_max_dr": [
         3,
@@ -719,14 +719,14 @@
         1.8,
         2.5
       ],
-      "dmg_min": 275,
-      "dmg_max": 335,
-      "dmg_mid": 305,
-      "weap_dmg": 275,
-      "av_bonus_max": 60,
+      "dmg_min": 95,
+      "dmg_max": 115,
+      "dmg_mid": 105,
+      "weap_dmg": 95,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        191.6,
-        265.3
+        67.7,
+        92.8
       ],
       "htk_at_max_dr": [
         2,
@@ -741,18 +741,18 @@
         1.5,
         2
       ],
-      "dmg_min": 315,
-      "dmg_max": 370,
-      "dmg_mid": 340,
-      "weap_dmg": 315,
-      "av_bonus_max": 55,
+      "dmg_min": 105,
+      "dmg_max": 125,
+      "dmg_mid": 115,
+      "weap_dmg": 105,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        239.7,
-        312.6
+        79.9,
+        106.5
       ],
       "htk_at_max_dr": [
         2,
-        2
+        3
       ]
     },
     {
@@ -763,18 +763,18 @@
         1.5,
         2
       ],
-      "dmg_min": 315,
-      "dmg_max": 370,
-      "dmg_mid": 340,
-      "weap_dmg": 315,
-      "av_bonus_max": 55,
+      "dmg_min": 105,
+      "dmg_max": 125,
+      "dmg_mid": 115,
+      "weap_dmg": 105,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        239.7,
-        312.6
+        79.9,
+        106.5
       ],
       "htk_at_max_dr": [
         2,
-        2
+        3
       ]
     },
     {
@@ -785,14 +785,14 @@
         1.2,
         1.8
       ],
-      "dmg_min": 335,
-      "dmg_max": 425,
-      "dmg_mid": 380,
-      "weap_dmg": 335,
-      "av_bonus_max": 90,
+      "dmg_min": 115,
+      "dmg_max": 145,
+      "dmg_mid": 130,
+      "weap_dmg": 115,
+      "av_bonus_max": 30,
       "final_vs_max_dr": [
-        265.3,
-        392.9
+        92.8,
+        136.1
       ],
       "htk_at_max_dr": [
         2,
@@ -807,14 +807,14 @@
         1.2,
         1.8
       ],
-      "dmg_min": 335,
-      "dmg_max": 425,
-      "dmg_mid": 380,
-      "weap_dmg": 335,
-      "av_bonus_max": 90,
+      "dmg_min": 115,
+      "dmg_max": 145,
+      "dmg_mid": 130,
+      "weap_dmg": 115,
+      "av_bonus_max": 30,
       "final_vs_max_dr": [
-        265.3,
-        392.9
+        92.8,
+        136.1
       ],
       "htk_at_max_dr": [
         2,
@@ -829,14 +829,14 @@
         1.1,
         1.1
       ],
-      "dmg_min": 450,
-      "dmg_max": 450,
-      "dmg_mid": 450,
-      "weap_dmg": 450,
+      "dmg_min": 150,
+      "dmg_max": 150,
+      "dmg_mid": 150,
+      "weap_dmg": 150,
       "av_bonus_max": 0,
       "final_vs_max_dr": [
-        431.7,
-        431.7
+        143.9,
+        143.9
       ],
       "htk_at_max_dr": [
         2,
@@ -851,14 +851,14 @@
         1,
         1.2
       ],
-      "dmg_min": 425,
-      "dmg_max": 475,
-      "dmg_mid": 450,
-      "weap_dmg": 425,
-      "av_bonus_max": 50,
+      "dmg_min": 145,
+      "dmg_max": 165,
+      "dmg_mid": 155,
+      "weap_dmg": 145,
+      "av_bonus_max": 20,
       "final_vs_max_dr": [
-        392.9,
-        470.2
+        136.1,
+        163.3
       ],
       "htk_at_max_dr": [
         1,
@@ -873,14 +873,14 @@
         1,
         1
       ],
-      "dmg_min": 475,
-      "dmg_max": 475,
-      "dmg_mid": 475,
-      "weap_dmg": 475,
+      "dmg_min": 165,
+      "dmg_max": 165,
+      "dmg_mid": 165,
+      "weap_dmg": 165,
       "av_bonus_max": 0,
       "final_vs_max_dr": [
-        470.2,
-        470.2
+        163.3,
+        163.3
       ],
       "htk_at_max_dr": [
         1,

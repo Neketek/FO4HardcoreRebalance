@@ -1,3 +1,5 @@
+enabled: false
+
 sections:
   - title: "1. Grenades & Mines (Fallout4.esm)"
     entries:

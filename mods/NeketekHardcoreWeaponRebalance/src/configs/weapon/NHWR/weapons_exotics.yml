@@ -13,7 +13,7 @@ entries:
     note: "hybrid energy-electromagnetic base on top of 2mm EC"
     weapons:
       - Fallout4.esm|000D1EB0  # GaussRifle
-    attack_damage: 100
+    attack_damage: 35
 
   - name: "Flamer"
     note: "continuous stream"
@@ -21,7 +21,7 @@ entries:
       - Fallout4.esm|000E5881  # Flamer
     attack_damage: 0
     typed_damage:
-      energy: 50
+      energy: 17
 
   - name: "Cryolator"
     note: "continuous stream + freeze"
@@ -29,13 +29,13 @@ entries:
       - Fallout4.esm|00171B2B  # Cryolator
     attack_damage: 0
     typed_damage:
-      energy: 55
+      energy: 18
 
   - name: "Junk Jet"
     note: "heavy single-shot projectile"
     weapons:
       - Fallout4.esm|000E942B  # JunkJet
-    attack_damage: 150
+    attack_damage: 50
 
   - name: "[Nuka-World] Acid Soaker"
     note: "poison + acid DoT"
@@ -43,4 +43,4 @@ entries:
       - DLCNukaWorld.esm|00007BC6  # DLC04_AcidSoaker
     attack_damage: 0
     typed_damage:
-      poison: 45
+      poison: 15

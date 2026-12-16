@@ -5,9 +5,9 @@ excluded_melee_keywords:
   - Fallout4.esm|0005240E  # WeaponTypeUnarmed
 
 tiers:
-  pistol: 15
-  rifle: 25
-  heavy: 35
+  pistol: 5
+  rifle: 8
+  heavy: 12
 
 sections:
   - title: "1. Fallbacks by ammo category & base energy type (catches mod guns & base Laser/Plasma pistols)"

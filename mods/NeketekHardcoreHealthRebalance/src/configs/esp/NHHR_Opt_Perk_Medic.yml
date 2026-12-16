@@ -23,19 +23,19 @@ ranks:
     desc: "Stimpaks restore {heal_pct}% of lost Health and RadAway removes {rads} Rads over {duration} seconds."
   - formid: 0x0006FA1C  # Medic02 (Medic)
     edid: Medic02
-    level: 12
+    level: 6
     heal_pct: 40
     duration: 8
     desc: "Stimpaks restore {heal_pct}% of lost Health and RadAway removes {rads} Rads over {duration} seconds."
   - formid: 0x0006FA1D  # Medic03 (Medic)
     edid: Medic03
-    level: 24
+    level: 12
     heal_pct: 50
     duration: 10
     desc: "Stimpaks restore {heal_pct}% of lost Health and RadAway removes {rads} Rads over {duration} seconds."
   - formid: 0x00065E35  # Medic04 (Medic)
     edid: Medic04
-    level: 36
+    level: 18
     heal_pct: 50
     duration: 5
     desc: "Stimpaks and RadAway heal and remove radiation twice as fast ({heal_pct}% HP / {rads} Rads over {duration} seconds)."

@@ -1,6 +1,6 @@
-description: "Neketek Hardcore Health Rebalance - Life Giver Perk Rebalance ({bonuses} = +{total_hp} Max HP; ESL-flagged, zero scripts)."
+description: "Neketek Hardcore Health Rebalance - Life Giver Perk Rebalance ({bonuses} = +{total_hp} Max HP, 0.1%/s Rank 3 regen; ESL-flagged, zero scripts)."
 
-hp_bonus_per_rank: 60.0  # vanilla +20
+hp_bonus_per_rank: 20.0  # vanilla +20
 heal_rate_rank3: 0.1  # % max HP/s out of combat (vanilla 0.5)
 
 effects:

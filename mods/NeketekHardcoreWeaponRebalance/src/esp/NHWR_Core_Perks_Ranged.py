@@ -59,7 +59,7 @@ class Builder(PerkBuilder):
                     + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 - r["ap"] / 100.0, conds)
                     + ep_float(EP_WEAPON_RANGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 + r["range"] / 100.0, conds)
                 )
-                self.perk(r["edid"], fam["name"], fam["desc"].format_map(r), effects)
+                self.perk(r["edid"], fam["name"], fam["desc"].format_map(r), effects, level=r.get("level"))
         return self.perk_groups()
 
 

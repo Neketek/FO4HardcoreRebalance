@@ -16,7 +16,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from src.common.packaging import package_mod
+from src.common.packaging import copy_release_sidecars, package_mod
 from src.common.paths import resolve_mods
 
 
@@ -55,7 +55,14 @@ def main() -> None:
     for mod in mods:
         print(f"=== {mod.mod_name} ({mod.slug}) ===")
         out_zip, count = package_mod(mod, version=args.version, out_zip=args.out)
-        print(f"Packaged {count} file(s) -> {out_zip} ({out_zip.stat().st_size:,} bytes)\n")
+        print(f"Packaged {count} file(s) -> {out_zip} ({out_zip.stat().st_size:,} bytes)")
+        if args.version:
+            copied, missing = copy_release_sidecars(mod, version=args.version, out_dir=out_zip.parent)
+            for path in copied:
+                print(f"  + sidecar -> {path}")
+            for path in missing:
+                print(f"  ! missing sidecar source: {path}", file=sys.stderr)
+        print()
 
 
 if __name__ == "__main__":

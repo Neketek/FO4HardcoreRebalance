@@ -1,3 +1,5 @@
+enabled: false
+
 melee_mult: 5.0
 
 damage_types:

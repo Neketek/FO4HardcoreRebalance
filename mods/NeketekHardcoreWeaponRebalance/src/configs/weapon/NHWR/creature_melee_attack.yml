@@ -11,76 +11,76 @@ unarmed_sections:
       - name: "Radroach"
         weapons:
           - Fallout4.esm|000C2C34  # UnarmedRadRoach
-        attack_damage: 30
+        attack_damage: 10
         races:
           - Fallout4.esm|0004716C  # RadRoachRace
         level_range: [1, 10]
-        unarmed_damage: [0, 15]
+        unarmed_damage: [0, 5]
 
       - name: "[Nuka-World] Rad-Ant"
         weapons:
           - DLCNukaWorld.esm|000138ED  # DLC04_UnarmedRadAnt
-        attack_damage: 40
+        attack_damage: 15
         races:
           - DLCNukaWorld.esm|0000CE5E  # DLC04_RadAntRace
         level_range: [20, 30]
-        unarmed_damage: [0, 10]
+        unarmed_damage: [0, 0]
 
       - name: "[Nuka-World] Flying Ant Swarm"
         weapons:
           - DLCNukaWorld.esm|000138C8  # DLC04_UnarmedSwarm
-        attack_damage: 40
+        attack_damage: 15
         races:
           - DLCNukaWorld.esm|0000B028  # DLC04_SwarmRace
-        unarmed_damage: 10
+        unarmed_damage: 0
 
       - name: "[Nuka-World] Rad-Rat"
         weapons:
           - DLCNukaWorld.esm|000138F9  # DLC04_UnarmedRadRat
-        attack_damage: 40
+        attack_damage: 15
         races:
           - DLCNukaWorld.esm|0000C606  # DLC04_RadRatRace
         level_range: [16, 64]
-        unarmed_damage: [0, 10]
+        unarmed_damage: [0, 0]
 
       - name: "[Nuka-World] Bloodworm"
         weapons:
           - DLCNukaWorld.esm|000138C6  # DLC04_UnarmedBloodworm
-        attack_damage: 45
+        attack_damage: 15
         races:
           - DLCNukaWorld.esm|0000A1A6  # DLC04_BloodwormRace
         level_range: [1, 44]
-        unarmed_damage: [0, 10]
+        unarmed_damage: [0, 5]
 
       - name: "Mole Rat"
         weapons:
           - Fallout4.esm|000C2C31  # UnarmedMolerat
-        attack_damage: 45
+        attack_damage: 15
         races:
           - Fallout4.esm|0001D810  # MoleratRace
         level_range: [1, 21]
-        unarmed_damage: [0, 10]
+        unarmed_damage: [0, 5]
 
       - name: "Bloodbug"
         weapons:
           - Fallout4.esm|000C2C28  # UnarmedBloodbug
-        attack_damage: 50
+        attack_damage: 20
         races:
           - Fallout4.esm|0002456D  # BloodbugRace
         level_range: [2, 50]
-        unarmed_damage: [0, 20]
+        unarmed_damage: [0, 5]
 
       - name: "Stingwing"
         weapons:
           - Fallout4.esm|000C2C36  # UnarmedStingwing
           - Fallout4.esm|000C9799  # UnarmedStingwingNoPoison
-        attack_damage: 50
+        attack_damage: 20
         races:
           - Fallout4.esm|0005FBB1  # StingwingRace
           - DLCCoast.esm|0003CF1E  # DLC03StingwingRace
           - DLCNukaWorld.esm|00033169  # DLC04_StingwingRace
         level_range: [10, 50]
-        unarmed_damage: [0, 20]
+        unarmed_damage: [0, 5]
 
   - title: "2. SMALL PREDATORS, FERAL GHOULS & LIVESTOCK (Vanilla + DLC)"
     entries:
@@ -88,7 +88,7 @@ unarmed_sections:
         weapons:
           - Fallout4.esm|000C2C39  # UnarmedViciousDog
           - DLCCoast.esm|00043224  # DLC03_UnarmedWolf
-        attack_damage: 45
+        attack_damage: 15
         variants:
           - name: "Vicious Dogs / Mongrels"
             races:
@@ -104,7 +104,7 @@ unarmed_sections:
       - name: "Dogmeat / Raider Attack Dog"
         weapons:
           - Fallout4.esm|000C2C2B  # UnarmedDogmeat
-        attack_damage: 45
+        attack_damage: 15
         variants:
           - name: "Raider / Guard Dogs"
             races:
@@ -119,245 +119,245 @@ unarmed_sections:
       - name: "[Nuka-World] Cave Cricket"
         weapons:
           - DLCNukaWorld.esm|000138C7  # DLC04_UnarmedCaveCricket
-        attack_damage: 60
+        attack_damage: 20
         races:
           - DLCNukaWorld.esm|0000AAFE  # DLC04_CaveCricketRace
         level_range: [22, 60]
-        unarmed_damage: [0, 20]
+        unarmed_damage: [0, 10]
 
       - name: "Radstag"
         weapons:
           - Fallout4.esm|000C2C33  # UnarmedRadStag
-        attack_damage: 65
+        attack_damage: 25
         races:
           - Fallout4.esm|0007ED1D  # RadStagRace
         level_range: [1, 40]
-        unarmed_damage: [0, 20]
+        unarmed_damage: [0, 5]
 
       - name: "Brahmin"
         weapons:
           - Fallout4.esm|000C2C29  # UnarmedBrahmin
-        attack_damage: 65
+        attack_damage: 25
         races:
           - Fallout4.esm|0002047E  # BrahminRace
         level_range: [1, 10]
-        unarmed_damage: [0, 20]
+        unarmed_damage: [0, 5]
 
       - name: "Feral Ghoul"
         weapons:
           - Fallout4.esm|000C2C2C  # UnarmedFeralGhoul
-        attack_damage: 80
+        attack_damage: 30
         races:
           - Fallout4.esm|0006B4EC  # FeralGhoulRace
         level_range: [3, 52]
-        unarmed_damage: [0, 25]
+        unarmed_damage: [0, 5]
 
       - name: "Glowing One"
         weapons:
           - Fallout4.esm|001C403B  # UnarmedGlowingOne
-        attack_damage: 105
+        attack_damage: 35
         races:
           - Fallout4.esm|000A96BF  # FeralGhoulGlowingRace
         level_range: [22, 50]
-        unarmed_damage: [0, 30]
+        unarmed_damage: [0, 10]
 
   - title: "3. MEDIUM & HEAVY MONSTERS (Vanilla + DLC)"
     entries:
       - name: "Mutant Hound"
         weapons:
           - Fallout4.esm|000C2C2D  # UnarmedMutantHound
-        attack_damage: 120
+        attack_damage: 40
         races:
           - Fallout4.esm|00090C33  # FEVHoundRace
         level_range: [8, 28]
-        unarmed_damage: [0, 60]
+        unarmed_damage: [0, 20]
 
       - name: "[Nuka-World] Brahmiluff"
         weapons:
           - DLCNukaWorld.esm|00023434  # DLC04_UnarmedBrahmiluff
-        attack_damage: 135
+        attack_damage: 45
         races:
           - DLCNukaWorld.esm|00023435  # DLC04_BrahmiluffRace
-        unarmed_damage: 45
+        unarmed_damage: 15
 
       - name: "Mirelurk"
         weapons:
           - Fallout4.esm|000C2C30  # UnarmedMirelurk
-        attack_damage: 135
+        attack_damage: 45
         races:
           - Fallout4.esm|00023FFC  # MirelurkRace
         level_range: [5, 42]
-        unarmed_damage: [0, 45]
+        unarmed_damage: [0, 15]
 
       - name: "Mirelurk King"
         weapons:
           - Fallout4.esm|000C2C2F  # UnarmedMirelurkKing
-        attack_damage: 145
+        attack_damage: 50
         races:
           - Fallout4.esm|000B7F91  # MirelurkKingRace
         level_range: [30, 56]
-        unarmed_damage: [0, 60]
+        unarmed_damage: [0, 20]
 
       - name: "Radscorpion"
         weapons:
           - Fallout4.esm|000C2C35  # UnarmedRadScorpion
-        attack_damage: 145
+        attack_damage: 50
         races:
           - Fallout4.esm|000636AB  # RadScorpionRace
         level_range: [14, 54]
-        unarmed_damage: [0, 60]
+        unarmed_damage: [0, 20]
 
       - name: "[Far Harbor] Gulper"
         weapons:
           - DLCCoast.esm|00048C0D  # DLC03_UnarmedGulper
-        attack_damage: 145
+        attack_damage: 50
         variants:
           - name: "[Far Harbor] Gulpers (Small / Young)"
             races:
               - DLCCoast.esm|0004E28E  # DLC03_GulperSmallRace
             level_range: [10, 22]
-            unarmed_damage: [0, 60]
+            unarmed_damage: [0, 20]
           - name: "[Far Harbor] Gulpers (Adult / Devourer)"
             races:
               - DLCCoast.esm|000247C1  # DLC03_GulperRace
             level_range: [25, 50]
-            unarmed_damage: [0, 60]
+            unarmed_damage: [0, 20]
 
       - name: "Mirelurk Hunter"
         weapons:
           - Fallout4.esm|000C2C2E  # UnarmedMirelurkHunter
-        attack_damage: 160
+        attack_damage: 55
         races:
           - Fallout4.esm|00064C60  # MirelurkHunterRace
         level_range: [24, 46]
-        unarmed_damage: [0, 45]
+        unarmed_damage: [0, 15]
 
       - name: "[Far Harbor] Angler"
         weapons:
           - DLCCoast.esm|00028203  # DLC03_UnarmedAngler
-        attack_damage: 170
+        attack_damage: 60
         races:
           - DLCCoast.esm|0000FEEA  # DLC03_AnglerRace
         level_range: [15, 37]
-        unarmed_damage: [0, 55]
+        unarmed_damage: [0, 15]
 
       - name: "Synth Gorilla / Ghoulrilla"
         weapons:
           - Fallout4.esm|000ED6E4  # UnarmedGorilla
-        attack_damage: 180
+        attack_damage: 60
         races:
           - Fallout4.esm|000D9804  # GorillaRace
           - DLCNukaWorld.esm|0004CBCE  # DLC04GorillaRace
         level_range: [15, 50]
-        unarmed_damage: [0, 65]
+        unarmed_damage: [0, 25]
 
       - name: "Yao Guai"
         weapons:
           - Fallout4.esm|000C2C38  # UnarmedYaoGuai
-        attack_damage: 205
+        attack_damage: 70
         races:
           - Fallout4.esm|000A0F2F  # YaoGuaiRace
         level_range: [16, 66]
-        unarmed_damage: [0, 70]
+        unarmed_damage: [0, 25]
 
   - title: "4. APEX MONSTERS & BOSSES (Unarmed)"
     entries:
       - name: "Deathclaw / Gatorclaw / Quantum Deathclaw"
         weapons:
           - Fallout4.esm|000C2C2A  # UnarmedDeathclaw
-        attack_damage: 315
+        attack_damage: 105
         variants:
           - name: "Deathclaws"
             races:
               - Fallout4.esm|0001DB4A  # DeathclawRace
             level_range: [22, 81]
-            unarmed_damage: [0, 55]
+            unarmed_damage: [0, 20]
           - name: "[Nuka-World] Gatorclaws"
             races:
               - DLCNukaWorld.esm|0003637A  # DLC04_GatorclawRace
             level_range: [22, 60]
-            unarmed_damage: [0, 55]
+            unarmed_damage: [0, 20]
           - name: "[Nuka-World] Quantum Deathclaw"
             races:
               - DLCNukaWorld.esm|0000D329  # DLC04DeathclawRaceQuantum
-            unarmed_damage: 55
+            unarmed_damage: 20
 
       - name: "[Far Harbor] Fog Crawler"
         weapons:
           - DLCCoast.esm|00017ECB  # DLC03_UnarmedFogCrawler
-        attack_damage: 315
+        attack_damage: 105
         races:
           - DLCCoast.esm|00014174  # DLC03_FogCrawlerRace
         level_range: [27, 63]
-        unarmed_damage: [0, 55]
+        unarmed_damage: [0, 20]
 
       - name: "[Far Harbor] Hermit Crab"
         weapons:
           - DLCCoast.esm|000180A6  # DLC03_UnarmedHermitCrab
-        attack_damage: 335
+        attack_damage: 115
         races:
           - DLCCoast.esm|000180A8  # DLC03_HermitCrabRace
         level_range: [21, 61]
-        unarmed_damage: [0, 90]
+        unarmed_damage: [0, 30]
 
       - name: "Super Mutant Behemoth (Unarmed)"
         weapons:
           - Fallout4.esm|000C2C37  # UnarmedBehemoth
-        attack_damage: 335
+        attack_damage: 115
         races:
           - Fallout4.esm|000BB7D9  # SupermutantBehemothRace
         level_range: [50, 95]
-        unarmed_damage: [0, 90]
+        unarmed_damage: [0, 30]
 
       - name: "Mirelurk Queen"
         weapons:
           - Fallout4.esm|00102796  # UnarmedMirelurkQueen
-        attack_damage: 425
+        attack_damage: 145
         races:
           - Fallout4.esm|000E12A6  # MirelurkQueenRace
         level_range: [50, 64]
-        unarmed_damage: [0, 50]
+        unarmed_damage: [0, 20]
 
   - title: "5. UNARMED ROBOTS (Vanilla + DLC)"
     entries:
       - name: "Protectron"
         weapons:
           - Fallout4.esm|001BD15B  # UnarmedProtectron
-        attack_damage: 120
+        attack_damage: 40
         races:
           - Fallout4.esm|000DFB33  # ProtectronRace
         level_range: [5, 46]
-        unarmed_damage: [0, 40]
+        unarmed_damage: [0, 15]
 
       - name: "Robobrain (Automatron & Far Harbor)"
         weapons:
           - DLCRobot.esm|00002775  # DLC01UnarmedRoboBrain
-        attack_damage: 125
+        attack_damage: 45
         races:
           - DLCRobot.esm|00001129  # DLC01RoboBrainRace
           - DLCCoast.esm|00033E79  # DLC03RoboBrainRace
         level_range: [15, 42]
-        unarmed_damage: [0, 35]
+        unarmed_damage: [0, 10]
 
       - name: "Assaultron (Unarmed & Claws)"
         weapons:
           - Fallout4.esm|001BD15A  # UnarmedAssaultron
           - Fallout4.esm|000DF259  # AssaultronRightClaw
           - Fallout4.esm|000DF25A  # AssaultronLeftClaw
-        attack_damage: 160
+        attack_damage: 55
         races:
           - Fallout4.esm|000D8417  # AssaultronRace
         level_range: [16, 66]
-        unarmed_damage: [0, 45]
+        unarmed_damage: [0, 15]
 
       - name: "Sentry Bot"
         weapons:
           - Fallout4.esm|0010FFFD  # UnarmedSentryBot
-        attack_damage: 275
+        attack_damage: 95
         races:
           - Fallout4.esm|000AE0B7  # SentryBotRace
         level_range: [20, 50]
-        unarmed_damage: [0, 60]
+        unarmed_damage: [0, 20]
 
   - title: "6. HUMANOID & POWER ARMOR UNARMED"
     entries:
@@ -365,28 +365,28 @@ unarmed_sections:
         note: "excludes Player"
         weapons:
           - Fallout4.esm|000C2C27  # UnarmedHuman
-        attack_damage: 16
+        attack_damage: 5
         races:
           - Fallout4.esm|00013746  # HumanRace
           - Fallout4.esm|000EAFB6  # GhoulRace
         excluded_npcs:
           - Fallout4.esm|00000007  # Player
-        unarmed_damage: 24
+        unarmed_damage: 8
 
       - name: "Synth Gen 1/2 Unarmed"
         weapons:
           - Fallout4.esm|0023F492  # SynthMelee
-        attack_damage: 90
+        attack_damage: 30
 
       - name: "Super Mutant Unarmed"
         weapons:
           - Fallout4.esm|000EB340  # UnarmedSuperMutant
-        attack_damage: 140
+        attack_damage: 45
 
       - name: "Power Armor Hydraulic Unarmed"
         weapons:
           - Fallout4.esm|000C2C32  # UnarmedPowerArmor
-        attack_damage: 55
+        attack_damage: 20
 
 # Dedicated equipped melee weapons (weapon damage set directly; not affected by UnarmedDamage AV)
 dedicated_sections:
@@ -395,19 +395,19 @@ dedicated_sections:
       - name: "Swan's Anchor Hammer"
         weapons:
           - Fallout4.esm|00144A6C  # AnchorHammer
-        attack_damage: 450
+        attack_damage: 150
 
       - name: "Super Mutant Behemoth Fire Hydrant Bat"
         weapons:
           - Fallout4.esm|000DF621  # FireHydrantBat
-        attack_damage: 475
+        attack_damage: 165
 
       - name: "Mr. Handy Pinchers (Base Game)"
         weapons:
           - Fallout4.esm|00092A60  # HandyPincherMiddle
           - Fallout4.esm|000EDCEA  # HandyPincherLeft
           - Fallout4.esm|000EDCEB  # HandyPincherRight
-        attack_damage: 80
+        attack_damage: 30
 
       - name: "[Automatron] Mr. Handy Pinchers & Optional Arms"
         weapons:
@@ -419,13 +419,13 @@ dedicated_sections:
           - DLCRobot.esm|00002962  # DLC01BotMeleeMrHandy_Pincer_Right
           - DLCRobot.esm|00002E1B  # DLC01UnarmedMrHandyLMOptional
           - DLCRobot.esm|00002E1C  # DLC01UnarmedMrHandyRMOptional
-        attack_damage: 80
+        attack_damage: 30
 
       - name: "[Nuka-World] N.I.R.A. Claws"
         weapons:
           - DLCNukaWorld.esm|00047DFF  # DLC04Bot_Melee_Nira_Left
           - DLCNukaWorld.esm|00047E00  # DLC04Bot_Melee_Nira_Right
-        attack_damage: 80
+        attack_damage: 30
 
       - name: "Mr. Handy Buzzsaws (Base Game & Automatron)"
         weapons:
@@ -440,14 +440,14 @@ dedicated_sections:
           - DLCRobot.esm|0000295D  # DLC01BotMeleeMrHandy_Hand_Left_Saw
           - DLCRobot.esm|0000295F  # DLC01BotMeleeMrHandy_Hand_Middle_Saw
           - DLCRobot.esm|00002960  # DLC01BotMeleeMrHandy_Hand_Right_Saw
-        attack_damage: 160
+        attack_damage: 55
 
       - name: "Mr. Gutsy Military Saws"
         weapons:
           - Fallout4.esm|002216CF  # MrGutsy_Saw_Middle
           - Fallout4.esm|002216D0  # MrGutsy_Saw_Right
           - Fallout4.esm|002216D1  # MrGutsy_Saw_Left
-        attack_damage: 185
+        attack_damage: 65
 
       - name: "Assaultron Blades (Base Game & Automatron)"
         weapons:
@@ -455,7 +455,7 @@ dedicated_sections:
           - Fallout4.esm|00210B63  # AssaultronRightBlade
           - DLCRobot.esm|0000272B  # DLC01BotMeleeAssaultronBladeLeft
           - DLCRobot.esm|0000272C  # DLC01BotMeleeAssaultronBladeRight
-        attack_damage: 280
+        attack_damage: 95
 
   - title: "8. AUTOMATRON MODULAR BOT MELEE ARMS (DLCRobot.esm)"
     entries:
@@ -463,19 +463,19 @@ dedicated_sections:
         weapons:
           - DLCRobot.esm|0001111B  # DLC01BotMeleeProtectronClawLeft
           - DLCRobot.esm|0001111C  # DLC01BotMeleeProtectronClawRight
-        attack_damage: 140
+        attack_damage: 45
 
       - name: "Baton"
         weapons:
           - DLCRobot.esm|0001110F  # DLC01BotMeleeBatonLeft
           - DLCRobot.esm|00011110  # DLC01BotMeleeBatonRight
-        attack_damage: 145
+        attack_damage: 50
 
       - name: "Vice"
         weapons:
           - DLCRobot.esm|00002E28  # DLC01BotMeleeViceLeft
           - DLCRobot.esm|00002E29  # DLC01BotMeleeViceRight
-        attack_damage: 150
+        attack_damage: 50
 
       - name: "Stun Baton"
         weapons:
@@ -483,66 +483,66 @@ dedicated_sections:
           - DLCRobot.esm|00001249  # DLC01BotMeleeStunRight
         attack_damage: 0
         typed_damage:
-          energy: 150
+          energy: 50
 
       - name: "Hook"
         weapons:
           - DLCRobot.esm|00011115  # DLC01BotMeleeHookLeft
           - DLCRobot.esm|00011116  # DLC01BotMeleeHookRight
-        attack_damage: 165
+        attack_damage: 55
 
       - name: "Skull"
         weapons:
           - DLCRobot.esm|00011119  # DLC01BotMeleeSkullLeft
           - DLCRobot.esm|0001111A  # DLC01BotMeleeSkullRight
-        attack_damage: 175
+        attack_damage: 60
 
       - name: "Saw"
         weapons:
           - DLCRobot.esm|00011117  # DLC01BotMeleeSawLeft
           - DLCRobot.esm|00011118  # DLC01BotMeleeSawRight
-        attack_damage: 185
+        attack_damage: 60
 
       - name: "Axe"
         weapons:
           - DLCRobot.esm|0001110D  # DLC01BotMeleeAxeLeft
           - DLCRobot.esm|0001110E  # DLC01BotMeleeAxeRight
-        attack_damage: 195
+        attack_damage: 65
 
       - name: "Assaultron Claw"
         weapons:
           - DLCRobot.esm|00000A66  # DLC01BotMeleeAssaultronClawLeft
           - DLCRobot.esm|00000A67  # DLC01BotMeleeAssaultronClawRight
-        attack_damage: 195
+        attack_damage: 65
 
       - name: "Hammer"
         weapons:
           - DLCRobot.esm|00011113  # DLC01BotMeleeHammerLeft
           - DLCRobot.esm|00011114  # DLC01BotMeleeHammerRight
-        attack_damage: 205
+        attack_damage: 70
 
       - name: "Shishkebab Arm"
         weapons:
           - DLCRobot.esm|0001010E  # DLC01BotMeleeShishkebabLeft
           - DLCRobot.esm|0001010F  # DLC01BotMeleeShishkebabRight
-        attack_damage: 125
+        attack_damage: 40
         typed_damage:
-          energy: 95
+          energy: 30
 
       - name: "Construction Claw"
         weapons:
           - DLCRobot.esm|0001111D  # DLC01BotMeleeConstructionRight
           - DLCRobot.esm|0001111E  # DLC01BotMeleeConstructionLeft
-        attack_damage: 230
+        attack_damage: 75
 
       - name: "Drill"
         weapons:
           - DLCRobot.esm|00011111  # DLC01BotMeleeDrillLeft
           - DLCRobot.esm|00011112  # DLC01BotMeleeDrillRight
-        attack_damage: 245
+        attack_damage: 80
 
       - name: "Hammer Saw"
         weapons:
           - DLCRobot.esm|00010A59  # DLC01BotMeleeHammerSawLeft
           - DLCRobot.esm|00010A5A  # DLC01BotMeleeHammerSawRight
-        attack_damage: 275
+        attack_damage: 90

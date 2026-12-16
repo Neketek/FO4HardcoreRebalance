@@ -1,0 +1,10 @@
+- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage scaling; paired with NHWR v2.0.0's removal of DirectHit's 3x DR/ER multiplier):
+  * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, vehicles, and third-party mods. Scaling around vanilla 1x DR/ER keeps the same lethality and TTK while dramatically reducing the number of patches needed.
+  * Rescaled Player Health to vanilla-aligned progression: 50 base + 5 HP/END (0 HP/level) -> 55 HP at 1 END, 100 HP at 10 END, 160 HP with Life Giver R3.
+  * Rescaled all 61 base-game and DLC races/NPCs proportionally to the new 120-160 HP human anchor and 1x DR/ER scale (vanilla-aligned Pip-Boy numbers and broad compatibility with unpatched mods).
+- Perk adjustments:
+  * Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp): flat Max HP bonus rescaled to +10 / +20 / +30 / +40 (was +30 / +60 / +90 / +120).
+  * Life Giver (NHHR_Opt_Perk_LifeGiver.esp): Max HP bonus restored to vanilla +20 / +40 / +60 while keeping the reduced Rank 3 out-of-combat regeneration rate (0.1%/s vs vanilla 0.5%/s).
+  * Medic (NHHR_Opt_Perk_Medic.esp): lowered level requirements to Lv 0 / 6 / 12 / 18 (was Lv 0 / 12 / 24 / 36) to align with the 4-rank perk cadence.
+  * Removed NHHR_Opt_Perk_Cannibal.esp (vanilla Cannibal healing fits the new 160 HP scale without an override).
+- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 requires NHWR v2.0.0.

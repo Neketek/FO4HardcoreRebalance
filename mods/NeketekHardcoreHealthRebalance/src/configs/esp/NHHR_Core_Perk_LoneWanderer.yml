@@ -17,11 +17,11 @@ requirement: { avif: 0x000002C5, minimum: 3 }  # Charisma >= 3
 
 # The first rank grants the ability spell; spell effects scale per rank through HasPerk conditions.
 ranks:
-  - { perk: 0x001D246B, edid: LoneWanderer01, level: 0, hp: 25.0, carry: 50.0, ability: true,  # LoneWanderer01 (Lone Wanderer)
+  - { perk: 0x001D246B, edid: LoneWanderer01, level: 0, hp: 10.0, carry: 50.0, ability: true,  # LoneWanderer01 (Lone Wanderer)
       desc: "Who needs friends, anyway? When adventuring without a companion, gain +{hp:g} maximum Health and +{carry:g} carry weight." }
-  - { perk: 0x001D246D, edid: LoneWanderer02, level: 10, hp: 50.0, carry: 100.0,  # LoneWanderer02 (Lone Wanderer)
+  - { perk: 0x001D246D, edid: LoneWanderer02, level: 10, hp: 20.0, carry: 100.0,  # LoneWanderer02 (Lone Wanderer)
       desc: "When adventuring without a companion, gain +{hp:g} maximum Health and +{carry:g} carry weight." }
-  - { perk: 0x001D246E, edid: LoneWanderer03, level: 20, hp: 75.0, carry: 150.0,  # LoneWanderer03 (Lone Wanderer)
+  - { perk: 0x001D246E, edid: LoneWanderer03, level: 20, hp: 30.0, carry: 150.0,  # LoneWanderer03 (Lone Wanderer)
       desc: "When adventuring without a companion, gain +{hp:g} maximum Health and +{carry:g} carry weight." }
-  - { perk: 0x010365F8, edid: DLC03_LoneWanderer04, level: 30, hp: 100.0, carry: 200.0,  # DLC03_LoneWanderer04 (Lone Wanderer, DLCCoast.esm)
+  - { perk: 0x010365F8, edid: DLC03_LoneWanderer04, level: 30, hp: 40.0, carry: 200.0,  # DLC03_LoneWanderer04 (Lone Wanderer, DLCCoast.esm)
       desc: "When adventuring without a companion, gain +{hp:g} maximum Health and +{carry:g} carry weight." }

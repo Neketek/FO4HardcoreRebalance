@@ -280,9 +280,19 @@ def build_esp(
     *,
     check: bool = False,
 ) -> tuple[EspPaths, bool]:
-    """Build one ESP from its mirrored config. With check=True, compare against disk without writing."""
+    """Build one ESP from its mirrored config. With check=True, compare against disk without writing.
+
+    Configs with ``enabled: false`` are skipped and any existing output ESP is removed.
+    """
     paths = resolve_esp_paths(builder_file)
-    raw = builder_cls(load_config(paths.config_path), paths).build_bytes()
+    cfg = load_config(paths.config_path)
+    if not cfg.get("enabled", True):
+        if check:
+            return paths, not paths.output_path.exists()
+        if paths.output_path.is_file():
+            paths.output_path.unlink()
+        return paths, True
+    raw = builder_cls(cfg, paths).build_bytes()
     if check:
         return paths, paths.output_path.is_file() and paths.output_path.read_bytes() == raw
     paths.output_path.write_bytes(raw)
@@ -319,8 +329,11 @@ def build_mods(
         paths, ok = module.build(check=check)
         rel_out = paths.output_path.relative_to(REPO_ROOT).as_posix()
         if check:
-            print(f"[{'OK' if ok else 'OUT OF DATE'}] {rel_out}")
+            status = ("DISABLED" if not paths.output_path.is_file() else "OK") if ok else "OUT OF DATE"
+            print(f"[{status}] {rel_out}")
             failed += 0 if ok else 1
+        elif not paths.output_path.is_file():
+            print(f"[DISABLED] {rel_out}")
         else:
             print(f"[BUILT] {rel_out} ({paths.output_path.stat().st_size:,} bytes)")
     return len(tasks), failed
@@ -333,8 +346,11 @@ def run_cli(build_fn: Callable[..., tuple[EspPaths, bool]]) -> None:
     paths, ok = build_fn(check=args.check)
     rel_out = paths.output_path.relative_to(REPO_ROOT).as_posix()
     if args.check:
-        print(f"[{'OK' if ok else 'OUT OF DATE'}] {rel_out}")
+        status = ("DISABLED" if not paths.output_path.is_file() else "OK") if ok else "OUT OF DATE"
+        print(f"[{status}] {rel_out}")
         if not ok:
             sys.exit(1)
+    elif not paths.output_path.is_file():
+        print(f"[DISABLED] {rel_out}")
     else:
         print(f"[BUILT] {rel_out}")

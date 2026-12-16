@@ -88,6 +88,42 @@ def package_mod(
     return out_zip, len(files)
 
 
+def copy_release_sidecars(
+    mod: ModInfo,
+    *,
+    version: str,
+    out_dir: Path,
+) -> tuple[list[Path], list[Path]]:
+    """Copy versioned changelog and Nexus description next to the release zip.
+
+    Returns (copied_paths, missing_source_paths).
+    """
+    ver = version.lstrip("v")
+    if not ver:
+        return [], []
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    pairs = [
+        (
+            mod.root / "changelogs" / f"{mod.mod_name}_{ver}.changelog.txt",
+            out_dir / f"{mod.mod_name}-v{ver}.changelog.txt",
+        ),
+        (
+            mod.root / "NEXUS_DESCRIPTION.bbcode.txt",
+            out_dir / f"{mod.mod_name}-v{ver}.description.bbcode.txt",
+        ),
+    ]
+    copied: list[Path] = []
+    missing: list[Path] = []
+    for src, dst in pairs:
+        if src.is_file():
+            shutil.copy2(src, dst)
+            copied.append(dst)
+        else:
+            missing.append(src)
+    return copied, missing
+
+
 def load_deploy_config(config_path: Path = DEPLOY_CONFIG) -> tuple[Path, set[str]]:
     """Load target MO2 mods root and preserved filenames from deploy.yml."""
     if not config_path.is_file():

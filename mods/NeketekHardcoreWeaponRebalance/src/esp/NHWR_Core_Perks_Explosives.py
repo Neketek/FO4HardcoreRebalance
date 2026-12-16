@@ -26,7 +26,7 @@ class Builder(PerkBuilder):
                 if "damage" in r
                 else []
             )
-            self.perk(r["edid"], perk["name"], r["desc"], effects, keep_eps=r.get("keep_eps", ()))
+            self.perk(r["edid"], perk["name"], r["desc"], effects, level=r.get("level"), keep_eps=r.get("keep_eps", ()))
         return self.perk_groups()
 
 

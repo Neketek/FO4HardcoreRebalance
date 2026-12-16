@@ -23,3 +23,7 @@ dist/
 
 # uv virtual environment
 .venv/
+
+# Native C++ / CMake / vcpkg build outputs
+build/
+vcpkg_installed/

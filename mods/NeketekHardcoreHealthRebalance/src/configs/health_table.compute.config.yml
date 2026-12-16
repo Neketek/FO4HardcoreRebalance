@@ -1,5 +1,5 @@
-human_dr_max: 5
-human_er_max: 5
+human_dr_max: 1.7
+human_er_max: 1.7
 min_ratio: 0.75
 relation_step: 0.1
 

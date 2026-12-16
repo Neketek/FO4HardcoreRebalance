@@ -1,6 +1,6 @@
 formula:
-  floor: 5
-  ke_mult: 3.0
+  floor: 2
+  ke_mult: 1.0
   ke_exp: 0.5
   shotgun_mult: 1.5
 

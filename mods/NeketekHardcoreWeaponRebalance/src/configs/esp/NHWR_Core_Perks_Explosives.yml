@@ -5,10 +5,10 @@
 demolition_expert:
   name: Demolition Expert
   ranks:
-    - { edid: DemolitionExpert01, desc: "You can craft explosives at any Chemistry Station." }
-    - { edid: DemolitionExpert02, damage: 1.25, keep_eps: [133],
+    - { edid: DemolitionExpert01, level: 0, desc: "You can craft explosives at any Chemistry Station." }
+    - { edid: DemolitionExpert02, level: 6, damage: 1.25, keep_eps: [133],
         desc: "Your explosives do 25% more damage, and grenades gain a throwing arc." }
-    - { edid: DemolitionExpert03, damage: 1.50, keep_eps: [100],
+    - { edid: DemolitionExpert03, level: 12, damage: 1.50, keep_eps: [100],
         desc: "Your explosives do 50% more damage and affect a larger area." }
-    - { edid: DemolitionExpert04, damage: 1.75, keep_eps: [144],
+    - { edid: DemolitionExpert04, level: 18, damage: 1.75, keep_eps: [144],
         desc: "Your explosives do 75% more damage. Mines and grenades shot in V.A.T.S. detonate for double damage." }

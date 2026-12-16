@@ -40,10 +40,11 @@ uv run scripts/build_esps.py --check              # byte-compare with committed 
 uv run scripts/build_esps.py --refresh-cache      # clear .cache/vanilla/ and re-parse installed ESMs
 ```
 
-## 4. Lint & Format Check (Required after any Python edit)
+## 4. Lint & Format Check (Required after any Python or C++ edit)
 ```powershell
 uv run ruff check
 uv run ruff format --check
+uv run scripts/format_cpp.py --check
 ```
 
 ## 5. Run All Validators
@@ -64,15 +65,17 @@ uv run scripts/deploy_local.py
 uv run scripts/deploy_local.py --mod NHWR
 ```
 
-## 7. Package Release Zips & Changelogs
-1. Update/create `mods/<ModSlug>/changelogs/<ModName>_<version>.changelog.txt` (plain text, Nexus-ready) and show it to the user in a plain-text code block.
-2. Build versioned archives in `dist/`:
+## 7. Package Release Zips, Changelogs & Nexus Descriptions
+All three mods (`NHHR`, `NHWR`, `NHWRP`) share a single release version `<ver>`, while keeping separate per-mod changelogs and Nexus descriptions.
+1. Update each mod's `mods/<ModSlug>/NEXUS_DESCRIPTION.bbcode.txt` to reflect the release changes.
+2. Create each mod's `mods/<ModSlug>/changelogs/<ModName>_<ver>.changelog.txt` (plain text, Nexus-ready) and show them to the user in plain-text code blocks.
+3. Run the unified release script (validates all INIs/ESPs/Ruff/validators, commits, creates annotated tag `v<ver>`, packages all 3 mods + sidecars into `dist/`, and verifies every packaged `.esp` is a real `TES4` binary):
    ```powershell
-   uv run scripts/package.py --mod NHHR --version <ver>
-   uv run scripts/package.py --mod NHWR --version <ver>
-   uv run scripts/package.py --mod NHWRP --version <ver>
+   uv run scripts/release.py <ver> --dry-run
+   uv run scripts/release.py <ver>
    ```
-3. Verify each archive contains only the intended files defined in `mods/<ModSlug>/package.yml` (globs expanded) and that any `.esp` files are full binary `TES4` files (not Git LFS pointers).
+   This writes `<ModName>-v<ver>.zip`, `<ModName>-v<ver>.changelog.txt`, and `<ModName>-v<ver>.description.bbcode.txt` side-by-side in `dist/` for all three mods.
+4. Push when ready: `git push` and `git push --tags`.
 
 ## Environment Notes (Windows)
 - **Git & StockGame ESMs:** On this machine, `git` reads `~/.gitconfig-lego` and ESM extractors read `D:\Modding\StockGame\Fallout 4\Data\*.esm`. Try running sandboxed first; if denied by path permissions, retry the single command with `BypassSandbox: true`.

@@ -253,6 +253,7 @@ class PerkBuilder(EspBuilder):
         self.perk_records: list[bytes] = []
         self.spel_records: list[bytes] = []
         self.perk_texts: dict[int, tuple[str, str]] = {}  # fid -> (FULL, DESC)
+        self.perk_levels: dict[int, int] = {}  # fid -> minLevel (DATA[1])
         self.spel_fids: list[int] = []
 
     # -- vanilla access -------------------------------------------------------------
@@ -275,6 +276,7 @@ class PerkBuilder(EspBuilder):
         desc: str,
         effects: list[bytes],
         *,
+        level: int | None = None,
         keep_non_ep: bool = False,
         keep_eps: Iterable[int] = (),
     ) -> None:
@@ -288,6 +290,8 @@ class PerkBuilder(EspBuilder):
                 data = zstr(full)
             elif tag == "DESC":
                 data = zstr(desc)
+            elif tag == "DATA" and level is not None and len(data) >= 2:
+                data = data[:1] + bytes([level]) + data[2:]
             elif tag == "NNAM" and len(data) == 4:
                 data = struct.pack("<I", remap_fid(struct.unpack("<I", data)[0], esm_idx))
             subs.append(pack_sub(tag, data))
@@ -305,6 +309,8 @@ class PerkBuilder(EspBuilder):
         fid = remap_fid(p["fid"], esm_idx)
         self.perk_records.append(pack_rec("PERK", p["flags"], fid, p["ver"], b"".join(subs + effects)))
         self.perk_texts[fid] = (full, desc)
+        if level is not None:
+            self.perk_levels[fid] = level
 
     def ability_spel(
         self,
@@ -354,5 +360,7 @@ class PerkBuilder(EspBuilder):
             rec = perks[fid]
             assert rec.first("FULL") == zstr(full), rec.edid
             assert rec.first("DESC") == zstr(desc), rec.edid
+            if fid in self.perk_levels:
+                assert rec.first("DATA")[1] == self.perk_levels[fid], rec.edid
         for fid in self.spel_fids:
             assert fid in esp.by_fid("SPEL"), hex(fid)

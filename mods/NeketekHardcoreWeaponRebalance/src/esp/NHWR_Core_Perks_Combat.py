@@ -51,6 +51,7 @@ class Builder(PerkBuilder):
                 perk["name"],
                 r["desc"],
                 effects,
+                level=r.get("level"),
                 keep_non_ep=r.get("keep_non_ep", False),
                 keep_eps=r.get("keep_eps", ()),
             )
@@ -77,7 +78,7 @@ class Builder(PerkBuilder):
                     {PRKC_OWNER: c0, PRKC_TARGET: sex},
                 )
             )
-            self.perk(r["edid"], fam["name"], r["desc"].format(target=fam["target"]), effects)
+            self.perk(r["edid"], fam["name"], r["desc"].format(target=fam["target"]), effects, level=r.get("level"))
 
     def nerd_rage(self) -> None:
         perk, spel = self.cfg["nerd_rage"], self.cfg["nerd_rage"]["spell"]
@@ -93,7 +94,14 @@ class Builder(PerkBuilder):
             effects = ep_float(
                 EP_INCOMING_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, r["incoming"], {PRKC_OWNER: c0}
             ) + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, r["ap"], {PRKC_OWNER: c0})
-            self.perk(r["edid"], perk["name"], r["desc"], effects, keep_non_ep=r.get("keep_non_ep", False))
+            self.perk(
+                r["edid"],
+                perk["name"],
+                r["desc"],
+                effects,
+                level=r.get("level"),
+                keep_non_ep=r.get("keep_non_ep", False),
+            )
 
 
 def build(*, check: bool = False) -> tuple[EspPaths, bool]:

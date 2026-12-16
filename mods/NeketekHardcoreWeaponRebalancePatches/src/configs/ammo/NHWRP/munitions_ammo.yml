@@ -1,8 +1,8 @@
 target_plugin: "Munitions - An Ammo Expansion.esl"
 
 formula:
-  floor: 5
-  ke_mult: 3.0
+  floor: 2
+  ke_mult: 1.0
   ke_exp: 0.5
   shotgun_mult: 1.5
 
@@ -180,39 +180,39 @@ sections:
       - name: "BB Pellet"
         ke_joules: 10
         category: pistol
-        damage_override: 8
+        damage_override: 3
         ammos:
           - Munitions - An Ammo Expansion.esl|000006C8  # Munitions_AmmoBBPellet (BB Pellet)
       - name: "Dart"
         ke_joules: 25
         category: pistol
-        damage_override: 15
+        damage_override: 5
         ammos:
           - Munitions - An Ammo Expansion.esl|000007EE  # Munitions_AmmoDart (Dart)
       - name: "Nail"
         ke_joules: 90
         category: pistol
-        damage_override: 22
+        damage_override: 7
         ammos:
           - Munitions - An Ammo Expansion.esl|000006C9  # Munitions_AmmoNail (Nail)
       - name: "Needler Cartridge"
         ke_joules: 120
         category: pistol
-        damage_override: 25
+        damage_override: 8
         ammos:
           - Munitions - An Ammo Expansion.esl|0000001C  # Munitions_AmmoNeedlerCartridge (Needler Cartridge)
       - name: "Arrow"
         ke_joules: 110
         note: "broadhead cutting"
         category: pistol
-        damage_override: 45
+        damage_override: 15
         ammos:
           - Munitions - An Ammo Expansion.esl|000007F0  # Munitions_AmmoArrow (Arrow)
       - name: "Crossbow Bolt"
         ke_joules: 165
         note: "broadhead cutting"
         category: pistol
-        damage_override: 55
+        damage_override: 18
         ammos:
           - Munitions - An Ammo Expansion.esl|000007F4  # Munitions_AmmoBolt (Crossbow Bolt)
       - name: "Gyrojet Round"

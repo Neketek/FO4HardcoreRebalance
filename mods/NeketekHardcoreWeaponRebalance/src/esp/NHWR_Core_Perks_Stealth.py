@@ -29,7 +29,14 @@ class Builder(PerkBuilder):
             effects = ep_float(EP_WEAPON_SPREAD, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, r["accuracy"], conds)
             if "crit" in r:
                 effects += ep_float(EP_CRITICAL_DAMAGE, EP_FN_ADD, TABS_OWNER_WEAPON_TARGET, r["crit"], conds)
-            self.perk(r["edid"], sandman["name"], r["desc"], effects, keep_eps=r.get("keep_eps", ()))
+            self.perk(
+                r["edid"],
+                sandman["name"],
+                r["desc"],
+                effects,
+                level=r.get("level"),
+                keep_eps=r.get("keep_eps", ()),
+            )
 
         ninja = self.cfg["ninja"]
         fids = self.rank_fids([r["edid"] for r in ninja["ranks"]])
@@ -50,7 +57,7 @@ class Builder(PerkBuilder):
                 {PRKC_OWNER: c0, PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS["melee"]},
                 prio=0,
             )
-            self.perk(r["edid"], ninja["name"], r["desc"], effects)
+            self.perk(r["edid"], ninja["name"], r["desc"], effects, level=r.get("level"))
         return self.perk_groups()
 
 
