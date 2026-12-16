@@ -7,37 +7,54 @@ from __future__ import annotations
 
 import struct
 
-from src.common.esp import EspBuilder, EspPaths, build_esp, ctda_has_keyword, pack_rec, pack_sub, run_cli, zstr
-
-KW_UNARMED = 0x0005240E  # WeaponTypeUnarmed
-KW_MELEE1H = 0x0004A0A4  # WeaponTypeMelee1H
-KW_MELEE2H = 0x0004A0A5  # WeaponTypeMelee2H
-
-EP_MOD_ATTACK_DAMAGE = 35
-EP_MOD_TARGET_DR = 37
-FN_MULTIPLY_VALUE = 3
-TAB_WEAPON = 1
+from src.common.esp import (
+    EspBuilder,
+    EspPaths,
+    ParsedEsp,
+    build_esp,
+    ctda_has_keyword,
+    pack_rec,
+    pack_sub,
+    run_cli,
+    zstr,
+)
+from src.common.esp_constants import (
+    DEFAULT_NEXT_OBJECT_ID,
+    EP_ARMOR_PENETRATION,
+    EP_FN_MULTIPLY,
+    EP_OUTGOING_DAMAGE,
+    EPFT_FLOAT,
+    KW_WEAPON_MELEE_1H,
+    KW_WEAPON_MELEE_2H,
+    KW_WEAPON_UNARMED,
+    PRKC_WEAPON_OR_SPELL,
+    PRKE_ENTRY_POINT,
+    RECORD_VERSION_CURRENT,
+    TABS_OWNER_WEAPON_TARGET,
+)
 
 # Condition chains (Equal|OR on all but the last entry).
-KW_MELEE_ONLY = [ctda_has_keyword(KW_MELEE1H, is_or=True), ctda_has_keyword(KW_MELEE2H)]
-KW_MELEE_AND_UNARMED = [ctda_has_keyword(KW_UNARMED, is_or=True), *KW_MELEE_ONLY]
+KW_MELEE_ONLY = [ctda_has_keyword(KW_WEAPON_MELEE_1H, is_or=True), ctda_has_keyword(KW_WEAPON_MELEE_2H)]
+KW_MELEE_AND_UNARMED = [ctda_has_keyword(KW_WEAPON_UNARMED, is_or=True), *KW_MELEE_ONLY]
+
+ALLOCATED_LOCAL_PERKS = 4  # 0x800..0x803 (0x801 reserved/retired Ghoul perk)
 
 
 def entry_point(ep: int, value: float, conditions: list[bytes]) -> list[bytes]:
     """Multiply-Value entry point (Attacker/Weapon/Target tabs) gated on weapon keywords."""
     return [
-        pack_sub("PRKE", struct.pack("<BBB", 2, 0, 0)),
-        pack_sub("DATA", struct.pack("<BBB", ep, FN_MULTIPLY_VALUE, 3)),
-        pack_sub("PRKC", struct.pack("<B", TAB_WEAPON)),
+        pack_sub("PRKE", struct.pack("<BBB", PRKE_ENTRY_POINT, 0, 0)),
+        pack_sub("DATA", struct.pack("<BBB", ep, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET)),
+        pack_sub("PRKC", struct.pack("<B", PRKC_WEAPON_OR_SPELL)),
         *(pack_sub("CTDA", c) for c in conditions),
-        pack_sub("EPFT", struct.pack("<B", 1)),
+        pack_sub("EPFT", struct.pack("<B", EPFT_FLOAT)),
         pack_sub("EPFD", struct.pack("<f", value)),
         pack_sub("PRKF", b""),
     ]
 
 
 class Builder(EspBuilder):
-    next_object_id = 0x804
+    next_object_id = DEFAULT_NEXT_OBJECT_ID + ALLOCATED_LOCAL_PERKS
 
     def groups(self) -> list[tuple[str, list[bytes]]]:
         records = []
@@ -48,13 +65,13 @@ class Builder(EspBuilder):
                 pack_sub("DESC", zstr(perk["desc"])),
                 # PERK DATA: isTrait=0, level=0, numRanks=1, playable=0, hidden=1
                 pack_sub("DATA", struct.pack("<BBBBB", 0, 0, 1, 0, 1)),
-                *entry_point(EP_MOD_ATTACK_DAMAGE, perk["dmg_mult"], KW_MELEE_ONLY),
-                *entry_point(EP_MOD_TARGET_DR, perk["dr_mult"], KW_MELEE_AND_UNARMED),
+                *entry_point(EP_OUTGOING_DAMAGE, perk["dmg_mult"], KW_MELEE_ONLY),
+                *entry_point(EP_ARMOR_PENETRATION, perk["dr_mult"], KW_MELEE_AND_UNARMED),
             ]
-            records.append(pack_rec("PERK", 0, perk["form_id"], 131, b"".join(subs)))
+            records.append(pack_rec("PERK", 0, perk["form_id"], RECORD_VERSION_CURRENT, b"".join(subs)))
         return [("PERK", records)]
 
-    def verify(self, esp) -> None:
+    def verify(self, esp: ParsedEsp) -> None:
         perks = esp.by_fid("PERK")
         assert set(perks) == {p["form_id"] for p in self.cfg["perks"]}
         for perk in self.cfg["perks"]:

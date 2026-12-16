@@ -9,6 +9,7 @@ import struct
 from typing import Any
 
 from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, pack_rec, pack_sub, run_cli, zstr
+from src.common.esp_constants import DEST_MIN_SIZE
 from src.common.vanilla import vanilla_records
 
 
@@ -35,7 +36,7 @@ class Builder(EspBuilder):
                 if tag == "FULL":
                     payload += pack_sub(tag, zstr(cls["name"]))
                 elif tag == "DEST":
-                    assert len(data) >= 8, f"Unexpected DEST length on {rec['edid']}"
+                    assert len(data) >= DEST_MIN_SIZE, f"Unexpected DEST length on {rec['edid']}"
                     payload += pack_sub("DEST", struct.pack("<i", cls["hp"]) + data[4:]) + pack_sub("DAMC", damc)
                     has_dest = True
                 elif tag != "DAMC":

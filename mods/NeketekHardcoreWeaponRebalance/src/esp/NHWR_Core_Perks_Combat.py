@@ -6,18 +6,25 @@ Values: src/configs/esp/NHWR_Core_Perks_Combat.yml. Vanilla PERK records are rea
 from __future__ import annotations
 
 from src.common.esp import EspPaths, build_esp, run_cli
+from src.common.esp_constants import (
+    EP_CRITICAL_DAMAGE,
+    EP_FN_ADD,
+    EP_FN_MULTIPLY,
+    EP_INCOMING_DAMAGE,
+    EP_LIMB_DAMAGE,
+    EP_PERSUASION_CHANCE,
+    EP_VATS_AP_COST,
+    EP_VATS_HIT_CHANCE,
+    MGEF_NERD_RAGE_SLOW_TIME,
+    MGEF_RESIST_DAMAGE,
+    MGEF_RESIST_ENERGY,
+    PRKC_OWNER,
+    PRKC_TARGET,
+    PRKC_WEAPON_OR_SPELL,
+    TABS_OWNER_WEAPON,
+    TABS_OWNER_WEAPON_TARGET,
+)
 from src.common.esp_perks import PerkBuilder, cond_health_le, cond_sex, ep_float, next_rank_conds
-
-EP_CRITICAL_DAMAGE = 2  # Mod Critical Damage
-EP_INCOMING_DAMAGE = 36  # Mod Incoming Damage
-EP_VATS_AP_COST = 79  # Mod Action Point Cost (V.A.T.S.)
-EP_PERSUASION_CHANCE = 95  # Mod Speech Challenge Success
-EP_LIMB_DAMAGE = 115  # Mod Limb Damage
-EP_VATS_HIT_CHANCE = 122  # Mod V.A.T.S. Hit Chance
-
-MGEF_NERD_RAGE_SLOW_TIME = 0x001D4AB5  # PerkNerdRageSlowTime
-MGEF_RESIST_DAMAGE = 0x0004A0AC  # AbFortifyResistDamage
-MGEF_RESIST_ENERGY = 0x000559A4  # AbFortifyResistEnergy
 
 
 class Builder(PerkBuilder):
@@ -32,7 +39,13 @@ class Builder(PerkBuilder):
         perk = self.cfg["bloody_mess"]
         fids = self.rank_fids([r["edid"] for r in perk["ranks"]])
         for i, r in enumerate(perk["ranks"]):
-            effects = ep_float(EP_LIMB_DAMAGE, 3, 3, r["limb"], {0: next_rank_conds(fids, i)})
+            effects = ep_float(
+                EP_LIMB_DAMAGE,
+                EP_FN_MULTIPLY,
+                TABS_OWNER_WEAPON_TARGET,
+                r["limb"],
+                {PRKC_OWNER: next_rank_conds(fids, i)},
+            )
             self.perk(
                 r["edid"],
                 perk["name"],
@@ -48,9 +61,21 @@ class Builder(PerkBuilder):
         for i, r in enumerate(fam["ranks"]):
             c0 = next_rank_conds(fids, i)
             effects = (
-                ep_float(EP_PERSUASION_CHANCE, 2, 2, r["persuasion"], {0: c0, 1: sex})
-                + ep_float(EP_VATS_HIT_CHANCE, 2, 2, r["vats"], {0: c0})
-                + ep_float(EP_CRITICAL_DAMAGE, 2, 3, r["crit"], {0: c0, 2: sex})
+                ep_float(
+                    EP_PERSUASION_CHANCE,
+                    EP_FN_ADD,
+                    TABS_OWNER_WEAPON,
+                    r["persuasion"],
+                    {PRKC_OWNER: c0, PRKC_WEAPON_OR_SPELL: sex},
+                )
+                + ep_float(EP_VATS_HIT_CHANCE, EP_FN_ADD, TABS_OWNER_WEAPON, r["vats"], {PRKC_OWNER: c0})
+                + ep_float(
+                    EP_CRITICAL_DAMAGE,
+                    EP_FN_ADD,
+                    TABS_OWNER_WEAPON_TARGET,
+                    r["crit"],
+                    {PRKC_OWNER: c0, PRKC_TARGET: sex},
+                )
             )
             self.perk(r["edid"], fam["name"], r["desc"].format(target=fam["target"]), effects)
 
@@ -65,9 +90,9 @@ class Builder(PerkBuilder):
         self.ability_spel(spel["formid"], spel["edid"], spel["full"], effects)
         for i, r in enumerate(perk["ranks"]):
             c0 = next_rank_conds(fids, i) + low_health
-            effects = ep_float(EP_INCOMING_DAMAGE, 3, 3, r["incoming"], {0: c0}) + ep_float(
-                EP_VATS_AP_COST, 3, 3, r["ap"], {0: c0}
-            )
+            effects = ep_float(
+                EP_INCOMING_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, r["incoming"], {PRKC_OWNER: c0}
+            ) + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, r["ap"], {PRKC_OWNER: c0})
             self.perk(r["edid"], perk["name"], r["desc"], effects, keep_non_ep=r.get("keep_non_ep", False))
 
 

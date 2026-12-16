@@ -6,8 +6,19 @@ Values: src/configs/esp/NHWR_Core_Perks_Melee.yml. Vanilla PERK records are read
 from __future__ import annotations
 
 from src.common.esp import EspPaths, build_esp, run_cli
-from src.common.esp_perks import (
+from src.common.esp_constants import (
+    EP_ADD_SPELL_ON_HIT,
+    EP_ARMOR_PENETRATION,
+    EP_FN_MULTIPLY,
+    EP_INCOMING_DAMAGE,
+    EP_OUTGOING_DAMAGE,
+    EP_VATS_AP_COST,
+    PRKC_OWNER,
+    PRKC_WEAPON_OR_SPELL,
     SPEL_PERK_DISARM,
+    TABS_OWNER_WEAPON_TARGET,
+)
+from src.common.esp_perks import (
     WEAPON_TAB_CONDS,
     WORN_EQUIPPED_CONDS,
     PerkBuilder,
@@ -17,12 +28,6 @@ from src.common.esp_perks import (
     next_rank_conds,
 )
 
-EP_OUTGOING_DAMAGE = 35  # Mod Attack Damage
-EP_INCOMING_DAMAGE = 36  # Mod Incoming Damage
-EP_ARMOR_PENETRATION = 37  # Mod Target Damage Resistance
-EP_VATS_AP_COST = 79  # Mod Action Point Cost (V.A.T.S.)
-EP_ADD_SPELL_ON_HIT = 51  # Apply Combat Hit Spell
-
 
 class Builder(PerkBuilder):
     def groups(self) -> list[tuple[str, list[bytes]]]:
@@ -31,21 +36,33 @@ class Builder(PerkBuilder):
             tab = WEAPON_TAB_CONDS[fam["weapons"]]
             for i, r in enumerate(fam["ranks"]):
                 c0 = next_rank_conds(fids, i)
+                conds = {PRKC_OWNER: c0, PRKC_WEAPON_OR_SPELL: tab}
                 effects = (
-                    ep_float(EP_OUTGOING_DAMAGE, 3, 3, 1.0 + r["damage"] / 100.0, {0: c0, 1: tab})
-                    + ep_float(EP_ARMOR_PENETRATION, 3, 3, 1.0 - r["armor_pen"] / 100.0, {0: c0, 1: tab})
+                    ep_float(
+                        EP_OUTGOING_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 + r["damage"] / 100.0, conds
+                    )
+                    + ep_float(
+                        EP_ARMOR_PENETRATION,
+                        EP_FN_MULTIPLY,
+                        TABS_OWNER_WEAPON_TARGET,
+                        1.0 - r["armor_pen"] / 100.0,
+                        conds,
+                    )
                     + ep_float(
                         EP_INCOMING_DAMAGE,
-                        3,
-                        3,
+                        EP_FN_MULTIPLY,
+                        TABS_OWNER_WEAPON_TARGET,
                         1.0 - r["incoming"] / 100.0,
-                        {0: c0 + WORN_EQUIPPED_CONDS[fam["equipped"]]},
+                        {PRKC_OWNER: c0 + WORN_EQUIPPED_CONDS[fam["equipped"]]},
                     )
-                    + ep_float(EP_VATS_AP_COST, 3, 3, 1.0 - r["ap"] / 100.0, {0: c0, 1: tab})
+                    + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 - r["ap"] / 100.0, conds)
                 )
                 if r["disarm"]:
                     effects += ep_spell(
-                        EP_ADD_SPELL_ON_HIT, 3, SPEL_PERK_DISARM, {0: c0 + [cond_random_le(float(r["disarm"]))], 1: tab}
+                        EP_ADD_SPELL_ON_HIT,
+                        TABS_OWNER_WEAPON_TARGET,
+                        SPEL_PERK_DISARM,
+                        {PRKC_OWNER: c0 + [cond_random_le(float(r["disarm"]))], PRKC_WEAPON_OR_SPELL: tab},
                     )
                 desc = fam["texts"][r.get("text", "base")].format_map(r)
                 self.perk(r["edid"], fam["name"], desc, effects, keep_eps=r.get("keep_eps", ()))

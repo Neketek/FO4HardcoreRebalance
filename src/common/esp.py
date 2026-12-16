@@ -18,16 +18,23 @@ import struct
 import sys
 from typing import Any, ClassVar
 
+from src.common.esp_constants import (
+    COMPRESSED_FLAG,
+    DEFAULT_NEXT_OBJECT_ID,
+    ESL_FLAG,
+    FN_HAS_KEYWORD,
+    FN_HAS_PERK,
+    HEDR_VERSION,
+    MASTER_DATA,
+    MAX_SUBRECORD_SIZE,
+    OP_EQ,
+    OP_EQ_OR,
+    RECORD_HEADER_SIZE,
+    SUBRECORD_HEADER_SIZE,
+    TES4_RECORD_VERSION,
+)
 from src.common.paths import REPO_ROOT, ModInfo, mod_from_path
 from src.common.robco import load_config
-
-ESL_FLAG = 0x00000200
-COMPRESSED_FLAG = 0x00040000
-HEDR_VERSION = 0.95
-TES4_RECORD_VERSION = 131
-RECORD_HEADER_SIZE = 24
-MAX_SUBRECORD_SIZE = 0xFFFF
-MASTER_DATA = bytes(8)
 
 
 # --------------------------------------------------------------------------------------
@@ -73,11 +80,11 @@ def ctda(
 
 
 def ctda_has_perk(perk_fid: int, want: float = 1.0) -> bytes:
-    return ctda(0x00, want, 448, perk_fid)
+    return ctda(OP_EQ, want, FN_HAS_PERK, perk_fid)
 
 
 def ctda_has_keyword(kw_fid: int, want: float = 1.0, *, is_or: bool = False) -> bytes:
-    return ctda(0x01 if is_or else 0x00, want, 560, kw_fid)
+    return ctda(OP_EQ_OR if is_or else OP_EQ, want, FN_HAS_KEYWORD, kw_fid)
 
 
 # --------------------------------------------------------------------------------------
@@ -131,7 +138,7 @@ def iter_subs(data: bytes) -> Iterator[tuple[str, bytes]]:
     while pos < len(data):
         tag = data[pos : pos + 4].decode("latin1")
         size = struct.unpack_from("<H", data, pos + 4)[0]
-        pos += 6
+        pos += SUBRECORD_HEADER_SIZE
         if tag == "XXXX":
             size_override = struct.unpack_from("<I", data, pos)[0]
             pos += size
@@ -217,7 +224,7 @@ class EspBuilder:
     """
 
     masters: ClassVar[tuple[str, ...]] = ("Fallout4.esm",)
-    next_object_id: ClassVar[int] = 0x800
+    next_object_id: ClassVar[int] = DEFAULT_NEXT_OBJECT_ID
     include_intv: ClassVar[bool] = True
     hedr_counts_groups: ClassVar[bool] = False  # legacy plugins whose HEDR numRecords also counts each GRUP
     author: ClassVar[str] = "Neketek"

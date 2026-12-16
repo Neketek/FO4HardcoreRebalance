@@ -7,42 +7,41 @@ FormIDs are remapped to this plugin's masters (Fallout4, DLCCoast, DLCNukaWorld)
 from __future__ import annotations
 
 from src.common.esp import EspPaths, build_esp, run_cli
-from src.common.esp_perks import (
-    DLC_FACTION_MASTERS,
+from src.common.esp_constants import (
+    AV_RADS,
+    EP_FN_MULTIPLY,
+    EP_INCOMING_DAMAGE,
+    EP_INCOMING_TYPED_DAMAGE,
+    EP_OUTGOING_DAMAGE,
+    EP_STEALTH_DETECTION,
+    EP_VATS_AP_COST,
+    EP_WEAPON_SPREAD,
     FN_GET_ACTOR_VALUE,
+    FN_LAST_HIT_DAMAGE_TYPE,
     OP_EQ,
     OP_GE,
     OP_LT,
-    WEAPON_TAB_CONDS,
-    PerkBuilder,
-    cond,
-    ep_float,
+    PRKC_OWNER,
+    PRKC_WEAPON_OR_SPELL,
+    TABS_OWNER_WEAPON,
+    TABS_OWNER_WEAPON_TARGET,
 )
-
-AV_RADS = 0x000002E1  # Rads
-FN_LAST_HIT_DAMAGE_TYPE = 736  # last-hit damage type check
-
-EP_STEALTH_DETECTION = 47  # Mod Detection
-EP_WEAPON_SPREAD = 134  # Mod Weapon Spread (accuracy)
-EP_VATS_AP_COST = 79  # Mod Action Point Cost (V.A.T.S.)
-EP_OUTGOING_DAMAGE = 35  # Mod Attack Damage
-EP_INCOMING_DAMAGE = 36  # Mod Incoming Damage
-EP_INCOMING_TYPED_DAMAGE = 41  # Mod Incoming Damage (by damage type)
+from src.common.esp_perks import DLC_FACTION_MASTERS, WEAPON_TAB_CONDS, PerkBuilder, cond, ep_float
 
 
 class Builder(PerkBuilder):
     masters = DLC_FACTION_MASTERS
 
     def groups(self) -> list[tuple[str, list[bytes]]]:
-        silenced = {1: WEAPON_TAB_CONDS["silenced"]}
+        silenced = {PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS["silenced"]}
         ace = self.cfg["ace_operator"]
         self.perk(
             ace["edid"],
             ace["name"],
             ace["desc"],
-            ep_float(EP_STEALTH_DETECTION, 3, 2, ace["detection"], {})
-            + ep_float(EP_WEAPON_SPREAD, 3, 2, ace["accuracy"], silenced)
-            + ep_float(EP_VATS_AP_COST, 3, 3, ace["ap"], silenced),
+            ep_float(EP_STEALTH_DETECTION, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, ace["detection"], {})
+            + ep_float(EP_WEAPON_SPREAD, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, ace["accuracy"], silenced)
+            + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, ace["ap"], silenced),
         )
 
         pack = self.cfg["pack_alpha"]
@@ -51,9 +50,21 @@ class Builder(PerkBuilder):
             pack["edid"],
             pack["name"],
             pack["desc"],
-            ep_float(EP_INCOMING_DAMAGE, 3, 3, pack["incoming"], {})
-            + ep_float(EP_OUTGOING_DAMAGE, 3, 3, pack["damage"], {1: WEAPON_TAB_CONDS["unarmed_or_melee"]})
-            + ep_float(EP_INCOMING_TYPED_DAMAGE, 3, 2, pack["poison"], {1: [poison]}),
+            ep_float(EP_INCOMING_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, pack["incoming"], {})
+            + ep_float(
+                EP_OUTGOING_DAMAGE,
+                EP_FN_MULTIPLY,
+                TABS_OWNER_WEAPON_TARGET,
+                pack["damage"],
+                {PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS["unarmed_or_melee"]},
+            )
+            + ep_float(
+                EP_INCOMING_TYPED_DAMAGE,
+                EP_FN_MULTIPLY,
+                TABS_OWNER_WEAPON,
+                pack["poison"],
+                {PRKC_WEAPON_OR_SPELL: [poison]},
+            ),
         )
 
         atom = self.cfg["atom_perks"]
@@ -62,7 +73,14 @@ class Builder(PerkBuilder):
             conds = [cond(OP_GE, FN_GET_ACTOR_VALUE, AV_RADS, float(band["lo"]))]
             if "hi" in band:
                 conds.append(cond(OP_LT, FN_GET_ACTOR_VALUE, AV_RADS, float(band["hi"])))
-            effects += ep_float(EP_OUTGOING_DAMAGE, 3, 3, band["mult"], {0: conds}, prio=band["prio"])
+            effects += ep_float(
+                EP_OUTGOING_DAMAGE,
+                EP_FN_MULTIPLY,
+                TABS_OWNER_WEAPON_TARGET,
+                band["mult"],
+                {PRKC_OWNER: conds},
+                prio=band["prio"],
+            )
         for perk in atom["perks"]:
             self.perk(perk["edid"], perk["name"], atom["desc"], effects)
         return self.perk_groups()

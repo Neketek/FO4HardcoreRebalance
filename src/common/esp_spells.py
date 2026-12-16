@@ -1,4 +1,4 @@
-"""Shared SPEL / effect / ability-perk record builders (NHHR spell- and ability-based plugins)."""
+"""Shared SPEL / effect / ability-perk record builders (NHHR/NHWR spell- and ability-based plugins)."""
 
 from __future__ import annotations
 
@@ -6,9 +6,19 @@ from dataclasses import dataclass
 import struct
 
 from src.common.esp import ctda, ctda_has_perk, pack_rec, pack_subs, zstr
-
-ETYP_EITHER_HAND = 0x00013F44  # EitherHand
-VANILLA_ABILITY_SPIT = bytes.fromhex("000000000000000004000000000000000000000000000000000000000000000000000000")
+from src.common.esp_constants import (
+    ABILITY_SPIT,
+    EMPTY_OBND,
+    ETYP_EITHER_HAND,
+    FN_GET_BASE_ACTOR_VALUE,
+    FN_HAS_MAGIC_EFFECT_KEYWORD,
+    OP_EQ,
+    OP_GE,
+    PRKE_ABILITY,
+    RECORD_VERSION_CURRENT,
+    REF_PLAYER,
+    RUN_ON_REFERENCE,
+)
 
 
 @dataclass(frozen=True)
@@ -31,10 +41,18 @@ def effect_subs(effects: list[Effect]) -> list[tuple[str, bytes]]:
     return subs
 
 
-def spel_record(fid: int, edid: str, full: str, spit: bytes, effects: list[Effect], *, version: int = 131) -> bytes:
+def spel_record(
+    fid: int,
+    edid: str,
+    full: str,
+    spit: bytes,
+    effects: list[Effect],
+    *,
+    version: int = RECORD_VERSION_CURRENT,
+) -> bytes:
     subs = [
         ("EDID", zstr(edid)),
-        ("OBND", bytes(12)),
+        ("OBND", EMPTY_OBND),
         ("FULL", zstr(full)),
         ("ETYP", struct.pack("<I", ETYP_EITHER_HAND)),
         ("DESC", b"\x00"),
@@ -44,17 +62,14 @@ def spel_record(fid: int, edid: str, full: str, spit: bytes, effects: list[Effec
     return pack_rec("SPEL", 0, fid, version, pack_subs(subs))
 
 
-HAS_MAGIC_EFFECT_KEYWORD = 693
-
-
 def ctda_has_effect_keyword(keyword_fid: int, want: float = 1.0) -> bytes:
     """Spell-tab condition: the spell/effect being modified has this keyword (HasMagicEffectKeyword)."""
-    return ctda(0x00, want, HAS_MAGIC_EFFECT_KEYWORD, keyword_fid)
+    return ctda(OP_EQ, want, FN_HAS_MAGIC_EFFECT_KEYWORD, keyword_fid)
 
 
 def attribute_requirement(avif: int, minimum: float) -> bytes:
     """Perk requirement CTDA: GetBaseActorValue(<attribute>) >= minimum on the player."""
-    return ctda(0x60, minimum, 277, avif, 0, 2, 0x14)
+    return ctda(OP_GE, minimum, FN_GET_BASE_ACTOR_VALUE, avif, 0, RUN_ON_REFERENCE, REF_PLAYER)
 
 
 def has_perk_conditions(ranks: list[int], index: int, *, adjacent_only: bool = False) -> tuple[bytes, ...]:
@@ -91,13 +106,12 @@ def perk_header_subs(
 
 def ability_entry_subs(ability_fid: int, priority: int) -> list[tuple[str, bytes]]:
     """PRKE type 1 (Ability) entry granting a spell."""
-    return [("PRKE", bytes([1, 0, priority])), ("DATA", struct.pack("<I", ability_fid)), ("PRKF", b"")]
+    return [("PRKE", bytes([PRKE_ABILITY, 0, priority])), ("DATA", struct.pack("<I", ability_fid)), ("PRKF", b"")]
 
 
 __all__ = [
+    "ABILITY_SPIT",
     "ETYP_EITHER_HAND",
-    "HAS_MAGIC_EFFECT_KEYWORD",
-    "VANILLA_ABILITY_SPIT",
     "Effect",
     "ability_entry_subs",
     "attribute_requirement",

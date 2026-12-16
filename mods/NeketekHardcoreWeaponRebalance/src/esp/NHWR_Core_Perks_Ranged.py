@@ -6,8 +6,19 @@ Values: src/configs/esp/NHWR_Core_Perks_Ranged.yml. Vanilla PERK records are rea
 from __future__ import annotations
 
 from src.common.esp import EspPaths, build_esp, run_cli
-from src.common.esp_perks import (
+from src.common.esp_constants import (
+    DEFAULT_NEXT_OBJECT_ID,
+    EP_FN_MULTIPLY,
+    EP_VATS_AP_COST,
+    EP_WEAPON_RANGE,
+    EP_WEAPON_SPREAD,
     MGEF_RELOAD_SPEED_MULT,
+    PRKC_OWNER,
+    PRKC_WEAPON_OR_SPELL,
+    TABS_OWNER_WEAPON,
+    TABS_OWNER_WEAPON_TARGET,
+)
+from src.common.esp_perks import (
     WEAPON_TAB_CONDS,
     WORN_WEAPON_CONDS,
     PerkBuilder,
@@ -16,13 +27,11 @@ from src.common.esp_perks import (
     prke_ability,
 )
 
-EP_WEAPON_SPREAD = 134  # Mod Weapon Spread (accuracy)
-EP_VATS_AP_COST = 79  # Mod Action Point Cost (V.A.T.S.)
-EP_WEAPON_RANGE = 141  # Mod Weapon Range
+ALLOCATED_RELOAD_SPELLS = 4  # 0x800..0x803 (one reload ability SPEL per weapon family)
 
 
 class Builder(PerkBuilder):
-    next_object_id = 0x804
+    next_object_id = DEFAULT_NEXT_OBJECT_ID + ALLOCATED_RELOAD_SPELLS
 
     def groups(self) -> list[tuple[str, list[bytes]]]:
         for fam in self.cfg["families"]:
@@ -43,12 +52,12 @@ class Builder(PerkBuilder):
                 ],
             )
             for i, r in enumerate(ranks):
-                conds = {0: next_rank_conds(fids, i), 1: WEAPON_TAB_CONDS[weapons]}
+                conds = {PRKC_OWNER: next_rank_conds(fids, i), PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS[weapons]}
                 effects = (
                     prke_ability(spel["formid"])
-                    + ep_float(EP_WEAPON_SPREAD, 3, 2, 1.0 - r["accuracy"] / 100.0, conds)
-                    + ep_float(EP_VATS_AP_COST, 3, 3, 1.0 - r["ap"] / 100.0, conds)
-                    + ep_float(EP_WEAPON_RANGE, 3, 2, 1.0 + r["range"] / 100.0, conds)
+                    + ep_float(EP_WEAPON_SPREAD, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 - r["accuracy"] / 100.0, conds)
+                    + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 - r["ap"] / 100.0, conds)
+                    + ep_float(EP_WEAPON_RANGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 + r["range"] / 100.0, conds)
                 )
                 self.perk(r["edid"], fam["name"], fam["desc"].format_map(r), effects)
         return self.perk_groups()

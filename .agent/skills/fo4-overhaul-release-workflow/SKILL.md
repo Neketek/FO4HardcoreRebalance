@@ -37,6 +37,7 @@ uv run scripts/build_esps.py                      # all mods
 uv run scripts/build_esps.py --mod NHHR           # one mod
 uv run scripts/build_esps.py --only NHWR_Opt_Vehicles
 uv run scripts/build_esps.py --check              # byte-compare with committed ESPs (must be [OK] unless you changed values)
+uv run scripts/build_esps.py --refresh-cache      # clear .cache/vanilla/ and re-parse installed ESMs
 ```
 
 ## 4. Lint & Format Check (Required after any Python edit)
@@ -51,6 +52,7 @@ uv run analysis/validate/validate_nhhr.py
 uv run analysis/validate/validate_nhwr.py
 uv run analysis/validate/validate_patches.py
 uv run analysis/validate/verify_esps.py
+uv run analysis/validate/verify_vanilla_forms.py
 ```
 
 ## 6. Deploy to Local MO2 Folders (Debug / Playtest)

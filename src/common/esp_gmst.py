@@ -6,6 +6,7 @@ import struct
 from typing import Any, ClassVar
 
 from src.common.esp import EspBuilder, ParsedEsp, pack_rec, pack_subs, zstr
+from src.common.esp_constants import RECORD_VERSION_CURRENT
 
 
 class GmstBuilder(EspBuilder):
@@ -14,7 +15,7 @@ class GmstBuilder(EspBuilder):
     The description may reference any GMST value by editor ID, e.g. ``{fXPModBase}``.
     """
 
-    record_version: ClassVar[int] = 131
+    record_version: ClassVar[int] = RECORD_VERSION_CURRENT
 
     def gmst_value(self, entry: dict[str, Any]) -> float:
         return float(entry["value"])

@@ -5,7 +5,7 @@
   - `NHHR`: `mods/NeketekHardcoreHealthRebalance/` (Nexus #112502)
   - `NHWR`: `mods/NeketekHardcoreWeaponRebalance/` (Nexus #112504)
   - `NHWRP`: `mods/NeketekHardcoreWeaponRebalancePatches/` (Nexus #112508)
-- Shared modules live in `src/common/` (`paths.py`, `robco.py`, `balance.py`, `ammo.py`, `armor.py`, `explosives.py`, `packaging.py`, plus the ESP framework `esp.py`, `esp_gmst.py`, `esp_perks.py`, `esp_spells.py`, `vanilla.py`, `strings.py`), root orchestration scripts in `scripts/` (`render_all.py`, `build_esps.py`, `package.py`, `deploy_local.py`), analysis tooling in `analysis/`, shared balance anchors in `balance.yml`, and local MO2 deploy config in `deploy.yml`.
+- Shared modules live in `src/common/` (`paths.py`, `robco.py`, `balance.py`, `ammo.py`, `armor.py`, `explosives.py`, `packaging.py`, plus the ESP framework `esp.py`, `esp_constants.py`, `esp_gmst.py`, `esp_perks.py`, `esp_spells.py`, `vanilla.py`, `strings.py`), root orchestration scripts in `scripts/` (`render_all.py`, `build_esps.py`, `package.py`, `deploy_local.py`), analysis tooling in `analysis/`, shared balance anchors in `balance.yml`, and local MO2 deploy config in `deploy.yml`.
 - Always use the single root `uv` environment (`uv run ...` from the monorepo root). `src/` is installed editably via `hatchling` — never add `sys.path` hacks.
 
 ## Strict Mod Separation
@@ -24,7 +24,8 @@
 - **Mirrored trio per plugin (same stem):** every shipped `<Name>.esp` is generated from `mods/<ModSlug>/src/configs/esp/<Name>.yml` (all tunable values: magnitudes, HP, percentages, level requirements, perk names/descriptions, header description) + `mods/<ModSlug>/src/esp/<Name>.py` (structure only: a `Builder(EspBuilder)` subclass on the shared base in `src/common/esp.py`). Tweaking a value means editing the YAML and running `uv run scripts/build_esps.py [--mod X] [--only <Name>]`; edit the `.py` only for structural changes. Never edit `.esp` files by hand.
 - **Gate with `--check`:** `uv run scripts/build_esps.py --check` rebuilds in memory and compares bytes with the committed `.esp` files (like `render_all.py --check`). When refactoring a builder, first reproduce the committed bytes exactly, then change values.
 - **Raw FormIDs & values:** every raw FormID in `src/configs/esp/*.yml` carries an inline `# <EDID> (<Name>)` comment (`# <EDID>` for constants in builders). Derive shared numbers from `balance.yml` via `src.common.balance` instead of repeating them.
-- **Vanilla data is read, never saved:** builders that transform vanilla records (`PERK`, `BPTD`, `MSTT`, localized strings) parse the game install on demand via `src.common.vanilla` / `src.common.strings` (`FO4_DATA_DIR`). Never commit or cache parsed game data; the game install is required to rebuild those plugins.
+- **No magic constants or hex blobs in ESP code:** put format/engine constants and `VanillaForm` references in `src/common/esp_constants.py` (never inline magic numbers or `bytes.fromhex()` vanilla payload copies). Vanilla payloads (`ALCH`, `ENCH`, `PERK`, `SPEL`, `BPTD`, `MSTT`) are read from the installed game at build time via `src.common.vanilla` / `src.common.strings` (`FO4_DATA_DIR`), cached locally in gitignored `.cache/vanilla/` keyed by `game_fingerprint()` so OG ↔ Next-Gen/AE updates auto-regenerate the cache (use `--refresh-cache` to force). Never commit parsed game data.
+- **Verify vanilla FormIDs:** run `uv run analysis/validate/verify_vanilla_forms.py` to check every `VanillaForm` constant, every vanilla FormID in `src/configs/esp/*.yml`, and zero `bytes.fromhex()` regressions.
 - **Build process:** `scripts/deploy_local.py` renders INIs, builds ESPs, packages, then deploys (`--no-esp` / `--no-render` to skip steps).
 
 ## Balance Anchors & Compute Architecture

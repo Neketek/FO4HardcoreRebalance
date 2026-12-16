@@ -1,6 +1,6 @@
 """Builder for NHHR_Opt_Perk_LifeGiver.esp (tripled Life Giver max-HP bonus, rank 3 slow regeneration).
 
-Values: src/configs/esp/NHHR_Opt_Perk_LifeGiver.yml.
+Values: src/configs/esp/NHHR_Opt_Perk_LifeGiver.yml. Vanilla SPIT and perk SNAM are read from the installed game.
 """
 
 from __future__ import annotations
@@ -9,16 +9,15 @@ import struct
 from typing import Any
 
 from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, pack_rec, pack_subs, run_cli
+from src.common.esp_constants import RECORD_VERSION_CURRENT
 from src.common.esp_spells import (
-    VANILLA_ABILITY_SPIT,
     Effect,
     ability_entry_subs,
     attribute_requirement,
     perk_header_subs,
     spel_record,
 )
-
-LIFEGIVER_SNAM = bytes.fromhex("47761a00")  # vanilla Life Giver icon
+from src.common.vanilla import vanilla_record, vanilla_sub
 
 
 class Builder(EspBuilder):
@@ -43,9 +42,14 @@ class Builder(EspBuilder):
         ranks = self.cfg["ranks"]
         req = self.cfg["requirement"]
         requirement = attribute_requirement(req["avif"], req["minimum"])
+        snam = vanilla_sub(vanilla_record("PERK", ranks[0]["perk"]["formid"]), "SNAM")
         spells = [
             spel_record(
-                r["spell"]["formid"], r["spell"]["edid"], "Life Giver", VANILLA_ABILITY_SPIT, self.spell_effects(r)
+                r["spell"]["formid"],
+                r["spell"]["edid"],
+                "Life Giver",
+                vanilla_sub(vanilla_record("SPEL", r["spell"]["formid"]), "SPIT"),
+                self.spell_effects(r),
             )
             for r in ranks
         ]
@@ -60,11 +64,11 @@ class Builder(EspBuilder):
                 requirement,
                 perk["level"],
                 len(ranks),
-                LIFEGIVER_SNAM,
+                snam,
                 next_fid,
             )
             subs.extend(ability_entry_subs(rank["spell"]["formid"], 0))
-            perks.append(pack_rec("PERK", 0, perk["formid"], 131, pack_subs(subs)))
+            perks.append(pack_rec("PERK", 0, perk["formid"], RECORD_VERSION_CURRENT, pack_subs(subs)))
         return [("SPEL", spells), ("PERK", perks)]
 
     def verify(self, esp: ParsedEsp) -> None:

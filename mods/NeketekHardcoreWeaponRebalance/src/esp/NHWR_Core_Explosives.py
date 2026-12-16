@@ -1,6 +1,7 @@
 """Builder for NHWR_Core_Explosives.esp (Plasma/Pulse grenade+mine Energy ENCH overrides).
 
 Values: src/configs/esp/NHWR_Core_Explosives.yml. Energy damage = frag anchor (balance.yml) x per-record frag_rel.
+Vanilla ENCH payloads (OBND, ENIT, EFID) are copied from the installed game at build time.
 """
 
 from __future__ import annotations
@@ -8,11 +9,8 @@ from __future__ import annotations
 import struct
 
 from src.common.balance import DEFAULT_FRAG_HP_REL, DEFAULT_HUMAN_HEALTH_MAX, DEFAULT_ROUND_STEP, round_value
-from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, pack_rec, pack_sub, run_cli, zstr
-
-MGEF_PLASMA_ENERGY = 0x002458BD  # dtPlasmaEffectChanceAlways
-VANILLA_OBND = bytes(12)
-VANILLA_ENIT = bytes.fromhex("000000000000000001000000000000000100000006000000000000000000000000000000")
+from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, pack_rec, pack_subs, run_cli, zstr
+from src.common.vanilla import vanilla_record
 
 
 class Builder(EspBuilder):
@@ -29,15 +27,16 @@ class Builder(EspBuilder):
     def groups(self) -> list[tuple[str, list[bytes]]]:
         records = []
         for spec in self.cfg["enchantments"]:
-            subs = [
-                pack_sub("EDID", zstr(spec["edid"])),
-                pack_sub("OBND", VANILLA_OBND),
-                pack_sub("FULL", zstr(spec["name"])),
-                pack_sub("ENIT", VANILLA_ENIT),
-                pack_sub("EFID", struct.pack("<I", MGEF_PLASMA_ENERGY)),
-                pack_sub("EFIT", struct.pack("<fII", float(self.energy_damage(spec)), 0, 1)),
-            ]
-            records.append(pack_rec("ENCH", 0, spec["form_id"], 131, b"".join(subs)))
+            van = vanilla_record("ENCH", spec["form_id"])
+            subs = []
+            for tag, data in van["subs"]:
+                if tag == "FULL":
+                    subs.append(("FULL", zstr(spec["name"])))
+                elif tag == "EFIT":
+                    subs.append(("EFIT", struct.pack("<fII", float(self.energy_damage(spec)), 0, 1)))
+                else:
+                    subs.append((tag, data))
+            records.append(pack_rec("ENCH", van["flags"], van["fid"], van["ver"], pack_subs(subs)))
         return [("ENCH", records)]
 
     def verify(self, esp: ParsedEsp) -> None:

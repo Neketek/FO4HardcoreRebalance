@@ -1,19 +1,27 @@
-"""Localized string tables (.STRINGS/.DLSTRINGS/.ILSTRINGS) read straight from the game install.
+"""Localized string tables (.STRINGS/.DLSTRINGS/.ILSTRINGS) read from the game install with fingerprint caching.
 
-Tables are looked up in loose ``Data/Strings`` first, then inside the plugin's BA2 archives. Nothing is written to disk.
+Tables are looked up in loose ``Data/Strings`` first, then inside the plugin's BA2 archives. Parsed tables are cached
+under ``.cache/vanilla/`` (gitignored) keyed by ``game_fingerprint()`` so game updates regenerate them automatically.
 """
 
 from __future__ import annotations
 
 from functools import cache
 from pathlib import Path
+import pickle
 import struct
 import zlib
 
-from src.common.vanilla import GAME_DATA_DIR
+from src.common.esp_constants import (
+    BA2_ENTRY_OFFSET_POS,
+    BA2_ENTRY_SIZE,
+    BA2_HEADER_SIZE,
+    STRINGS_ENTRY_SIZE,
+    STRINGS_HEADER_SIZE,
+)
+from src.common.vanilla import CACHE_DIR, GAME_DATA_DIR, game_fingerprint
 
 TABLES = {"strings": "STRINGS", "dlstrings": "DLSTRINGS", "ilstrings": "ILSTRINGS"}
-BA2_ENTRY_SIZE = 36
 
 
 def read_ba2_file(ba2: Path, inner_name: str) -> bytes | None:
@@ -30,8 +38,8 @@ def read_ba2_file(ba2: Path, inner_name: str) -> bytes | None:
     for idx, name in enumerate(names):
         if name != wanted:
             continue
-        base = 24 + idx * BA2_ENTRY_SIZE
-        offset, packed, unpacked = struct.unpack_from("<QII", raw, base + 16)
+        base = BA2_HEADER_SIZE + idx * BA2_ENTRY_SIZE
+        offset, packed, unpacked = struct.unpack_from("<QII", raw, base + BA2_ENTRY_OFFSET_POS)
         data = raw[offset : offset + (packed or unpacked)]
         return zlib.decompress(data) if packed else data
     return None
@@ -52,10 +60,10 @@ def load_table(plugin: str, lang: str, table: str, ba2: Path | None = None) -> b
 
 def parse_table(data: bytes, table: str) -> dict[int, str]:
     count, _data_size = struct.unpack_from("<II", data, 0)
-    base = 8 + count * 8
+    base = STRINGS_HEADER_SIZE + count * STRINGS_ENTRY_SIZE
     out: dict[int, str] = {}
     for i in range(count):
-        sid, offset = struct.unpack_from("<II", data, 8 + i * 8)
+        sid, offset = struct.unpack_from("<II", data, STRINGS_HEADER_SIZE + i * STRINGS_ENTRY_SIZE)
         pos = base + offset
         if table == "strings":
             end = data.index(b"\x00", pos)
@@ -70,11 +78,23 @@ def parse_table(data: bytes, table: str) -> dict[int, str]:
 @cache
 def string_tables(plugin: str, lang: str = "en") -> dict[int, str]:
     """All localized strings of a plugin (e.g. ``Fallout4``, ``DLCCoast``) merged across the three tables."""
+    fp, _ = game_fingerprint()
+    cache_file = CACHE_DIR / f"strings_{plugin}_{lang}_{fp}.pkl"
+    if cache_file.is_file():
+        with cache_file.open("rb") as fh:
+            return pickle.load(fh)
+
     merged: dict[int, str] = {}
     for table in TABLES:
         data = load_table(plugin, lang, table)
         if data is not None:
             merged.update(parse_table(data, table))
+
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    for stale in CACHE_DIR.glob(f"strings_{plugin}_{lang}_*.pkl"):
+        stale.unlink(missing_ok=True)
+    with cache_file.open("wb") as fh:
+        pickle.dump(merged, fh, protocol=pickle.HIGHEST_PROTOCOL)
     return merged
 
 

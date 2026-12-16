@@ -1,6 +1,6 @@
 """Builder for NHHR_Opt_Perk_Cannibal.esp (PerkCannibalHeal SPEL: longer, steadier corpse-eating heal).
 
-Values: src/configs/esp/NHHR_Opt_Perk_Cannibal.yml.
+Values: src/configs/esp/NHHR_Opt_Perk_Cannibal.yml. Vanilla SPIT payload is read from the installed game at build time.
 """
 
 from __future__ import annotations
@@ -10,9 +10,7 @@ from typing import Any
 
 from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, run_cli
 from src.common.esp_spells import Effect, has_perk_conditions, spel_record
-
-# Exact vanilla SPIT (36 bytes) from Fallout4.esm SPEL 0005B2E0 (PerkCannibalHeal)
-VANILLA_SPIT = bytes.fromhex("000000000000000000000000000000000100000000000000000000000000000000000000")
+from src.common.vanilla import vanilla_record, vanilla_sub
 
 
 class Builder(EspBuilder):
@@ -40,7 +38,8 @@ class Builder(EspBuilder):
 
     def groups(self) -> list[tuple[str, list[bytes]]]:
         spell = self.cfg["spell"]
-        return [("SPEL", [spel_record(spell["formid"], spell["edid"], spell["name"], VANILLA_SPIT, self.effects())])]
+        spit = vanilla_sub(vanilla_record("SPEL", spell["formid"]), "SPIT")
+        return [("SPEL", [spel_record(spell["formid"], spell["edid"], spell["name"], spit, self.effects())])]
 
     def verify(self, esp: ParsedEsp) -> None:
         (rec,) = esp.records("SPEL")

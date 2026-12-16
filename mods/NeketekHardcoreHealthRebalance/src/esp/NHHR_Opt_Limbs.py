@@ -10,6 +10,7 @@ import struct
 from typing import Any
 
 from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, pack_rec, pack_sub, run_cli, zstr
+from src.common.esp_constants import ASCII_PRINTABLE_MAX, ASCII_PRINTABLE_MIN
 from src.common.strings import localized_string
 from src.common.vanilla import vanilla_records
 
@@ -68,7 +69,11 @@ class Builder(EspBuilder):
         for rec in esp.records("BPTD"):
             for raw in rec.all("BPTN"):
                 text = raw[:-1].decode("ascii")
-                assert raw.endswith(b"\x00") and text and all(32 <= ord(c) < 127 for c in text), raw
+                assert (
+                    raw.endswith(b"\x00")
+                    and text
+                    and all(ASCII_PRINTABLE_MIN <= ord(c) < ASCII_PRINTABLE_MAX for c in text)
+                ), raw
 
 
 def build(*, check: bool = False) -> tuple[EspPaths, bool]:

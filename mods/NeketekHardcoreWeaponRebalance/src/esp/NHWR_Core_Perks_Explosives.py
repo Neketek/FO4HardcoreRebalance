@@ -6,9 +6,8 @@ Values: src/configs/esp/NHWR_Core_Perks_Explosives.yml. Vanilla PERK records are
 from __future__ import annotations
 
 from src.common.esp import EspPaths, build_esp, run_cli
+from src.common.esp_constants import EP_EXPLOSIVE_DAMAGE, EP_FN_MULTIPLY, PRKC_OWNER, TABS_OWNER_WEAPON
 from src.common.esp_perks import PerkBuilder, ep_float, next_rank_conds
-
-EP_EXPLOSIVE_DAMAGE = 99  # Mod Explosive Damage
 
 
 class Builder(PerkBuilder):
@@ -17,7 +16,15 @@ class Builder(PerkBuilder):
         fids = self.rank_fids([r["edid"] for r in perk["ranks"]])
         for i, r in enumerate(perk["ranks"]):
             effects = (
-                ep_float(EP_EXPLOSIVE_DAMAGE, 3, 2, r["damage"], {0: next_rank_conds(fids, i)}) if "damage" in r else []
+                ep_float(
+                    EP_EXPLOSIVE_DAMAGE,
+                    EP_FN_MULTIPLY,
+                    TABS_OWNER_WEAPON,
+                    r["damage"],
+                    {PRKC_OWNER: next_rank_conds(fids, i)},
+                )
+                if "damage" in r
+                else []
             )
             self.perk(r["edid"], perk["name"], r["desc"], effects, keep_eps=r.get("keep_eps", ()))
         return self.perk_groups()

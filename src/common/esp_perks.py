@@ -25,7 +25,39 @@ from src.common.esp import (
     pack_subs,
     zstr,
 )
-from src.common.esp_spells import ETYP_EITHER_HAND, VANILLA_ABILITY_SPIT
+from src.common.esp_constants import (
+    ABILITY_SPIT,
+    EMPTY_OBND,
+    EP_FN_ADD_SPELL,
+    EPFT_FLOAT,
+    EPFT_FORMID,
+    ETYP_EITHER_HAND,
+    FN_GET_HEALTH_PERCENTAGE,
+    FN_GET_RANDOM_PERCENT,
+    FN_GET_SEX,
+    FN_HAS_PERK,
+    FN_WORN_HAS_KEYWORD,
+    FORMID_LOCAL_MASK,
+    FORMID_MASTER_MASK,
+    FORMID_MASTER_SHIFT,
+    KW_HAS_SILENCER,
+    KW_WEAPON_AUTOMATIC,
+    KW_WEAPON_BALLISTIC,
+    KW_WEAPON_HEAVY,
+    KW_WEAPON_LASER,
+    KW_WEAPON_MELEE_1H,
+    KW_WEAPON_MELEE_2H,
+    KW_WEAPON_PISTOL,
+    KW_WEAPON_PLASMA,
+    KW_WEAPON_RIFLE,
+    KW_WEAPON_UNARMED,
+    OP_EQ,
+    OP_EQ_OR,
+    OP_LE,
+    PRKE_ABILITY,
+    PRKE_ENTRY_POINT,
+    RECORD_VERSION_CURRENT,
+)
 from src.common.vanilla import vanilla_records
 
 # --------------------------------------------------------------------------------------
@@ -36,45 +68,15 @@ DLC_FACTION_MASTERS = ("Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm")
 # vanilla_records esm_idx (0=Fallout4, 1=DLCRobot, 2=DLCCoast, 3=DLCNukaWorld) -> index in DLC_FACTION_MASTERS
 DLC_MASTER_INDEX = {0: 0, 2: 1, 3: 2}
 
-PERK_RECORD_VERSION = 131
+PERK_RECORD_VERSION = RECORD_VERSION_CURRENT
+FN_GET_PERK_RANK = FN_HAS_PERK
 
 
 def remap_fid(fid: int, esm_idx: int) -> int:
     """Map a vanilla-resolved FormID (plugin-index space of ``vanilla_records``) to DLC_FACTION_MASTERS indexes."""
-    if esm_idx == 0 or (fid >> 24) & 0xFF == 0:
-        return fid & 0xFFFFFF
-    return (DLC_MASTER_INDEX[esm_idx] << 24) | (fid & 0xFFFFFF)
-
-
-# --------------------------------------------------------------------------------------
-# Vanilla constants (FormIDs shared by the perk builders)
-# --------------------------------------------------------------------------------------
-KW_WEAPON_PISTOL = 0x0004A0A0  # WeaponTypePistol
-KW_WEAPON_RIFLE = 0x0004A0A1  # WeaponTypeRifle
-KW_WEAPON_AUTOMATIC = 0x0004A0A2  # WeaponTypeAutomatic
-KW_WEAPON_HEAVY = 0x0004A0A3  # WeaponTypeHeavyGun
-KW_WEAPON_MELEE_1H = 0x0004A0A4  # WeaponTypeMelee1H
-KW_WEAPON_MELEE_2H = 0x0004A0A5  # WeaponTypeMelee2H
-KW_WEAPON_UNARMED = 0x0005240E  # WeaponTypeUnarmed
-KW_WEAPON_BALLISTIC = 0x00092A86  # WeaponTypeBallistic
-KW_WEAPON_LASER = 0x00092A84  # WeaponTypeLaser
-KW_WEAPON_PLASMA = 0x00092A85  # WeaponTypePlasma
-KW_HAS_SILENCER = 0x001E05D6  # HasSilencer
-
-MGEF_RELOAD_SPEED_MULT = 0x00127560  # AbFortifyReloadSpeedMult
-SPEL_PERK_DISARM = 0x001D604B  # PerkDisarm
-
-# Condition function indexes
-FN_GET_ACTOR_VALUE = 14
-FN_GET_SEX = 70
-FN_GET_RANDOM_PERCENT = 77
-FN_GET_HEALTH_PERCENTAGE = 430
-FN_GET_PERK_RANK = 448
-FN_HAS_KEYWORD = 560
-FN_WORN_HAS_KEYWORD = 682
-
-# Condition comparison operators (CTDA type byte)
-OP_EQ, OP_EQ_OR, OP_GE, OP_LT, OP_LE = 0x00, 0x01, 0x60, 0x80, 0xA0
+    if esm_idx == 0 or (fid >> FORMID_MASTER_SHIFT) & FORMID_MASTER_MASK == 0:
+        return fid & FORMID_LOCAL_MASK
+    return (DLC_MASTER_INDEX[esm_idx] << FORMID_MASTER_SHIFT) | (fid & FORMID_LOCAL_MASK)
 
 
 # --------------------------------------------------------------------------------------
@@ -175,7 +177,10 @@ WORN_EQUIPPED_CONDS: dict[str, list[bytes]] = {
 # Entry-point blocks
 # --------------------------------------------------------------------------------------
 def _ep_header(ep: int, fn: int, tabs: int, prio: int, conds: dict[int, list[bytes]]) -> list[bytes]:
-    out = [pack_sub("PRKE", struct.pack("<BBB", 2, 0, prio)), pack_sub("DATA", struct.pack("<BBB", ep, fn, tabs))]
+    out = [
+        pack_sub("PRKE", struct.pack("<BBB", PRKE_ENTRY_POINT, 0, prio)),
+        pack_sub("DATA", struct.pack("<BBB", ep, fn, tabs)),
+    ]
     for tab in sorted(conds):
         if conds[tab]:
             out.append(pack_sub("PRKC", struct.pack("<B", tab)))
@@ -184,20 +189,20 @@ def _ep_header(ep: int, fn: int, tabs: int, prio: int, conds: dict[int, list[byt
 
 
 def ep_float(ep: int, fn: int, tabs: int, value: float, conds: dict[int, list[bytes]], prio: int = 0) -> list[bytes]:
-    """Entry point with a float EPFD (function 3 = multiply, 2 = add, ...). ``conds`` maps PRKC tab -> CTDAs."""
+    """Entry point with a float EPFD (EP_FN_MULTIPLY / EP_FN_ADD...). ``conds`` maps PRKC tab -> CTDAs."""
     return [
         *_ep_header(ep, fn, tabs, prio, conds),
-        pack_sub("EPFT", struct.pack("<B", 1)),
+        pack_sub("EPFT", struct.pack("<B", EPFT_FLOAT)),
         pack_sub("EPFD", struct.pack("<f", value)),
         pack_sub("PRKF", b""),
     ]
 
 
 def ep_spell(ep: int, tabs: int, spell_fid: int, conds: dict[int, list[bytes]], prio: int = 0) -> list[bytes]:
-    """Entry point that casts a spell (function 10 = add leveled-list/spell)."""
+    """Entry point that casts a spell (EP_FN_ADD_SPELL)."""
     return [
-        *_ep_header(ep, 10, tabs, prio, conds),
-        pack_sub("EPFT", struct.pack("<B", 5)),
+        *_ep_header(ep, EP_FN_ADD_SPELL, tabs, prio, conds),
+        pack_sub("EPFT", struct.pack("<B", EPFT_FORMID)),
         pack_sub("EPFD", struct.pack("<I", spell_fid)),
         pack_sub("PRKF", b""),
     ]
@@ -206,7 +211,7 @@ def ep_spell(ep: int, tabs: int, spell_fid: int, conds: dict[int, list[bytes]], 
 def prke_ability(spel_fid: int) -> list[bytes]:
     """Non-entry-point PRKE block granting an ability spell."""
     return [
-        pack_sub("PRKE", struct.pack("<BBB", 1, 0, 0)),
+        pack_sub("PRKE", struct.pack("<BBB", PRKE_ABILITY, 0, 0)),
         pack_sub("DATA", struct.pack("<I", spel_fid)),
         pack_sub("PRKF", b""),
     ]
@@ -313,11 +318,11 @@ class PerkBuilder(EspBuilder):
         """Ability SPEL with (MGEF, magnitude, CTDAs) effects."""
         subs = [
             ("EDID", zstr(edid)),
-            ("OBND", bytes(12)),
+            ("OBND", EMPTY_OBND),
             ("FULL", zstr(full)),
             ("ETYP", struct.pack("<I", etyp)),
             ("DESC", b"\x00"),
-            ("SPIT", VANILLA_ABILITY_SPIT),
+            ("SPIT", ABILITY_SPIT),
         ]
         payload = pack_subs(subs)
         for mgef, magnitude, conds in effects:

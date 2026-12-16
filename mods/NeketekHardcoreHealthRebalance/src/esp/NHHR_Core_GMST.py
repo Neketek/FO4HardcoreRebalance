@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 from src.common.esp import EspPaths, build_esp, run_cli
+from src.common.esp_constants import DEFAULT_NEXT_OBJECT_ID, GMST_RECORD_VERSION_LEGACY
 from src.common.esp_gmst import GmstBuilder
 
 
 class Builder(GmstBuilder):
-    record_version = 95
-    next_object_id = 0x801
+    record_version = GMST_RECORD_VERSION_LEGACY
+    next_object_id = DEFAULT_NEXT_OBJECT_ID + 1  # 0x800 allocated to fHealthEnduranceMult
     include_intv = False
 
 
