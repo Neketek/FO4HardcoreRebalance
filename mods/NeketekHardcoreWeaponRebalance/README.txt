@@ -123,6 +123,10 @@ What's Included (Core Vanilla + DLC Only)
 20. NHWR_Opt_Perk_Rooted.esp (ESL-flagged, optional, 2 PERK records, zero scripts)
     - Description-only fix for Rooted Ranks 1 & 2 to accurately mention both Damage and Energy Resistance
       (vanilla AbPerkRooted already grants +25/+50 DR & ER while standing still; zero gameplay changes).
+21. NHWR_Core_Explosives.esp (ESL-flagged, core, 2 ENCH records, zero scripts)
+    - Scales Energy damage ENCH records for Plasma Grenade & Mine (EnchPlasmaGrenadeEnergyDmg 0x002458BF)
+      and Pulse Grenade & Mine (EnchPulseGrenadeEnergyDmg 0x00246087) to 520 Energy (matching NHWR's
+      520 Frag anchor; RobCo Patcher cannot patch ENCH records directly).
 
 Installation Notes
 ------------------
@@ -137,7 +141,7 @@ Installation Notes
   * DirectHit (required — load this mod BELOW DirectHit so our included DirectHit.ini sets
     fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0 & iPowerArmorNegation=1, and DISABLE any
     separate "DirectHit - Armor x2/x3/x4" submod to prevent double-stacking!)
-- Enable all 6 NHWR_Core_Perks_*.esp plugins (Ranged, Melee, Stealth, Explosives,
+- Enable NHWR_Core_Explosives.esp, all 6 NHWR_Core_Perks_*.esp plugins (Ranged, Melee, Stealth, Explosives,
   Combat, DLCFactions), NHWR_Core_Perks_Unarmored.esp,
   NHWR_Core_Perks_NPCMelee.esp, NHWR_Opt_Vehicles.esp,
   NHWR_Opt_GMST_DamageFormula.esp, and (optionally)

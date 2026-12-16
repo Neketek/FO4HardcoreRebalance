@@ -11,7 +11,8 @@ explosives:
   - { name: "Cryo Grenade & Cryo Mine", frag_rel: 0.75 }
   - { name: "Frag Mine", frag_rel: 0.85 }
   - { name: "Frag Grenade (Anchor)", frag_rel: 1.00 }
-  - { name: "Plasma Grenade & Mine (Phys + 150E)", frag_rel: 1.00 }
+  - { name: "Plasma Grenade & Mine (520 Phys + 520 Energy)", frag_rel: 1.00 }
+  - { name: "Pulse Grenade & Mine (Energy ENCH)", frag_rel: 1.00 }
   - { name: "Nuka-Cherry Grenade", frag_rel: 1.25 }
 
   # Launchers, Vehicles & Artillery

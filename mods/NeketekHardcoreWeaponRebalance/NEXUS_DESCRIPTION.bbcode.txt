@@ -102,7 +102,9 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 [*][b]Broadsider Cannonball Splash:[/b] 260
 [*][b]Baseball / Cryo Grenade & Cryo Mine:[/b] 390
 [*][b]Frag Mine:[/b] 445
-[*][b]Frag Grenade / Plasma Grenade & Mine (+150E):[/b] [b]520[/b]
+[*][b]Frag Grenade:[/b] [b]520[/b]
+[*][b]Pulse Grenade & Pulse Mine (NHWR_Core_Explosives.esp):[/b] [b]520 Energy[/b]
+[*][b]Plasma Grenade & Plasma Mine (NHWR_Core_Explosives.esp):[/b] [b]520 Physical + 520 Energy[/b]
 [*][b]Nuka-Cherry Grenade:[/b] 650
 [*][b]Exploding Cars & Vertibird Crash:[/b] 780
 [*][b]Missile Launcher Warhead:[/b] [b]910[/b]

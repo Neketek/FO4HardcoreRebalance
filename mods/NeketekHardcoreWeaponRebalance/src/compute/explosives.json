@@ -74,7 +74,15 @@
       "htk_center": 1
     },
     {
-      "name": "Plasma Grenade & Mine (Phys + 150E)",
+      "name": "Plasma Grenade & Mine (520 Phys + 520 Energy)",
+      "frag_rel": 1.0,
+      "damage": 520,
+      "final_epicenter": 514.8,
+      "final_half_radius": 174.6,
+      "htk_center": 1
+    },
+    {
+      "name": "Pulse Grenade & Mine (Energy ENCH)",
       "frag_rel": 1.0,
       "damage": 520,
       "final_epicenter": 514.8,

@@ -1,0 +1,4 @@
+- Added NHWR_Core_Explosives.esp (ESL-flagged, zero scripts) to scale explosive Energy ENCH damage records that RobCo Patcher cannot patch directly:
+  * Plasma Grenade & Plasma Mine (EnchPlasmaGrenadeEnergyDmg 0x002458BF): Energy damage scaled from vanilla 150 to 520 (now 520 Physical + 520 Energy, matching the 520 Frag Grenade anchor equally across both damage types).
+  * Pulse Grenade, Institute Pulse Grenade & Pulse Mine (EnchPulseGrenadeEnergyDmg 0x00246087): Energy damage scaled from vanilla 150 to 520.
+- Updating mid-save: install cleanly and enable the new NHWR_Core_Explosives.esp plugin in your mod manager's Plugins pane.
