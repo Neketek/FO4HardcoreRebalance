@@ -1,0 +1,14 @@
+{
+  "name": "neketek-damage-threshold-rebalance",
+  "version-string": "1.0.0",
+  "builtin-baseline": "b1b19307e2d2ec1eefbdb7ea069de7d4bcd31f01",
+  "dependencies": [
+    "fmt",
+    "spdlog",
+    "xbyak",
+    "rsm-binary-io",
+    "rsm-mmio",
+    "rapidcsv",
+    "boost-stl-interfaces"
+  ]
+}

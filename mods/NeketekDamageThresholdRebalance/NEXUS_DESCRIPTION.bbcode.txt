@@ -1,0 +1,20 @@
+[size=5][b]Neketek Damage Threshold Rebalance (NDTR)[/b][/size]
+
+Replaces Fallout 4's non-linear armor resistance curve for Physical and Energy damage with a clean, predictable Damage Threshold (DT) formula inspired by Fallout: New Vegas:
+
+[code]applied_damage = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - DT)[/code]
+
+[size=4][b]Key Features[/b][/size]
+[list]
+[*]Pure F4SE C++ plugin (CommonLibF4) — zero ESPs, zero Papyrus scripts, zero armor/NPC patching required.
+[*]Designed to pair directly with [b]DirectHit[/b]: reuses DirectHit's locational armor resolution (innate + worn armor piece DR/ER) 1:1 as Damage Threshold, working for both live combat hits and V.A.T.S. damage previews.
+[*]Configurable max reduction cap (default 80%, i.e. 20% minimum bleed-through) and DT ratio in [code]F4SE/Plugins/NeketekDamageThresholdRebalance.ini[/code].
+[*]Poison, Radiation, Fire, and Cryo resistances remain untouched.
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]F4SE
+[*]Address Library for F4SE Plugins
+[*]DirectHit (recommended for locational armor)
+[/list]
