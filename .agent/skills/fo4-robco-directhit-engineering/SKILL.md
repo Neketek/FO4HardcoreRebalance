@@ -39,8 +39,11 @@ description: >-
   - FO4 has no native `Mod Reload Speed` PERK Entry Point. Implement reload speed bonuses via `PRKE type 1` conditional Ability `SPEL` applying `MGEF 0x00127560` (`AbFortifyReloadSpeedMult` -> AV `0x2D3`).
 
 ## Binary ESL `.esp` Builder Conventions
-- Header flags: ESL (`0x0200`), HEDR version `0.95`.
+- **Framework:** each plugin is `src/esp/<Name>.py` (a `Builder(EspBuilder)` from `src/common/esp.py`) + `src/configs/esp/<Name>.yml`; shared helpers live in `esp_gmst.py` (GMST plugins), `esp_perks.py` (vanilla-based PERK/SPEL rebuilds, entry points, CTDA sets), `esp_spells.py` (SPEL/effect/ability-perk helpers), `vanilla.py` / `strings.py` (on-demand game-data readers). Build with `uv run scripts/build_esps.py [--check] [--only <Name>]`.
+- Header: ESL (`0x0200`), HEDR `0.95`, `numRecords` = records + GRUPs (TES4 excluded), one `MAST`+`DATA` pair per master (`masters:` list in the YAML overrides the class default); `INTV` is emitted unless the builder sets `include_intv = False`.
+- RobCo Patcher cannot patch `ENCH` (enchantment) records. Energy damage of Plasma/Pulse grenades lives in `ENCH` effects, so `NHWR_Core_Explosives.esp` overrides them (derived from the `balance.yml` Frag anchor).
 - Never emit `NPC_` overrides or Papyrus scripts.
-- Unlocalized `.esp` files overriding localized `.esm` records must emit null-terminated ASCII strings (not string table indices).
+- Unlocalized `.esp` files overriding localized `.esm` records must emit null-terminated ASCII strings (not string table indices); resolve vanilla localized names with `src.common.strings.localized_string`.
 - Preserve existing FormIDs across rebuilds (e.g., `NHWR_Core_Perks_NPCMelee.esp`: `0x01000800` Human, `0x01000802` Synth, `0x01000803` Super Mutant; Feral Ghouls intentionally excluded).
-- Always run `uv run .agent/scripts/nhwr/verify_perks_esp.py` after rebuilding any perk `.esp`.
+- Condition functions: `HasPerk` 448, `HasKeyword` 560, `HasMagicEffectKeyword` 693 (spell tabs), `GetBaseActorValue` 277 (perk attribute requirement, run-on reference player `0x14`).
+- After rebuilding any plugin run `uv run scripts/build_esps.py --check` and `uv run analysis/validate/verify_esps.py`.

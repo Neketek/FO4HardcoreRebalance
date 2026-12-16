@@ -15,14 +15,16 @@ Unified source monorepo for Neketek's Fallout 4 hardcore combat overhaul suite �
 ```text
 ├── balance.yml          # Shared combat balance anchors (470 HP, 165 DR, DirectHit curve)
 ├── deploy.yml           # Local MO2 deployment target configuration
-├── mods/                # Per-mod YAML configs, Jinja2 templates, renderers, compute scripts, ESLs & packages
-├── scripts/             # render_all.py, package.py, deploy_local.py
-└── src/common/          # Shared RobCo renderer, balance math, ammo/armor/explosive formulas & packager
+├── analysis/            # extract/ decompile/ balance/ validate/ - game-data inspection, calculators & validators
+├── mods/                # Per-mod YAML configs, Jinja2 templates, renderers, compute scripts, ESP builders & packages
+│   └── <Mod>/src/       # configs/ (YAML values), templates/, renderers/, compute/, esp/ (one builder per .esp)
+├── scripts/             # render_all.py, build_esps.py, package.py, deploy_local.py
+└── src/common/          # Shared RobCo renderer, ESP builder framework, balance math, formulas & packager
 ```
 
 ## Development Quick Start
 
-Requires **Python 3.12+**, **[uv](https://docs.astral.sh/uv/)**, and **Git LFS** (all `.esp` plugins are tracked via LFS).
+Requires **Python 3.12+**, **[uv](https://docs.astral.sh/uv/)**, **Git LFS** (all `.esp` plugins are tracked via LFS), and a **Fallout 4 install** (`FO4_DATA_DIR`) to rebuild plugins that transform vanilla records.
 
 ```powershell
 # Pull LFS binaries and install dependencies
@@ -33,6 +35,10 @@ uv sync
 uv run scripts/render_all.py
 uv run scripts/render_all.py --check
 
+# Rebuild the ESL plugins from their YAML configs (values) + builders (structure); --check compares bytes
+uv run scripts/build_esps.py
+uv run scripts/build_esps.py --check
+
 # Lint & format check
 uv run ruff check
 uv run ruff format --check
@@ -40,7 +46,7 @@ uv run ruff format --check
 # Build release zip archives into dist/
 uv run scripts/package.py --mod NHHR --version 1.4.0
 
-# Render, package, and deploy cleanly to local MO2 folders (see deploy.yml)
+# Render, build ESPs, package, and deploy cleanly to local MO2 folders (see deploy.yml)
 uv run scripts/deploy_local.py
 ```
 

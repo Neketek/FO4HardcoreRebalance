@@ -5,7 +5,7 @@
   - `NHHR`: `mods/NeketekHardcoreHealthRebalance/` (Nexus #112502)
   - `NHWR`: `mods/NeketekHardcoreWeaponRebalance/` (Nexus #112504)
   - `NHWRP`: `mods/NeketekHardcoreWeaponRebalancePatches/` (Nexus #112508)
-- Shared modules live in `src/common/` (`paths.py`, `robco.py`, `balance.py`, `ammo.py`, `armor.py`, `explosives.py`, `packaging.py`), root orchestration scripts in `scripts/` (`render_all.py`, `package.py`, `deploy_local.py`), shared balance anchors in `balance.yml`, and local MO2 deploy config in `deploy.yml`.
+- Shared modules live in `src/common/` (`paths.py`, `robco.py`, `balance.py`, `ammo.py`, `armor.py`, `explosives.py`, `packaging.py`, plus the ESP framework `esp.py`, `esp_gmst.py`, `esp_perks.py`, `esp_spells.py`, `vanilla.py`, `strings.py`), root orchestration scripts in `scripts/` (`render_all.py`, `build_esps.py`, `package.py`, `deploy_local.py`), analysis tooling in `analysis/`, shared balance anchors in `balance.yml`, and local MO2 deploy config in `deploy.yml`.
 - Always use the single root `uv` environment (`uv run ...` from the monorepo root). `src/` is installed editably via `hatchling` — never add `sys.path` hacks.
 
 ## Strict Mod Separation
@@ -20,18 +20,25 @@
 - **Group paired entries in one YAML:** When a creature/entity needs coordinated weapon and NPC patches (e.g., unarmed creatures), keep them grouped in one YAML config (`creature_melee_attack.yml`) and let renderers extract their respective sections.
 - **Ammo INI tables:** Keep ammo comments/tables strictly `KE (J) -> Ammo Damage` only.
 
+## ESP Builders
+- **Mirrored trio per plugin (same stem):** every shipped `<Name>.esp` is generated from `mods/<ModSlug>/src/configs/esp/<Name>.yml` (all tunable values: magnitudes, HP, percentages, level requirements, perk names/descriptions, header description) + `mods/<ModSlug>/src/esp/<Name>.py` (structure only: a `Builder(EspBuilder)` subclass on the shared base in `src/common/esp.py`). Tweaking a value means editing the YAML and running `uv run scripts/build_esps.py [--mod X] [--only <Name>]`; edit the `.py` only for structural changes. Never edit `.esp` files by hand.
+- **Gate with `--check`:** `uv run scripts/build_esps.py --check` rebuilds in memory and compares bytes with the committed `.esp` files (like `render_all.py --check`). When refactoring a builder, first reproduce the committed bytes exactly, then change values.
+- **Raw FormIDs & values:** every raw FormID in `src/configs/esp/*.yml` carries an inline `# <EDID> (<Name>)` comment (`# <EDID>` for constants in builders). Derive shared numbers from `balance.yml` via `src.common.balance` instead of repeating them.
+- **Vanilla data is read, never saved:** builders that transform vanilla records (`PERK`, `BPTD`, `MSTT`, localized strings) parse the game install on demand via `src.common.vanilla` / `src.common.strings` (`FO4_DATA_DIR`). Never commit or cache parsed game data; the game install is required to rebuild those plugins.
+- **Build process:** `scripts/deploy_local.py` renders INIs, builds ESPs, packages, then deploys (`--no-esp` / `--no-render` to skip steps).
+
 ## Balance Anchors & Compute Architecture
 - Shared balance anchors (`human_health_max`, `max_dr`, `damage_factor`, `scaling_exp`, `max_coeff`, `round_step`, `frag_hp_rel`) live in root `balance.yml` and are loaded via `src/common/balance.py`.
 - Per-mod compute relation configs live flat in `mods/<ModSlug>/src/configs/*.compute.config.yml` and feed `mods/<ModSlug>/src/compute/*.py`.
 - Round computed final balance values up to multiples of `round_step` (`5`) using `src.common.balance.round_value`.
 - Balance NPC/enemy damage against `human_health_max` and `max_dr` (Assault Marine / Heavy Metal chest ×3 DirectHit, without Toughness/Refractor). Balance explosives and creatures on a perkless basis; balance armed humanoids using dedicated NPC perks (never reuse player perks with player-specific side effects).
 
-## Code Quality & `.agent/scripts/`
-- **Always run Ruff on non-agent Python edits:** After creating or editing any Python file under `src/`, `scripts/`, or `mods/*/src/`, run `uv run ruff check` and `uv run ruff format --check` (`line-length = 120`, `.agent` excluded).
-- **Reusable helper scripts:** Save ESP builders, ESM extractors, validators, and calculators in `.agent/scripts/<mod_alias>/` (or `.agent/scripts/` if cross-mod) — never in scratch/tmp. Every script must start with a docstring containing `Purpose:`, `Prereqs:`, `Outputs:`, and `Usage:`, and resolve paths via `REPO_ROOT = Path(__file__).resolve().parents[3]` and `os.environ.get("FO4_DATA_DIR", r"D:\Modding\StockGame\Fallout 4\Data")`. Only `.agent/scripts/.cache/`, `__pycache__/`, and `*.pyc` are gitignored.
+## Code Quality & `analysis/`
+- **Always run Ruff on Python edits:** After creating or editing any Python file under `src/`, `scripts/`, `analysis/`, or `mods/*/src/` (including `src/esp/`), run `uv run ruff check` and `uv run ruff format --check` (`line-length = 120`).
+- **Reusable analysis scripts:** Save extractors, record decompilers/dumpers, balance calculators, and validators in `analysis/<category>/` (`extract/`, `decompile/`, `balance/`, `validate/`; add a new category subdirectory when none fits) — never in scratch/tmp. Every script must start with a docstring containing `Purpose:`, `Prereqs:`, `Outputs:`, and `Usage:` (`uv run analysis/<category>/<script>.py`), resolve repo paths via `src.common.paths` and the game via `src.common.vanilla.GAME_DATA_DIR` (`FO4_DATA_DIR`), and print to stdout without saving parsed game data.
 
 ## ESPs, Packaging, Changelogs & Nexus Descriptions
-- **ESLs & Git LFS:** All `.esp` files must stay ESL-flagged (`0x0200`), HEDR `0.95`, zero `NPC_` edits, zero Papyrus scripts, and tracked via Git LFS (`.gitattributes`).
+- **ESLs & Git LFS:** All `.esp` files must stay ESL-flagged (`0x0200`), HEDR `0.95`, zero `NPC_` edits, zero Papyrus scripts, generated by their builders (see ESP Builders), and tracked via Git LFS (`.gitattributes`).
 - **Packaging (`mods/<ModSlug>/package.yml`):** Supports explicit paths and glob patterns (`src/common/packaging.py`). Update `package.yml` whenever adding or renaming shipped files.
 - **Release Changelog Policy:** Save plain-text, Nexus-ready changelogs to `mods/<ModSlug>/changelogs/<ModName>_<version>.changelog.txt` and present the changelog to the user in a plain-text code block.
 - **Nexus Description Policy:** Never modify `mods/<ModSlug>/NEXUS_DESCRIPTION.bbcode.txt` automatically — only edit it when explicitly requested.
