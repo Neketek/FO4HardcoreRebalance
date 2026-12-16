@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """
-Purpose: Calculate Fallout 4 / DirectHit damage, blocked %, and hits-to-kill for any resistance type (DR/ER/elemental), armor mult, natural resist, BPM, AP, pellets, and GMST curve.
-Prereqs: None (CLI & importable module; defaults match _GMST_DamageFormula.esp Factor=0.344, Exp=0.65; pass --factor 0.15 --exp 0.365 for vanilla).
+Purpose: Calculate Fallout 4 / DirectHit damage, blocked %, and hits-to-kill for any resistance type
+         (DR/ER/elemental), armor mult, natural resist, BPM, AP, pellets, and GMST curve.
+Prereqs: None (CLI & importable module; defaults match the NHWR damage-formula GMST plugin Factor=0.344,
+         Exp=0.65; pass --factor 0.15 --exp 0.365 for vanilla).
 Outputs: Formatted damage/HTK table to stdout.
-Usage:   python .agent/scripts/fo4_dmg_calc.py -d 126 -r 42 -m 3 -n 0 --bpm 1.0
+Usage:   uv run analysis/balance/fo4_dmg_calc.py -d 126 -r 42 -m 3 -n 0 --bpm 1.0
 
 Formula (Fallout 4 & DirectHitRD.dll CombatUtilities::CalculateDamageFactor):
   EffectiveResist = ((ArmorResist * ArmorMult) + NaturalResist) * (1 - ArmorPen)
@@ -13,8 +15,6 @@ Formula (Fallout 4 & DirectHitRD.dll CombatUtilities::CalculateDamageFactor):
 
 import argparse
 import math
-from typing import List, Tuple
-
 
 F_DAMAGE_FACTOR = 0.344
 F_SCALING_EXP = 0.65
@@ -80,7 +80,7 @@ def hits_to_kill(final_dmg: float, hp: float) -> str:
     return str(math.ceil(hp / final_dmg))
 
 
-def format_table(rows: List[Tuple[str, dict]], hp_targets: List[float]) -> str:
+def format_table(rows: list[tuple[str, dict]], hp_targets: list[float]) -> str:
     headers = [
         "Scenario",
         "Raw",
@@ -114,8 +114,7 @@ def format_table(rows: List[Tuple[str, dict]], hp_targets: List[float]) -> str:
     lines = []
     for idx, row in enumerate(table):
         line = " | ".join(
-            str(cell).ljust(widths[i]) if i == 0 else str(cell).rjust(widths[i])
-            for i, cell in enumerate(row)
+            str(cell).ljust(widths[i]) if i == 0 else str(cell).rjust(widths[i]) for i, cell in enumerate(row)
         )
         lines.append(line)
         if idx == 0:
@@ -126,15 +125,33 @@ def format_table(rows: List[Tuple[str, dict]], hp_targets: List[float]) -> str:
 def main():
     p = argparse.ArgumentParser(description="Fallout 4 / DirectHit Damage Calculator")
     p.add_argument("-d", "--damage", type=float, nargs="+", required=True, help="Incoming raw damage value(s)")
-    p.add_argument("-r", "--resist", type=float, nargs="+", required=True, help="Base armor resistance value(s) (DR/ER/etc.)")
-    p.add_argument("-m", "--mult", type=float, nargs="+", default=[1.0], help="DirectHit armor multiplier(s) (default: 1.0)")
-    p.add_argument("-n", "--natural", type=float, default=0.0, help="Unmultiplied natural/innate/perk resistance (default: 0)")
-    p.add_argument("-b", "--bpm", type=float, default=1.0, help="Body part multiplier (default: 1.0; head=2.5, limbs=0.75)")
+    p.add_argument(
+        "-r", "--resist", type=float, nargs="+", required=True, help="Base armor resistance value(s) (DR/ER/etc.)"
+    )
+    p.add_argument(
+        "-m", "--mult", type=float, nargs="+", default=[1.0], help="DirectHit armor multiplier(s) (default: 1.0)"
+    )
+    p.add_argument(
+        "-n", "--natural", type=float, default=0.0, help="Unmultiplied natural/innate/perk resistance (default: 0)"
+    )
+    p.add_argument(
+        "-b", "--bpm", type=float, default=1.0, help="Body part multiplier (default: 1.0; head=2.5, limbs=0.75)"
+    )
     p.add_argument("--ap", type=float, default=0.0, help="Armor penetration fraction (e.g. 0.30 for 30%% ignore)")
     p.add_argument("--proj", type=int, default=1, help="Projectile count (e.g. 8 for shotguns)")
-    p.add_argument("--factor", type=float, default=F_DAMAGE_FACTOR, help="Damage factor GMST (NHWR: 0.344, vanilla: 0.15)")
-    p.add_argument("--exp", type=float, default=F_SCALING_EXP, help="Armor reduction exponent GMST (NHWR: 0.65, vanilla: 0.365)")
-    p.add_argument("--hp", type=float, nargs="+", default=[200.0, 250.0, 350.0], help="HP pools for hits-to-kill (default: 200 250 350)")
+    p.add_argument(
+        "--factor", type=float, default=F_DAMAGE_FACTOR, help="Damage factor GMST (NHWR: 0.344, vanilla: 0.15)"
+    )
+    p.add_argument(
+        "--exp", type=float, default=F_SCALING_EXP, help="Armor reduction exponent GMST (NHWR: 0.65, vanilla: 0.365)"
+    )
+    p.add_argument(
+        "--hp",
+        type=float,
+        nargs="+",
+        default=[200.0, 250.0, 350.0],
+        help="HP pools for hits-to-kill (default: 200 250 350)",
+    )
     p.add_argument("--labels", type=str, nargs="*", default=None, help="Optional labels matching --resist entries")
     args = p.parse_args()
 
