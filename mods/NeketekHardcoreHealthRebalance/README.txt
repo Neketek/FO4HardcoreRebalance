@@ -11,13 +11,13 @@ based on Hardcore Health Overhaul v1.5.1 (Nexus #68655).
 
 What's Included
 ---------------
-1. F4SE\Plugins\RobCo_Patcher\race\Neketek Hardcore Health Rebalance\NHHR_Races.ini
+1. F4SE\Plugins\RobCo_Patcher\race\NHHR\races.ini
    - Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla + DLC
      races (including PowerArmorRace and mod-added humanoid races via keywords).
    - Equipped armor and Power Armor stats are unaffected.
    - LibertyPrimeRace and DLC03VRDataRetrieverRace are intentionally untouched for quest safety.
 
-2. F4SE\Plugins\RobCo_Patcher\npc\Neketek Hardcore Health Rebalance\NHHR_NPCs.ini
+2. F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini
    - Strips PCLevelMult (sets fixed level 50) and disables AutoCalcStats globally (excluding the Player).
    - Normalizes Health, DR, and ER across all vanilla + DLC humans, ghouls, super mutants, creatures, robots,
      turrets, vertibirds, Synth Coursers, named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player.
@@ -69,13 +69,15 @@ What's Included
      without a companion (via AbPerkLoneWandererCarryWeight SPEL:00248901).
 
 8. NHHR_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
-   - Rebalances Medic (INT 2, reduced level reqs 1 / 12 / 24 / 36) so Stimpaks and RadAway scale
-     more moderately over longer durations instead of turning into a 3-second full-heal burst
-     (keeping food and Cannibal relevant):
-       * Rank 1 (Lv  1): 35% HP / 350 Rads over  6s (5.83%/s)
-       * Rank 2 (Lv 12): 45% HP / 450 Rads over  8s (5.63%/s)
-       * Rank 3 (Lv 24): 50% HP / 500 Rads over  9s (5.56%/s)
-       * Rank 4 (Lv 36): 55% HP / 550 Rads over 10s (5.50%/s)
+   - Self-contained Stimpak, RadAway & Medic rebalance (INT 2, reduced level reqs 1 / 12 / 24 / 36):
+     lowers unperked Stimpak & RadAway base effects to 20% over 4s (5%/s & 50 Rads/s, preserving limb
+     healing and Survival debuffs) and scales Medic cleanly to 50% (2 Stimpaks = full heal) with a 2x
+     speed capstone:
+       * Base (no perk): 20% HP / 200 Rads over  4s ( 5.00%/s)
+       * Rank 1 (Lv  1): 30% HP / 300 Rads over  6s ( 5.00%/s)
+       * Rank 2 (Lv 12): 40% HP / 400 Rads over  8s ( 5.00%/s)
+       * Rank 3 (Lv 24): 50% HP / 500 Rads over 10s ( 5.00%/s)
+       * Rank 4 (Lv 36): 50% HP / 500 Rads over  5s (10.00%/s, twice as fast)
    - Also updates the Medicine Bobblehead (PerkBobbleheadMedicine) from vanilla's hardcoded
      per-rank flat bonuses to a clean +10% (x1.10) Stimpak multiplier at all ranks.
 

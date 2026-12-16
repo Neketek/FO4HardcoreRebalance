@@ -1,0 +1,8 @@
+- Rebalanced optional Medic module (NHHR_Opt_Perk_Medic.esp) into a self-contained Stimpak, RadAway, and Medic progression:
+  * Base Stimpak & RadAway (no perk): lowered to 20% HP / 200 Rads over 4s (5%/s HP and 50 Rads/s), preserving limb healing, companion effects, and Survival debuffs.
+  * Rank 1 (Lv 1): 30% HP / 300 Rads over 6s (5%/s).
+  * Rank 2 (Lv 12): 40% HP / 400 Rads over 8s (5%/s).
+  * Rank 3 (Lv 24): 50% HP / 500 Rads over 10s (5%/s; 2 Stimpaks = full heal).
+  * Rank 4 (Lv 36): Stimpaks and RadAway heal and remove radiation twice as fast (50% HP / 500 Rads over 5s, 10%/s).
+  * Medicine Bobblehead remains a clean +10% (x1.10) Stimpak multiplier at all ranks.
+- Safe to update mid-save.
