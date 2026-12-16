@@ -1,0 +1,14 @@
+description: "Neketek Hardcore Health Rebalance - Cannibal Perk Heal Rebalance ({totals} HP over {durations}; ESL-flagged)."
+
+spell:
+  formid: 0x0005B2E0  # PerkCannibalHeal (Cannibal)
+  edid: PerkCannibalHeal
+  name: Cannibal
+  effect: 0x00023735  # RestoreHealthFood (Restore Health)
+
+# One heal-over-time effect per perk rank. `perk` is the vanilla rank perk used to gate the effect
+# (rank 1 has no perk of its own; it applies when no higher rank is owned).
+ranks:
+  - { perk: null, hp_per_second: 5.0, duration: 10 }
+  - { perk: 0x001D1A62, hp_per_second: 5.0, duration: 15 }  # Cannibal02 (Cannibal)
+  - { perk: 0x001D1A63, hp_per_second: 10.0, duration: 15 }  # Cannibal03 (Cannibal)

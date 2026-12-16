@@ -1,0 +1,51 @@
+﻿description: "Core general combat perks (Bloody Mess, Black Widow/Lady Killer, Nerd Rage!; ESL-flagged, zero scripts)."
+
+# Bloody Mess: limb = Mod Limb Damage multiplier. keep_non_ep keeps the vanilla gore ability block;
+# keep_eps keeps vanilla entry points (136 = chain explosion on rank 4).
+bloody_mess:
+  name: Bloody Mess
+  ranks:
+    - { edid: BloodyMessPerk01, limb: 1.15, keep_non_ep: true,
+        desc: "+15% limb crippling damage in combat, and enemies may randomly explode into gory red paste." }
+    - { edid: BloodyMessPerk02, limb: 1.30, desc: "You now deal +30% limb crippling damage in combat." }
+    - { edid: BloodyMessPerk03, limb: 1.45, desc: "You now deal +45% limb crippling damage in combat." }
+    - { edid: BloodyMessPerk04, limb: 1.60, keep_eps: [136],
+        desc: "You now deal +60% limb crippling damage, and when an enemy explodes, nearby enemies may suffer the same fate." }
+
+# Black Widow / Lady Killer: vats = added V.A.T.S. hit chance, crit = added critical damage taken by the target sex,
+# persuasion = persuasion chance bonus. sex: 0 = male targets, 1 = female targets. {target} is filled into desc.
+seducers:
+  - name: Black Widow
+    sex: 0
+    target: Men
+    ranks:
+      - { edid: BlackWidow01, vats: 0.05, crit: 0.10, persuasion: 10.0,
+          desc: "+5% V.A.T.S. hit chance overall; {target} are easier to persuade in dialogue and take +10% critical damage." }
+      - { edid: BlackWidow02, vats: 0.10, crit: 0.20, persuasion: 20.0,
+          desc: "+10% V.A.T.S. hit chance overall; {target} are even easier to persuade and pacify, and take +20% critical damage." }
+      - { edid: BlackWidow03, vats: 0.15, crit: 0.30, persuasion: 30.0,
+          desc: "+15% V.A.T.S. hit chance overall; {target} are much easier to persuade and pacify, and take +30% critical damage." }
+  - name: Lady Killer
+    sex: 1
+    target: Women
+    ranks:
+      - { edid: LadyKiller01, vats: 0.05, crit: 0.10, persuasion: 10.0,
+          desc: "+5% V.A.T.S. hit chance overall; {target} are easier to persuade in dialogue and take +10% critical damage." }
+      - { edid: LadyKiller02, vats: 0.10, crit: 0.20, persuasion: 20.0,
+          desc: "+10% V.A.T.S. hit chance overall; {target} are even easier to persuade and pacify, and take +20% critical damage." }
+      - { edid: LadyKiller03, vats: 0.15, crit: 0.30, persuasion: 30.0,
+          desc: "+15% V.A.T.S. hit chance overall; {target} are much easier to persuade and pacify, and take +30% critical damage." }
+
+# Nerd Rage!: below `health_threshold` (fraction of max Health) each rank applies incoming = Mod Incoming Damage and
+# ap = V.A.T.S. AP cost multipliers, plus +resist DR and ER through the AbPerkNerdRage ability spell.
+nerd_rage:
+  name: Nerd Rage!
+  health_threshold: 0.2
+  spell: { formid: 0x0004D884, edid: AbPerkNerdRage, full: "Nerd Rage!" }  # AbPerkNerdRage (Nerd Rage!)
+  ranks:
+    - { edid: NerdRage01, incoming: 0.95, ap: 0.95, resist: 25.0, keep_non_ep: true,
+        desc: "When your Health drops below 20%, time slows, you gain +25 DR and ER, take 5% less incoming damage, and V.A.T.S. attacks cost 5% less AP." }
+    - { edid: NerdRage02, incoming: 0.85, ap: 0.85, resist: 50.0,
+        desc: "When your Health drops below 20%, time slows longer, you gain +50 DR and ER, take 15% less incoming damage, and V.A.T.S. attacks cost 15% less AP." }
+    - { edid: NerdRage03, incoming: 0.75, ap: 0.75, resist: 75.0,
+        desc: "When your Health drops below 20%, you gain +75 DR and ER, take 25% less incoming damage, V.A.T.S. attacks cost 25% less AP, and kills restore some lost Health." }

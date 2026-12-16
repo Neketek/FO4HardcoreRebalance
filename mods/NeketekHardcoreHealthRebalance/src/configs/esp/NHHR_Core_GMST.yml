@@ -1,0 +1,8 @@
+description: "Health & Endurance GMSTs for Neketek Hardcore Health Rebalance (ESL-flagged, zero NPC edits)."
+
+# Player health = 190 + (END * 10) + perks; no health from level-ups.
+gmsts:
+  - { formid: 0x00023BB9, edid: fNPCHealthLevelBonus, value: 0.0 }  # fNPCHealthLevelBonus (vanilla 5.0)
+  - { formid: 0x000E6EAC, edid: fAVDHealthStartEndMult, value: 10.0 }  # fAVDHealthStartEndMult (vanilla 5.0)
+  - { formid: 0x000E6F16, edid: fHealthEnduranceOffset, value: 0.0 }  # fHealthEnduranceOffset (vanilla 2.5)
+  - { formid: 0x01000800, edid: fHealthEnduranceMult, value: 0.0 }  # fHealthEnduranceMult (vanilla 0.5)

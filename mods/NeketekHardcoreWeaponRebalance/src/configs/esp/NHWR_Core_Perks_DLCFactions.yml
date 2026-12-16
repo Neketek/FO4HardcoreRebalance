@@ -1,0 +1,33 @@
+﻿description: "Core DLC faction perks (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom; ESL-flagged, zero scripts)."
+
+# Nuka-World raider perks: every bonus is capped at 10%. Values are multipliers applied by each entry point.
+ace_operator:
+  edid: DLC04_PerkRaiderOperators
+  name: Ace Operator
+  desc: "You are 10% harder to detect in shadows, and silenced weapons have 10% better accuracy and cost 10% less AP in V.A.T.S."
+  detection: 0.90  # Mod Detection (shadows)
+  accuracy: 0.90  # silenced weapons spread
+  ap: 0.90  # silenced weapons V.A.T.S. AP cost
+
+pack_alpha:
+  edid: DLC04_PerkRaiderPack
+  name: Pack Alpha
+  desc: "You take 10% less incoming damage and deal 10% more damage with unarmed and melee attacks."
+  incoming: 0.90
+  damage: 1.10  # unarmed and melee attacks
+  poison: 0.90  # incoming damage while the last hit is dtPoison
+  poison_damage_type: 0x00060A84  # dtPoison
+
+# Far Harbor perks: damage multiplier by radiation level band (lo <= Rads < hi, open-ended when hi is omitted);
+# `prio` orders the stacked entries so only the highest matching band applies.
+atom_perks:
+  desc: "The higher your radiation level, the more damage you deal (up to +10% at 900+ Rads)."
+  perks:
+    - { edid: DLC03MQ06_CrusaderOfAtomPerk, name: Crusader of Atom }
+    - { edid: DLC03MQ06_InquisitorOfAtomPerk, name: Inquisitor of Atom }
+  bands:
+    - { lo: 900, mult: 1.10, prio: 5 }
+    - { lo: 700, hi: 900, mult: 1.08, prio: 4 }
+    - { lo: 500, hi: 700, mult: 1.06, prio: 3 }
+    - { lo: 300, hi: 500, mult: 1.04, prio: 2 }
+    - { lo: 100, hi: 300, mult: 1.02, prio: 1 }

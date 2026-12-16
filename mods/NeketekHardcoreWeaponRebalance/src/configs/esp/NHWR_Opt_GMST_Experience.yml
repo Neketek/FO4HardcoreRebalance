@@ -1,0 +1,5 @@
+description: "Neketek Hardcore Weapon Rebalance - Experience Game Settings (fXPModBase = {fXPModBase}, fXPModMult = {fXPModMult})."
+
+gmsts:
+  - { formid: 0x000AA777, edid: fXPModBase, value: 2.0 }  # fXPModBase (vanilla 1.0, 2x base XP)
+  - { formid: 0x000AA776, edid: fXPModMult, value: 0.05 }  # fXPModMult (vanilla 0.03, 5% XP per Intelligence)

@@ -11,6 +11,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MODS_DIR = REPO_ROOT / "mods"
 DIST_DIR = REPO_ROOT / "dist"
 DEPLOY_CONFIG = REPO_ROOT / "deploy.yml"
+ANALYSIS_DIR = REPO_ROOT / "analysis"
 
 
 @dataclass(frozen=True)
@@ -24,6 +25,8 @@ class ModInfo:
     configs_dir: Path
     templates_dir: Path
     renderers_dir: Path
+    esp_dir: Path
+    esp_configs_dir: Path
     robco_out_dir: Path
 
 
@@ -53,6 +56,8 @@ def _build_mod_info(mod_root: Path) -> ModInfo:
         configs_dir=src_dir / "configs",
         templates_dir=src_dir / "templates",
         renderers_dir=src_dir / "renderers",
+        esp_dir=src_dir / "esp",
+        esp_configs_dir=src_dir / "configs" / "esp",
         robco_out_dir=resolved / "F4SE" / "Plugins" / "RobCo_Patcher",
     )
 

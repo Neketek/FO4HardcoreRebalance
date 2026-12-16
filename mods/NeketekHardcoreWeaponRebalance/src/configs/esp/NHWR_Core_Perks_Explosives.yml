@@ -1,0 +1,14 @@
+﻿description: "Core explosives perk (Demolition Expert: R1 crafting unlock, R2-R4 +25/50/75% dmg; ESL-flagged, zero scripts)."
+
+# damage = Mod Explosive Damage multiplier (omitted = no entry). `keep_eps` = vanilla utility entry points preserved
+# (133 = grenade arc, 100 = explosion radius, 144 = V.A.T.S. mine/grenade double damage).
+demolition_expert:
+  name: Demolition Expert
+  ranks:
+    - { edid: DemolitionExpert01, desc: "You can craft explosives at any Chemistry Station." }
+    - { edid: DemolitionExpert02, damage: 1.25, keep_eps: [133],
+        desc: "Your explosives do 25% more damage, and grenades gain a throwing arc." }
+    - { edid: DemolitionExpert03, damage: 1.50, keep_eps: [100],
+        desc: "Your explosives do 50% more damage and affect a larger area." }
+    - { edid: DemolitionExpert04, damage: 1.75, keep_eps: [144],
+        desc: "Your explosives do 75% more damage. Mines and grenades shot in V.A.T.S. detonate for double damage." }

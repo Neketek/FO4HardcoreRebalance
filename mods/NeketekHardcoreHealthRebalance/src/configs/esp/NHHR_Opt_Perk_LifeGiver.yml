@@ -1,0 +1,23 @@
+description: "Neketek Hardcore Health Rebalance - Life Giver Perk Rebalance ({bonuses} = +{total_hp} Max HP; ESL-flagged, zero scripts)."
+
+hp_bonus_per_rank: 60.0  # vanilla +20
+heal_rate_rank3: 0.1  # % max HP/s out of combat (vanilla 0.5)
+
+effects:
+  max_health: 0x0004A0D2  # AbFortifyHealth (Fortify Health)
+  heal_rate: 0x0004D8A8  # AbFortifyHealRate (Fortify Heal Rate)
+
+requirement: { avif: 0x000002C4, minimum: 3 }  # Endurance >= 3
+
+# Rank 3 also carries the out-of-combat regeneration effect.
+ranks:
+  - perk: { formid: 0x0004A0CF, edid: LifeGiver01, level: 0 }  # LifeGiver01 (Life Giver)
+    spell: { formid: 0x0004A0D3, edid: AbPerkLifeGiver01 }  # AbPerkLifeGiver01 (Life Giver)
+    desc: "You embody wellness! Instantly gain +{hp:g} maximum Health."
+  - perk: { formid: 0x001D2465, edid: LifeGiver02, level: 8 }  # LifeGiver02 (Life Giver)
+    spell: { formid: 0x001D2464, edid: AbPerkLifeGiver02 }  # AbPerkLifeGiver02 (Life Giver)
+    desc: "You instantly gain another +{hp:g} maximum Health."
+  - perk: { formid: 0x001D2467, edid: LifeGiver03, level: 20 }  # LifeGiver03 (Life Giver)
+    spell: { formid: 0x001D2466, edid: AbPerkLifeGiver03 }  # AbPerkLifeGiver03 (Life Giver)
+    regen: true
+    desc: "You instantly gain another +{hp:g} maximum Health, and slowly regenerate lost Health."

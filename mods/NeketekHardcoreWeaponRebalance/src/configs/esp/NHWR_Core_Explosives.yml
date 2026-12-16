@@ -1,0 +1,6 @@
+﻿description: "Neketek Hardcore Weapon Rebalance - Core Explosives Energy ENCH overrides (Plasma & Pulse Grenade/Mine {frag_damage} Energy; ESL-flagged, zero scripts)."
+
+# Energy damage = frag anchor (balance.yml: human_health_max x frag_hp_rel, rounded) x frag_rel, rounded up to round_step.
+enchantments:
+  - { form_id: 0x002458BF, edid: EnchPlasmaGrenadeEnergyDmg, name: Energy Dmg, frag_rel: 1.0 }  # EnchPlasmaGrenadeEnergyDmg (Energy Dmg)
+  - { form_id: 0x00246087, edid: EnchPulseGrenadeEnergyDmg, name: Energy Dmg, frag_rel: 1.0 }  # EnchPulseGrenadeEnergyDmg (Energy Dmg)

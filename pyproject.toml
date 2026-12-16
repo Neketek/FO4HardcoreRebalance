@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "neketek-hardcore-fallout-overhaul"
 version = "1.0.0"
-description = "Unified RobCo Patcher template, config, packaging, and local deployment monorepo for Neketek's Hardcore Fallout 4 Overhaul suite"
+description = "Unified RobCo Patcher template, config, ESP builder, packaging, and local deployment monorepo for Neketek's Hardcore Fallout 4 Overhaul suite"
 requires-python = ">=3.12"
 dependencies = [
     "jinja2>=3.1.4",
@@ -24,7 +24,6 @@ packages = ["src"]
 [tool.ruff]
 line-length = 120
 target-version = "py312"
-extend-exclude = [".agent"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

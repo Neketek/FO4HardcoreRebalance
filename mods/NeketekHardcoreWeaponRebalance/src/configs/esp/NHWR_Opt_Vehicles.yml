@@ -1,0 +1,17 @@
+description: "Neketek Hardcore Weapon Rebalance - Vehicle Health & Resistance ({car_hp} HP Cars, {truck_hp} HP Vans/Trucks, {phys_res}% Physical / {ener_res}% Energy Resistance)."
+
+car_hp: &car_hp 1000
+truck_hp: &truck_hp 1800
+phys_res: 30  # percent
+ener_res: 25  # percent
+
+damage_types:
+  physical: 0x00060A87  # dtPhysical
+  energy: 0x00060A81  # dtEnergy
+
+# First matching editor-ID prefix wins; FULL name is replaced with an ASCII string.
+classes:
+  - { prefix: car, name: Car, hp: *car_hp }
+  - { prefix: vaulttecvan, name: Van, hp: *truck_hp }
+  - { prefix: truck, name: Truck, hp: *truck_hp }
+  - { prefix: pickuptruck, name: Truck, hp: *truck_hp }

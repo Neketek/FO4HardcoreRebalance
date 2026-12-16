@@ -1,0 +1,12 @@
+﻿description: "Neketek Hardcore Weapon Rebalance - Optional Rooted description fix (mentions both DR and ER; ESL-flagged, zero scripts)."
+
+# Vanilla effects are preserved; only text and the melee/unarmed damage multiplier (EPFD) are configurable.
+perks:
+  - form_id: 0x001D247F  # Rooted01 (Rooted)
+    name: Rooted
+    desc: "You're part tree! While standing still, you gain +25 Damage and Energy Resistance and your melee and unarmed attacks deal 25% more damage."
+    melee_damage_mult: 1.25
+  - form_id: 0x001D2480  # Rooted02 (Rooted)
+    name: Rooted
+    desc: "While standing still, you now gain +50 Damage and Energy Resistance and your melee and unarmed attacks deal 50% more damage."
+    melee_damage_mult: 1.5

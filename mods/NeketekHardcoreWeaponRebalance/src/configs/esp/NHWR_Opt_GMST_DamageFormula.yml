@@ -1,0 +1,21 @@
+description: "Neketek Hardcore Weapon Rebalance - Revised Armor Damage Formula (Factor={fPhysicalDamageFactor}, Exp={fPhysicalArmorDmgReductionExp})."
+
+# Armor DR curve: DamageCoeff = min(max_coeff, (Damage * Factor / Resist) ** Exp).
+# Factor/Exp values come from root balance.yml (damage_factor / scaling_exp); `kind` selects which one.
+gmsts:
+  - { formid: 0x000769CB, edid: fPhysicalDamageFactor, kind: factor }  # fPhysicalDamageFactor
+  - { formid: 0x0017D8A9, edid: fPhysicalArmorDmgReductionExp, kind: exp }  # fPhysicalArmorDmgReductionExp
+  - { formid: 0x000769C8, edid: fEnergyDamageFactor, kind: factor }  # fEnergyDamageFactor
+  - { formid: 0x0017D8A6, edid: fEnergyArmorDmgReductionExp, kind: exp }  # fEnergyArmorDmgReductionExp
+  - { formid: 0x000769C9, edid: fFireDamageFactor, kind: factor }  # fFireDamageFactor
+  - { formid: 0x0017D8A7, edid: fFireArmorDmgReductionExp, kind: exp }  # fFireArmorDmgReductionExp
+  - { formid: 0x000769CA, edid: fFrostDamageFactor, kind: factor }  # fFrostDamageFactor
+  - { formid: 0x0017D8A8, edid: fFrostArmorDmgReductionExp, kind: exp }  # fFrostArmorDmgReductionExp
+  - { formid: 0x000769CC, edid: fPoisonDamageFactor, kind: factor }  # fPoisonDamageFactor
+  - { formid: 0x0017D8AA, edid: fPoisonArmorDmgReductionExp, kind: exp }  # fPoisonArmorDmgReductionExp
+  - { formid: 0x000769CD, edid: fRadsDamageFactor, kind: factor }  # fRadsDamageFactor
+  - { formid: 0x0017D8AB, edid: fRadsArmorDmgReductionExp, kind: exp }  # fRadsArmorDmgReductionExp
+  - { formid: 0x000769CE, edid: fShockDamageFactor, kind: factor }  # fShockDamageFactor
+  - { formid: 0x0017D8AC, edid: fShockArmorDmgReductionExp, kind: exp }  # fShockArmorDmgReductionExp
+  - { formid: 0x0007E293, edid: fLimbDamageFactor, kind: factor }  # fLimbDamageFactor
+  - { formid: 0x0004974C, edid: fLimbArmorDmgReductionExp, kind: exp }  # fLimbArmorDmgReductionExp

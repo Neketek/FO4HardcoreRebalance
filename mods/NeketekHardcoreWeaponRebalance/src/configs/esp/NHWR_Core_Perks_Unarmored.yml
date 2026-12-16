@@ -1,0 +1,27 @@
+﻿description: "Neketek Hardcore Weapon Rebalance - Toughness & Refractor (+{totals} unarmored, half when armored; ESL-flagged, zero scripts)."
+
+# Per-rank bonus. Armored total = this value, unarmored total = 2x this value (base bank + unarmored bank).
+unarmored_magnitudes: [8, 16, 24, 32, 40]
+
+# Perks are listed rank 1..5 (min character level in `level`); `next` perk chain wraps to the first rank.
+families:
+  - name: Toughness
+    ability: 0x0004A0AD  # AbPerkToughness (Toughness)
+    ability_edid: AbPerkToughness
+    effect: 0x0004A0AC  # AbFortifyResistDamage
+    perks:
+      - { form_id: 0x0004A0AB, edid: Toughness01, level: 0, desc: "If nothing else, you can take a beating! Gain +16 Damage Resistance while unarmored, or half when armored." }  # Toughness01 (Toughness)
+      - { form_id: 0x0004A0AE, edid: Toughness02, level: 5, grants_ability: false, desc: "Gain +32 Damage Resistance while unarmored, or half when armored." }  # Toughness02 (Toughness)
+      - { form_id: 0x0004A0AF, edid: Toughness03, level: 10, grants_ability: false, desc: "Gain +48 Damage Resistance while unarmored, or half when armored." }  # Toughness03 (Toughness)
+      - { form_id: 0x00065E5D, edid: Toughness04, level: 15, grants_ability: false, desc: "Gain +64 Damage Resistance while unarmored, or half when armored." }  # Toughness04 (Toughness)
+      - { form_id: 0x00065E5E, edid: Toughness05, level: 20, grants_ability: false, desc: "Gain +80 Damage Resistance while unarmored, or half when armored." }  # Toughness05 (Toughness)
+  - name: Refractor
+    ability: 0x000CA9A0  # AbPerkRefractor (Refractor)
+    ability_edid: AbPerkRefractor
+    effect: 0x000559A4  # AbFortifyResistEnergy
+    perks:
+      - { form_id: 0x000CA99D, edid: Refractor01, level: 0, desc: "You must be part mirror! Gain +16 Energy Resistance while unarmored, or half when armored." }  # Refractor01 (Refractor)
+      - { form_id: 0x000CA99E, edid: Refractor02, level: 5, desc: "Gain +32 Energy Resistance while unarmored, or half when armored." }  # Refractor02 (Refractor)
+      - { form_id: 0x000CA99F, edid: Refractor03, level: 10, desc: "Gain +48 Energy Resistance while unarmored, or half when armored." }  # Refractor03 (Refractor)
+      - { form_id: 0x00065E4B, edid: Refractor04, level: 15, desc: "Gain +64 Energy Resistance while unarmored, or half when armored." }  # Refractor04 (Refractor)
+      - { form_id: 0x00065E4C, edid: Refractor05, level: 20, desc: "Gain +80 Energy Resistance while unarmored, or half when armored." }  # Refractor05 (Refractor)

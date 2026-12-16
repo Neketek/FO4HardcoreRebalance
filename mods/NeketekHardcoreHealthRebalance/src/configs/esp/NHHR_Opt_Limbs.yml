@@ -1,0 +1,70 @@
+description: "Vanilla-based locational limb damage modifiers (Arms/Legs {limb}x, Body {body_min}x, Head {head_min}x) for Neketek Hardcore Health Rebalance (ESL-flagged, zero NPC edits)."
+
+masters:
+  - Fallout4.esm
+  - DLCRobot.esm
+  - DLCCoast.esm
+  - DLCNukaWorld.esm
+
+# BPTD damage multipliers. *_min values are floors (vanilla values above them are kept, never reduced);
+# `limb` is applied exactly.
+head_min: 2.5  # Head / Face
+special_head_min: 2.5  # Combat Inhibitor / Spouts
+special_eye_min: 2.0  # Eyes / Stinger
+body_min: 1.0  # Torso / Body
+limb: 0.75  # Arms / Legs / Feet / Claws / Wings / Tails
+
+# English part names (BPTN) grouped by category.
+part_names:
+  head: [Head, Left Head, Right Head, Face]
+  special_head: [Combat Inhibitor, Spouts]
+  special_eye: [Mid Eye, Left Eye, Right Eye, Stinger]
+  preserve: [Fusion Cores, Thruster, Belly, Shell]  # keep vanilla (5x Fusion Cores, 2x Belly/Thruster, 0.1-0.25x Shells)
+  body: [Torso, Body]
+  limb:
+    - Left Arm
+    - Right Arm
+    - Mid Arm
+    - LeftArm
+    - RightArm
+    - Left Leg
+    - Right Leg
+    - Left Legs
+    - Right Legs
+    - Legs
+    - Back Leg
+    - LeftLeg
+    - RightLeg
+    - Left Foot
+    - Right Foot
+    - Left foot
+    - LeftFoot
+    - RightFoot
+    - LFoot
+    - RFoot
+    - RaiderLeftFoot
+    - RaiderRightFoot
+    - Left Claw
+    - Right Claw
+    - Shoulder Left
+    - Shoulder Right
+    - Left Wing
+    - Right Wing
+    - Left Wings
+    - Right Wings
+    - Tail
+
+# Records that are left untouched.
+skip_edids:
+  - DefaultBodyPartData
+  - LibertyPrimeBodyPartData
+  - VertibirdBodyPartData
+  - EyeBotBodyPartData
+  - DLC04_SwarmBodyPartData
+  - DLC01_TurretBubbleBodyPartData
+  - DLC04_AnimatronicAlienBodyPartData
+  - MrHandyCreateABotBodyPartData
+
+# Per-record exceptions to the category rules.
+special_cases:
+  DLC04_BloodwormBodyPartData: { head_only: true }  # only the 'Head' part is raised; the rest stays vanilla

@@ -1,0 +1,41 @@
+description: "Neketek Hardcore Health Rebalance - Medic & Base Chem Rebalance ({base_pct}%/{base_duration}s base Stimpak/RadAway; Medic {pcts}% over {durations}s, lv {levels}, Bobblehead x{bobblehead_mult:.2f}; ESL-flagged, zero scripts)."
+
+# Unperked Stimpak / RadAway (ALCH overrides). Medic ranks scale from these rates through
+# duration and magnitude multipliers, so progression stays consistent when these change.
+base:
+  duration: 4  # seconds
+  stimpak_hp_per_second: 5.0  # % of lost Health per second
+  radaway_rads_per_second: 50.0
+
+bobblehead_mult: 1.10  # Medicine Bobblehead: Stimpak magnitude multiplier at all ranks
+bobblehead: { formid: 0x00061681, edid: PerkBobbleheadMedicine, name: Medicine Bobblehead }  # PerkBobbleheadMedicine (Medicine Bobblehead)
+bobblehead_desc: "Stimpaks permanently restore {bobble_pct} more lost health."
+
+requirement: { avif: 0x000002C6, minimum: 2 }  # Intelligence >= 2
+
+# heal_pct = total % of lost Health restored by Stimpak (RadAway removes 10 Rads per %) over `duration` seconds.
+ranks:
+  - formid: 0x0004C926  # Medic01 (Medic)
+    edid: Medic01
+    level: 0
+    heal_pct: 30
+    duration: 6
+    desc: "Stimpaks restore {heal_pct}% of lost Health and RadAway removes {rads} Rads over {duration} seconds."
+  - formid: 0x0006FA1C  # Medic02 (Medic)
+    edid: Medic02
+    level: 12
+    heal_pct: 40
+    duration: 8
+    desc: "Stimpaks restore {heal_pct}% of lost Health and RadAway removes {rads} Rads over {duration} seconds."
+  - formid: 0x0006FA1D  # Medic03 (Medic)
+    edid: Medic03
+    level: 24
+    heal_pct: 50
+    duration: 10
+    desc: "Stimpaks restore {heal_pct}% of lost Health and RadAway removes {rads} Rads over {duration} seconds."
+  - formid: 0x00065E35  # Medic04 (Medic)
+    edid: Medic04
+    level: 36
+    heal_pct: 50
+    duration: 5
+    desc: "Stimpaks and RadAway heal and remove radiation twice as fast ({heal_pct}% HP / {rads} Rads over {duration} seconds)."
