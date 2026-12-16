@@ -46,8 +46,8 @@ sections:
           - Fallout4.esm|0006B4F2  # ActorTypeFeralGhoul
         level_range: [3, 52]
         hp: [170, 225]
-        dr: 5
-        er: 10
+        dr: 0
+        er: 5
 
       - name: "Feral Ghoul Glowing Ones"
         note: "irradiated HP tanks"
@@ -57,8 +57,8 @@ sections:
           - Fallout4.esm|00179C60  # ActorTypeFeralGhoulGlowingOne
         level_range: [22, 50]
         hp: [230, 305]
-        dr: 10
-        er: [20, 25]
+        dr: 5
+        er: 10
 
   - title: "3. SUPER MUTANTS"
     entries:
@@ -72,16 +72,16 @@ sections:
           - Fallout4.esm|0006D7B6  # ActorTypeSuperMutant
         level_range: [6, 59]
         hp: [300, 400]
-        dr: 10
-        er: 10
+        dr: 5
+        er: 5
 
       - name: "Mutant Hounds (FEV Hounds)"
         races:
           - Fallout4.esm|00090C33  # FEVHoundRace
         level_range: [8, 28]
         hp: [205, 275]
-        dr: 10
-        er: [15, 20]
+        dr: 5
+        er: 5
 
       - name: "Super Mutant Behemoths"
         races:
@@ -90,8 +90,8 @@ sections:
           - Fallout4.esm|0014F6A5  # ActorTypeSuperMutantBehemoth
         level_range: [50, 95]
         hp: [2055, 2740]
-        dr: [25, 35]
-        er: [25, 35]
+        dr: 5
+        er: 5
 
   - title: "4. WASTELAND ANIMALS & APEX CREATURES"
     entries:
@@ -106,24 +106,24 @@ sections:
           - Fallout4.esm|000317AA  # ActorTypeDeathclaw
         level_range: [22, 81]
         hp: [1200, 1600]
-        dr: [55, 70]
-        er: [55, 70]
+        dr: [20, 25]
+        er: [15, 20]
 
       - name: "Yao Guai"
         races:
           - Fallout4.esm|000A0F2F  # YaoGuaiRace
         level_range: [16, 66]
         hp: [650, 865]
-        dr: [15, 20]
-        er: [15, 20]
+        dr: 5
+        er: 5
 
       - name: "Radstags"
         races:
           - Fallout4.esm|0007ED1D  # RadStagRace
         level_range: [1, 40]
         hp: [160, 210]
-        dr: 5
-        er: 10
+        dr: 0
+        er: 5
 
       - name: "Brahmin"
         races:
@@ -140,39 +140,39 @@ sections:
           - Fallout4.esm|0002CB70  # ActorTypeMolerat
         level_range: [1, 21]
         hp: [75, 100]
-        dr: 10
-        er: 10
+        dr: 0
+        er: 0
 
       - name: "Raider / Guard Dogs"
         races:
           - Fallout4.esm|00187AF9  # RaiderDogRace
         level_range: [1, 21]
         hp: [85, 115]
-        dr: 5
-        er: 5
+        dr: 0
+        er: 0
 
       - name: "Vicious Dogs / Mongrels"
         races:
           - Fallout4.esm|0003578A  # ViciousDogRace
         level_range: [1, 50]
         hp: [110, 145]
-        dr: 5
-        er: [10, 15]
+        dr: 0
+        er: 5
 
       - name: "Dogmeat"
         races:
           - Fallout4.esm|0001D698  # DogmeatRace
         hp: 65
-        dr: 5
-        er: 5
+        dr: 0
+        er: 0
 
       - name: "Synth Gorillas (Institute / Workshop)"
         races:
           - Fallout4.esm|000D9804  # GorillaRace
         level_range: [15, 50]
         hp: [360, 480]
-        dr: [20, 25]
-        er: [25, 35]
+        dr: 10
+        er: 5
 
       - name: "Cats"
         races:
@@ -203,24 +203,24 @@ sections:
           - Fallout4.esm|00029463  # BloatflyRace
         level_range: [1, 27]
         hp: [40, 50]
-        dr: 10
-        er: 15
+        dr: 0
+        er: 0
 
       - name: "Bloodbugs"
         races:
           - Fallout4.esm|0002456D  # BloodbugRace
         level_range: [2, 50]
         hp: [50, 65]
-        dr: 5
-        er: [10, 15]
+        dr: 0
+        er: 0
 
       - name: "Stingwings"
         races:
           - Fallout4.esm|0005FBB1  # StingwingRace
         level_range: [10, 50]
         hp: [75, 100]
-        dr: 10
-        er: [15, 20]
+        dr: 5
+        er: 5
 
       - name: "Radscorpions"
         note: "hard carapace"
@@ -230,8 +230,8 @@ sections:
           - Fallout4.esm|000636DE  # ActorTypeRadScorpion
         level_range: [14, 54]
         hp: [410, 545]
-        dr: [25, 35]
-        er: [25, 35]
+        dr: 15
+        er: 15
 
   - title: "6. MIRELURKS"
     entries:
@@ -247,8 +247,8 @@ sections:
           - Fallout4.esm|0002CB71  # ActorTypeMirelurk
         level_range: [5, 42]
         hp: [290, 385]
-        dr: [20, 25]
-        er: [20, 25]
+        dr: 15
+        er: 15
 
       - name: "Mirelurk Hunters"
         races:
@@ -257,8 +257,8 @@ sections:
           - Fallout4.esm|00064C63  # ActorTypeMirelurkHunter
         level_range: [24, 46]
         hp: [350, 465]
-        dr: [25, 30]
-        er: [25, 35]
+        dr: 15
+        er: 15
 
       - name: "Mirelurk Kings"
         races:
@@ -267,8 +267,8 @@ sections:
           - Fallout4.esm|000E58C7  # ActorTypeMirelurkKing
         level_range: [30, 56]
         hp: [410, 545]
-        dr: [10, 15]
-        er: [25, 30]
+        dr: 5
+        er: 5
 
       - name: "Mirelurk Queens"
         races:
@@ -277,8 +277,8 @@ sections:
           - Fallout4.esm|00108178  # ActorTypeMirelurkQueen
         level_range: [50, 64]
         hp: [2400, 3200]
-        dr: [25, 35]
-        er: [35, 45]
+        dr: [15, 20]
+        er: [15, 20]
 
   - title: "7. SYNTHS, ROBOTS, TURRETS & VERTIBIRDS"
     note: "Robots have high ballistic DR (metal chassis) and lower ER (weak to energy weapons)."
@@ -294,8 +294,8 @@ sections:
           - Fallout4.esm|0010C3CE  # ActorTypeSynth
         level_range: [5, 61]
         hp: [110, 145]
-        dr: [20, 25]
-        er: 10
+        dr: 5
+        er: 0
 
       - name: "Synth Gen 2 (includes Nick Valentine & DiMA)"
         races:
@@ -304,79 +304,79 @@ sections:
           - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
         level_range: [1, 50]
         hp: [110, 145]
-        dr: [40, 55]
-        er: 10
+        dr: 10
+        er: 0
 
       - name: "Eyebots"
         races:
           - Fallout4.esm|000A563A  # EyeBotRace
         hp: 100
-        dr: 20
-        er: 5
+        dr: 5
+        er: 0
 
       - name: "Protectrons"
         races:
           - Fallout4.esm|000DFB33  # ProtectronRace
         level_range: [5, 46]
         hp: [170, 225]
-        dr: [55, 70]
-        er: [15, 20]
+        dr: 15
+        er: 5
 
       - name: "Mr. Handys & Mr. Gutsies"
         races:
           - Fallout4.esm|000359F4  # HandyRace
         level_range: [7, 50]
         hp: [205, 275]
-        dr: [60, 80]
-        er: 15
+        dr: 15
+        er: 5
 
       - name: "Assaultrons"
         races:
           - Fallout4.esm|000D8417  # AssaultronRace
         level_range: [16, 66]
         hp: [255, 340]
-        dr: [65, 85]
-        er: [20, 25]
+        dr: [15, 20]
+        er: 15
 
       - name: "Sentry Bots"
         races:
           - Fallout4.esm|000AE0B7  # SentryBotRace
         level_range: [20, 50]
         hp: [685, 915]
-        dr: [90, 120]
-        er: [20, 25]
+        dr: [25, 30]
+        er: 15
 
       - name: "Turrets (Tripod / Mounted)"
         races:
           - Fallout4.esm|000B1F08  # TurretTripodRace
         level_range: [4, 40]
         hp: [110, 145]
-        dr: [25, 35]
-        er: 10
+        dr: 15
+        er: 0
 
       - name: "Turrets (Bubble / Ceiling)"
         races:
           - Fallout4.esm|000B28D3  # TurretBubbleRace
         level_range: [6, 40]
         hp: [50, 65]
-        dr: [15, 20]
-        er: 5
+        dr: 5
+        er: 0
 
       - name: "Turrets (Workshop / Settlement)"
         races:
           - Fallout4.esm|001A6D64  # TurretWorkshopRace
         level_range: [6, 28]
         hp: [110, 145]
-        dr: [20, 25]
-        er: 10
+        dr: 10
+        er: 0
 
       - name: "Vertibirds"
         races:
           - Fallout4.esm|000D77E3  # VertibirdRace
         level_range: [20, 50]
         hp: [1035, 1380]
-        dr: [85, 110]
-        er: [40, 55]
+        dr: [35, 45]
+        er: 5
 
   - title: "8. DLC AUTOMATRON (DLCRobot.esm)"
     entries:
@@ -386,16 +386,16 @@ sections:
           - DLCCoast.esm|00033E79  # DLC03RoboBrainRace
         level_range: [15, 42]
         hp: [205, 275]
-        dr: [45, 65]
-        er: [20, 25]
+        dr: 15
+        er: 5
 
       - name: "Create-a-Bot Handys (Automatron)"
         races:
           - DLCRobot.esm|000027B9  # DLC01HandyCreateABotRace
         level_range: [15, 42]
         hp: [160, 210]
-        dr: [45, 60]
-        er: [20, 25]
+        dr: 15
+        er: 5
 
   - title: "9. DLC FAR HARBOR (DLCCoast.esm)"
     entries:
@@ -404,24 +404,24 @@ sections:
           - DLCCoast.esm|0000FEEA  # DLC03_AnglerRace
         level_range: [15, 37]
         hp: [520, 690]
-        dr: [15, 20]
-        er: [35, 45]
+        dr: 5
+        er: 10
 
       - name: "Fog Crawlers"
         races:
           - DLCCoast.esm|00014174  # DLC03_FogCrawlerRace
         level_range: [27, 63]
         hp: [1200, 1600]
-        dr: [55, 70]
-        er: [55, 70]
+        dr: [25, 30]
+        er: [20, 25]
 
       - name: "Hermit Crabs"
         races:
           - DLCCoast.esm|000180A8  # DLC03_HermitCrabRace
         level_range: [21, 61]
         hp: [1720, 2290]
-        dr: [40, 55]
-        er: [45, 60]
+        dr: [15, 20]
+        er: [15, 20]
 
       - name: "Gulpers (Small / Young)"
         races:
@@ -429,23 +429,23 @@ sections:
         level_range: [10, 22]
         hp: [290, 385]
         dr: 5
-        er: [15, 20]
+        er: 5
 
       - name: "Gulpers (Adult / Devourer)"
         races:
           - DLCCoast.esm|000247C1  # DLC03_GulperRace
         level_range: [25, 50]
         hp: [600, 800]
-        dr: 10
-        er: [20, 25]
+        dr: 5
+        er: 5
 
       - name: "Mutated Wolves"
         races:
           - DLCCoast.esm|0003D077  # DLC03_MutatedWolfRace
         level_range: [10, 50]
         hp: [110, 145]
-        dr: 5
-        er: 10
+        dr: 0
+        er: 5
 
       - name: "Rad Chickens & Rad Rabbits"
         races:
@@ -472,7 +472,7 @@ sections:
         level_range: [22, 60]
         hp: [255, 340]
         dr: 10
-        er: [15, 20]
+        er: 10
 
       - name: "Flying Ant Swarms"
         races:
@@ -486,31 +486,31 @@ sections:
           - DLCNukaWorld.esm|0000C606  # DLC04_RadRatRace
         level_range: [16, 64]
         hp: [75, 100]
-        dr: 5
-        er: 5
+        dr: 0
+        er: 0
 
       - name: "Rad-Ants"
         races:
           - DLCNukaWorld.esm|0000CE5E  # DLC04_RadAntRace
         level_range: [20, 30]
         hp: [85, 115]
-        dr: 10
-        er: [15, 20]
+        dr: 5
+        er: 5
 
       - name: "Quantum Deathclaw"
         races:
           - DLCNukaWorld.esm|0000D329  # DLC04DeathclawRaceQuantum
         hp: 1600
-        dr: 55
-        er: 70
+        dr: 25
+        er: 30
 
       - name: "Gatorclaws"
         races:
           - DLCNukaWorld.esm|0003637A  # DLC04_GatorclawRace
         level_range: [22, 60]
         hp: [1035, 1380]
-        dr: [40, 55]
-        er: [40, 55]
+        dr: [15, 20]
+        er: 15
 
       - name: "Brahmiluffs"
         races:
@@ -524,16 +524,16 @@ sections:
           - DLCNukaWorld.esm|0004CBCE  # DLC04GorillaRace
         level_range: [15, 50]
         hp: [470, 625]
-        dr: [10, 15]
-        er: [15, 20]
+        dr: 5
+        er: 5
 
       - name: "Animatronic Aliens"
         races:
           - DLCNukaWorld.esm|00019126  # DLC04_AnimatronicAlienRace
         level_range: [15, 45]
         hp: [110, 145]
-        dr: [15, 20]
-        er: [5, 10]
+        dr: 5
+        er: 0
 
   - title: "11. SPECIAL NPC OVERRIDES & PLAYER (MUST REMAIN LAST)"
     entries:
@@ -555,22 +555,22 @@ sections:
           - Fallout4.esm|0017CA16  # Inst307CourserTeleport
         level_range: [15, 50]
         hp: [135, 180]
-        dr: [15, 20]
-        er: [15, 20]
+        dr: 10
+        er: 5
 
       - name: "Lorenzo Cabot (artifact-enhanced)"
         npcs:
           - Fallout4.esm|00047EC5  # LorenzoCabot
         hp: 160
-        dr: 10
-        er: 35
+        dr: 5
+        er: 15
 
       - name: "Shipbreaker (Far Harbor unique Fog Crawler boss)"
         npcs:
           - DLCCoast.esm|00040AAE  # DLC03WorkshopRadiantOwned05FogCrawler
         hp: 1825
-        dr: 70
-        er: 70
+        dr: 30
+        er: 25
 
       - name: "The Red Death (Far Harbor tiny Mirelurk)"
         npcs:

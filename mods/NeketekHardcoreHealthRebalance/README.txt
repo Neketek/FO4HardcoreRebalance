@@ -7,7 +7,8 @@ iEnableReCalculateStatsWithSaveLoad=0 in F4SE\Plugins\RobCo_Patcher.ini.
 *****************************************************************
 
 Runtime health and resistance normalization for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World),
-based on Hardcore Health Overhaul v1.5.1 (Nexus #68655).
+balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) for Neketek Hardcore Weapon Rebalance
+and Neketek Damage Threshold Rebalance (NDTR).
 
 What's Included
 ---------------
@@ -19,23 +20,25 @@ What's Included
 
 2. F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini
    - Strips PCLevelMult (sets fixed level 50) and disables AutoCalcStats globally (excluding the Player).
-   - Normalizes Health, DR, and ER across all vanilla + DLC humans, ghouls, super mutants, creatures, robots,
-     turrets, vertibirds, Synth Coursers, named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player.
-   - Robots, Turrets & Vertibirds use 2x HP with fixed max DR/ER (no weak low-tier resistance scaling) so
-     armored metal targets stay tough against ballistic fire while remaining weak to energy weapons.
+   - Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures,
+     robots, turrets, vertibirds, Synth Coursers, named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and
+     the Player around a 120-160 HP human anchor.
+   - Innate DR/ER follows a clean Damage-Threshold-ready tier ladder (0 = unarmored, 5 = light / skin-only cap,
+     15 = medium shells & standard robots, 20-30 = heavy apex & military bots capped at 30 to match unarmored
+     perks, 35-45 = super-heavy Vertibird hull; robots keep low 0-5 ER except Assaultrons & Sentry Bots at 15 ER).
    - Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions,
      mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 
 3. NHHR_Core_GMST.esp (ESL-flagged, zero NPC edits)
    - Sets 4 Game Settings so leveling up never adds bullet-sponge health:
-       * fNPCHealthLevelBonus   = 0.0   (vanilla: 5.0)
-       * fAVDHealthStartEndMult = 10.0  (vanilla: 5.0 -> +10 HP per Endurance)
-       * fHealthEnduranceMult   = 0.0   (vanilla: 0.5 -> 0 HP per level-up)
-       * fHealthEnduranceOffset = 0.0   (vanilla: 2.5 -> 0 HP per level-up)
-   - Player Health Formula: 190 + (END * 10) + Perks
-       * 1 END  = 200 HP
-       * 10 END = 290 HP
-       * 10 END + Life Giver Rank 3 (+180 with _Opt_Perk_LifeGiver.esp) = 470 HP
+       * fNPCHealthLevelBonus   = 0.0  (vanilla: 5.0)
+       * fAVDHealthStartEndMult = 5.0  (vanilla: 5.0 -> +5 HP per Endurance)
+       * fHealthEnduranceMult   = 0.0  (vanilla: 0.5 -> 0 HP per level-up)
+       * fHealthEnduranceOffset = 0.0  (vanilla: 2.5 -> 0 HP per level-up)
+   - Player Health Formula: 50 + (END * 5) + Perks
+       * 1 END  =  55 HP
+       * 10 END = 100 HP
+       * 10 END + Life Giver Rank 3 (+60) = 160 HP
 
 4. NHHR_Opt_Limbs.esp (ESL-flagged, zero NPC edits)
    - Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health,
@@ -47,37 +50,29 @@ What's Included
        * Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x,
          Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved.
        * Unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted.
-   - Fully compatible with DirectHit and Bastion.
+   - Fully compatible with NDTR, DirectHit, and Bastion.
 
-5. NHHR_Opt_Perk_Cannibal.esp (ESL-flagged, optional, zero scripts)
-   - Rebalances PerkCannibalHeal (SPEL:0005B2E0) for our 200-350 HP pool by extending heal duration
-     rather than burst magnitude (steady out-of-combat regen, no mid-firefight exploit):
-       * Rank 1:  5 HP/s x 10s =  50 HP (vanilla: 25 HP)
-       * Rank 2:  5 HP/s x 15s =  75 HP (vanilla: 25 HP)
-       * Rank 3: 10 HP/s x 15s = 150 HP (vanilla: 50 HP)
-
-6. NHHR_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
-   - Triples Life Giver's Max HP bonus (AbPerkLifeGiver01..03) from +20/+20/+20 to +60/+60/+60
-     (+180 Max HP total; END 3 -> 400 HP, END 10 -> 470 HP), lowers Rank 3 out-of-combat health
-     regeneration from 0.5% to 0.1% Max HP/s (~0.4-0.5 HP/s), and preserves vanilla level
-     requirements (1 / 8 / 20), with updated in-game Perk Chart descriptions.
-
-7. NHHR_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
+5. NHHR_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
    - Complete remake of Lone Wanderer across all 4 ranks (Fallout4.esm + DLCCoast.esm, level reqs
      1 / 10 / 20 / 30): replaces vanilla incoming DR, flat damage, and R4 AP bonuses with pure
-     +25 / +50 / +75 / +100 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring
+     +10 / +20 / +30 / +40 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring
      without a companion (via AbPerkLoneWandererCarryWeight SPEL:00248901).
 
-8. NHHR_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
-   - Self-contained Stimpak, RadAway & Medic rebalance (INT 2, reduced level reqs 1 / 12 / 24 / 36):
+6. NHHR_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
+   - Keeps vanilla's +20 / +40 / +60 Max HP bonus (aligned to the 160 HP cap) while lowering Rank 3
+     out-of-combat health regeneration from 0.5% to 0.1% Max HP/s, preserving vanilla level
+     requirements (1 / 8 / 20).
+
+7. NHHR_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
+   - Self-contained Stimpak, RadAway & Medic rebalance (INT 2, level reqs 1 / 6 / 12 / 18):
      lowers unperked Stimpak & RadAway base effects to 20% over 4s (5%/s & 50 Rads/s, preserving limb
      healing and Survival debuffs) and scales Medic cleanly to 50% (2 Stimpaks = full heal) with a 2x
      speed capstone:
        * Base (no perk): 20% HP / 200 Rads over  4s ( 5.00%/s)
        * Rank 1 (Lv  1): 30% HP / 300 Rads over  6s ( 5.00%/s)
-       * Rank 2 (Lv 12): 40% HP / 400 Rads over  8s ( 5.00%/s)
-       * Rank 3 (Lv 24): 50% HP / 500 Rads over 10s ( 5.00%/s)
-       * Rank 4 (Lv 36): 50% HP / 500 Rads over  5s (10.00%/s, twice as fast)
+       * Rank 2 (Lv  6): 40% HP / 400 Rads over  8s ( 5.00%/s)
+       * Rank 3 (Lv 12): 50% HP / 500 Rads over 10s ( 5.00%/s)
+       * Rank 4 (Lv 18): 50% HP / 500 Rads over  5s (10.00%/s, twice as fast)
    - Also updates the Medicine Bobblehead (PerkBobbleheadMedicine) from vanilla's hardcoded
      per-rank flat bonuses to a clean +10% (x1.10) Stimpak multiplier at all ranks.
 
@@ -95,18 +90,17 @@ Installation & Notes
   symmetric multipliers configured in Game Configuration Menu). Vanilla Very Hard (0.5x outgoing)
   or unmodified Survival (0.75x / 4.0x) will skew intended lethality.
 - Recommended Companion Mods:
-  * Neketek Hardcore Weapon Rebalance — Kinetic-energy caliber, energy, melee, creature/robot,
-    explosive, bash, and perk overhaul designed specifically for this 200-350 HP & 2.5x headshot pool.
-  * DirectHit (with ~3x-3.5x armor scaling via DirectHit.ini OR the Armor x3/x4 RobCo submod —
-    do not stack both!) — Strongly recommended so localized armor pieces (helmets, chest plates,
-    Power Armor) provide meaningful ballistic/energy protection against high-lethality weapons
-    while exposed limbs/unarmored targets stay deadly.
+  * Neketek Hardcore Weapon Rebalance (v2.0.0) — Kinetic-energy caliber, energy, creature/robot,
+    bash, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
+  * Neketek Damage Threshold Rebalance (NDTR) — Fallout: New Vegas-style Damage Threshold +
+    built-in locational armor (equal multi-slot splitting & destructible Power Armor negation).
+    (Alternatively, DirectHit at 1.0x DR/ER also works.)
 
 Credits & Inspiration
 ---------------------
-- Hardcore Health Overhaul (ItsYaBoyBrandyBoy) — Core health, resistance, and player scaling philosophy & values.
+- Hardcore Health Overhaul (ItsYaBoyBrandyBoy) — Core health, resistance, and player scaling philosophy.
 - Better Locational Damage & RobCo Patcher (Zzyxzz) — Runtime patching framework and RobCo NPC/Race patching patterns.
-- SCOURGE (GELUXRUM) — Race/boss categorization and modular health-normalization inspiration.
+- SCOURGE (GELUXRUM) — Vanilla-scale race/boss categorization and modular health-normalization inspiration.
 
 Locational Damage Modifiers Comparison (Vanilla -> Modified)
 ------------------------------------------------------------

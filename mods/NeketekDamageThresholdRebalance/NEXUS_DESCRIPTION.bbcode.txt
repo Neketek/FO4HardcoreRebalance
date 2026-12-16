@@ -1,20 +1,40 @@
 [size=5][b]Neketek Damage Threshold Rebalance (NDTR)[/b][/size]
 
-Replaces Fallout 4's non-linear armor resistance curve for Physical and Energy damage with a clean, predictable Damage Threshold (DT) formula inspired by Fallout: New Vegas:
+Replaces Fallout 4's non-linear armor resistance curve for Physical and Energy damage with a clean, predictable [b]Fallout: New Vegas-style Damage Threshold (DT)[/b] formula plus [b]built-in standalone locational armor[/b] and [b]Power Armor health negation[/b].
 
-[code]applied_damage = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - DT)[/code]
+[code]baseDT      = innate * fInnateDTRatio + armor * fArmorDTRatio
+effectiveDT = baseDT * (1 - AP)
+DMGT        = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - effectiveDT)
+HDMG        = DMGT * limb_multiplier[/code]
 
 [size=4][b]Key Features[/b][/size]
 [list]
-[*]Pure F4SE C++ plugin (CommonLibF4) — zero ESPs, zero Papyrus scripts, zero armor/NPC patching required.
-[*]Designed to pair directly with [b]DirectHit[/b]: reuses DirectHit's locational armor resolution (innate + worn armor piece DR/ER) 1:1 as Damage Threshold, working for both live combat hits and V.A.T.S. damage previews.
-[*]Configurable max reduction cap (default 80%, i.e. 20% minimum bleed-through) and DT ratio in [code]F4SE/Plugins/NeketekDamageThresholdRebalance.ini[/code].
-[*]Poison, Radiation, Fire, and Cryo resistances remain untouched.
+[*][b]Pure F4SE C++ plugin (CommonLibF4):[/b] Zero ESPs, zero Papyrus scripts, zero armor or NPC patching required. Works automatically with vanilla, DLC, and modded armors/weapons.
+[*][b]Universal OG + NG + AE single DLL:[/b] Supports Fallout 4 Old-Gen (1.10.163), Next-Gen (1.10.980/984), and Anniversary Edition (1.11.x) out of the box via F4SE + Address Library.
+[*][b]Built-in Locational Armor (replaces DirectHit):[/b] Resolves worn armor per hit body part (Head, Torso, Arms, Legs) while innate/perk/chem resistance applies everywhere.
+[*][b]Equal Multi-Slot Splitting:[/b] Full-body outfits and underarmors split their DR/ER equally across covered body parts (matching Pip-Boy totals instead of duplicating full chest DR onto every limb; toggleable via [code]bSplitMultiSlot[/code] and [code]bUnderarmorCoversLimbs[/code]).
+[*][b]Power Armor Health Negation:[/b] Intact destructible Power Armor pieces block health bleed-through while taking normal piece durability damage until broken (toggleable via [code]bPowerArmorNegation[/code]).
+[*][b]Per-Pellet & AP Accurate:[/b] Shotguns and laser beam splitters evaluate DT per individual pellet/beam against the exact hit limb; Piercing magazines, Big Leagues, Iron Fist, and other armor-penetration effects scale DT cleanly ([code]DT * (1 - AP)[/code]). Works for both live combat hits and V.A.T.S. previews.
+[*][b]Scoped to Physical & Energy Only:[/b] Poison, Radiation, Fire, Cryo, and other damage types remain completely vanilla.
 [/list]
 
-[size=4][b]Requirements[/b][/size]
+[size=4][b]Configuration ([code]F4SE/Plugins/NeketekDamageThresholdRebalance.ini[/code])[/b][/size]
 [list]
-[*]F4SE
-[*]Address Library for F4SE Plugins
-[*]DirectHit (recommended for locational armor)
+[*][code]bEnable=1[/code] — Enable Damage Threshold formula (0 = vanilla Fallout 4 formula).
+[*][code]bDebugLog=0[/code] — Log every live Physical/Energy hit to [code]Documents\My Games\Fallout4\F4SE\NeketekDamageThresholdRebalance.log[/code] ([code]IDR/IER, ADR/AER, [PD|ED]DMG, DT, AP, DMGT, [Part]LMB, HDMG, PADMG[/code]).
+[*][code]fDTRatio=1.0[/code] — Fallback DR/ER → DT multiplier for explosions/global hits.
+[*][code]fInnateDTRatio=1.0[/code] / [code]fArmorDTRatio=1.0[/code] — Independent DT multipliers for innate/perk/chem resistance vs. worn armor pieces.
+[*][code]fMaxReductionCap=0.80[/code] — Maximum fraction of incoming damage DT can block (default 80% max reduction = 20% minimum bleed-through).
+[*][code]bLocationalArmor=1[/code] — Built-in locational armor resolution.
+[*][code]bSplitMultiSlot=1[/code] — Split multi-slot armor DR/ER equally across covered body parts (0 = apply full value to every covered part).
+[*][code]bUnderarmorCoversLimbs=1[/code] — Underarmor (Slot 33) protects torso + limbs (0 = torso only).
+[*][code]bPowerArmorNegation=1[/code] — Intact destructible Power Armor pieces negate health damage until destroyed.
+[/list]
+
+[size=4][b]Requirements & Compatibility[/b][/size]
+[list]
+[*][b]Requirements:[/b] Fallout 4 (OG 1.10.163, NG 1.10.980/984, or AE 1.11.x), F4SE, and Address Library for F4SE Plugins.
+[*][b]DirectHit:[/b] [b]Disable DirectHit[/b] when [code]bLocationalArmor=1[/code] — NDTR includes its own locational armor and Power Armor negation.
+[*][b]Armor Curve GMST Mods:[/b] Disable [code]NHWR_Opt_GMST_DamageFormula.esp[/code] (or similar DR-curve GMST overrides) when using NDTR.
+[*][b]Designed to pair with:[/b] [url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance (v2.0.0+)[/url] and [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance (v2.0.0+)[/url].
 [/list]

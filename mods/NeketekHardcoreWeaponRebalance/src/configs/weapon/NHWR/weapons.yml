@@ -50,7 +50,7 @@ sections:
         out_of_range_damage_mult: 0.5
         cone_iron_sights_multiplier: 0.75
 
-  - title: "3. ENERGY WEAPONS (Laser ~= 5.56mm [44/47], Plasma ~= .308 [62/66])"
+  - title: "3. ENERGY WEAPONS (Laser ~= 5.56mm [44/47], Plasma = Laser PD + Laser ED [44+44 / 47+47])"
     rules:
       - comment: "Standard Laser Weapons (MFC / WeaponTypeLaser): Pistol/Base = 44 Energy, Rifle = 47 Energy"
         filter_key: filterByAmmos
@@ -102,28 +102,28 @@ sections:
           energy: 44
         out_of_range_damage_mult: 0.65
 
-      - comment: "Base / Pistol Plasma: 31 Ballistic + 31 Energy = 62 Total (matches .308 Pistol)"
+      - comment: "Base / Pistol Plasma: 44 Ballistic + 44 Energy = 88 Total (matches Laser Pistol per split)"
         filter_key: filterByAmmos
         filter_values:
           - Fallout4.esm|0001DBB7  # AmmoPlasmaCartridge
-        attack_damage: 31
+        attack_damage: 44
         typed_damage:
-          energy: 31
+          energy: 44
         out_of_range_damage_mult: 0.65
       - filter_key: filterByKeywords
         filter_values:
           - Fallout4.esm|00092A85  # WeaponTypePlasma
-        attack_damage: 31
+        attack_damage: 44
         typed_damage:
-          energy: 31
+          energy: 44
         out_of_range_damage_mult: 0.65
 
-      - comment: "Rifle Plasma: 33 Ballistic + 33 Energy = 66 Total (matches .308 Rifle)"
+      - comment: "Rifle Plasma: 47 Ballistic + 47 Energy = 94 Total (matches Laser Rifle per split)"
         filter_key: filterByKeywords
         filter_values:
           - Fallout4.esm|00092A85  # WeaponTypePlasma
           - Fallout4.esm|0004A0A1  # WeaponTypeRifle
-        attack_damage: 33
+        attack_damage: 47
         typed_damage:
-          energy: 33
+          energy: 47
         out_of_range_damage_mult: 0.75

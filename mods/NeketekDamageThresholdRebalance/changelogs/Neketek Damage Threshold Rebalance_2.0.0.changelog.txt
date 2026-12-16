@@ -1,0 +1,13 @@
+- Initial Release (v2.0.0 — part of the Neketek Hardcore Fallout Overhaul v2.0.0 suite):
+  * Pure CommonLibF4 F4SE C++ plugin (zero ESPs, zero Papyrus scripts, zero armor/NPC patching) in a single universal DLL supporting Fallout 4 OG (1.10.163), Next-Gen (1.10.980/984), and Anniversary Edition (1.11.x).
+  * Replaces Fallout 4's non-linear armor resistance curve for Physical and Energy damage with a Fallout: New Vegas-style Damage Threshold (DT) formula with configurable max reduction cap (default 80% -> 20% minimum bleed-through) and full armor-penetration (AP) support:
+      DT = (innate * fInnateDTRatio + armor * fArmorDTRatio) * (1 - AP)
+      DMGT = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - DT)
+  * Built-in standalone Locational Armor (bLocationalArmor=1, replaces DirectHit):
+    - Evaluates worn armor pieces per hit body part (Head, Torso, Left/Right Arm, Left/Right Leg).
+    - Equal multi-slot armor splitting (bSplitMultiSlot=1) so full-body outfits split DR/ER across covered body parts instead of applying full values to every limb (matching Pip-Boy UI totals).
+    - Configurable underarmor limb coverage (bUnderarmorCoversLimbs=1).
+    - Destructible Power Armor health negation (bPowerArmorNegation=1): intact PA pieces absorb health damage while degrading piece durability until broken.
+  * Accurate two-stage live hit pipeline: evaluates exact per-pellet/per-beam DT (shotguns & beam splitters) against the finalized hit limb inside Actor::DoHitMe, scales limb-crippling damage cleanly, and supports V.A.T.S. damage previews.
+  * Leaves Poison, Radiation, Fire, Cryo, and other non-DR/ER damage channels untouched.
+  * Configurable INI (F4SE/Plugins/NeketekDamageThresholdRebalance.ini) with clean per-hit debug telemetry (bDebugLog=1) logging IDR/IER, ADR/AER, [PD|ED]DMG, DT, AP, DMGT, [Part]LMB, HDMG, and PADMG.

@@ -1,30 +1,31 @@
 # Neketek Hardcore Fallout Overhaul
 
-Unified source monorepo for Neketek's Fallout 4 hardcore combat overhaul suite — powered by [RobCo Patcher](https://www.nexusmods.com/fallout4/mods/69798), [DirectHit](https://www.nexusmods.com/fallout4/mods/75098), and Jinja2-rendered YAML patch configs.
+Unified source monorepo for Neketek's Fallout 4 hardcore combat overhaul suite — powered by [RobCo Patcher](https://www.nexusmods.com/fallout4/mods/69798), CommonLibF4 F4SE C++ (`NDTR`), config-driven ESL builders, and Jinja2-rendered YAML patch configs.
 
 ## Mods Included
 
 | Alias | Mod | Scope | Nexus |
 |:-----:|-----|-------|-------|
-| **NHHR** | `mods/NeketekHardcoreHealthRebalance` | Normalized human & creature health, level-scaled DR/ER, Power Armor piece health, and core GMST/perk ESLs | [Nexus #112502](https://www.nexusmods.com/fallout4/mods/112502) |
-| **NHWR** | `mods/NeketekHardcoreWeaponRebalance` | Kinetic-energy ammo scaling, DirectHit-calibrated melee/explosives/creatures, recoil, and perk overhauls (Vanilla + DLC only) | [Nexus #112504](https://www.nexusmods.com/fallout4/mods/112504) |
-| **NHWRP** | `mods/NeketekHardcoreWeaponRebalancePatches` | Pure RobCo Patcher compatibility patches for third-party weapon, ammo, and throwable mods (zero ESPs / zero hard masters) | [Nexus #112508](https://www.nexusmods.com/fallout4/mods/112508) |
+| **NHHR** | `mods/NeketekHardcoreHealthRebalance` | Normalized human & creature health (`120–160 HP`), Damage-Threshold-calibrated DR/ER tiers (`0/5/15/30/45`), and core GMST/perk ESLs | [Nexus #112502](https://www.nexusmods.com/fallout4/mods/112502) |
+| **NHWR** | `mods/NeketekHardcoreWeaponRebalance` | Vanilla-scale (`1×`) kinetic-energy ammo, Laser/Plasma, creature/robot, Power Armor durability, shotgun spread, and perk overhauls (Vanilla + DLC only) | [Nexus #112504](https://www.nexusmods.com/fallout4/mods/112504) |
+| **NHWRP** | `mods/NeketekHardcoreWeaponRebalancePatches` | Pure RobCo Patcher compatibility patches for third-party ammo, energy, shotgun AimModel, and armored outfit mods (zero ESPs / zero hard masters) | [Nexus #112508](https://www.nexusmods.com/fallout4/mods/112508) |
+| **NDTR** | `mods/NeketekDamageThresholdRebalance` | Universal OG/NG/AE CommonLibF4 F4SE plugin implementing FNV-style Damage Threshold, built-in locational armor (equal multi-slot split), and Power Armor health negation | — |
 
 ## Repository Structure
 
 ```text
-├── balance.yml          # Shared combat balance anchors (470 HP, 165 DR, DirectHit curve)
+├── balance.yml          # Shared combat balance anchors (160 HP, 55 DR, 1x vanilla scale)
 ├── deploy.yml           # Local MO2 deployment target configuration
 ├── analysis/            # extract/ decompile/ balance/ validate/ - game-data inspection, calculators & validators
-├── mods/                # Per-mod YAML configs, Jinja2 templates, renderers, compute scripts, ESP builders & packages
-│   └── <Mod>/src/       # configs/ (YAML values), templates/, renderers/, compute/, esp/ (one builder per .esp)
-├── scripts/             # render_all.py, build_esps.py, package.py, deploy_local.py
+├── mods/                # Per-mod YAML configs, Jinja2 templates, renderers, compute scripts, ESP builders, C++ source & packages
+│   └── <Mod>/src/       # configs/ (YAML values), templates/, renderers/, compute/, esp/ (or C++ for NDTR)
+├── scripts/             # render_all.py, build_esps.py, format_cpp.py, package.py, deploy_local.py, release.py
 └── src/common/          # Shared RobCo renderer, ESP builder framework, balance math, formulas & packager
 ```
 
 ## Development Quick Start
 
-Requires **Python 3.12+**, **[uv](https://docs.astral.sh/uv/)**, **Git LFS** (all `.esp` plugins are tracked via LFS), and a **Fallout 4 install** (`FO4_DATA_DIR`) to rebuild plugins that transform vanilla records.
+Requires **Python 3.12+**, **[uv](https://docs.astral.sh/uv/)**, **Git LFS** (all `.esp` plugins are tracked via LFS), a **Fallout 4 install** (`FO4_DATA_DIR`) to rebuild plugins that transform vanilla records, and **CMake + MSVC + vcpkg** to build `NDTR`.
 
 ```powershell
 # Pull LFS binaries and install dependencies
@@ -39,15 +40,17 @@ uv run scripts/render_all.py --check
 uv run scripts/build_esps.py
 uv run scripts/build_esps.py --check
 
-# Lint & format check
+# Lint & format check (Python + C++)
 uv run ruff check
 uv run ruff format --check
-
-# Build release zip archives into dist/
-uv run scripts/package.py --mod NHHR --version 1.4.0
+uv run scripts/format_cpp.py --check
 
 # Render, build ESPs, package, and deploy cleanly to local MO2 folders (see deploy.yml)
 uv run scripts/deploy_local.py
+
+# Preview or execute a unified versioned release (validates, commits, tags, packages dist/ zips + sidecars)
+uv run scripts/release.py 2.0.0 --dry-run
+uv run scripts/release.py 2.0.0
 ```
 
 ## License

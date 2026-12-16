@@ -1,10 +1,10 @@
 - Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage 1x DR/ER scaling, synced with NHWR v2.0.0):
   * Previous versions scaled closer to Better Locational Damage, which required patching melee, explosives, and other mod categories to keep up. Scaling around vanilla 1x DR/ER eliminates most of those patches while keeping the same lethality.
   * Synced all Munitions firearm and shotgun calibers to NHWR v2.0.0's formula: Ammo = 2 + round(1.0 * KE^0.5) (shotguns x1.5; special physical projectiles rescaled proportionally: BB 3, Dart 5, Nail 7, Needler 8, Arrow 15, Crossbow Bolt 18).
-  * Synced Munitions Energy weapons to the new NHWR v2.0.0 anchors:
+  * Synced Munitions Energy weapons to the new NHWR v2.0.0 anchors (including the split-damage Plasma buff):
     - Small Energy Cell Lasers: 29 Energy (matches 10mm).
     - Electron Charge Pack (Laser RCW): 38 Energy (matches Gatling Laser).
-    - Heavy / Rapid Plasma (Plasma Core & Fuse): 23 Ballistic + 23 Energy (46 total).
+    - Heavy / Rapid Plasma (Plasma Core & Fuse): 38 Ballistic + 38 Energy (76 total; matches rapid laser per split).
 - Removed redundant patches (vanilla/mod-default values now work out of the box at 1x scale):
   * Removed DegenerateDak Melee Pack patch (weapon/NHWRP/degenerate_dak_melee.ini).
   * Removed Munitions Explosives patch (explosion/NHWRP/munitions_explosives.ini).

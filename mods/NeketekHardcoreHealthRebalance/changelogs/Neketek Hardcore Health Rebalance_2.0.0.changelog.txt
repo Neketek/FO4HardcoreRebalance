@@ -1,10 +1,15 @@
-- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage scaling; paired with NHWR v2.0.0's removal of DirectHit's 3x DR/ER multiplier):
+- Major v2.0.0 Vanilla-Scale & Damage-Threshold Overhaul (switching to SCOURGE + True Damage 1x scaling, calibrated for Neketek Damage Threshold Rebalance [NDTR] and NHWR v2.0.0):
   * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, vehicles, and third-party mods. Scaling around vanilla 1x DR/ER keeps the same lethality and TTK while dramatically reducing the number of patches needed.
   * Rescaled Player Health to vanilla-aligned progression: 50 base + 5 HP/END (0 HP/level) -> 55 HP at 1 END, 100 HP at 10 END, 160 HP with Life Giver R3.
-  * Rescaled all 61 base-game and DLC races/NPCs proportionally to the new 120-160 HP human anchor and 1x DR/ER scale (vanilla-aligned Pip-Boy numbers and broad compatibility with unpatched mods).
+  * Rescaled all 61 base-game and DLC races/NPCs to the new 120-160 HP human anchor.
+  * Rebalanced all creature, humanoid, robot, turret, and Vertibird innate DR/ER around NDTR's flat Damage Threshold system (0 / 5 / 15 / 30 / 45 tier scale, capping normal innate armor at 30 to match unarmored Toughness/Refractor R5):
+    - Unarmored flesh & pests: 0 DR / 0 ER (mutated soft flesh & Feral Ghouls: 0 DR / 5 ER).
+    - Skin-only creatures & skin-only health tanks (Super Mutants, Mutant Hounds, Yao Guai, Ghoulrillas, Gulpers, Mirelurk Kings, Super Mutant Behemoths): capped at Light 5 DR / 5 ER (Glowing Ones & Anglers 5 DR / 10 ER; Lorenzo Cabot 5 DR / 15 ER).
+    - Chitin, carapaces & armored apex beasts: 5 (Stingwings/Rad-Ants) -> 10 (Cave Crickets) -> 15 (Mirelurks/Hunters/Radscorpions) -> 15-20 (Gatorclaws/Hermit Crabs/Queens) -> 20-25 (Deathclaws) -> 25-30 (Fog Crawlers, Shipbreaker 30/25, Quantum Deathclaw 25/30).
+    - Synths, turrets, robots & Vertibirds: metal ballistic plating from 5 (Eyebots/Bubble Turrets/Synth Gen 1) -> 10 (Synth Gen 2/Workshop Turrets) -> 15 (Protectrons/Handys/Gutsies/Robobrains/Tripod Turrets) -> 15-20 (Assaultrons) -> 25-30 (Sentry Bots) -> 35-45 (Vertibirds super-heavy hull); robot ER kept low at 0-5, except military Assaultrons and Sentry Bots at medium 15 ER.
 - Perk adjustments:
-  * Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp): flat Max HP bonus rescaled to +10 / +20 / +30 / +40 (was +30 / +60 / +90 / +120).
+  * Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp): flat Max HP bonus rescaled to +10 / +20 / +30 / +40 (was +25 / +50 / +75 / +100).
   * Life Giver (NHHR_Opt_Perk_LifeGiver.esp): Max HP bonus restored to vanilla +20 / +40 / +60 while keeping the reduced Rank 3 out-of-combat regeneration rate (0.1%/s vs vanilla 0.5%/s).
-  * Medic (NHHR_Opt_Perk_Medic.esp): lowered level requirements to Lv 0 / 6 / 12 / 18 (was Lv 0 / 12 / 24 / 36) to align with the 4-rank perk cadence.
+  * Medic (NHHR_Opt_Perk_Medic.esp): lowered level requirements to Lv 1 / 6 / 12 / 18 (was Lv 1 / 12 / 24 / 36) to align with the 4-rank perk cadence.
   * Removed NHHR_Opt_Perk_Cannibal.esp (vanilla Cannibal healing fits the new 160 HP scale without an override).
-- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 requires NHWR v2.0.0.
+- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 requires NHWR v2.0.0 (and pairs cleanly with NDTR v2.0.0 or DirectHit at 1x).

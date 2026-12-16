@@ -1,17 +1,20 @@
-Neketek Hardcore Weapons Rebalance Patches (RobCo Patcher Edition)
-==================================================================
+Neketek Hardcore Weapon Rebalance Patches (RobCo Patcher Edition)
+=================================================================
 
-Modular RobCo Patcher compatibility patch pack extending Neketek Hardcore Weapon Rebalance
-to third-party ammo, melee, explosive, and shotgun mods — zero ESPs, zero hard masters.
-RobCo Patcher automatically skips rules for any plugin not present in your load order.
+Modular RobCo Patcher compatibility patch pack extending Neketek Hardcore Weapon Rebalance v2.0.0
+to third-party ammo, energy caliber, custom shotgun AimModel, and armored outfit mods — zero ESPs,
+zero hard masters. RobCo Patcher automatically skips rules for any plugin not present in your load order.
+
+Note (v2.0.0): Because NHHR & NHWR v2.0.0 run on a vanilla-aligned 1x scale, third-party melee
+weapon mods and explosive mods (DegenerateDak melee packs, Dak's Explosive Pack, Munitions explosives)
+work out of the box without override patches and have been removed from this pack.
 
 Hard Requirements
 -----------------
-- Neketek Hardcore Health Rebalance
-- Neketek Hardcore Weapon Rebalance
+- Neketek Hardcore Health Rebalance v2.0.0
+- Neketek Hardcore Weapon Rebalance v2.0.0
 - F4SE, Address Library, RobCo Patcher
-  (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1,
-   iEnableExplosionPatching=1, iEnableAimModelPatching=1)
+  (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1, iEnableAimModelPatching=1)
 
 Patched Mods (Optional — Grouped by Author)
 -------------------------------------------
@@ -19,18 +22,6 @@ Codeblackcrash & DegenerateDak:
 - Munitions - An Ammo Expansion Project (Munitions - An Ammo Expansion.esl)
 
 DegenerateDak (Commonwealth Weaponry):
-- Dak's Explosive Pack (CWThrowables.esp)
-- The Weed Wacker (CWWeedWacker.esp)
-- The Bush Knife - Kukri (CWBushKnife.esp)
-- Paladin Sword - A Brotherhood of Steel Melee Weapon (CWBOSSword.esp)
-- The Tool Pack - Garage Melee Weapons (CWToolPack.esp)
-- The Rebar Axe (CWRebarAxe.esp)
-- The Pickaxe (CWPickaxe.esp)
-- The Wratchet - A Makeshift Tomahawk (CWWratchet.esp)
-- Militia Sabre - A Minuteman Melee Weapon (CWMilitiaSabre.esp)
-- The Hatchet (REDUX) (CWHatchetRedux.esp)
-- The Chopper - A Raider Melee Weapon (CWChopper.esp)
-- Makeshift Baton - A Scrappy Raider Tonfa (CWTonfa.esp)
 - The Assault Shotgun (Prototype AA12) (DakProtoAA12.esp)
 - Lever Action Shotgun (Winchester 1887 Terminator Shotgun) (Dak1887.esp)
 - The Marine Shotgun - Prototype SW Burst Shotgun (CWBurstShotgun.esp)
@@ -38,134 +29,83 @@ DegenerateDak (Commonwealth Weaponry):
 - The Minutemen Outfit Pack (Militia) (DakMinmenOutfits.esp)
 - Vintage Revolver - Smith and Wesson Schofield Model 3 (CWSchofeild.esp)
 - The Light Machine Gun - Fallout New Vegas LMG (CW-NVLMG.esp)
+- The Wratchet - A Makeshift Tomahawk (CWWratchet.esp — Armored Letterman's Jacket keyword)
 
-(Note: Other DegenerateDak ballistic, energy, and shotgun mods reusing vanilla Aim Models
-or standard keywords — such as Service Rifle, M14, FAL, 10mm SMG, Hunting Shotgun, Police
-Shotgun, Riot Shotgun, Varmint Shotgun, Auto-5, Saiga-12, Taurus Judge, Plasma Defender,
-Laser RCW, etc. — are already rebalanced automatically by core NHWR + the Munitions patch.)
+(Note: Other ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or
+standard keywords are already handled automatically by core NHWR + the Munitions patch.)
 
 What's Included
 ---------------
 1. Munitions (Codeblackcrash & DegenerateDak):
-   - F4SE\Plugins\RobCo_Patcher\ammo\Neketek Hardcore Weapons Rebalance Patches\NHWRP_Munitions_Ammo.ini
-   - F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapons Rebalance Patches\NHWRP_Munitions_Energy.ini
-   - F4SE\Plugins\RobCo_Patcher\explosion\Neketek Hardcore Weapons Rebalance Patches\NHWRP_Munitions_Explosives.ini
+   - F4SE\Plugins\RobCo_Patcher\ammo\NHWRP\munitions_ammo.ini
+   - F4SE\Plugins\RobCo_Patcher\weapon\NHWRP\munitions_energy.ini
 2. DegenerateDak (Commonwealth Weaponry):
-   - F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_Melee.ini
-   - F4SE\Plugins\RobCo_Patcher\explosion\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ExplosivePack.ini
-   - F4SE\Plugins\RobCo_Patcher\weapon\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ExplosivePack.ini
-   - F4SE\Plugins\RobCo_Patcher\aimModel\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ShotgunSpread.ini
-   - F4SE\Plugins\RobCo_Patcher\armor\Neketek Hardcore Weapons Rebalance Patches\NHWRP_DegenerateDak_ArmoredOutfits.ini
+   - F4SE\Plugins\RobCo_Patcher\aimModel\NHWRP\degenerate_dak_shotgun_spread.ini
+   - F4SE\Plugins\RobCo_Patcher\armor\NHWRP\degenerate_dak_armored_outfits.ini
 
 ================================================================================
 1. MUNITIONS PATCH TABLES (Codeblackcrash & DegenerateDak)
 ================================================================================
 
-Munitions Caliber Table (NHWRP_Munitions_Ammo.ini)
---------------------------------------------------
-Formula: Ammo = 40 + round(0.025 * KE_Joules); Shotgun Shells x1.5 pellet-vs-DR boost.
+Munitions Caliber Table (ammo/NHWRP/munitions_ammo.ini)
+-------------------------------------------------------
+Formula: Ammo = 2 + round(1.0 * KE_Joules^0.5); Shotgun Shells x1.5 pellet-vs-armor compensation.
 
 | Caliber              | KE (J) | Ammo Damage |
 |----------------------|-------:|------------:|
-| .25 Round            |     90 |          42 |
-| .22 Round [ANCHOR]   |    160 |          44 |
-| .32 Round            |    180 |          44 |
-| .455 Round           |    340 |          48 |
-| 5.7mm Round          |    350 |          49 |
-| 9mm Round            |    480 |          52 |
-| 7.62mm Tokarev       |    540 |          54 |
-| .40 Round            |    540 |          54 |
-| Gyrojet Round        |    650 |          56 |
-| 9x39mm Round         |    690 |          57 |
-| .357 Round           |    740 |          58 |
-| .44-40 Round         |    850 |          61 |
-| .30 Carbine          |  1,310 |          73 |
-| 5.45mm Round         |  1,350 |          74 |
-| 4.7mm Caseless       |  1,430 |          76 |
-| .223 Round           |  1,690 |          82 |
-| .50 Caliber Ball     |  1,720 |          83 |
-| 12.7mm Round         |  1,960 |          89 |
-| .410 Gauge (x1.5)    |  1,100 |         102 |
-| .30-30 Round         |  2,580 |         104 |
-| .280 Round           |  2,700 |         108 |
-| 6.5mm Round          |  3,070 |         117 |
-| .303 Round           |  3,110 |         118 |
-| 14mm Round           |  3,200 |         120 |
-| 7.62mm Rimmed        |  3,580 |         130 |
-| 8mm Round (7.92)     |  3,720 |         133 |
-| .30-06 Round         |  3,800 |         135 |
-| 20 Gauge (x1.5)      |  2,200 |         142 |
-| .300 Magnum          |  4,750 |         159 |
-| .500 Express         |  7,940 |         238 |
-| 8 Gauge (x1.5)       |  5,500 |         267 |
-| 4 Gauge (x1.5)       |  8,500 |         378 |
-| 20mm Round           | 42,000 |        1090 |
-| BB Pellet            |     10 |           8 |
-| Dart                 |     25 |          15 |
-| Nail                 |     90 |          22 |
-| Needler Cartridge    |    120 |          25 |
-| Arrow                |    110 |          45 |
-| Crossbow Bolt        |    165 |          55 |
+| .25 ACP              |     90 |          11 |
+| .22 LR [ANCHOR]      |    160 |          15 |
+| .32 ACP              |    180 |          15 |
+| .455 Webley          |    340 |          20 |
+| 5.7x28mm             |    350 |          21 |
+| 9x19mm Parabellum    |    480 |          24 |
+| 7.62x25mm Tokarev    |    540 |          25 |
+| .40 S&W              |    540 |          25 |
+| Gyrojet Round        |    650 |          27 |
+| 9x39mm Subsonic      |    690 |          28 |
+| .357 Magnum          |    740 |          29 |
+| .44-40 WCF           |    850 |          31 |
+| .30 Carbine          |  1,310 |          38 |
+| 5.45x39mm            |  1,350 |          39 |
+| 4.7mm Caseless       |  1,430 |          40 |
+| .223 Remington       |  1,690 |          43 |
+| .50 Caliber Ball     |  1,720 |          43 |
+| 12.7mm / .50 AE      |  1,960 |          46 |
+| .410 Gauge (x1.5)    |  1,100 |          52 |
+| .30-30 Winchester    |  2,580 |          53 |
+| .280 British         |  2,700 |          54 |
+| 6.5mm Creedmoor      |  3,070 |          57 |
+| .303 British         |  3,110 |          58 |
+| 14mm Heavy Pistol    |  3,200 |          59 |
+| 7.62x54mmR Rimmed    |  3,580 |          62 |
+| 7.92x57mm / 8mm      |  3,720 |          63 |
+| .30-06 Springfield   |  3,800 |          64 |
+| .300 Win. Magnum     |  4,750 |          71 |
+| 20 Gauge (x1.5)      |  2,200 |          74 |
+| .500 Nitro Express   |  7,940 |          91 |
+| 8 Gauge (x1.5)       |  5,500 |         114 |
+| 4 Gauge (x1.5)       |  8,500 |         141 |
+| 20mm Anti-Materiel   | 42,000 |         207 |
+| BB Pellet            |     10 |           3 |
+| Dart                 |     25 |           5 |
+| Nail                 |     90 |           7 |
+| Needler Cartridge    |    120 |           8 |
+| Arrow (broadhead)    |    110 |          15 |
+| Crossbow Bolt        |    165 |          18 |
 
-Munitions Energy & Launcher Explosives (NHWRP_Munitions_Energy.ini + Explosives.ini)
-------------------------------------------------------------------------------------
-- Small Energy Cell Lasers (excludes WeaponTypePlasma): 59 Energy (~= 10mm)
-- Electron Charge Pack (Laser RCW):                     74 Energy
-- Heavy/Rapid Plasma (Plasma Core / Plasma Fuse):       47 Ballistic + 47 Energy = 94 Total
-- 25mm Grenade Explosion:                               67 -> 95
-- 40mm Grenade Explosion:                               107 -> 140
-- Munitions Rocket Explosion:                           65 -> 220
+Munitions Energy Weapons (weapon/NHWRP/munitions_energy.ini)
+------------------------------------------------------------
+- Small Energy Cell Lasers (excludes WeaponTypePlasma): 29 Energy (matches 10mm)
+- Electron Charge Pack (Laser RCW / rapid laser):       38 Energy (matches Gatling Laser)
+- Heavy / Rapid Plasma (Plasma Core & Plasma Fuse):     38 Ballistic + 38 Energy = 76 Total
+  (matches rapid laser per split, synced with NHWR v2.0.0 Plasma)
 
 ================================================================================
 2. DEGENERATEDAK PATCH TABLES (Commonwealth Weaponry)
 ================================================================================
 
-DegenerateDak Melee Weapons (NHWRP_DegenerateDak_Melee.ini — 3.0x Base)
------------------------------------------------------------------------
-| Mod                                                | Plugin             | Weapon                           | Class   | Base (Orig -> Mod) | Hit @ STR 5 |
-|----------------------------------------------------|--------------------|----------------------------------|---------|--------------------|------------:|
-| The Weed Wacker                                    | CWWeedWacker.esp   | Weed Wacker                      | 2H Auto | 3 -> 9             |     14/tick |
-| The Weed Wacker                                    | CWWeedWacker.esp   | Rip And Tear [Unique]            | 2H Auto | 3 -> 9             |     14/tick |
-| The Bush Knife - Kukri                             | CWBushKnife.esp    | Bush Knife / Kukri               | 1H      | 14 -> 42           |          63 |
-| The Bush Knife - Kukri                             | CWBushKnife.esp    | Bush Knife / Kukri [Unique]      | 1H      | 14 -> 42           |          63 |
-| Paladin Sword - A Brotherhood of Steel Melee Weap. | CWBOSSword.esp     | Paladin Sword                    | 1H      | 18 -> 54           |          81 |
-| Paladin Sword - A Brotherhood of Steel Melee Weap. | CWBOSSword.esp     | Paladin Sword [Unique]           | 1H      | 18 -> 54           |          81 |
-| The Tool Pack - Garage Melee Weapons               | CWToolPack.esp     | Screwdriver Shiv                 | 1H Fast | 10 -> 30           |          45 |
-| The Tool Pack - Garage Melee Weapons               | CWToolPack.esp     | Claw Hammer                      | 1H      | 13 -> 39           |          59 |
-| The Tool Pack - Garage Melee Weapons               | CWToolPack.esp     | Claw Hammer [Unique]             | 1H      | 13 -> 39           |          59 |
-| The Tool Pack - Garage Melee Weapons               | CWToolPack.esp     | Heavy Wrench                     | 2H      | 21 -> 63           |          95 |
-| The Rebar Axe                                      | CWRebarAxe.esp     | Rebar Axe                        | 2H      | 20 -> 60           |          90 |
-| The Rebar Axe                                      | CWRebarAxe.esp     | Scrap Heap [Unique]              | 2H      | 20 -> 60           |          90 |
-| The Pickaxe                                        | CWPickaxe.esp      | Pickaxe                          | 2H      | 23 -> 69           |         104 |
-| The Pickaxe                                        | CWPickaxe.esp      | Pickaxe [Unique]                 | 2H      | 23 -> 69           |         104 |
-| The Wratchet - A Makeshift Tomahawk                | CWWratchet.esp     | Wratchet Tomahawk                | 1H      | 14 -> 42           |          63 |
-| The Wratchet - A Makeshift Tomahawk                | CWWratchet.esp     | Wratchet Tomahawk [Unique]       | 1H      | 16 -> 48           |          72 |
-| Militia Sabre - A Minuteman Melee Weapon           | CWMilitiaSabre.esp | Militia Sabre                    | 1H      | 16 -> 48           |          72 |
-| Militia Sabre - A Minuteman Melee Weapon           | CWMilitiaSabre.esp | Militia Sabre [Unique]           | 1H      | 17 -> 51           |          77 |
-| The Hatchet (REDUX)                                | CWHatchetRedux.esp | Hatchet                          | 1H      | 16 -> 48           |          72 |
-| The Hatchet (REDUX)                                | CWHatchetRedux.esp | Hatchet [Unique]                 | 1H      | 16 -> 48           |          72 |
-| The Chopper - A Raider Melee Weapon                | CWChopper.esp      | Chopper                          | 1H      | 13 -> 39           |          59 |
-| The Chopper - A Raider Melee Weapon                | CWChopper.esp      | Chopper [Unique]                 | 1H      | 14 -> 42           |          63 |
-| Makeshift Baton - A Scrappy Raider Tonfa           | CWTonfa.esp        | Makeshift Baton / Tonfa          | Unarmed | 13 -> 39           |          59 |
-| Makeshift Baton - A Scrappy Raider Tonfa           | CWTonfa.esp        | Makeshift Baton / Tonfa [Unique] | Unarmed | 13 -> 39           |          59 |
-
-Dak's Explosive Pack (NHWRP_DegenerateDak_ExplosivePack.ini — CWThrowables.esp)
--------------------------------------------------------------------------------
-Dynamite (120), Military Dynamite (170), Impact (150), Makeshift (100), Incendiary (50+fire),
-Sticky blast (150), and Smoke (10) are already aligned and left untouched.
-
-| Item (CWThrowables.esp)          | Record | Change (Orig -> Mod)          | Notes                                     |
-|----------------------------------|--------|-------------------------------|-------------------------------------------|
-| Throwing Knife (Normal & Poison) | WEAP   | 52 -> 35                      | 88 headshot; scales w/ Big Leagues        |
-| Throwing Axe (Normal & Poison)   | WEAP   | 96 -> 55                      | 138 headshot (1-shot); scales w/ Big L.   |
-| Sticky Grenade                   | WEAP   | +WeaponTypeExplosive (04C922) | Fixes Demolition Expert perk scaling      |
-| Nail Bomb (Blast + 24x Shrapnel) | EXPL   | 150 + 24x20 -> 100 + 24x12    | Keeps bleeding shrapnel without beating C4|
-| Demolition Charge Mine           | EXPL   | 140 -> 260                    | Heavy planted anti-armor breaching charge |
-| Dynamite Bundle (+ Time Bomb)    | EXPL   | 360 -> 240                    | 2x single Dynamite; below Nuka Grenade    |
-| Military Dynamite Bundle         | EXPL   | 510 -> 300                    | Ties Nuka Grenade; below Fat Man (450)    |
-
-DegenerateDak Custom Shotgun Spread (NHWRP_DegenerateDak_ShotgunSpread.ini)
----------------------------------------------------------------------------
+DegenerateDak Custom Shotgun Spread (aimModel/NHWRP/degenerate_dak_shotgun_spread.ini)
+--------------------------------------------------------------------------------------
 | Mod                                                      | Aim Model (Plugin)                     | Cone Min/Max (Orig -> Mod) | ADS (0.75x) |
 |----------------------------------------------------------|----------------------------------------|----------------------------|------------:|
 | The Assault Shotgun (Prototype AA12)                     | 00DakAA12_AM (DakProtoAA12.esp)        | 12/12 deg -> 5.0/6.5 deg   |     3.8 deg |
@@ -173,10 +113,10 @@ DegenerateDak Custom Shotgun Spread (NHWRP_DegenerateDak_ShotgunSpread.ini)
 | The Marine Shotgun - Prototype SW Burst Shotgun          | 00CWBurstShotgun_AM (CWBurstShotgun)   | 12/14 deg -> 5.0/7.0 deg   |     3.8 deg |
 | Commonwealth Weaponry Shotgun Revolver                   | 00CWShotgunRevolver_AM (CWShotgunRev.) | 16/16 deg -> 6.5/8.0 deg   |     4.9 deg |
 
-DegenerateDak Armored Outfits (NHWRP_DegenerateDak_ArmoredOutfits.ini — +ObjectTypeArmor)
------------------------------------------------------------------------------------------
+DegenerateDak Armored Outfits (armor/NHWRP/degenerate_dak_armored_outfits.ini — +ObjectTypeArmor)
+-------------------------------------------------------------------------------------------------
 Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) so Toughness & Refractor halve
-consistently with DirectHit's 3.0x armor scaling:
+consistently when wearing them:
 - The Minutemen Outfit Pack (DakMinmenOutfits.esp): Militia Trench Coat, Recon, Officer, Grunt,
   Provisioner, Diplomat, Scout, and Fatigues outfits (8 items; tiny DR 1-4 masks/caps stay unarmored)
 - Vintage Revolver (CWSchofeild.esp): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
@@ -185,6 +125,6 @@ consistently with DirectHit's 3.0x armor scaling:
 
 Credits
 -------
-- DegenerateDak & Commonwealth Weaponry team — Weapon, melee, and explosive mods.
+- DegenerateDak & Commonwealth Weaponry team — Weapon and outfit mods.
 - Codeblackcrash & DegenerateDak — Munitions - An Ammo Expansion Project.
 - Zzyxzz — RobCo Patcher runtime framework.

@@ -1,67 +1,67 @@
-human_dr_max: 1.7
-human_er_max: 1.7
+human_dr_max: 1.0
+human_er_max: 1.0
 min_ratio: 0.75
 relation_step: 0.1
 
 races:
   - { name: "Cats", tier: "Small", hp: 0.1, dr: 0.0, er: 0.0, leveled: false }
   - { name: "Rad Chickens & Rad Rabbits", tier: "Small", hp: 0.1, dr: 0.0, er: 0.0, leveled: true }
-  - { name: "The Red Death", tier: "Small", hp: 0.1, dr: 2.0, er: 2.0, leveled: false }
+  - { name: "The Red Death", tier: "Small", hp: 0.1, dr: 5.0, er: 5.0, leveled: false }
   - { name: "Flying Ant Swarms", tier: "Small", hp: 0.2, dr: 0.0, er: 0.0, leveled: false }
   - { name: "Radroaches", tier: "Small", hp: 0.2, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Alien (Zetan)", tier: "Small", hp: 0.3, dr: 0.0, er: 0.0, leveled: false }
-  - { name: "Bloatflies", tier: "Small", hp: 0.3, dr: 5.0, er: 9.0, leveled: true }
+  - { name: "Bloatflies", tier: "Small", hp: 0.3, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Children (Human & Ghoul)", tier: "Humanoid", hp: 0.3, dr: 0.0, er: 0.0, leveled: true }
-  - { name: "Bloodbugs", tier: "Small", hp: 0.4, dr: 3.0, er: 7.0, leveled: true }
+  - { name: "Bloodbugs", tier: "Small", hp: 0.4, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Bloodworms", tier: "Small", hp: 0.4, dr: 0.0, er: 0.0, leveled: true }
-  - { name: "Dogmeat", tier: "Small", hp: 0.4, dr: 3.0, er: 3.0, leveled: false }
-  - { name: "Turrets (Bubble / Ceiling)", tier: "Robot/Tech", hp: 0.4, dr: 10.0, er: 3.0, leveled: true }
-  - { name: "Eyebots", tier: "Robot/Tech", hp: 0.6, dr: 10.0, er: 3.0, leveled: false }
-  - { name: "Mole Rats", tier: "Small", hp: 0.6, dr: 5.0, er: 5.0, leveled: true }
-  - { name: "Rad-Rats", tier: "Small", hp: 0.6, dr: 3.0, er: 3.0, leveled: true }
-  - { name: "Stingwings", tier: "Small", hp: 0.6, dr: 5.0, er: 10.0, leveled: true }
-  - { name: "Rad-Ants", tier: "Small", hp: 0.7, dr: 5.0, er: 10.0, leveled: true }
-  - { name: "Raider / Guard Dogs", tier: "Small", hp: 0.7, dr: 3.0, er: 3.0, leveled: true }
-  - { name: "Animatronic Aliens", tier: "Robot/Tech", hp: 0.9, dr: 10.0, er: 4.0, leveled: true }
-  - { name: "Mutated Wolves", tier: "Small", hp: 0.9, dr: 3.0, er: 5.0, leveled: true }
-  - { name: "Synth Gen 1", tier: "Robot/Tech", hp: 0.9, dr: 15.0, er: 5.0, leveled: true }
-  - { name: "Synth Gen 2", tier: "Robot/Tech", hp: 0.9, dr: 30.0, er: 5.0, leveled: true }
-  - { name: "Turrets (Tripod / Mounted)", tier: "Robot/Tech", hp: 0.9, dr: 20.0, er: 5.0, leveled: true }
-  - { name: "Turrets (Workshop / Settlement)", tier: "Robot/Tech", hp: 0.9, dr: 15.0, er: 5.0, leveled: true }
-  - { name: "Vicious Dogs / Mongrels", tier: "Small", hp: 0.9, dr: 3.0, er: 7.0, leveled: true }
+  - { name: "Dogmeat", tier: "Small", hp: 0.4, dr: 0.0, er: 0.0, leveled: false }
+  - { name: "Turrets (Bubble / Ceiling)", tier: "Robot/Tech", hp: 0.4, dr: 5.0, er: 0.0, leveled: true }
+  - { name: "Eyebots", tier: "Robot/Tech", hp: 0.6, dr: 5.0, er: 0.0, leveled: false }
+  - { name: "Mole Rats", tier: "Small", hp: 0.6, dr: 0.0, er: 0.0, leveled: true }
+  - { name: "Rad-Rats", tier: "Small", hp: 0.6, dr: 0.0, er: 0.0, leveled: true }
+  - { name: "Stingwings", tier: "Small", hp: 0.6, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Rad-Ants", tier: "Small", hp: 0.7, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Raider / Guard Dogs", tier: "Small", hp: 0.7, dr: 0.0, er: 0.0, leveled: true }
+  - { name: "Animatronic Aliens", tier: "Robot/Tech", hp: 0.9, dr: 5.0, er: 0.0, leveled: true }
+  - { name: "Mutated Wolves", tier: "Small", hp: 0.9, dr: 0.0, er: 5.0, leveled: true }
+  - { name: "Synth Gen 1", tier: "Robot/Tech", hp: 0.9, dr: 5.0, er: 0.0, leveled: true }
+  - { name: "Synth Gen 2", tier: "Robot/Tech", hp: 0.9, dr: 10.0, er: 0.0, leveled: true }
+  - { name: "Turrets (Tripod / Mounted)", tier: "Robot/Tech", hp: 0.9, dr: 15.0, er: 0.0, leveled: true }
+  - { name: "Turrets (Workshop / Settlement)", tier: "Robot/Tech", hp: 0.9, dr: 10.0, er: 0.0, leveled: true }
+  - { name: "Vicious Dogs / Mongrels", tier: "Small", hp: 0.9, dr: 0.0, er: 5.0, leveled: true }
   - { name: "Humans & Non-Feral Ghouls", tier: "Humanoid", hp: 1.0, dr: 0.0, er: 0.0, leveled: true }
-  - { name: "Lorenzo Cabot", tier: "Special", hp: 1.0, dr: 5.0, er: 20.0, leveled: false }
+  - { name: "Lorenzo Cabot", tier: "Special", hp: 1.0, dr: 5.0, er: 15.0, leveled: false }
   - { name: "Brahmin", tier: "Small", hp: 1.1, dr: 0.0, er: 0.0, leveled: true }
-  - { name: "Synth Coursers", tier: "Humanoid", hp: 1.1, dr: 10.0, er: 10.0, leveled: true }
-  - { name: "Create-a-Bot Handys", tier: "Robot/Tech", hp: 1.3, dr: 35.0, er: 14.0, leveled: true }
-  - { name: "Radstags", tier: "Small", hp: 1.3, dr: 3.0, er: 5.0, leveled: true }
-  - { name: "Feral Ghouls", tier: "Humanoid", hp: 1.4, dr: 3.0, er: 5.0, leveled: true }
-  - { name: "Protectrons", tier: "Robot/Tech", hp: 1.4, dr: 40.0, er: 12.0, leveled: true }
+  - { name: "Synth Coursers", tier: "Humanoid", hp: 1.1, dr: 10.0, er: 5.0, leveled: true }
+  - { name: "Create-a-Bot Handys", tier: "Robot/Tech", hp: 1.3, dr: 15.0, er: 5.0, leveled: true }
+  - { name: "Radstags", tier: "Small", hp: 1.3, dr: 0.0, er: 5.0, leveled: true }
+  - { name: "Feral Ghouls", tier: "Humanoid", hp: 1.4, dr: 0.0, er: 5.0, leveled: true }
+  - { name: "Protectrons", tier: "Robot/Tech", hp: 1.4, dr: 15.0, er: 5.0, leveled: true }
   - { name: "Brahmiluffs", tier: "Medium", hp: 1.7, dr: 0.0, er: 0.0, leveled: false }
-  - { name: "Mr. Handys & Mr. Gutsies", tier: "Robot/Tech", hp: 1.7, dr: 45.0, er: 9.0, leveled: true }
-  - { name: "Mutant Hounds", tier: "Medium", hp: 1.7, dr: 6.0, er: 10.0, leveled: true }
-  - { name: "Robobrains", tier: "Robot/Tech", hp: 1.7, dr: 36.0, er: 13.0, leveled: true }
-  - { name: "Feral Ghoul Glowing Ones", tier: "Humanoid", hp: 1.9, dr: 5.0, er: 15.0, leveled: true }
-  - { name: "Assaultrons", tier: "Robot/Tech", hp: 2.1, dr: 50.0, er: 15.0, leveled: true }
-  - { name: "Cave Crickets", tier: "Medium", hp: 2.1, dr: 6.0, er: 10.0, leveled: true }
-  - { name: "Gulpers (Small / Young)", tier: "Medium", hp: 2.4, dr: 3.0, er: 10.0, leveled: true }
-  - { name: "Standard Mirelurks", tier: "Medium", hp: 2.4, dr: 13.0, er: 15.0, leveled: true }
+  - { name: "Mr. Handys & Mr. Gutsies", tier: "Robot/Tech", hp: 1.7, dr: 15.0, er: 5.0, leveled: true }
+  - { name: "Mutant Hounds", tier: "Medium", hp: 1.7, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Robobrains", tier: "Robot/Tech", hp: 1.7, dr: 15.0, er: 5.0, leveled: true }
+  - { name: "Feral Ghoul Glowing Ones", tier: "Humanoid", hp: 1.9, dr: 5.0, er: 10.0, leveled: true }
+  - { name: "Assaultrons", tier: "Robot/Tech", hp: 2.1, dr: 20.0, er: 15.0, leveled: true }
+  - { name: "Cave Crickets", tier: "Medium", hp: 2.1, dr: 10.0, er: 10.0, leveled: true }
+  - { name: "Gulpers (Small / Young)", tier: "Medium", hp: 2.4, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Standard Mirelurks", tier: "Medium", hp: 2.4, dr: 15.0, er: 15.0, leveled: true }
   - { name: "Super Mutants", tier: "Humanoid", hp: 2.5, dr: 5.0, er: 5.0, leveled: true }
-  - { name: "Mirelurk Hunters", tier: "Medium", hp: 2.9, dr: 17.0, er: 20.0, leveled: true }
-  - { name: "Synth Gorillas", tier: "Medium", hp: 3.0, dr: 15.0, er: 20.0, leveled: true }
-  - { name: "Mirelurk Kings", tier: "Medium", hp: 3.4, dr: 8.0, er: 17.0, leveled: true }
-  - { name: "Radscorpions", tier: "Medium", hp: 3.4, dr: 20.0, er: 20.0, leveled: true }
-  - { name: "Ghoulrillas", tier: "Heavy", hp: 3.9, dr: 7.0, er: 12.0, leveled: true }
-  - { name: "Anglers", tier: "Heavy", hp: 4.3, dr: 12.0, er: 25.0, leveled: true }
-  - { name: "Gulpers (Adult / Devourer)", tier: "Heavy", hp: 5.0, dr: 5.0, er: 15.0, leveled: true }
-  - { name: "Yao Guai", tier: "Heavy", hp: 5.4, dr: 12.0, er: 12.0, leveled: true }
-  - { name: "Sentry Bots", tier: "Robot/Tech", hp: 5.7, dr: 70.0, er: 15.0, leveled: true }
-  - { name: "Gatorclaws", tier: "Apex", hp: 8.6, dr: 30.0, er: 30.0, leveled: true }
-  - { name: "Vertibirds", tier: "Robot/Tech", hp: 8.6, dr: 65.0, er: 30.0, leveled: true }
-  - { name: "Deathclaws", tier: "Apex", hp: 10.0, dr: 40.0, er: 40.0, leveled: true }
-  - { name: "Fog Crawlers", tier: "Apex", hp: 10.0, dr: 40.0, er: 40.0, leveled: true }
-  - { name: "Quantum Deathclaw", tier: "Apex", hp: 10.0, dr: 30.0, er: 40.0, leveled: false }
-  - { name: "Shipbreaker", tier: "Apex", hp: 11.4, dr: 40.0, er: 40.0, leveled: false }
-  - { name: "Hermit Crabs", tier: "Apex", hp: 14.3, dr: 30.0, er: 35.0, leveled: true }
-  - { name: "Super Mutant Behemoths", tier: "Apex", hp: 17.1, dr: 20.0, er: 20.0, leveled: true }
-  - { name: "Mirelurk Queens", tier: "Apex", hp: 20.0, dr: 20.0, er: 25.0, leveled: true }
+  - { name: "Mirelurk Hunters", tier: "Medium", hp: 2.9, dr: 15.0, er: 15.0, leveled: true }
+  - { name: "Synth Gorillas", tier: "Medium", hp: 3.0, dr: 10.0, er: 5.0, leveled: true }
+  - { name: "Mirelurk Kings", tier: "Medium", hp: 3.4, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Radscorpions", tier: "Medium", hp: 3.4, dr: 15.0, er: 15.0, leveled: true }
+  - { name: "Ghoulrillas", tier: "Heavy", hp: 3.9, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Anglers", tier: "Heavy", hp: 4.3, dr: 5.0, er: 10.0, leveled: true }
+  - { name: "Gulpers (Adult / Devourer)", tier: "Heavy", hp: 5.0, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Yao Guai", tier: "Heavy", hp: 5.4, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Sentry Bots", tier: "Robot/Tech", hp: 5.7, dr: 30.0, er: 15.0, leveled: true }
+  - { name: "Gatorclaws", tier: "Apex", hp: 8.6, dr: 20.0, er: 15.0, leveled: true }
+  - { name: "Vertibirds", tier: "Robot/Tech", hp: 8.6, dr: 45.0, er: 5.0, leveled: true }
+  - { name: "Deathclaws", tier: "Apex", hp: 10.0, dr: 25.0, er: 20.0, leveled: true }
+  - { name: "Fog Crawlers", tier: "Apex", hp: 10.0, dr: 30.0, er: 25.0, leveled: true }
+  - { name: "Quantum Deathclaw", tier: "Apex", hp: 10.0, dr: 25.0, er: 30.0, leveled: false }
+  - { name: "Shipbreaker", tier: "Apex", hp: 11.4, dr: 30.0, er: 25.0, leveled: false }
+  - { name: "Hermit Crabs", tier: "Apex", hp: 14.3, dr: 20.0, er: 20.0, leveled: true }
+  - { name: "Super Mutant Behemoths", tier: "Apex", hp: 17.1, dr: 5.0, er: 5.0, leveled: true }
+  - { name: "Mirelurk Queens", tier: "Apex", hp: 20.0, dr: 20.0, er: 20.0, leveled: true }

@@ -1,31 +1,14 @@
-Neketek Hardcore Weapon Rebalance patch collection for third-party mods that add weapons, armor, and ammo. All patches are pure RobCo Patcher INI files, so there are no plugin conflicts and you don't need every mod listed below — RobCo Patcher simply skips records it doesn't find. Even if you only use one of these mods, you can safely install this patch pack.
+Neketek Hardcore Weapon Rebalance patch collection for third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All patches are pure RobCo Patcher INI files, so there are no plugin conflicts and you don't need every mod listed below — RobCo Patcher simply skips records it doesn't find. Even if you only use one of these mods, you can safely install this patch pack.
 
-[b]Codeblackcrash & DegenerateDak — Ammo & Explosives:[/b]
-[list]
-[*][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - Ammo Expansion Project[/url]
-[/list]
+[i]Note (v2.0.0): Because NHHR & NHWR v2.0.0 switched to a vanilla-aligned 1x scale, third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) now work out of the box and no longer require patches here.[/i]
 
-[b]DegenerateDak (Commonwealth Weaponry) — Explosives:[/b]
+[b]Codeblackcrash & DegenerateDak — Ammo & Energy Calibers:[/b]
 [list]
-[*][url=https://www.nexusmods.com/fallout4/mods/92935]Dak's Explosive Pack[/url]
-[/list]
-
-[b]DegenerateDak (Commonwealth Weaponry) — Melee Weapons (11 mods):[/b]
-[list]
-[*][url=https://www.nexusmods.com/fallout4/mods/111098]Makeshift Baton - A Scrappy Raider Tonfa[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/106622]Militia Sabre - A Minuteman Melee Weapon[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/96599]Paladin Sword - A Brotherhood of Steel Melee Weapon[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/96060]The Bush Knife - Kukri[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/109427]The Chopper - A Raider Melee Weapon[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/108198]The Hatchet (REDUX)[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/102640]The Pickaxe[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/101688]The Rebar Axe[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/97354]The Tool Pack - Garage Melee Weapons[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/94655]The Weed Wacker[/url]
-[*][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url]
+[*][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - Ammo Expansion Project[/url] — Kinetic-energy caliber damage for all 39 Munitions ballistic/shotgun/special ammos + SEC (29E), Electron Charge Pack (38E), and Plasma Core/Fuse (38P + 38E).
 [/list]
 
 [b]DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods):[/b]
+[i]Tightens non-vanilla shotgun Aim Models to match NHWR's close-quarters spread.[/i]
 [list]
 [*][url=https://www.nexusmods.com/fallout4/mods/94268]Commonwealth Weaponry Shotgun Revolver[/url]
 [*][url=https://www.nexusmods.com/fallout4/mods/84092]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/url]
