@@ -33,11 +33,33 @@ FetchContent_Declare(
 
 FetchContent_MakeAvailable(CommonLibF4 minhook)
 
+# Fix alandtse/CommonLibF4 runtime detection for Fallout 4 AE 1.11.137 / 1.11.159:
+# upstream checks `_version[2] > 163`, which misclassifies 1.11.137/159 as OG (Runtime::F4).
+set(_cl4_module_cpp "${commonlibf4_SOURCE_DIR}/CommonLibF4/src/REL/Module.cpp")
+if(EXISTS "${_cl4_module_cpp}")
+    file(READ "${_cl4_module_cpp}" _cl4_module_src)
+    string(REPLACE
+        "_runtime = (_version[2] > 163) ? Runtime::NG : Runtime::F4;"
+        "_runtime = (_version[1] > 10 || _version[2] > 163) ? Runtime::NG : Runtime::F4;"
+        _cl4_module_patched "${_cl4_module_src}"
+    )
+    if(NOT _cl4_module_patched STREQUAL _cl4_module_src)
+        file(WRITE "${_cl4_module_cpp}" "${_cl4_module_patched}")
+        message(STATUS "Patched CommonLibF4 Module.cpp for Fallout 4 AE 1.11.x runtime detection")
+    endif()
+endif()
+
 add_library(${PROJECT_NAME} SHARED
     src/pch.h
     src/constants.h
     src/config.h
     src/config.cpp
+    src/damage_formula.h
+    src/damage_formula.cpp
+    src/armor_eval.h
+    src/armor_eval.cpp
+    src/callsite_patcher.h
+    src/callsite_patcher.cpp
     src/damage_hook.h
     src/damage_hook.cpp
     src/main.cpp

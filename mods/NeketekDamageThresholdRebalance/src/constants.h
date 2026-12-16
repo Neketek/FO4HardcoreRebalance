@@ -41,12 +41,16 @@ inline constexpr std::uint32_t kEnergyDamageType = 0x00060A81; // DMGT: dtEnergy
 inline constexpr std::uint32_t kArmorTypePower = 0x0004D8A1;   // KYWD: ArmorTypePower
 } // namespace FormID
 
-// Address Library IDs & x64 call-site patching constants (OG 1.10.163 / NG 1.10.984)
+// Address Library IDs & F4SE multi-runtime constants (OG 1.10.163 / NG 1.10.980+ / AE 1.11.137+)
 namespace Hook {
+// F4SE 0.7.7+ AE (1.11.137+) bit flags not yet wrapped by alandtse/CommonLibF4 PluginVersionData setters
+inline constexpr std::uint32_t kAddrIndAddressLibrary_AE = 1u << 2; // kAddressIndependence_AddressLibrary_1_11_137
+inline constexpr std::uint32_t kStructIndLayout_AE = 1u << 2;       // kStructureIndependence_1_11_137Layout
+
 inline constexpr std::uint64_t kCalcDamageFactor_OG = 420470;
 inline constexpr std::uint64_t kCalcDamageFactor_NG = 2209007;
 
-// Actor::DoHitMe(Actor* victim, HitData* hitData) — direct ID on OG, callsite resolve on NG
+// Actor::DoHitMe(Actor* victim, HitData* hitData) — direct ID on OG, callsite resolve on NG/AE
 inline constexpr std::uint64_t kDoHitMe_OG = 881215;
 inline constexpr std::uint64_t kDoHitMeCaller_NG = 2229323;
 inline constexpr std::ptrdiff_t kDoHitMeCallOffset_NG = 0x8F7;

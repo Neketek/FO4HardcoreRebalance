@@ -34,6 +34,9 @@ void OnF4SEMessage(F4SE::MessagingInterface::Message* a_msg) {
 
 } // namespace
 
+// NG/AE F4SE (0.7.x+) plugin metadata — Address Library + struct layout flags for both
+// NG (1.10.980+) and AE (1.11.137+), with empty CompatibleVersions so F4SE loads across all
+// Address Library-supported runtimes. OG 1.10.163 uses F4SEPlugin_Query below.
 extern "C" __declspec(dllexport) constinit auto F4SEPlugin_Version = []() noexcept {
     F4SE::PluginVersionData v{};
     v.PluginVersion({NDTR::kPluginVersionMajor, NDTR::kPluginVersionMinor, NDTR::kPluginVersionPatch, 0});
@@ -43,10 +46,12 @@ extern "C" __declspec(dllexport) constinit auto F4SEPlugin_Version = []() noexce
     v.UsesSigScanning(false);
     v.IsLayoutDependent(true);
     v.HasNoStructUse(false);
-    v.CompatibleVersions({F4SE::RUNTIME_1_10_163, F4SE::RUNTIME_1_10_984});
+    v.addressIndependence |= NDTR::Hook::kAddrIndAddressLibrary_AE;
+    v.structureIndependence |= NDTR::Hook::kStructIndLayout_AE;
     return v;
 }();
 
+// OG F4SE (0.6.x) plugin query entry point.
 extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Query(const F4SE::QueryInterface* a_f4se,
                                                                F4SE::PluginInfo* a_info) {
     a_info->infoVersion = F4SE::PluginInfo::kVersion;
@@ -60,7 +65,9 @@ extern "C" __declspec(dllexport) bool F4SEAPI F4SEPlugin_Load(const F4SE::LoadIn
     F4SE::Init(a_f4se, false);
     F4SE::AllocTrampoline(NDTR::Hook::kTrampolineSize);
     InitLogger();
-    logger::info("{} loaded (runtime {})", NDTR::kPluginName, a_f4se->RuntimeVersion().string());
+    const auto ver = a_f4se->RuntimeVersion();
+    const char* mode = (ver[1] >= 11) ? "AE" : (REL::Module::IsNG() ? "NG" : "OG");
+    logger::info("{} loaded (runtime {}, mode={})", NDTR::kPluginName, ver.string(), mode);
 
     if (const auto* messaging = F4SE::GetMessagingInterface()) {
         messaging->RegisterListener(OnF4SEMessage);
