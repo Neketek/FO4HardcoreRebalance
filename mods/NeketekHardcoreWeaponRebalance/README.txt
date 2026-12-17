@@ -36,10 +36,10 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
 - Armor Damage Mechanics (Choose ONE):
     * Recommended — Neketek Damage Threshold Rebalance (NDTR): Fallout: New Vegas-style Damage
       Threshold + built-in locational armor (equal multi-slot split & PA health negation). Disable
-      DirectHit and NHWR_Opt_GMST_DamageFormula.esp when running NDTR.
-    * Alternative — DirectHit (1.0x) + NHWR_Opt_GMST_DamageFormula.esp: Includes a pre-configured
-      DirectHit.ini (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0, iPowerArmorNegation=1) and
-      revised 8-channel armor curve GMSTs (Factor 0.344 / Exp 0.65).
+      DirectHit when running NDTR.
+    * Alternative — DirectHit (1.0x): Includes a pre-configured DirectHit.ini
+      (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0, iPowerArmorNegation=1) using vanilla's
+      resistance curve.
 
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
@@ -86,9 +86,7 @@ What's Included (Core Vanilla + DLC Only)
       Rooted +10/+20 DR & ER standing still Lv 1/10)
     - NHWR_Core_Perks_NPCMelee.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_melee_perks.ini
       (Humans +75% / 30% AP, Synths +100% / 40% AP, Super Mutants +125% / 50% AP)
-13. Optional GMST ESLs (2 ESL-flagged plugins, zero scripts):
-    - NHWR_Opt_GMST_DamageFormula.esp (revises all 8 resistance channels to Factor 0.344 / Exp 0.65;
-      disable when using NDTR)
+13. Optional GMST ESL (ESL-flagged, zero scripts):
     - NHWR_Opt_GMST_Experience.esp (fXPModBase = 2.0, fXPModMult = 0.05)
 
 Installation Notes
@@ -99,9 +97,9 @@ Installation Notes
     (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1,
      iEnableObjectModificationPatching=1, iEnableNPCPatching=1, iEnableAimModelPatching=1)
   * Neketek Hardcore Health Rebalance v2.0.0
-  * Neketek Damage Threshold Rebalance (NDTR) (recommended — disable DirectHit and
-    NHWR_Opt_GMST_DamageFormula.esp), OR DirectHit (load NHWR below DirectHit for 1.0x DirectHit.ini
-    and disable any separate "DirectHit - Armor x2/x3/x4" submod).
+  * Neketek Damage Threshold Rebalance (NDTR) (recommended — disable DirectHit), OR DirectHit
+    (load NHWR below DirectHit for 1.0x DirectHit.ini and disable any separate
+    "DirectHit - Armor x2/x3/x4" submod).
 - Enable all 8 NHWR_Core_Perks_*.esp plugins (only _DLCFactions.esp requires DLCCoast.esm &
   DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional GMST plugins as desired.
 - Disable True Damage (including its Perk Module) so scaling and perks do not conflict.

@@ -1,3 +1,4 @@
+enabled: false
 description: "Neketek Hardcore Weapon Rebalance - Revised Armor Damage Formula (Factor={fPhysicalDamageFactor}, Exp={fPhysicalArmorDmgReductionExp})."
 
 # Armor DR curve: DamageCoeff = min(max_coeff, (Damage * Factor / Resist) ** Exp).

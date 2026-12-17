@@ -13,8 +13,8 @@ As of v2.0.0, the suite switched to a vanilla-aligned 1x scale (SCOURGE + True D
 [*]Experience gain is increased: base modifier is 2x and Intelligence modifier is 5% per point instead of 3%, giving a smooth early-game XP boost. Can be disabled by disabling NHWR_Opt_GMST_Experience.esp.
 [*]IMPORTANT (Armor Formula Choice):
 [list]
-[*][b]Recommended — Neketek Damage Threshold Rebalance (NDTR):[/b] Replaces Fallout 4's power-law curve with Fallout: New Vegas-style Damage Threshold + built-in locational armor and Power Armor negation. Disable [b]DirectHit[/b] and [b]NHWR_Opt_GMST_DamageFormula.esp[/b] when using NDTR.
-[*][b]Alternative — DirectHit (1.0x):[/b] Includes a pre-configured [code]DirectHit.ini[/code] (1.0x armor multiplier + PA negation) and [b]NHWR_Opt_GMST_DamageFormula.esp[/b] (revised Fallout 4 armor curve, Factor 0.344 / Exp 0.65).
+[*][b]Recommended — Neketek Damage Threshold Rebalance (NDTR):[/b] Replaces Fallout 4's power-law curve with Fallout: New Vegas-style Damage Threshold + built-in locational armor and Power Armor negation. Disable [b]DirectHit[/b] when using NDTR.
+[*][b]Alternative — DirectHit (1.0x):[/b] Includes a pre-configured [code]DirectHit.ini[/code] (1.0x armor multiplier + PA negation) using vanilla Fallout 4's resistance curve.
 [/list]
 [/list]
 

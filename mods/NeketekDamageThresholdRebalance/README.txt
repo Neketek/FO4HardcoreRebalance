@@ -34,7 +34,7 @@ Requirements & Compatibility
 - F4SE
 - Address Library for F4SE Plugins
 - Disable DirectHit when bLocationalArmor=1 (NDTR replaces DirectHit's locational armor & PA negation).
-- Disable NHWR_Opt_GMST_DamageFormula.esp when using NDTR for Physical & Energy damage.
+- Disable any Physical/Energy armor-curve GMST overrides when using NDTR.
 - Designed to pair with Neketek Hardcore Health Rebalance v2.0.0+ and Neketek Hardcore Weapon
   Rebalance v2.0.0+.
 

@@ -1,6 +1,6 @@
 - Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage 1x DR/ER scaling, designed for Neketek Damage Threshold Rebalance [NDTR] or DirectHit at 1x):
   * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, vehicles, and third-party mods. Scaling around vanilla 1x DR/ER keeps the same HTK and lethality while drastically reducing patching overhead.
-  * Removed DirectHit's 3x armor multiplier (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0) so Pip-Boy DR/ER equals actual combat DR/ER (or disable DirectHit and NHWR_Opt_GMST_DamageFormula.esp when running NDTR).
+  * Removed DirectHit's 3x armor multiplier (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0) so Pip-Boy DR/ER equals actual combat DR/ER (or disable DirectHit when running NDTR).
   * Rescaled all ballistic ammo, weapon base damages, energy weapons, exotics, turrets, robot weapons, bash tiers, and creature/robot melee attacks proportionally to the new 160 HP / 55 max DR anchor:
     - Ballistic ammo curve: Ammo = 2 + round(1.0 * KE^0.5) (shotguns x1.5).
     - Ballistic weapon bases: +2 Pistol, +3 Rifle & Shotgun, +35 Gauss Rifle.
@@ -13,6 +13,7 @@
   * Removed weapon/NHWR/melee.ini (vanilla melee weapons now fit the 160 HP / 55 DR curve with NHWR_Core_Perks_NPCMelee.esp).
   * Removed NHWR_Opt_Vehicles.esp (vanilla vehicle durability fits the new damage scale).
   * Removed NHWR_Opt_Perk_Rooted.esp (merged into NHWR_Core_Perks_Unarmored.esp).
+  * Removed NHWR_Opt_GMST_DamageFormula.esp (superseded by Neketek Damage Threshold Rebalance [NDTR]).
 - Perk rebalances & level requirement pass:
   * Toughness & Refractor (NHWR_Core_Perks_Unarmored.esp): rescaled to +6 / +12 / +18 / +24 / +30 DR/ER unarmored (+3 / +6 / +9 / +12 / +15 armored).
   * Rooted (merged into NHWR_Core_Perks_Unarmored.esp): rescaled DR & ER while standing still to +10 / +20 (preserving vanilla +25% / +50% melee/unarmed damage and fixed DR+ER descriptions).

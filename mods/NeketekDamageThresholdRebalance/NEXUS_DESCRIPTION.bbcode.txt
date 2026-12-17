@@ -35,6 +35,6 @@ HDMG        = DMGT * limb_multiplier[/code]
 [list]
 [*][b]Requirements:[/b] Fallout 4 (OG 1.10.163, NG 1.10.980/984, or AE 1.11.x), F4SE, and Address Library for F4SE Plugins.
 [*][b]DirectHit:[/b] [b]Disable DirectHit[/b] when [code]bLocationalArmor=1[/code] — NDTR includes its own locational armor and Power Armor negation.
-[*][b]Armor Curve GMST Mods:[/b] Disable [code]NHWR_Opt_GMST_DamageFormula.esp[/code] (or similar DR-curve GMST overrides) when using NDTR.
+[*][b]Armor Curve GMST Mods:[/b] Disable any Physical/Energy DR-curve GMST overrides when using NDTR (Poison/Rad/Fire/Cryo curves remain untouched).
 [*][b]Designed to pair with:[/b] [url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance (v2.0.0+)[/url] and [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance (v2.0.0+)[/url].
 [/list]
