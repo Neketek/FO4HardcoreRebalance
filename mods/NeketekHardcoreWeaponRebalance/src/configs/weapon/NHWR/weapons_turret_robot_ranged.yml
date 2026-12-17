@@ -137,7 +137,7 @@ sections:
         typed_damage:
           energy: 17
 
-      - name: "Protectron Flamer Arms"
+      - name: "Protectron Flamer Arms (5 Energy — continuous 0.00s stream)"
         weapons:
           - Fallout4.esm|0015B0DA  # Protectron02LeftArmFlamer
           - Fallout4.esm|0015B0DB  # Protectron02RightArmFlamer
@@ -145,7 +145,7 @@ sections:
           - DLCRobot.esm|00011159  # DLC01BotWeapProtectron02ArmFlamerRight
         attack_damage: 0
         typed_damage:
-          energy: 17
+          energy: 5
 
   - title: "5. MR. HANDY & MR. GUTSY LASERS & FLAMETHROWERS"
     entries:
@@ -174,7 +174,7 @@ sections:
         typed_damage:
           energy: 44
 
-      - name: "Mr. Handy & Codsworth Flamethrowers"
+      - name: "Mr. Handy & Codsworth Flamethrowers (3 Energy — continuous ~25 ticks/s stream)"
         weapons:
           - Fallout4.esm|000EDCE8  # HandyFlamethrowerLeft
           - Fallout4.esm|000EDCE9  # HandyFlamethrowerMiddle
@@ -185,7 +185,7 @@ sections:
           - DLCRobot.esm|00001975  # DLC01BotWeapMrHandy_Flamethrower_Right
         attack_damage: 0
         typed_damage:
-          energy: 17
+          energy: 3
 
   - title: "6. SENTRY BOT & AUTOMATRON MODULAR ENERGY WEAPONS"
     entries:
@@ -226,13 +226,13 @@ sections:
         new_ammo: DLCNukaWorld.esm|00032F5F  # DLC04_Ammo_Nukatron_Quantum
         attack_damage: 3
 
-      - name: "Sentry Bot Heavy Flamers"
+      - name: "Sentry Bot Heavy Flamers (35 Energy — 1.0s delay)"
         weapons:
           - DLCRobot.esm|0000F58F  # DLC01BotWeapSentryBotLeftFlamer
           - DLCRobot.esm|0000F590  # DLC01BotWeapSentryBotRightFlamer
         attack_damage: 0
         typed_damage:
-          energy: 20
+          energy: 35
 
       - name: "Automatron Scattered Laser (29 Energy — multi-beam)"
         weapons:

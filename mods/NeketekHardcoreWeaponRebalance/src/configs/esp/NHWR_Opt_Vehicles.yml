@@ -1,8 +1,7 @@
-enabled: false
 description: "Neketek Hardcore Weapon Rebalance - Vehicle Health & Resistance ({car_hp} HP Cars, {truck_hp} HP Vans/Trucks, {phys_res}% Physical / {ener_res}% Energy Resistance)."
 
-car_hp: &car_hp 1000
-truck_hp: &truck_hp 1800
+car_hp: &car_hp 1200
+truck_hp: &truck_hp 2000
 phys_res: 30  # percent
 ener_res: 25  # percent
 

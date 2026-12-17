@@ -553,6 +553,7 @@ sections:
           - Fallout4.esm|001F252B  # InstituteCourserPatroller2_Institute
           - Fallout4.esm|0010C4FA  # RR301InstituteCourser
           - Fallout4.esm|0017CA16  # Inst307CourserTeleport
+          - Fallout4.esm|000BBEE6  # CompanionX6-88
         level_range: [15, 50]
         hp: [135, 180]
         dr: 10

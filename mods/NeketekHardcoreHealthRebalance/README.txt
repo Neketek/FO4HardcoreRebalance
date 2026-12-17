@@ -21,8 +21,8 @@ What's Included
 2. F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini
    - Strips PCLevelMult (sets fixed level 50) and disables AutoCalcStats globally (excluding the Player).
    - Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures,
-     robots, turrets, vertibirds, Synth Coursers, named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and
-     the Player around a 120-160 HP human anchor.
+     robots, turrets, vertibirds, Synth Coursers (including CompanionX6-88), named bosses (Lorenzo Cabot,
+     Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
    - Innate DR/ER follows a clean Damage-Threshold-ready tier ladder (0 = unarmored, 5 = light / skin-only cap,
      15 = medium shells & standard robots, 20-30 = heavy apex & military bots capped at 30 to match unarmored
      perks, 35-45 = super-heavy Vertibird hull; robots keep low 0-5 ER except Assaultrons & Sentry Bots at 15 ER).
@@ -40,7 +40,14 @@ What's Included
        * 10 END = 100 HP
        * 10 END + Life Giver Rank 3 (+60) = 160 HP
 
-4. NHHR_Opt_Limbs.esp (ESL-flagged, zero NPC edits)
+4. NHHR_Core_Companions.esp (ESL-flagged, core, zero NPC edits)
+   - Downscales vanilla companion level-scaling abilities so followers match the NHHR/NDTR tier scale:
+       * abCompanionResistAdjust (00225F7C — Codsworth & Nick Valentine): +1.25 / +2.5 / +3.75 / +5 DR & ER
+         across levels 15 / 25 / 35 / 50 (vanilla: +10 / +20 / +30 / +40).
+       * abDogmeatHealthBonus (00215CD3 — Dogmeat): +5 / +10 / +15 / +20 / +25 HP across levels
+         15 / 25 / 35 / 45 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
+
+5. NHHR_Opt_Limbs.esp (ESL-flagged, zero NPC edits)
    - Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health,
      dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:
        * Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = 2.5x (never reduced below vanilla)
@@ -52,18 +59,18 @@ What's Included
        * Unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted.
    - Fully compatible with NDTR, DirectHit, and Bastion.
 
-5. NHHR_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
+6. NHHR_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
    - Complete remake of Lone Wanderer across all 4 ranks (Fallout4.esm + DLCCoast.esm, level reqs
      1 / 10 / 20 / 30): replaces vanilla incoming DR, flat damage, and R4 AP bonuses with pure
      +10 / +20 / +30 / +40 Max HP and +50 / +100 / +150 / +200 Carry Weight while adventuring
      without a companion (via AbPerkLoneWandererCarryWeight SPEL:00248901).
 
-6. NHHR_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
+7. NHHR_Opt_Perk_LifeGiver.esp (ESL-flagged, optional, zero scripts)
    - Keeps vanilla's +20 / +40 / +60 Max HP bonus (aligned to the 160 HP cap) while lowering Rank 3
      out-of-combat health regeneration from 0.5% to 0.1% Max HP/s, preserving vanilla level
      requirements (1 / 8 / 20).
 
-7. NHHR_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
+8. NHHR_Opt_Perk_Medic.esp (ESL-flagged, optional, zero scripts)
    - Self-contained Stimpak, RadAway & Medic rebalance (INT 2, level reqs 1 / 6 / 12 / 18):
      lowers unperked Stimpak & RadAway base effects to 20% over 4s (5%/s & 50 Rads/s, preserving limb
      healing and Survival debuffs) and scales Medic cleanly to 50% (2 Stimpaks = full heal) with a 2x
@@ -86,6 +93,9 @@ Installation & Notes
       player.setav endurance <different_number>
       player.setav endurance <your_original_endurance>
   * Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn.
+  * To refresh already-loaded companions (Codsworth, Nick Valentine, Dogmeat) mid-save for
+    NHHR_Core_Companions.esp, select them in console and toggle level:
+      setlevel 1   (unpause briefly)   ->   setlevel 50
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
   symmetric multipliers configured in Game Configuration Menu). Vanilla Very Hard (0.5x outgoing)
   or unmodified Survival (0.75x / 4.0x) will skew intended lethality.

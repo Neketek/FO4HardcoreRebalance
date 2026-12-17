@@ -26,10 +26,14 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
     * Alien Blaster:                           44 Energy
     * Standard Plasma (Cartridge / Plasma):    44P + 44E = 88 (Pistol/Base) / 47P + 47E = 94 (Rifle)
       (each split matches the corresponding Laser tier so split damage performs cleanly under DT)
-- Playable Melee, Explosives & Vehicles:
-    * Left at vanilla values! At the 1x / 160 HP / 55 max DR scale, vanilla melee weapons,
-      explosives (Frag 150, Plasma 150P+150E, Pulse 150E, Nuka 300, Fat Man 468), and destructible
-      vehicles fit naturally with zero override patches and broad compatibility with third-party mods.
+- Playable Melee & Explosives:
+    * Left at vanilla values! At the 1x / 160 HP / 55 max DR scale, vanilla melee weapons and
+      explosives (Frag 150, Plasma 150P+150E, Pulse 150E, Nuka 300, Fat Man 468) fit naturally
+      with zero override patches and broad compatibility with third-party mods.
+- Destructible Vehicles (Optional ESL):
+    * NHWR_Opt_Vehicles.esp raises destructible vehicle durability (1,200 HP Cars, 2,000 HP
+      Vans/Trucks, 30% Physical / 25% Energy resistance) so cars provide viable cover under
+      v2.0.0 ballistic/energy weapon damage without exploding from a few stray hits.
 - Shotgun Spread: Vanilla 12 deg Aim Models tightened to 4.5 / 6.0 deg with 0.75x ADS (3.4 deg).
 - Power Armor Durability: Slot-specific piece health across vanilla, DLC, and modded Power Armor
   (ArmorTypePower): Helmet 1.25x, Torso 1.0x, Arms 2.0x, Legs 2.0x.
@@ -52,7 +56,8 @@ What's Included (Core Vanilla + DLC Only)
     - Minigun (0 base -> pure 35 from 5mm), Gauss Rifle (+35 base on 124 2mm EC -> 159),
       Flamer (17 Energy/tick), Cryolator (18 Energy/tick), Junk Jet (50), Acid Soaker (15 Poison).
 4.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_turret_robot_ranged.ini
-    - Normalizes turret, Vertibird, and robot ranged weapons (including Codsworth's flamethrower &
+    - Normalizes turret, Vertibird, and robot ranged weapons (including fire-rate-balanced robot flamers:
+      Mr. Handy & Codsworth 3 E/tick, Protectron 5 E/tick, Sentry Bot heavy burst flamer 35 E; plus
       Nuka-World CompanionAmmo10mm robot bug fixes).
 5.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\bash.ini
     - Unified ranged bash tiers across Ballistic, Laser, Plasma, and Heavy guns (5 / 8 / 12).
@@ -86,8 +91,9 @@ What's Included (Core Vanilla + DLC Only)
       Rooted +10/+20 DR & ER standing still Lv 1/10)
     - NHWR_Core_Perks_NPCMelee.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_melee_perks.ini
       (Humans +75% / 30% AP, Synths +100% / 40% AP, Super Mutants +125% / 50% AP)
-13. Optional GMST ESL (ESL-flagged, zero scripts):
+13. Optional ESLs (ESL-flagged, zero scripts):
     - NHWR_Opt_GMST_Experience.esp (fXPModBase = 2.0, fXPModMult = 0.05)
+    - NHWR_Opt_Vehicles.esp (1,200 HP Cars, 2,000 HP Vans/Trucks, 30% Physical / 25% Energy resistance)
 
 Installation Notes
 ------------------

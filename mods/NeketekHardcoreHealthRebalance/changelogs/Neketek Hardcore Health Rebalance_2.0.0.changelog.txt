@@ -7,6 +7,11 @@
     - Skin-only creatures & skin-only health tanks (Super Mutants, Mutant Hounds, Yao Guai, Ghoulrillas, Gulpers, Mirelurk Kings, Super Mutant Behemoths): capped at Light 5 DR / 5 ER (Glowing Ones & Anglers 5 DR / 10 ER; Lorenzo Cabot 5 DR / 15 ER).
     - Chitin, carapaces & armored apex beasts: 5 (Stingwings/Rad-Ants) -> 10 (Cave Crickets) -> 15 (Mirelurks/Hunters/Radscorpions) -> 15-20 (Gatorclaws/Hermit Crabs/Queens) -> 20-25 (Deathclaws) -> 25-30 (Fog Crawlers, Shipbreaker 30/25, Quantum Deathclaw 25/30).
     - Synths, turrets, robots & Vertibirds: metal ballistic plating from 5 (Eyebots/Bubble Turrets/Synth Gen 1) -> 10 (Synth Gen 2/Workshop Turrets) -> 15 (Protectrons/Handys/Gutsies/Robobrains/Tripod Turrets) -> 15-20 (Assaultrons) -> 25-30 (Sentry Bots) -> 35-45 (Vertibirds super-heavy hull); robot ER kept low at 0-5, except military Assaultrons and Sentry Bots at medium 15 ER.
+- Companion balance & fixes:
+  * Added NHHR_Core_Companions.esp (ESL-flagged, zero NPC edits) to bring vanilla companion scaling abilities in line with NHHR/NDTR:
+    - abCompanionResistAdjust (00225F7C — Codsworth & Nick Valentine): reduced from +10/+20/+30/+40 DR & ER to +1.25/+2.5/+3.75/+5 DR & ER (+5 DR / +5 ER cap at Level 50).
+    - abDogmeatHealthBonus (00215CD3 — Dogmeat): reduced from +25/+50/+75/+100/+125 HP to +5/+10/+15/+20/+25 HP (90 HP total at Level 50 instead of 190 HP).
+  * Added CompanionX6-88 (000BBEE6) to the Synth Coursers group in npcs.ini (75 HP, 10 DR / 5 ER).
 - Perk adjustments:
   * Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp): flat Max HP bonus rescaled to +10 / +20 / +30 / +40 (was +25 / +50 / +75 / +100).
   * Life Giver (NHHR_Opt_Perk_LifeGiver.esp): Max HP bonus restored to vanilla +20 / +40 / +60 while keeping the reduced Rank 3 out-of-combat regeneration rate (0.1%/s vs vanilla 0.5%/s).

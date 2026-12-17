@@ -5,13 +5,14 @@
     - Ballistic ammo curve: Ammo = 2 + round(1.0 * KE^0.5) (shotguns x1.5).
     - Ballistic weapon bases: +2 Pistol, +3 Rifle & Shotgun, +35 Gauss Rifle.
     - Energy weapons: Laser Pistol & Alien Blaster 44 E, Laser Rifle 47 E, Gatling Laser 38 E, Flamer 17 E, Cryolator 18 E, Junk Jet 50 P, Acid Soaker 15 Poison.
+    - Robot flamethrowers tuned to fire-rate cadence (weapons_turret_robot_ranged.ini): Mr. Handy & Codsworth rapid flamers 3 E/tick, Protectron flamer arms 5 E/tick, Sentry Bot burst heavy flamers 35 E.
     - Plasma weapons buffed for split-damage parity under Damage Threshold (each split matches its Laser tier): Plasma Pistol 44P + 44E (88 total), Plasma Rifle 47P + 47E (94 total).
     - Weapon bash tiers: 5 Pistol / 8 Rifle / 12 Heavy.
     - Power Armor durability multipliers: Helmet 1.25x, Torso 1.0x, Arms & Legs 2.0x.
-- Eliminated redundant patches (vanilla values now fit the 1x scale natively, improving compatibility with weapon/explosive/vehicle mods):
+    - Optional Vehicle durability (NHWR_Opt_Vehicles.esp): retuned to 1,200 HP Cars / 2,000 HP Vans & Trucks with 30% Physical / 25% Energy resistance so vehicles hold up as combat cover under v2.0.0 weapon damage.
+- Eliminated redundant patches (vanilla values now fit the 1x scale natively, improving compatibility with weapon/explosive mods):
   * Removed NHWR_Core_Explosives.esp and explosion/NHWR/explosives.ini (vanilla explosives now scale cleanly against 160 HP / 55 DR).
   * Removed weapon/NHWR/melee.ini (vanilla melee weapons now fit the 160 HP / 55 DR curve with NHWR_Core_Perks_NPCMelee.esp).
-  * Removed NHWR_Opt_Vehicles.esp (vanilla vehicle durability fits the new damage scale).
   * Removed NHWR_Opt_Perk_Rooted.esp (merged into NHWR_Core_Perks_Unarmored.esp).
   * Removed NHWR_Opt_GMST_DamageFormula.esp (superseded by Neketek Damage Threshold Rebalance [NDTR]).
 - Perk rebalances & level requirement pass:

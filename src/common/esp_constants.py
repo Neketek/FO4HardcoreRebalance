@@ -221,6 +221,7 @@ KW_CHEM_STIMPAK = VanillaForm(0x0004C948, "ChemTypeStimpack", "KYWD")
 KW_CHEM_RADAWAY = VanillaForm(0x0006FA1B, "ChemTypeRadaway", "KYWD")
 
 # Magic effects (MGEF)
+MGEF_FORTIFY_HEALTH = VanillaForm(0x0004A0D2, "AbFortifyHealth", "MGEF")
 MGEF_RELOAD_SPEED_MULT = VanillaForm(0x00127560, "AbFortifyReloadSpeedMult", "MGEF")
 MGEF_RESIST_DAMAGE = VanillaForm(0x0004A0AC, "AbFortifyResistDamage", "MGEF")
 MGEF_RESIST_ENERGY = VanillaForm(0x000559A4, "AbFortifyResistEnergy", "MGEF")
@@ -231,6 +232,8 @@ MGEF_RADAWAY = VanillaForm(0x00023738, "RestoreRadsChem", "MGEF")
 
 # Spells (SPEL) & Ingestibles (ALCH)
 SPEL_PERK_DISARM = VanillaForm(0x001D604B, "PerkDisarm", "SPEL")
+SPEL_COMPANION_RESIST_ADJUST = VanillaForm(0x00225F7C, "abCompanionResistAdjust", "SPEL")
+SPEL_DOGMEAT_HEALTH_BONUS = VanillaForm(0x00215CD3, "abDogmeatHealthBonus", "SPEL")
 ALCH_STIMPAK = VanillaForm(0x00023736, "Stimpak", "ALCH")
 ALCH_RADAWAY = VanillaForm(0x00023742, "RadAway", "ALCH")
 
