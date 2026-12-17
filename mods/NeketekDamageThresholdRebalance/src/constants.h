@@ -35,10 +35,18 @@ inline constexpr auto kKeyPowerArmorNegation = L"bPowerArmorNegation";
 
 // Vanilla Fallout4.esm FormIDs
 namespace FormID {
-inline constexpr std::uint32_t kDamageResist = 0x000002E3;     // AVIF: DamageResist (Physical)
-inline constexpr std::uint32_t kEnergyResist = 0x000002EB;     // AVIF: EnergyResist (Energy)
-inline constexpr std::uint32_t kEnergyDamageType = 0x00060A81; // DMGT: dtEnergy
-inline constexpr std::uint32_t kArmorTypePower = 0x0004D8A1;   // KYWD: ArmorTypePower
+inline constexpr std::uint32_t kDamageResist = 0x000002E3;                 // AVIF: DamageResist (Physical)
+inline constexpr std::uint32_t kFireResist = 0x000002E5;                   // AVIF: FireResist (mapped to ER)
+inline constexpr std::uint32_t kElectricResist = 0x000002E6;               // AVIF: ElectricResist (mapped to ER)
+inline constexpr std::uint32_t kFrostResist = 0x000002E7;                  // AVIF: FrostResist (mapped to ER)
+inline constexpr std::uint32_t kEnergyResist = 0x000002EB;                 // AVIF: EnergyResist (Energy)
+inline constexpr std::uint32_t kElectricalDamageType = 0x00060A80;         // DMGT: dtElectrical (Pulse/Shock)
+inline constexpr std::uint32_t kEnergyDamageType = 0x00060A81;             // DMGT: dtEnergy
+inline constexpr std::uint32_t kFireDamageType = 0x00060A82;               // DMGT: dtFire
+inline constexpr std::uint32_t kCryoDamageType = 0x00060A83;               // DMGT: dtCryo
+inline constexpr std::uint32_t kPhysicalDamageType = 0x00060A87;           // DMGT: dtPhysical
+inline constexpr std::uint32_t kArmorTypePower = 0x0004D8A1;               // KYWD: ArmorTypePower
+inline constexpr std::uint32_t kPowerArmorPreventArmorDamage = 0x001EDF43; // KYWD: PowerArmorPreventArmorDamageKeyword
 } // namespace FormID
 
 // Address Library IDs & F4SE multi-runtime constants (OG 1.10.163 / NG 1.10.980+ / AE 1.11.137+)
@@ -81,6 +89,7 @@ constexpr std::uint8_t PartBit(BodyPart a_part) noexcept {
     return static_cast<std::uint8_t>(1u << static_cast<std::uint8_t>(a_part));
 }
 
+inline constexpr int kBodyPartCount = 6;
 inline constexpr std::uint8_t kPartBit_Torso = PartBit(BodyPart::kTorso);
 inline constexpr std::uint8_t kPartBit_Head = PartBit(BodyPart::kHead);
 inline constexpr std::uint8_t kPartBit_LeftArm = PartBit(BodyPart::kLeftArm);
@@ -89,6 +98,7 @@ inline constexpr std::uint8_t kPartBit_LeftLeg = PartBit(BodyPart::kLeftLeg);
 inline constexpr std::uint8_t kPartBit_RightLeg = PartBit(BodyPart::kRightLeg);
 inline constexpr std::uint8_t kPartBit_BodyAndLimbs =
     kPartBit_Torso | kPartBit_LeftArm | kPartBit_RightArm | kPartBit_LeftLeg | kPartBit_RightLeg;
+inline constexpr std::uint8_t kPartBit_All = kPartBit_Head | kPartBit_BodyAndLimbs;
 
 // Fallout 4 BGSBodyPartDefs::LIMB_ENUM values
 enum class Limb : std::int32_t {
@@ -126,6 +136,11 @@ inline constexpr int kHead = 32;
 inline constexpr int kBody = 33;
 inline constexpr int kLeftHand = 34;
 inline constexpr int kRightHand = 35;
+inline constexpr int kTorsoUnderarmor = 36;
+inline constexpr int kLeftArmUnderarmor = 37;
+inline constexpr int kRightArmUnderarmor = 38;
+inline constexpr int kLeftLegUnderarmor = 39;
+inline constexpr int kRightLegUnderarmor = 40;
 inline constexpr int kTorsoArmor = 41;
 inline constexpr int kLeftArmArmor = 42;
 inline constexpr int kRightArmArmor = 43;
@@ -136,17 +151,22 @@ inline constexpr int kEyes = 47;
 inline constexpr int kBeard = 48;
 inline constexpr int kMouth = 49;
 inline constexpr int kNeck = 50;
+inline constexpr int kScalp = 52;
 
-inline constexpr std::uint32_t kMaskHead =
-    Bit(kHairTop) | Bit(kHairLong) | Bit(kHead) | Bit(kHeadband) | Bit(kEyes) | Bit(kBeard) | Bit(kMouth) | Bit(kNeck);
+// Strict head slots (helmets, hats, hoods, eyewear, masks); 50:Neck is handled separately so headless coats
+// that occupy Neck for collar clipping do not grant head armor.
+inline constexpr std::uint32_t kMaskHeadStrict =
+    Bit(kHairTop) | Bit(kHairLong) | Bit(kHead) | Bit(kHeadband) | Bit(kEyes) | Bit(kBeard) | Bit(kMouth) | Bit(kScalp);
+inline constexpr std::uint32_t kMaskNeck = Bit(kNeck);
 inline constexpr std::uint32_t kMaskBodyUnderarmor = Bit(kBody);
-inline constexpr std::uint32_t kMaskTorsoArmor = Bit(kTorsoArmor);
-inline constexpr std::uint32_t kMaskLeftArm = Bit(kLeftHand) | Bit(kLeftArmArmor);
-inline constexpr std::uint32_t kMaskRightArm = Bit(kRightHand) | Bit(kRightArmArmor);
-inline constexpr std::uint32_t kMaskLeftLeg = Bit(kLeftLegArmor);
-inline constexpr std::uint32_t kMaskRightLeg = Bit(kRightLegArmor);
-inline constexpr std::uint32_t kMaskExplicitArmor =
-    kMaskHead | kMaskTorsoArmor | kMaskLeftArm | kMaskRightArm | kMaskLeftLeg | kMaskRightLeg;
+inline constexpr std::uint32_t kMaskTorso = Bit(kTorsoUnderarmor) | Bit(kTorsoArmor);
+inline constexpr std::uint32_t kMaskLeftArm = Bit(kLeftHand) | Bit(kLeftArmUnderarmor) | Bit(kLeftArmArmor);
+inline constexpr std::uint32_t kMaskRightArm = Bit(kRightHand) | Bit(kRightArmUnderarmor) | Bit(kRightArmArmor);
+inline constexpr std::uint32_t kMaskLeftLeg = Bit(kLeftLegUnderarmor) | Bit(kLeftLegArmor);
+inline constexpr std::uint32_t kMaskRightLeg = Bit(kRightLegUnderarmor) | Bit(kRightLegArmor);
+// Outer [A] armor slots (41-45) distinguish armored outfits/plates from pure underarmor & Power Armor frames.
+inline constexpr std::uint32_t kMaskOuterArmor =
+    Bit(kTorsoArmor) | Bit(kLeftArmArmor) | Bit(kRightArmArmor) | Bit(kLeftLegArmor) | Bit(kRightLegArmor);
 } // namespace BipedSlot
 
 } // namespace NDTR

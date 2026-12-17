@@ -11,9 +11,9 @@ namespace NDTR {
 //        ap = 1 - clamp(effectiveResist / totalActorResist, 0, 1)
 //
 //   2. Damage Threshold:
-//        Locational:        baseDT = innate * fInnateDTRatio + armor * fArmorDTRatio
-//        Global/Explosion:  baseDT = totalActorResist * fDTRatio
-//        Effective DT:      DT     = baseDT * (1 - ap)
+//        Locational / Explosion: baseDT = innate * fInnateDTRatio + armor * fArmorDTRatio
+//        Global fallback:        baseDT = totalActorResist * fDTRatio
+//        Effective DT:           DT     = baseDT * (1 - ap)
 //
 //   3. Applied damage (with bleed-through floor so hits never hit 0 via DT):
 //        minFactor     = clamp(1 - fMaxReductionCap, 0, 1)

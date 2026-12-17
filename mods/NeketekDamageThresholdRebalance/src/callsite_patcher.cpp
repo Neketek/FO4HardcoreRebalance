@@ -28,11 +28,19 @@ bool MatchPhysicalCallSite(const std::uint8_t* a_next, int& a_outReg) noexcept {
         return false;
     }
     const std::uint8_t modrm = a_next[idx + 2];
-    if ((modrm & 0xC0) != 0x80 || (modrm & 0x38) != 0 || (modrm & 0x07) == 4) {
+    if ((modrm & 0xC0) != 0x80 || (modrm & 0x38) != 0) {
         return false;
     }
+    std::size_t dispOff = idx + 3;
+    if ((modrm & 0x07) == 4) {
+        // Reject RSP or scaled SIB; allow [r12 + disp32] (REX.B=1, SIB=0x24).
+        if (rexB == 0 || a_next[dispOff] != 0x24) {
+            return false;
+        }
+        ++dispOff;
+    }
     std::int32_t disp = 0;
-    std::memcpy(&disp, a_next + idx + 3, sizeof(disp));
+    std::memcpy(&disp, a_next + dispOff, sizeof(disp));
     if (disp != Hook::kHitDataPhysicalDamageOffset) {
         return false;
     }
@@ -50,13 +58,23 @@ bool MatchTypedCallSite(const std::uint8_t* a_next, int& a_outBaseReg) noexcept 
             continue;
         }
         const std::uint8_t modrm = a_next[i + 2];
-        if ((modrm & 0xC0) != 0x40 || (modrm & 0x07) == 4 || a_next[i + 3] != Hook::kTypedCaptureHitDataOffset) {
+        if ((modrm & 0xC0) != 0x40) {
+            continue;
+        }
+        std::size_t disp8Off = i + 3;
+        if ((modrm & 0x07) == 4) {
+            if ((rex & 1) == 0 || a_next[disp8Off] != 0x24) {
+                continue;
+            }
+            ++disp8Off;
+        }
+        if (a_next[disp8Off] != Hook::kTypedCaptureHitDataOffset) {
             continue;
         }
         const int dstReg = ((rex & 4) << 1) | ((modrm >> 3) & 7);
         const int baseReg = ((rex & 1) << 3) | (modrm & 7);
 
-        for (std::size_t j = i + 4; j < i + 4 + 0x24; ++j) {
+        for (std::size_t j = disp8Off + 1; j < disp8Off + 1 + 0x24; ++j) {
             if (a_next[j] != 0xF3) {
                 continue;
             }
@@ -70,12 +88,19 @@ bool MatchTypedCallSite(const std::uint8_t* a_next, int& a_outBaseReg) noexcept 
                 continue;
             }
             const std::uint8_t addModrm = a_next[k + 2];
-            if ((addModrm & 0xC0) != 0x80 || (addModrm & 0x07) == 4) {
+            if ((addModrm & 0xC0) != 0x80) {
                 continue;
+            }
+            std::size_t addDispOff = k + 3;
+            if ((addModrm & 0x07) == 4) {
+                if (rRexB == 0 || a_next[addDispOff] != 0x24) {
+                    continue;
+                }
+                ++addDispOff;
             }
             const int memReg = (rRexB << 3) | (addModrm & 0x07);
             std::int32_t disp = 0;
-            std::memcpy(&disp, a_next + k + 3, sizeof(disp));
+            std::memcpy(&disp, a_next + addDispOff, sizeof(disp));
             if (memReg == dstReg && disp == Hook::kHitDataResistedTypedDamageOffset) {
                 a_outBaseReg = baseReg;
                 return true;
@@ -148,11 +173,11 @@ bool InstallHitCallSiteHooks(std::uintptr_t a_calcAddr, std::uintptr_t a_physHoo
         const auto start = base + sec->VirtualAddress;
         const auto size = sec->Misc.VirtualSize;
         const auto* bytes = reinterpret_cast<const std::uint8_t*>(start);
-        if (size < 0x60) {
+        if (size < 0x80) {
             continue;
         }
 
-        for (std::size_t off = 0; off + 0x60 < size; ++off) {
+        for (std::size_t off = 0; off + 0x80 < size; ++off) {
             if (bytes[off] != Hook::kOpcodeCallRel32) {
                 continue;
             }

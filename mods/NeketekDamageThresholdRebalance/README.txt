@@ -7,16 +7,20 @@ built-in standalone locational armor, and destructible Power Armor health negati
 
 Damage Formula
 --------------
-  baseDT      = innate * fInnateDTRatio + armor * fArmorDTRatio   (locational hits)
-              = totalResist * fDTRatio                            (explosions / global hits)
+  baseDT      = innate * fInnateDTRatio + armor * fArmorDTRatio   (hit part, or 6-part avg on explosions)
+              = totalResist * fDTRatio                            (bLocationalArmor=0 / magic-effect fallback)
   effectiveDT = baseDT * (1 - AP)
   DMGT        = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - effectiveDT)
-  HDMG        = DMGT * limb_multiplier   (0 while intact destructible PA negates health damage)
+  HDMG        = DMGT * limb_multiplier * (1 - pa_negate_fraction)
 
 - Preserves Fallout 4 armor penetration (Piercing magazines, Big Leagues, Iron Fist, etc.).
-- Evaluates DT accurately per pellet/beam for shotguns and laser beam splitters against the
-  finalized hit limb (plus V.A.T.S. damage previews).
-- Leaves Poison, Radiation, Fire, Cryo, and other non-DR/ER damage types completely vanilla.
+- Evaluates DT accurately per pellet/beam for multi-pellet shotguns, single-projectile shotgun slugs,
+  and laser beam splitters against the finalized hit limb (plus V.A.T.S. damage previews).
+- Explosions evaluate worn armor DT as the average across all 6 combat body parts (for both regular
+  armor and Power Armor) plus innate DT, rather than summing all 6 worn pieces.
+- Maps unused vanilla elemental damage types (dtElectrical, dtFire, dtCryo) onto Energy DT (ER)
+  for compatibility with modded pulse/incendiary/cryo weapons; keeps exotic types (dtPoison,
+  dtRadiation*) on the vanilla damage formula and preserves them on hybrid hits.
 
 Key Features
 ------------
@@ -24,9 +28,29 @@ Key Features
 - Single universal DLL supporting Fallout 4 OG (1.10.163), NG (1.10.980/984), and AE (1.11.x).
 - Built-in locational armor (Head, Torso, Left/Right Arm, Left/Right Leg) with equal multi-slot
   splitting so full-body outfits and underarmor match Pip-Boy totals rather than duplicating full
-  chest DR onto every limb.
-- Destructible Power Armor health negation (intact pieces absorb health damage while degrading
-  durability until broken).
+  chest DR onto every limb:
+  * Covers all vanilla/DLC armor & underarmor slots (30-50, 52), treats Power Armor frames as
+    5-part body+limb underarmor, and ignores 50:Neck collar slots on headless coats.
+  * Modded items occupying only non-vanilla custom slots (51, 54-58, etc.) are ignored on
+    locational hits rather than leaking into innate DT.
+  * Enchantment/effect DR & ER bonuses (e.g. Bolstering, Vanguard, PA paint) fold into global
+    innate DT just like Toughness, Refractor, and chems.
+- Destructible Power Armor health negation:
+  * Applies to Physical and Energy/Elemental (DT-governed) damage while keeping totalDamage intact
+    so pieces still degrade; exotic HitData channels (Poison/Radiation) stay on vanilla resistances.
+  * Direct limb hits: an intact breakable PA piece covering the hit limb negates 100% of wearer
+    health damage while degrading piece durability until broken.
+  * Explosions: intact breakable PA pieces negate initial blast health damage proportionally across
+    all 6 body parts (6/6 intact = 100% negated; missing or broken pieces leak (6 - intact) / 6,
+    e.g. missing helmet 5/6 leaks 1/6) while the blast still degrades PA durability.
+  * Automatically skipped on actors carrying PowerArmorPreventArmorDamageKeyword (0x001EDF43 —
+    e.g. Paladin Danse or unbreakable-PA mods) so they keep full PA DT without being invincible.
+- Magic-effect & hazard bleed-through (intended behavior):
+  * Secondary explosive enchantments and ground hazards (Molotov fire pools, Plasma/Pulse grenade
+    energy bursts, Nuka grenade radiation, incendiary/bleed/acid hazards) run through Fallout 4's
+    Magic Effect pipeline outside HitData. Intact Power Armor blocks the initial kinetic blast,
+    while heat, EMP/energy surge, radiation, and chemical hazards still bleed through via global DT
+    and the bleed-through floor (fMaxReductionCap).
 
 Requirements & Compatibility
 ----------------------------
@@ -45,7 +69,7 @@ Configuration (F4SE/Plugins/NeketekDamageThresholdRebalance.ini)
   bDebugLog=0               ; 1 = log every live hit to Documents\My Games\Fallout4\F4SE\NeketekDamageThresholdRebalance.log
 
 [DamageThreshold]
-  fDTRatio=1.0              ; fallback DR/ER -> DT multiplier (global/explosion hits)
+  fDTRatio=1.0              ; fallback DR/ER -> DT multiplier (bLocationalArmor=0 / magic effects)
   fInnateDTRatio=1.0        ; innate/perk/chem DR/ER -> DT multiplier
   fArmorDTRatio=1.0         ; worn armor piece DR/ER -> DT multiplier
   fMaxReductionCap=0.80     ; max DT reduction fraction (0.80 = 20% minimum bleed-through)
@@ -58,12 +82,13 @@ Configuration (F4SE/Plugins/NeketekDamageThresholdRebalance.ini)
 
 Debug Log Legend (bDebugLog=1)
 ------------------------------
-  A="..." (0xFormID) IDR=.. IER=.. ADR=.. AER=.. [PD|ED]DMG=.. DT=.. AP=.. DMGT=.. [<Part>]LMB=.. HDMG=.. PADMG=..
+  A="..." (0xFormID) IDR=.. IER=.. ADR=.. AER=.. [PD|ED|ED:Elec|ED:Fire|ED:Cryo|Other]DMG=.. DT=.. AP=.. DMGT=.. [<Part>]LMB=.. HDMG=.. PADMG=..
   - IDR / IER : Innate DR / ER (race, perks, chems)
-  - ADR / AER : Locational worn Armor DR / ER at the hit body part
-  - [PD|ED]DMG: Incoming per-pellet Physical or Energy damage before DT
+  - ADR / AER : Worn Armor DR / ER (hit body part, or 6-part average on [EXPLOSION] hits)
+  - [...]DMG  : Incoming per-hit damage before DT (PD, ED, mapped elemental ED:Elec/Fire/Cryo, or vanilla Other)
   - DT / AP   : Base Damage Threshold and armor penetration fraction (0.00-1.00)
   - DMGT      : Damage through DT before body-part multiplier
-  - [Part]LMB : Hit body part and engine limb/weakspot multiplier
+  - [Part]LMB : Hit body part (or Global for explosions) and engine limb/weakspot multiplier
   - HDMG      : Final health damage dealt to actor
-  - PADMG     : Power Armor piece durability damage taken on that hit
+  - PADMG     : Power Armor durability damage taken (hit piece on direct hits, full suit on [EXPLOSION])
+  - Suffixes  : [EXPLOSION], [PA-NEGATE] (full / 6/6 PA), [PA-NEGATE k/6] (partial explosion PA coverage)

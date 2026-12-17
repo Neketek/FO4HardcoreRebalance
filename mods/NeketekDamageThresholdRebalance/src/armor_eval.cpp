@@ -3,6 +3,16 @@
 namespace NDTR {
 namespace {
 
+// Actors carrying PowerArmorPreventArmorDamageKeyword (e.g. Paladin Danse, or unbreakable-PA mods) never lose PA
+// durability, so negating HP damage would make them permanently invincible on covered limbs.
+bool HasUnbreakablePowerArmor(const RE::Actor* a_actor) noexcept {
+    if (!a_actor) {
+        return false;
+    }
+    const auto* kw = RE::TESForm::GetFormByID<RE::BGSKeyword>(FormID::kPowerArmorPreventArmorDamage);
+    return kw && a_actor->HasKeyword(kw);
+}
+
 bool IsPowerArmorPiece(const RE::TESObjectARMO* a_armo, const RE::TESObjectARMO::InstanceData* a_inst) noexcept {
     if (a_armo && a_armo->HasKeywordID(FormID::kArmorTypePower)) {
         return true;
@@ -102,16 +112,23 @@ BodyPart LimbToBodyPart(Limb a_limb) noexcept {
 }
 
 std::uint8_t GetCoveredPartsMask(std::uint32_t a_filledSlots, bool a_underarmorCoversLimbs) noexcept {
-    // Pure underarmor (Slot 33 only, no explicit armor slots): covers torso + all 4 limbs, or torso only.
-    if ((a_filledSlots & BipedSlot::kMaskBodyUnderarmor) != 0 && (a_filledSlots & BipedSlot::kMaskExplicitArmor) == 0) {
+    const bool hasBody = (a_filledSlots & BipedSlot::kMaskBodyUnderarmor) != 0;
+    const bool hasStrictHead = (a_filledSlots & BipedSlot::kMaskHeadStrict) != 0;
+    const bool hasOuterArmor = (a_filledSlots & BipedSlot::kMaskOuterArmor) != 0;
+
+    // Pure underarmor / full-body suit / Power Armor frame (Slot 33 + optional hands/underarmor 34-40,
+    // no outer [A] armor 41-45 and no head slots): covers torso + all 4 limbs, or torso only.
+    if (hasBody && !hasOuterArmor && !hasStrictHead) {
         return a_underarmorCoversLimbs ? kPartBit_BodyAndLimbs : kPartBit_Torso;
     }
 
     std::uint8_t mask = 0;
-    if ((a_filledSlots & BipedSlot::kMaskHead) != 0) {
+    const bool hasTorsoOrBody = hasBody || (a_filledSlots & BipedSlot::kMaskTorso) != 0;
+    // 50:Neck counts as head only on standalone neckwear/masks, not on headless coats that occupy Neck for collars.
+    if (hasStrictHead || (!hasTorsoOrBody && (a_filledSlots & BipedSlot::kMaskNeck) != 0)) {
         mask |= kPartBit_Head;
     }
-    if ((a_filledSlots & (BipedSlot::kMaskBodyUnderarmor | BipedSlot::kMaskTorsoArmor)) != 0) {
+    if (hasTorsoOrBody) {
         mask |= kPartBit_Torso;
     }
     if ((a_filledSlots & BipedSlot::kMaskLeftArm) != 0) {
@@ -129,13 +146,26 @@ std::uint8_t GetCoveredPartsMask(std::uint32_t a_filledSlots, bool a_underarmorC
     return mask;
 }
 
-LocationalArmorResult EvaluateWornArmor(RE::Actor* a_victim, BodyPart a_hitPart, bool a_isEnergy, const Config& a_cfg) {
-    LocationalArmorResult res{};
+namespace {
+
+struct WornArmorPair {
+    LocationalArmorResult dr{};
+    LocationalArmorResult er{};
+};
+
+// Single-pass inventory scan computing both Physical and Energy worn armor totals, locational values,
+// 6-part explosion averages, and breakable Power Armor coverage under one read lock.
+WornArmorPair EvaluateWornArmorBoth(RE::Actor* a_victim, BodyPart a_hitPart, const Config& a_cfg) {
+    WornArmorPair out{};
     if (!a_victim || !a_victim->inventoryList) {
-        return res;
+        return out;
     }
 
     const std::uint8_t hitBit = PartBit(a_hitPart);
+    const bool unbreakablePA = HasUnbreakablePowerArmor(a_victim);
+    float sumDR = 0.0f;
+    float sumER = 0.0f;
+    std::uint8_t intactPAMask = 0;
     RE::BSAutoReadLock lock(a_victim->inventoryList->rwLock);
 
     for (const auto& item : a_victim->inventoryList->data) {
@@ -145,11 +175,6 @@ LocationalArmorResult EvaluateWornArmor(RE::Actor* a_victim, BodyPart a_hitPart,
         }
 
         const std::uint32_t filledSlots = armo->BGSBipedObjectForm::GetFilledSlots();
-        const std::uint8_t partsMask = GetCoveredPartsMask(filledSlots, a_cfg.underarmorCoversLimbs);
-        if (partsMask == 0) {
-            continue;
-        }
-        const int partCount = std::popcount(partsMask);
 
         for (auto* stack = item.stackData.get(); stack; stack = stack->nextStack.get()) {
             if (!stack->IsEquipped()) {
@@ -157,29 +182,62 @@ LocationalArmorResult EvaluateWornArmor(RE::Actor* a_victim, BodyPart a_hitPart,
             }
 
             const auto* inst = GetEffectiveInstanceData(armo, stack);
+            const bool isPA = IsPowerArmorPiece(armo, inst);
             // Only destructible Power Armor pieces (inst->health > 0) can break or negate HP damage;
-            // the PA frame itself has health == 0 and acts like normal underarmor.
-            const bool isDestructiblePA = IsPowerArmorPiece(armo, inst) && inst->health > 0;
+            // the PA frame itself has health == 0 and acts like full-body underarmor covering torso + all 4 limbs.
+            const bool isDestructiblePA = isPA && inst->health > 0;
             if (isDestructiblePA && IsDestroyedPiece(stack)) {
                 continue;
             }
 
-            const float pieceResist = GetInstanceResist(inst, a_isEnergy);
-            res.totalWornResist += pieceResist;
+            // Always count equipped non-destroyed armor in totalWornResist so modded items occupying only
+            // non-vanilla custom slots (partsMask == 0) are ignored on locational hits rather than leaking into innate.
+            const float pieceDR = GetInstanceResist(inst, false);
+            const float pieceER = GetInstanceResist(inst, true);
+            out.dr.totalWornResist += pieceDR;
+            out.er.totalWornResist += pieceER;
+
+            const std::uint8_t partsMask = GetCoveredPartsMask(filledSlots, a_cfg.underarmorCoversLimbs || isPA);
+            if (partsMask == 0) {
+                continue;
+            }
+            const int partCount = std::popcount(partsMask);
+
+            // Multi-slot outfits/underarmor divide their rating equally across covered body parts so
+            // total protection matches Pip-Boy totals without inflating per-limb DT.
+            const float divisor = (a_cfg.splitMultiSlot && partCount > 1) ? static_cast<float>(partCount) : 1.0f;
+            const float perPartDR = pieceDR / divisor;
+            const float perPartER = pieceER / divisor;
+            sumDR += perPartDR * static_cast<float>(partCount);
+            sumER += perPartER * static_cast<float>(partCount);
+
+            if (isDestructiblePA && !unbreakablePA) {
+                intactPAMask |= partsMask;
+            }
 
             if ((partsMask & hitBit) != 0) {
-                if (isDestructiblePA) {
-                    res.hasIntactPowerArmor = true;
-                }
-                // Multi-slot outfits/underarmor divide their rating equally across covered body parts so
-                // total protection matches Pip-Boy totals without inflating per-limb DT.
-                const float divisor = (a_cfg.splitMultiSlot && partCount > 1) ? static_cast<float>(partCount) : 1.0f;
-                res.locationalWornResist += pieceResist / divisor;
+                out.dr.locationalWornResist += perPartDR;
+                out.er.locationalWornResist += perPartER;
             }
         }
     }
 
-    return res;
+    intactPAMask &= kPartBit_All;
+    const bool hasHitPA = (intactPAMask & hitBit) != 0;
+    out.dr.intactPAPartsMask = intactPAMask;
+    out.er.intactPAPartsMask = intactPAMask;
+    out.dr.hasIntactPowerArmor = hasHitPA;
+    out.er.hasIntactPowerArmor = hasHitPA;
+    out.dr.averageWornResist = sumDR / static_cast<float>(kBodyPartCount);
+    out.er.averageWornResist = sumER / static_cast<float>(kBodyPartCount);
+    return out;
+}
+
+} // namespace
+
+LocationalArmorResult EvaluateWornArmor(RE::Actor* a_victim, BodyPart a_hitPart, bool a_isEnergy, const Config& a_cfg) {
+    const auto pair = EvaluateWornArmorBoth(a_victim, a_hitPart, a_cfg);
+    return a_isEnergy ? pair.er : pair.dr;
 }
 
 ActorResistBreakdown GetActorResistBreakdown(RE::Actor* a_victim, BodyPart a_part, const Config& a_cfg) {
@@ -188,30 +246,31 @@ ActorResistBreakdown GetActorResistBreakdown(RE::Actor* a_victim, BodyPart a_par
         return out;
     }
 
-    const auto drArmor = EvaluateWornArmor(a_victim, a_part, false, a_cfg);
-    const auto erArmor = EvaluateWornArmor(a_victim, a_part, true, a_cfg);
-    out.armorDR = drArmor.locationalWornResist;
-    out.armorER = erArmor.locationalWornResist;
-    out.hasIntactPA = drArmor.hasIntactPowerArmor || erArmor.hasIntactPowerArmor;
+    const auto worn = EvaluateWornArmorBoth(a_victim, a_part, a_cfg);
+    out.armorDR = worn.dr.locationalWornResist;
+    out.armorER = worn.er.locationalWornResist;
+    out.avgArmorDR = worn.dr.averageWornResist;
+    out.avgArmorER = worn.er.averageWornResist;
+    out.hasIntactPA = worn.dr.hasIntactPowerArmor;
+    out.intactPAPartCount = std::popcount(worn.dr.intactPAPartsMask);
 
     // Innate resistance = total actor AV (race + perks + chems + worn armor) minus total worn armor.
     if (const auto* drAV = RE::TESForm::GetFormByID<RE::ActorValueInfo>(FormID::kDamageResist)) {
         out.totalDR = std::max(0.0f, a_victim->GetActorValue(*drAV));
-        out.innateDR = std::max(0.0f, out.totalDR - drArmor.totalWornResist);
+        out.innateDR = std::max(0.0f, out.totalDR - worn.dr.totalWornResist);
     }
     if (const auto* erAV = RE::TESForm::GetFormByID<RE::ActorValueInfo>(FormID::kEnergyResist)) {
         out.totalER = std::max(0.0f, a_victim->GetActorValue(*erAV));
-        out.innateER = std::max(0.0f, out.totalER - erArmor.totalWornResist);
+        out.innateER = std::max(0.0f, out.totalER - worn.er.totalWornResist);
     }
     return out;
 }
 
-float GetPowerArmorHealthAtPart(RE::Actor* a_victim, BodyPart a_hitPart, const Config& a_cfg) {
-    if (!a_victim || !a_victim->inventoryList) {
+float GetPowerArmorHealthForMask(RE::Actor* a_victim, std::uint8_t a_partsMask) {
+    if (!a_victim || !a_victim->inventoryList || a_partsMask == 0) {
         return 0.0f;
     }
 
-    const std::uint8_t hitBit = PartBit(a_hitPart);
     float totalHP = 0.0f;
     RE::BSAutoReadLock lock(a_victim->inventoryList->rwLock);
 
@@ -222,10 +281,6 @@ float GetPowerArmorHealthAtPart(RE::Actor* a_victim, BodyPart a_hitPart, const C
         }
 
         const std::uint32_t filledSlots = armo->BGSBipedObjectForm::GetFilledSlots();
-        const std::uint8_t partsMask = GetCoveredPartsMask(filledSlots, a_cfg.underarmorCoversLimbs);
-        if ((partsMask & hitBit) == 0) {
-            continue;
-        }
 
         for (auto* stack = item.stackData.get(); stack; stack = stack->nextStack.get()) {
             if (!stack->IsEquipped()) {
@@ -233,6 +288,10 @@ float GetPowerArmorHealthAtPart(RE::Actor* a_victim, BodyPart a_hitPart, const C
             }
             const auto* inst = GetEffectiveInstanceData(armo, stack);
             if (!IsPowerArmorPiece(armo, inst) || inst->health == 0) {
+                continue;
+            }
+            const std::uint8_t partsMask = GetCoveredPartsMask(filledSlots, true);
+            if ((partsMask & a_partsMask) == 0) {
                 continue;
             }
             float ratio = 1.0f;

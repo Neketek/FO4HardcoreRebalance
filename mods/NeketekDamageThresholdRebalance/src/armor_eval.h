@@ -6,9 +6,11 @@
 namespace NDTR {
 
 struct LocationalArmorResult {
-    float totalWornResist{0.0f};      // Sum of all equipped non-broken armor DR/ER across the actor
-    float locationalWornResist{0.0f}; // Armor DR/ER guarding the specific hit body part (split if enabled)
-    bool hasIntactPowerArmor{false};  // True if an intact, destructible Power Armor piece covers the hit part
+    float totalWornResist{0.0f};       // Sum of all equipped non-broken armor DR/ER across the actor
+    float locationalWornResist{0.0f};  // Armor DR/ER guarding the specific hit body part (split if enabled)
+    float averageWornResist{0.0f};     // Mean worn armor DR/ER across all 6 combat body parts (used for explosions)
+    bool hasIntactPowerArmor{false};   // True if an intact, breakable Power Armor piece covers the hit part
+    std::uint8_t intactPAPartsMask{0}; // 6-bit mask of body parts covered by intact, breakable PA pieces
 };
 
 struct ActorResistBreakdown {
@@ -18,7 +20,10 @@ struct ActorResistBreakdown {
     float innateER{0.0f};
     float armorDR{0.0f};
     float armorER{0.0f};
+    float avgArmorDR{0.0f};
+    float avgArmorER{0.0f};
     bool hasIntactPA{false};
+    int intactPAPartCount{0};
 };
 
 [[nodiscard]] const char* BodyPartName(BodyPart a_part) noexcept;
@@ -31,10 +36,11 @@ struct ActorResistBreakdown {
 [[nodiscard]] LocationalArmorResult
 EvaluateWornArmor(RE::Actor* a_victim, BodyPart a_hitPart, bool a_isEnergy, const Config& a_cfg);
 
-// Computes full innate + locational armor DR & ER breakdown and Power Armor state for an actor's body part.
+// Computes full innate + locational/average armor DR & ER breakdown and Power Armor coverage for an actor.
 [[nodiscard]] ActorResistBreakdown GetActorResistBreakdown(RE::Actor* a_victim, BodyPart a_part, const Config& a_cfg);
 
-// Sums current durability HP (ExtraHealth ratio * inst->health) of equipped destructible PA pieces covering a_hitPart.
-[[nodiscard]] float GetPowerArmorHealthAtPart(RE::Actor* a_victim, BodyPart a_hitPart, const Config& a_cfg);
+// Sums current durability HP (ExtraHealth ratio * inst->health) of equipped destructible PA pieces covering
+// a_partsMask (single body part bit for normal hits, kPartBit_All for explosions).
+[[nodiscard]] float GetPowerArmorHealthForMask(RE::Actor* a_victim, std::uint8_t a_partsMask);
 
 } // namespace NDTR
