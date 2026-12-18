@@ -1,7 +1,35 @@
 #include "armor_eval.h"
 
+#include <unordered_set>
+
 namespace NDTR {
 namespace {
+
+std::mutex g_loggedCustomArmorsMutex;
+std::unordered_set<std::uint32_t> g_loggedCustomArmors;
+
+void LogIgnoredCustomSlotArmorOnce(const RE::TESObjectARMO* a_armo,
+                                   std::uint32_t a_filledSlots,
+                                   float a_dr,
+                                   float a_er) {
+    if (!a_armo) {
+        return;
+    }
+    const auto fid = a_armo->GetFormID();
+    {
+        std::scoped_lock lock(g_loggedCustomArmorsMutex);
+        if (!g_loggedCustomArmors.insert(fid).second) {
+            return;
+        }
+    }
+    const auto name = RE::TESFullName::GetFullName(*a_armo);
+    logger::info("Ignored custom-slot armor \"{}\" (0x{:08X}) DR={:.1f} ER={:.1f} slots=0x{:08X} (non-vanilla slots)",
+                 name,
+                 fid,
+                 a_dr,
+                 a_er,
+                 a_filledSlots);
+}
 
 // Actors carrying PowerArmorPreventArmorDamageKeyword (e.g. Paladin Danse, or unbreakable-PA mods) never lose PA
 // durability, so negating HP damage would make them permanently invincible on covered limbs.
@@ -96,14 +124,17 @@ BodyPart LimbToBodyPart(Limb a_limb) noexcept {
         return BodyPart::kLeftArm;
     case Limb::kRightArm1:
     case Limb::kRightArm2:
+    case Limb::kWeapon:
         return BodyPart::kRightArm;
     case Limb::kLeftLeg1:
     case Limb::kLeftLeg2:
     case Limb::kLeftLeg3:
+    case Limb::kLeftFoot:
         return BodyPart::kLeftLeg;
     case Limb::kRightLeg1:
     case Limb::kRightLeg2:
     case Limb::kRightLeg3:
+    case Limb::kRightFoot:
         return BodyPart::kRightLeg;
     case Limb::kTorso:
     default:
@@ -151,6 +182,7 @@ namespace {
 struct WornArmorPair {
     LocationalArmorResult dr{};
     LocationalArmorResult er{};
+    bool hasUnbreakablePA{false};
 };
 
 // Single-pass inventory scan computing both Physical and Energy worn armor totals, locational values,
@@ -163,9 +195,12 @@ WornArmorPair EvaluateWornArmorBoth(RE::Actor* a_victim, BodyPart a_hitPart, con
 
     const std::uint8_t hitBit = PartBit(a_hitPart);
     const bool unbreakablePA = HasUnbreakablePowerArmor(a_victim);
-    float sumDR = 0.0f;
-    float sumER = 0.0f;
+    float sumRegularDR = 0.0f;
+    float sumRegularER = 0.0f;
+    float sumPADR = 0.0f;
+    float sumPAER = 0.0f;
     std::uint8_t intactPAMask = 0;
+    std::uint8_t unbreakablePAMask = 0;
     RE::BSAutoReadLock lock(a_victim->inventoryList->rwLock);
 
     for (const auto& item : a_victim->inventoryList->data) {
@@ -199,6 +234,9 @@ WornArmorPair EvaluateWornArmorBoth(RE::Actor* a_victim, BodyPart a_hitPart, con
 
             const std::uint8_t partsMask = GetCoveredPartsMask(filledSlots, a_cfg.underarmorCoversLimbs || isPA);
             if (partsMask == 0) {
+                if (a_cfg.debugLog && (pieceDR > 0.0f || pieceER > 0.0f)) {
+                    LogIgnoredCustomSlotArmorOnce(armo, filledSlots, pieceDR, pieceER);
+                }
                 continue;
             }
             const int partCount = std::popcount(partsMask);
@@ -208,28 +246,55 @@ WornArmorPair EvaluateWornArmorBoth(RE::Actor* a_victim, BodyPart a_hitPart, con
             const float divisor = (a_cfg.splitMultiSlot && partCount > 1) ? static_cast<float>(partCount) : 1.0f;
             const float perPartDR = pieceDR / divisor;
             const float perPartER = pieceER / divisor;
-            sumDR += perPartDR * static_cast<float>(partCount);
-            sumER += perPartER * static_cast<float>(partCount);
+            const float partCountF = static_cast<float>(partCount);
 
-            if (isDestructiblePA && !unbreakablePA) {
-                intactPAMask |= partsMask;
+            if (isPA) {
+                sumPADR += perPartDR * partCountF;
+                sumPAER += perPartER * partCountF;
+            } else {
+                sumRegularDR += perPartDR * partCountF;
+                sumRegularER += perPartER * partCountF;
+            }
+
+            if (isDestructiblePA) {
+                if (unbreakablePA) {
+                    unbreakablePAMask |= partsMask;
+                } else {
+                    intactPAMask |= partsMask;
+                }
             }
 
             if ((partsMask & hitBit) != 0) {
-                out.dr.locationalWornResist += perPartDR;
-                out.er.locationalWornResist += perPartER;
+                if (isPA) {
+                    out.dr.locationalPowerArmorResist += perPartDR;
+                    out.er.locationalPowerArmorResist += perPartER;
+                } else {
+                    out.dr.locationalRegularResist += perPartDR;
+                    out.er.locationalRegularResist += perPartER;
+                }
             }
         }
     }
 
     intactPAMask &= kPartBit_All;
+    unbreakablePAMask &= kPartBit_All;
+    const std::uint8_t platingMask = intactPAMask | unbreakablePAMask;
     const bool hasHitPA = (intactPAMask & hitBit) != 0;
+    const bool hasHitPlating = (platingMask & hitBit) != 0;
+    const bool hasAnyPlating = platingMask != 0;
     out.dr.intactPAPartsMask = intactPAMask;
     out.er.intactPAPartsMask = intactPAMask;
     out.dr.hasIntactPowerArmor = hasHitPA;
     out.er.hasIntactPowerArmor = hasHitPA;
-    out.dr.averageWornResist = sumDR / static_cast<float>(kBodyPartCount);
-    out.er.averageWornResist = sumER / static_cast<float>(kBodyPartCount);
+    out.dr.hasPowerArmorPlating = hasHitPlating;
+    out.er.hasPowerArmorPlating = hasHitPlating;
+    out.dr.hasAnyPowerArmorPlating = hasAnyPlating;
+    out.er.hasAnyPowerArmorPlating = hasAnyPlating;
+    out.dr.averageRegularResist = sumRegularDR / static_cast<float>(kBodyPartCount);
+    out.er.averageRegularResist = sumRegularER / static_cast<float>(kBodyPartCount);
+    out.dr.averagePowerArmorResist = sumPADR / static_cast<float>(kBodyPartCount);
+    out.er.averagePowerArmorResist = sumPAER / static_cast<float>(kBodyPartCount);
+    out.hasUnbreakablePA = unbreakablePAMask != 0;
     return out;
 }
 
@@ -247,12 +312,19 @@ ActorResistBreakdown GetActorResistBreakdown(RE::Actor* a_victim, BodyPart a_par
     }
 
     const auto worn = EvaluateWornArmorBoth(a_victim, a_part, a_cfg);
-    out.armorDR = worn.dr.locationalWornResist;
-    out.armorER = worn.er.locationalWornResist;
-    out.avgArmorDR = worn.dr.averageWornResist;
-    out.avgArmorER = worn.er.averageWornResist;
+    out.regularArmorDR = worn.dr.locationalRegularResist;
+    out.regularArmorER = worn.er.locationalRegularResist;
+    out.powerArmorDR = worn.dr.locationalPowerArmorResist;
+    out.powerArmorER = worn.er.locationalPowerArmorResist;
+    out.avgRegularArmorDR = worn.dr.averageRegularResist;
+    out.avgRegularArmorER = worn.er.averageRegularResist;
+    out.avgPowerArmorDR = worn.dr.averagePowerArmorResist;
+    out.avgPowerArmorER = worn.er.averagePowerArmorResist;
     out.hasIntactPA = worn.dr.hasIntactPowerArmor;
     out.intactPAPartCount = std::popcount(worn.dr.intactPAPartsMask);
+    out.hasUnbreakablePA = worn.hasUnbreakablePA;
+    out.hasPAPlating = worn.dr.hasPowerArmorPlating;
+    out.hasAnyPAPlating = worn.dr.hasAnyPowerArmorPlating;
 
     // Innate resistance = total actor AV (race + perks + chems + worn armor) minus total worn armor.
     if (const auto* drAV = RE::TESForm::GetFormByID<RE::ActorValueInfo>(FormID::kDamageResist)) {
@@ -262,6 +334,18 @@ ActorResistBreakdown GetActorResistBreakdown(RE::Actor* a_victim, BodyPart a_par
     if (const auto* erAV = RE::TESForm::GetFormByID<RE::ActorValueInfo>(FormID::kEnergyResist)) {
         out.totalER = std::max(0.0f, a_victim->GetActorValue(*erAV));
         out.innateER = std::max(0.0f, out.totalER - worn.er.totalWornResist);
+    }
+
+    if (a_cfg.debugLog &&
+        (worn.dr.totalWornResist > out.totalDR + 0.5f || worn.er.totalWornResist > out.totalER + 0.5f)) {
+        logger::warn("Armor AV mismatch on \"{}\" (0x{:08X}): wornDR={:.2f} > sheetDR={:.2f} or wornER={:.2f} > "
+                     "sheetER={:.2f} (debuff or unreflected armor)",
+                     a_victim->GetDisplayFullName() ? a_victim->GetDisplayFullName() : "",
+                     a_victim->GetFormID(),
+                     worn.dr.totalWornResist,
+                     out.totalDR,
+                     worn.er.totalWornResist,
+                     out.totalER);
     }
     return out;
 }

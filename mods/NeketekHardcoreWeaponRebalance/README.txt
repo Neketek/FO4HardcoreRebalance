@@ -4,8 +4,8 @@ Neketek Hardcore Weapon Rebalance (RobCo Patcher Edition)
 Pure Vanilla + DLC kinetic-energy weapon, creature/robot, shotgun spread, Power Armor durability,
 and perk overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World), balanced on a
 vanilla-aligned 1x scale (SCOURGE + True Damage style) for Neketek Hardcore Health Rebalance
-(120-160 HP humans, 2.5x headshots, 1x torso, 0.75x limbs) and Neketek Damage Threshold Rebalance
-(NDTR).
+(120-160 HP humans, 2.5x headshots, 1x torso, 0.75x limbs) using Fallout 4's vanilla damage curve
+(with optional DirectHit locational armor support).
 
 For third-party mod patches (Munitions & DegenerateDak custom shotguns/armored outfits), install
 the companion mod: Neketek Hardcore Weapon Rebalance Patches.
@@ -25,9 +25,10 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
     * Rapid Laser (Fusion Core Gatling Laser): 38 Energy
     * Alien Blaster:                           44 Energy
     * Standard Plasma (Cartridge / Plasma):    44P + 44E = 88 (Pistol/Base) / 47P + 47E = 94 (Rifle)
-      (each split matches the corresponding Laser tier so split damage performs cleanly under DT)
+      (each split matches the corresponding Laser tier so split Physical + Energy damage stays
+      competitive against armor)
 - Playable Melee & Explosives:
-    * Left at vanilla values! At the 1x / 160 HP / 55 max DR scale, vanilla melee weapons and
+    * Left at vanilla values! At the 1x / 160 HP scale, vanilla melee weapons and
       explosives (Frag 150, Plasma 150P+150E, Pulse 150E, Nuka 300, Fat Man 468) fit naturally
       with zero override patches and broad compatibility with third-party mods.
 - Destructible Vehicles (Optional ESL):
@@ -36,14 +37,18 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
       v2.0.0 ballistic/energy weapon damage without exploding from a few stray hits.
 - Shotgun Spread: Vanilla 12 deg Aim Models tightened to 4.5 / 6.0 deg with 0.75x ADS (3.4 deg).
 - Power Armor Durability: Slot-specific piece health across vanilla, DLC, and modded Power Armor
-  (ArmorTypePower): Helmet 1.25x, Torso 1.0x, Arms 2.0x, Legs 2.0x.
-- Armor Damage Mechanics (Choose ONE):
-    * Recommended — Neketek Damage Threshold Rebalance (NDTR): Fallout: New Vegas-style Damage
-      Threshold + built-in locational armor (equal multi-slot split & PA health negation). Disable
-      DirectHit when running NDTR.
-    * Alternative — DirectHit (1.0x): Includes a pre-configured DirectHit.ini
-      (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0, iPowerArmorNegation=1) using vanilla's
-      resistance curve.
+  (ArmorTypePower): Helmet 3.0x, Torso 1.0x, Arms 3.0x, Legs 3.0x (brings T-45/T-51/T-60/X-01
+  non-torso pieces from 0.25x up to 0.75x Torso HP).
+- Armor Damage Mechanics:
+    * Base (Default): Balanced for Fallout 4's vanilla damage curve (0.15 / 0.365) with summed
+      global armor — no extra F4SE armor plugin required.
+    * Optional — DirectHit (3.0x): Currently the best available option for locational armor and
+      destructible Power Armor health negation. DirectHit is optional, and NHWR ships a
+      pre-configured DirectHit.ini (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0,
+      iPowerArmorNegation=1) matching summed vanilla armor.
+    * Future / Unreleased — Neketek Damage Threshold Rebalance (NDTR): An unreleased Damage
+      Threshold + locational armor addon that may serve as a future replacement; until then,
+      DirectHit (with the included config) is the recommended locational armor option.
 
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
@@ -64,7 +69,7 @@ What's Included (Core Vanilla + DLC Only)
 6.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\creature_melee_attack.ini
     + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_creature_unarmed_attack.ini
     - Rebalances all Vanilla + DLC creature & robot melee weapons and scales level-based NPC
-      UnarmedDamage (000002DF) cleanly around 160 HP / 55 max DR.
+      UnarmedDamage (000002DF) cleanly around 160 HP and endgame armor.
 7.  F4SE\Plugins\RobCo_Patcher\aimModel\NHWR\shotgun_spread.ini
     - Tightens Vanilla CombatShotgun_AM & DoubleBarrelShotgun_AM from 12/12 deg to 4.5/6.0 deg.
 8.  F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini
@@ -72,14 +77,15 @@ What's Included (Core Vanilla + DLC Only)
       ballistic receivers and energy capacitors/barrels intact.
 9.  F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini
     - Slot-specific base piece health multipliers on all vanilla, DLC & modded Power Armor
-      (Helmet 1.25x, Torso 1.0x, Arms 2.0x, Legs 2.0x).
+      (Helmet 3.0x, Torso 1.0x, Arms 3.0x, Legs 3.0x -> 0.75x Torso HP).
 10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini
     - Tags 29 playable vanilla + DLC full-body armored outfits with ObjectTypeArmor (000F4AE9) so
       Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits,
       Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored.
 11. F4SE\Plugins\DirectHit.ini
-    - Pre-configured 1.0x DirectHit config (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0,
-      iPowerArmorNegation=1) if running DirectHit instead of NDTR.
+    - Optional pre-configured 3.0x DirectHit config (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0,
+      iPowerArmorNegation=1) if running DirectHit for locational armor (harmless if DirectHit is not
+      installed).
 12. Core Perk Overhaul ESLs (8 modular ESL-flagged plugins, zero scripts):
     - NHWR_Core_Perks_Ranged.esp (Gunslinger, Rifleman, Commando, Heavy Gunner — Lv 1/5/10/15/20)
     - NHWR_Core_Perks_Melee.esp (Big Leagues, Iron Fist — Lv 1/5/10/15/20)
@@ -87,8 +93,8 @@ What's Included (Core Vanilla + DLC Only)
     - NHWR_Core_Perks_Explosives.esp (Demolition Expert — Lv 1/6/12/18)
     - NHWR_Core_Perks_Combat.esp (Bloody Mess Lv 1/6/12/18; Black Widow/Lady Killer & Nerd Rage! Lv 1/8/16)
     - NHWR_Core_Perks_DLCFactions.esp (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
-    - NHWR_Core_Perks_Unarmored.esp (Toughness & Refractor +6..30 unarmored / +3..15 armored Lv 1/5/10/15/20;
-      Rooted +10/+20 DR & ER standing still Lv 1/10)
+    - NHWR_Core_Perks_Unarmored.esp (Toughness & Refractor +20..100 unarmored / +10..50 armored Lv 1/5/10/15/20;
+      Rooted +25/+50 DR & ER standing still Lv 1/10)
     - NHWR_Core_Perks_NPCMelee.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_melee_perks.ini
       (Humans +75% / 30% AP, Synths +100% / 40% AP, Super Mutants +125% / 50% AP)
 13. Optional ESLs (ESL-flagged, zero scripts):
@@ -103,9 +109,11 @@ Installation Notes
     (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1,
      iEnableObjectModificationPatching=1, iEnableNPCPatching=1, iEnableAimModelPatching=1)
   * Neketek Hardcore Health Rebalance v2.0.0
-  * Neketek Damage Threshold Rebalance (NDTR) (recommended — disable DirectHit), OR DirectHit
-    (load NHWR below DirectHit for 1.0x DirectHit.ini and disable any separate
-    "DirectHit - Armor x2/x3/x4" submod).
+- Optional Companion Mods:
+  * DirectHit — Optional locational armor and destructible Power Armor health negation (currently
+    the best available option until Neketek Damage Threshold Rebalance (NDTR) is ever released).
+    Load NHWR below DirectHit to use the included 3.0x DirectHit.ini, and disable any separate
+    "DirectHit - Armor x2/x3/x4" RobCo submod to avoid double-scaling.
 - Enable all 8 NHWR_Core_Perks_*.esp plugins (only _DLCFactions.esp requires DLCCoast.esm &
   DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional GMST plugins as desired.
 - Disable True Damage (including its Perk Module) so scaling and perks do not conflict.
@@ -166,8 +174,8 @@ Perk Overhaul Summary
   * Black Widow / Lady Killer (Lv 1/8/16): +5/10/15% VATS hit, +10/20/30% crit dmg vs opposite sex + persuasion.
   * Nerd Rage! (Lv 1/8/16, <20% HP): Slow-time, R3 heal-on-kill, +10/20/30 DR/ER, -5/15/25% incoming dmg & VATS AP.
 - Unarmored & Rooted (NHWR_Core_Perks_Unarmored.esp):
-  * Toughness & Refractor (Lv 1/5/10/15/20): +6/12/18/24/30 DR/ER unarmored, halved (+3..15) when armored.
-  * Rooted (Lv 1/10): +10/+20 DR & ER standing still + vanilla +25%/+50% melee/unarmed damage.
+  * Toughness & Refractor (Lv 1/5/10/15/20): +20/40/60/80/100 DR/ER unarmored, halved (+10..50) when armored.
+  * Rooted (Lv 1/10): +25/+50 DR & ER standing still + vanilla +25%/+50% melee/unarmed damage.
 - DLC Factions (NHWR_Core_Perks_DLCFactions.esp):
   * Ace Operator (+10% shadow stealth, silenced accuracy & VATS AP), Pack Alpha (-10% incoming, +10% melee),
     Crusader/Inquisitor of Atom (up to +10% dmg at 900+ Rads).

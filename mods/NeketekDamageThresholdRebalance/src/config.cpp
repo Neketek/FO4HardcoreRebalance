@@ -46,6 +46,11 @@ float ReadFloat(const wchar_t* a_iniPath, const wchar_t* a_section, const wchar_
     return (end != buf && std::isfinite(value)) ? value : a_fallback;
 }
 
+bool HasKey(const wchar_t* a_iniPath, const wchar_t* a_section, const wchar_t* a_key) {
+    wchar_t buf[8]{};
+    return GetPrivateProfileStringW(a_section, a_key, L"", buf, static_cast<DWORD>(std::size(buf)), a_iniPath) > 0;
+}
+
 bool ReadBool(const wchar_t* a_iniPath, const wchar_t* a_section, const wchar_t* a_key, bool a_fallback) {
     return GetPrivateProfileIntW(a_section, a_key, a_fallback ? 1 : 0, a_iniPath) != 0;
 }
@@ -79,21 +84,41 @@ void LoadConfig() {
     g_config.splitMultiSlot = ReadBool(path, Ini::kSecLocational, Ini::kKeySplitMultiSlot, defaults.splitMultiSlot);
     g_config.underarmorCoversLimbs =
         ReadBool(path, Ini::kSecLocational, Ini::kKeyUnderarmorCoversLimbs, defaults.underarmorCoversLimbs);
-    g_config.powerArmorNegation =
-        ReadBool(path, Ini::kSecLocational, Ini::kKeyPowerArmorNegation, defaults.powerArmorNegation);
 
-    logger::info(
-        "Config loaded: bEnable={}, bDebugLog={}, fInnateDTRatio={:.3f}, fArmorDTRatio={:.3f}, "
-        "fMaxReductionCap={:.3f}, bLocationalArmor={}, bSplitMultiSlot={}, bUnderarmorCoversLimbs={}, bPANegation={}",
-        g_config.enable,
-        g_config.debugLog,
-        g_config.innateDTRatio,
-        g_config.armorDTRatio,
-        g_config.maxReductionCap,
-        g_config.locationalArmor,
-        g_config.splitMultiSlot,
-        g_config.underarmorCoversLimbs,
-        g_config.powerArmorNegation);
+    // Prefer [PowerArmor] for bPowerArmorNegation; fall back to legacy [LocationalArmor] location for older INIs.
+    const wchar_t* paNegSec =
+        HasKey(path, Ini::kSecPowerArmor, Ini::kKeyPowerArmorNegation) ? Ini::kSecPowerArmor : Ini::kSecLocational;
+    g_config.powerArmorNegation = ReadBool(path, paNegSec, Ini::kKeyPowerArmorNegation, defaults.powerArmorNegation);
+    g_config.powerArmorDTRatio =
+        std::max(0.0f, ReadFloat(path, Ini::kSecPowerArmor, Ini::kKeyPowerArmorDTRatio, defaults.powerArmorDTRatio));
+    g_config.powerArmorMaxReductionCap = std::clamp(
+        ReadFloat(path, Ini::kSecPowerArmor, Ini::kKeyPowerArmorMaxReductionCap, defaults.powerArmorMaxReductionCap),
+        0.0f,
+        1.0f);
+    g_config.playerPADamageMult =
+        std::max(0.0f, ReadFloat(path, Ini::kSecPowerArmor, Ini::kKeyPlayerPADamageMult, defaults.playerPADamageMult));
+    g_config.npcPADamageMult =
+        std::max(0.0f, ReadFloat(path, Ini::kSecPowerArmor, Ini::kKeyNPCPADamageMult, defaults.npcPADamageMult));
+
+    logger::info("Config loaded ({}): bEnable={}, bDebugLog={}, fDTRatio={:.3f}, fInnateDTRatio={:.3f}, "
+                 "fArmorDTRatio={:.3f}, fMaxReductionCap={:.3f}, bLocationalArmor={}, bSplitMultiSlot={}, "
+                 "bUnderarmorCoversLimbs={}, bPANegation={}, fPADTRatio={:.3f}, fPAMaxCap={:.3f}, "
+                 "fPlayerPADmgMult={:.3f}, fNPCPADmgMult={:.3f}",
+                 std::filesystem::path(iniPath).string(),
+                 g_config.enable,
+                 g_config.debugLog,
+                 g_config.dtRatio,
+                 g_config.innateDTRatio,
+                 g_config.armorDTRatio,
+                 g_config.maxReductionCap,
+                 g_config.locationalArmor,
+                 g_config.splitMultiSlot,
+                 g_config.underarmorCoversLimbs,
+                 g_config.powerArmorNegation,
+                 g_config.powerArmorDTRatio,
+                 g_config.powerArmorMaxReductionCap,
+                 g_config.playerPADamageMult,
+                 g_config.npcPADamageMult);
 }
 
 } // namespace NDTR

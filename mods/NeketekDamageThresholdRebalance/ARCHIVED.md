@@ -1,0 +1,35 @@
+# Neketek Damage Threshold Rebalance (NDTR) — Archived / Addon Roadmap
+
+> **Status: ARCHIVED (On Hold)**
+> Base `NHHR`, `NHWR`, and `NHWRP` are now balanced around **Fallout 4's vanilla damage curve (`Factor = 0.15, Exp = 0.365`) with summed global armor** — `NDTR` is not required and is shelved until further notice.
+
+## Intended Role If Revived
+At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + `NHWR`.
+- Base `NHHR` and `NHWR` must remain balanced for the vanilla damage curve.
+- `NDTR` itself must contain **all override configs (RobCo INIs) and override ESPs** needed to override `NHHR` and `NHWR` when `NDTR` is enabled.
+- **Do not create these override files while `NDTR` is archived** — keep this list updated whenever base `NHHR`/`NHWR` configs or ESPs diverge further from DT balance so nothing is missed if `NDTR` is turned back on.
+
+## Missing Override Files (Required Before Re-Enabling `NDTR`)
+
+1. **`NHHR` Creature & NPC DR/ER Override (RobCo INI — missing)**
+   - **Why needed:** Base `NHHR` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` + `health_table.compute.config.yml`) now uses vanilla summed-armor DR/ER tiers (`0 / 15–20 / 25–40 / 40–70 / 65–115 / 120–160`). Under 1:1 DT, those values are far too high (e.g., Protectrons at `65` DT would block `.308`; Vertibirds at `160` DT would block `.50 BMG`).
+   - **What to override:** Ship an `NDTR`-owned RobCo NPC INI loading after `NHHR/npcs.ini` restoring DT-calibrated innate DR/ER tiers (`0 / 5 / 15 / 20–30 / 45`).
+   - **Reference snapshot:** Git commits `735d212` / `fa3960e` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` & `health_table.compute.config.yml`).
+
+2. **`NHHR` Companion Resistance Override (`abCompanionResistAdjust` — missing)**
+   - **Why needed:** Base `NHHR_Core_Companions.esp` disabled `abCompanionResistAdjust` (`companion_resist.enabled: false`), leaving Codsworth & Nick Valentine on vanilla `+10`/tier (`+40` DR/ER at Lv50). Under 1:1 DT, `+40` ER makes Codsworth near-immune to lasers (`45` DT).
+   - **What to override:** Ship an `NDTR` ESL overriding `SPEL` `0x00225F7C` (`abCompanionResistAdjust`) back down to `+1.25`/tier (`+5` DR/ER at Lv50).
+   - **Reference snapshot:** Git commit `fa3960e` (`mods/NeketekHardcoreHealthRebalance/src/configs/esp/NHHR_Core_Companions.yml`).
+
+3. **`NHWR` Unarmored & Defensive Perks Override (`NHWR_Core_Perks_Unarmored.esp` — missing)**
+   - **Why needed:** Base `NHWR_Core_Perks_Unarmored.esp` now uses vanilla summed-armor magnitudes (`Toughness` / `Refractor`: `+20/+40/+60/+80/+100` unarmored, `+10..+50` armored; `Rooted`: `+25/+50` DR/ER). Under 1:1 DT, `+50` to `+100` flat DT makes the player nearly untouchable by small/medium arms.
+   - **What to override:** Ship an `NDTR` ESL overriding `Toughness`, `Refractor`, and `Rooted` back to DT-calibrated values (`+6/+12/+18/+24/+30` unarmored / `+3..+15` armored; `Rooted` `+10/+20`).
+   - **Reference snapshot:** Git commit `fa3960e` (`mods/NeketekHardcoreWeaponRebalance/src/configs/esp/NHWR_Core_Perks_Unarmored.yml`).
+
+4. **`NHWR` Power Armor Limb Durability Override (`power_armor_health.ini` — missing / needs review)**
+   - **Why needed:** Base `NHWR` (`mods/NeketekHardcoreWeaponRebalance/src/configs/armor/NHWR/power_armor_health.yml`) re-enabled `3.0×` HP on PA Helmet/Arms/Legs (`0.75×` Torso HP) for the vanilla curve. Under `NDTR`'s PA health negation + `fPlayerPADamageMult=2.0`, tripled limb HP makes PA limbs much more durable unless compensated.
+   - **What to override:** Either ship an `NDTR` RobCo armor override resetting PA piece `healthMult` (or recalibrate `fPlayerPADamageMult` / `fNPCPADamageMult` in `NeketekDamageThresholdRebalance.ini` to account for `3.0×` limb HP).
+
+## Other Open Notes Before Re-Enabling
+- **Runtime testing:** `NDTR` has only been tested on **Steam OG (`1.10.163`)**; Next-Gen (`1.10.980/984`) and Anniversary Edition (`1.11.x`) remain untested (see [KNOWN_BUGS.md](KNOWN_BUGS.md)).
+- **Release script (`scripts/release.py`):** Remember to exclude `NDTR` (or keep it optional/separate) when running a unified release for `NHHR` + `NHWR` + `NHWRP`.

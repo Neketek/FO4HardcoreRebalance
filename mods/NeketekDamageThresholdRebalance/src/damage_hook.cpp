@@ -7,6 +7,8 @@
 #include "damage_formula.h"
 
 #include <Windows.h>
+#include <cmath>
+#include <cstdio>
 
 namespace NDTR {
 namespace {
@@ -188,13 +190,9 @@ void RecordPendingThreshold(const RE::HitData* a_hitData,
     std::scoped_lock lock(g_pendingMutex);
 
     if (!a_isTypedCall) {
-        // CalcPhysical_Hook always starts a new HitData::Populate; invalidate any stale abandoned stack slot first
-        // so an earlier aborted hit at the same stack address cannot bleed ED/Other into this hit.
-        for (auto& rec : g_pendingRing) {
-            if (rec.valid && rec.hitDataPtr == a_hitData && rec.threadId == tid) {
-                rec.valid = false;
-            }
-        }
+        // CalcPhysical_Hook always starts a new HitData::Populate. Never invalidate earlier entries at the same
+        // hitDataPtr: AoE explosions reuse one stack HitData across multiple targets before queuing DoHitMe, and
+        // subsequent typed calls search newest-first so they still bind cleanly to this newly pushed entry.
         auto rec = MakePendingBase(a_hitData, a_victimFormID, tid, nowMs);
         rec.hasPD = true;
         rec.rawPD = a_rawDamage;
@@ -215,10 +213,10 @@ void RecordPendingThreshold(const RE::HitData* a_hitData,
             continue;
         }
         if (isEnergy) {
-            // Guard against an abandoned energy-only stack slot from an earlier frame colliding on the same channel.
+            // Guard against an abandoned energy-only stack slot from an earlier frame colliding on the same channel;
+            // break to allocate a fresh entry without wiping earlier queued AoE hits.
             if (!rec.hasPD && !rec.hasOther && (rec.energySourceMask & a_energyBit) != 0 &&
                 (nowMs - rec.timestampMs) > kPendingSameChannelWindowMs) {
-                rec.valid = false;
                 break;
             }
             const bool hadRealER = (rec.energySourceMask & kEnergySrc_Energy) != 0;
@@ -281,7 +279,14 @@ void RecordPendingOther(const RE::HitData* a_hitData, std::uint32_t a_victimForm
     g_pendingCursor = (g_pendingCursor + 1) % kPendingRingCapacity;
 }
 
-bool ConsumePendingHit(const RE::HitData* a_hitData, std::uint32_t a_victimFormID, PendingHitResist& a_out) {
+enum class PendingMatchKind : std::uint8_t {
+    kNone = 0,
+    kExactPtr = 1,
+    kFallbackCopy = 2,
+};
+
+PendingMatchKind
+ConsumePendingHit(const RE::HitData* a_hitData, std::uint32_t a_victimFormID, PendingHitResist& a_out) {
     const std::uint32_t tid = GetCurrentThreadId();
     const std::uint64_t nowMs = GetTickCount64();
     const auto weaponFormID = GetWeaponFormID(a_hitData);
@@ -294,7 +299,7 @@ bool ConsumePendingHit(const RE::HitData* a_hitData, std::uint32_t a_victimFormI
         if (rec.valid && rec.hitDataPtr == a_hitData && rec.victimFormID == a_victimFormID && rec.threadId == tid) {
             a_out = rec;
             rec.valid = false;
-            return true;
+            return PendingMatchKind::kExactPtr;
         }
     }
     for (std::size_t offset = 1; offset <= kPendingRingCapacity; ++offset) {
@@ -303,7 +308,7 @@ bool ConsumePendingHit(const RE::HitData* a_hitData, std::uint32_t a_victimFormI
         if (rec.valid && rec.hitDataPtr == a_hitData && rec.victimFormID == a_victimFormID) {
             a_out = rec;
             rec.valid = false;
-            return true;
+            return PendingMatchKind::kExactPtr;
         }
     }
     // Pass 2: tight fallback when HitData is copied by value between Populate and DoHitMe
@@ -314,10 +319,64 @@ bool ConsumePendingHit(const RE::HitData* a_hitData, std::uint32_t a_victimFormI
             rec.weaponFormID == weaponFormID && (nowMs - rec.timestampMs) <= kPendingFallbackWindowMs) {
             a_out = rec;
             rec.valid = false;
-            return true;
+            return PendingMatchKind::kFallbackCopy;
         }
     }
-    return false;
+    return PendingMatchKind::kNone;
+}
+
+std::string FormatHitContextTags(const RE::HitData* a_hitData,
+                                 bool a_isExplosion,
+                                 bool a_hasUnbreakablePA,
+                                 int a_paNegateParts,
+                                 bool a_includePATags) {
+    std::string tags;
+    if (a_isExplosion) {
+        tags += " [EXPLOSION]";
+    }
+    if (a_hitData->flags.any(RE::HitData::Flag::kBash)) {
+        tags += " [BASH]";
+    } else if (a_hitData->flags.any(RE::HitData::Flag::kMeleeAttack)) {
+        tags += " [MELEE]";
+    }
+    if (a_hitData->flags.any(RE::HitData::Flag::kSneakAttack)) {
+        tags += " [SNEAK]";
+    }
+    if (a_hitData->flags.any(RE::HitData::Flag::kCritical)) {
+        tags += " [CRIT]";
+    }
+    if (a_hitData->flags.any(RE::HitData::Flag::kBlocked)) {
+        tags += " [BLOCK]";
+    }
+    if (a_includePATags) {
+        if (a_paNegateParts >= kBodyPartCount) {
+            tags += " [PA-NEGATE]";
+        } else if (a_paNegateParts > 0) {
+            tags += " [PA-NEGATE " + std::to_string(a_paNegateParts) + "/" + std::to_string(kBodyPartCount) + "]";
+        } else if (a_hasUnbreakablePA) {
+            tags += " [PA-UNBREAKABLE]";
+        }
+    }
+    return tags;
+}
+
+std::string FormatHitDamageTypes(const RE::HitData* a_hitData) {
+    if (!a_hitData || !a_hitData->damageTypes || a_hitData->damageTypes->empty()) {
+        return "none";
+    }
+    std::string out;
+    for (const auto& entry : *a_hitData->damageTypes) {
+        if (!entry.first) {
+            continue;
+        }
+        if (!out.empty()) {
+            out += ", ";
+        }
+        char buf[48]{};
+        std::snprintf(buf, sizeof(buf), "0x%08X=%.2f", entry.first->GetFormID(), entry.second.f);
+        out += buf;
+    }
+    return out.empty() ? "none" : out;
 }
 
 // Immediate DT path used for VATS damage previews, AI weapon evaluation, and non-HitData callers.
@@ -360,10 +419,14 @@ float EvaluateImmediateFactor(RE::ActorValueInfo* a_resistAV,
                 if (isExplosion) {
                     const int intactParts = std::min(std::popcount(armorRes.intactPAPartsMask), kBodyPartCount);
                     paNegateFraction = static_cast<float>(intactParts) / static_cast<float>(kBodyPartCount);
-                    input.armorResist = armorRes.averageWornResist;
+                    input.armorResist = armorRes.averageRegularResist;
+                    input.powerArmorResist = armorRes.averagePowerArmorResist;
+                    input.isPowerArmorHit = armorRes.hasAnyPowerArmorPlating;
                 } else {
                     paNegateFraction = armorRes.hasIntactPowerArmor ? 1.0f : 0.0f;
-                    input.armorResist = armorRes.locationalWornResist;
+                    input.armorResist = armorRes.locationalRegularResist;
+                    input.powerArmorResist = armorRes.locationalPowerArmorResist;
+                    input.isPowerArmorHit = armorRes.hasPowerArmorPlating;
                 }
 
                 input.innateResist = std::max(0.0f, actorTotal - armorRes.totalWornResist);
@@ -373,7 +436,8 @@ float EvaluateImmediateFactor(RE::ActorValueInfo* a_resistAV,
     }
 
     const auto result = EvaluateDamageThreshold(input, cfg);
-    const float minFactor = std::clamp(1.0f - cfg.maxReductionCap, 0.0f, 1.0f);
+    const float activeCap = input.isPowerArmorHit ? cfg.powerArmorMaxReductionCap : cfg.maxReductionCap;
+    const float minFactor = std::clamp(1.0f - activeCap, 0.0f, 1.0f);
     const float factor = std::clamp(result.damageThrough / perHitDamage, minFactor, 1.0f);
 
     if (paNegateFraction > 0.0f && cfg.powerArmorNegation && a_hitData &&
@@ -454,13 +518,19 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
     const bool useLocationalPart = cfg.locationalArmor && !isExplosion;
     const auto res = GetActorResistBreakdown(a_victim, hitPart, cfg);
     // Single-limb hits use the hit body part's worn armor; explosions average worn armor across all 6 body parts.
-    const float effectiveArmorDR = isExplosion ? res.avgArmorDR : res.armorDR;
-    const float effectiveArmorER = isExplosion ? res.avgArmorER : res.armorER;
-    const float logArmorDR = cfg.locationalArmor ? effectiveArmorDR : std::max(0.0f, res.totalDR - res.innateDR);
-    const float logArmorER = cfg.locationalArmor ? effectiveArmorER : std::max(0.0f, res.totalER - res.innateER);
+    const float effectiveRegDR = isExplosion ? res.avgRegularArmorDR : res.regularArmorDR;
+    const float effectiveRegER = isExplosion ? res.avgRegularArmorER : res.regularArmorER;
+    const float effectivePADR = isExplosion ? res.avgPowerArmorDR : res.powerArmorDR;
+    const float effectivePAER = isExplosion ? res.avgPowerArmorER : res.powerArmorER;
+    const bool isPAHit = cfg.locationalArmor && (isExplosion ? res.hasAnyPAPlating : res.hasPAPlating);
+    const float logArmorDR =
+        cfg.locationalArmor ? (effectiveRegDR + effectivePADR) : std::max(0.0f, res.totalDR - res.innateDR);
+    const float logArmorER =
+        cfg.locationalArmor ? (effectiveRegER + effectivePAER) : std::max(0.0f, res.totalER - res.innateER);
 
     PendingHitResist pending{};
-    const bool hasPending = ConsumePendingHit(a_hitData, victimFormID, pending);
+    const auto matchKind = ConsumePendingHit(a_hitData, victimFormID, pending);
+    const bool hasPending = (matchKind != PendingMatchKind::kNone);
 
     // Preserve engine multipliers already folded into healthDamage (body part mult, blocking, difficulty, perks).
     // At DoHitMe entry, CalcDamageFactor returned 1.0 for PD/ED/Electrical while non-DT typed damage ran vanilla,
@@ -468,6 +538,14 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
     // HitData::resistedPhysicalDamage / resistedTypedDamage hold the *mitigated* (absorbed) amounts, not
     // damage-through.
     const float oldTotal = a_hitData->totalDamage;
+    const float rawHitPhys = a_hitData->physicalDamage;
+    if (cfg.debugLog && (!std::isfinite(oldTotal) || !std::isfinite(a_hitData->healthDamage))) {
+        logger::warn("Non-finite HitData damage on 0x{:08X}: totalDamage={} healthDamage={} flags=0x{:X}",
+                     victimFormID,
+                     oldTotal,
+                     a_hitData->healthDamage,
+                     a_hitData->flags.underlying());
+    }
     const float limbMod = (oldTotal > 0.0f) ? (a_hitData->healthDamage / oldTotal) : 1.0f;
     const float preResPD = a_hitData->resistedPhysicalDamage;
     const float preResTyped = a_hitData->resistedTypedDamage;
@@ -498,9 +576,15 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
         }
 
         if (pending.hasPD && inPD > 0.0f) {
-            pdRes = EvaluateDamageThreshold(
-                ThresholdInput{inPD, res.innateDR, effectiveArmorDR, res.totalDR, pending.rawDR, cfg.locationalArmor},
-                cfg);
+            pdRes = EvaluateDamageThreshold(ThresholdInput{inPD,
+                                                           res.innateDR,
+                                                           effectiveRegDR,
+                                                           effectivePADR,
+                                                           res.totalDR,
+                                                           pending.rawDR,
+                                                           cfg.locationalArmor,
+                                                           isPAHit},
+                                            cfg);
             a_hitData->resistedPhysicalDamage = preResPD + std::max(0.0f, inPD - pdRes.damageThrough);
             appliedPD = true;
         }
@@ -515,8 +599,15 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
                     (pending.hasPD && res.totalDR > 0.0f) ? std::clamp(pending.rawDR / res.totalDR, 0.0f, 1.0f) : 1.0f;
                 effER = res.totalER * physApScale;
             }
-            edRes = EvaluateDamageThreshold(
-                ThresholdInput{inED, res.innateER, effectiveArmorER, res.totalER, effER, cfg.locationalArmor}, cfg);
+            edRes = EvaluateDamageThreshold(ThresholdInput{inED,
+                                                           res.innateER,
+                                                           effectiveRegER,
+                                                           effectivePAER,
+                                                           res.totalER,
+                                                           effER,
+                                                           cfg.locationalArmor,
+                                                           isPAHit},
+                                            cfg);
             a_hitData->resistedTypedDamage = preResTyped + std::max(0.0f, inED - edRes.damageThrough);
             appliedED = true;
         }
@@ -557,18 +648,93 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
         }
     }
 
-    // Snapshot name and PA piece durability before DoHitMe executes (in case the hit kills the actor or breaks PA).
+    // Route unmapped/root body-part hits (kNone=-1, Root=18, COM=19, Pelvis=20, Camera=21, Eye=2) on intact PA
+    // to a valid PA body part (Torso=0 / Head=1) so Fallout 4 degrades the plating instead of granting zero wear.
+    if (!isExplosion && cfg.locationalArmor && res.hasIntactPA && (appliedPD || appliedED)) {
+        switch (limb) {
+        case Limb::kNone:
+        case Limb::kRoot:
+        case Limb::kCOM:
+        case Limb::kPelvis:
+        case Limb::kCamera:
+            a_hitData->damageLimb = static_cast<RE::BGSBodyPartDefs::LIMB_ENUM>(Limb::kTorso);
+            break;
+        case Limb::kEye:
+            a_hitData->damageLimb = static_cast<RE::BGSBodyPartDefs::LIMB_ENUM>(Limb::kHead1);
+            break;
+        default:
+            break;
+        }
+    }
+
+    // Scale PA durability wear (Actor::DoHitMe degrades PA pieces from totalDamage while using healthDamage for HP
+    // and targetedLimbDamage for limb crippling). Vanilla NPC GMST is 3.0x; default Player=2.0 closes most of the gap.
+    const bool trackPAHealth = cfg.locationalArmor && (isExplosion ? (res.intactPAPartCount > 0) : res.hasIntactPA);
+    if (trackPAHealth && (appliedPD || appliedED)) {
+        const float paDmgMult = a_victim->IsPlayerRef() ? cfg.playerPADamageMult : cfg.npcPADamageMult;
+        if (paDmgMult != 1.0f) {
+            a_hitData->totalDamage *= paDmgMult;
+        }
+    }
+
+    // Snapshot name, weapon info, and PA durability before DoHitMe executes (in case the hit kills or breaks PA).
     std::string victimName;
+    std::string missedDiag;
     const std::uint8_t paHealthMask = isExplosion ? kPartBit_All : PartBit(hitPart);
-    const bool trackPAHealth = isExplosion ? (res.intactPAPartCount > 0) : res.hasIntactPA;
     float paHealthBefore = 0.0f;
+    float suitPAHealthBefore = 0.0f;
+    std::array<float, 6> paCondBefore{};
+    constexpr std::array<std::uint32_t, 6> kPACondAVs{FormID::kPAHeadCondition,
+                                                      FormID::kPATorsoCondition,
+                                                      FormID::kPALeftArmCondition,
+                                                      FormID::kPARightArmCondition,
+                                                      FormID::kPALeftLegCondition,
+                                                      FormID::kPARightLegCondition};
+    const auto readPAConditions = [&](std::array<float, 6>& a_dst) {
+        for (std::size_t i = 0; i < kPACondAVs.size(); ++i) {
+            if (const auto* av = RE::TESForm::GetFormByID<RE::ActorValueInfo>(kPACondAVs[i])) {
+                a_dst[i] = a_victim->GetActorValue(*av);
+            }
+        }
+    };
     const float finalHitHealthDmg = a_hitData->healthDamage;
+    const float finalTotalDmg = a_hitData->totalDamage;
     if (cfg.debugLog) {
         if (const char* name = a_victim->GetDisplayFullName()) {
             victimName = name;
         }
         if (trackPAHealth) {
             paHealthBefore = GetPowerArmorHealthForMask(a_victim, paHealthMask);
+            suitPAHealthBefore = isExplosion ? paHealthBefore : GetPowerArmorHealthForMask(a_victim, kPartBit_All);
+            readPAConditions(paCondBefore);
+        }
+        if (!hasPending && (finalHitHealthDmg > 0.0f || oldTotal > 0.0f)) {
+            const auto weapID = GetWeaponFormID(a_hitData);
+            const auto aggRef = a_hitData->aggressor.get();
+            const std::uint32_t aggID = aggRef ? aggRef->GetFormID() : 0u;
+            const bool isEnvironmental = aggID == 0u && weapID == 0u && rawHitPhys <= 0.0f &&
+                                         (!a_hitData->damageTypes || a_hitData->damageTypes->empty());
+            if (!isEnvironmental) {
+                const auto weapName = a_hitData->weapon.object ? RE::TESFullName::GetFullName(*a_hitData->weapon.object)
+                                                               : std::string_view{};
+                const auto dtList = FormatHitDamageTypes(a_hitData);
+                char buf[384]{};
+                std::snprintf(buf,
+                              sizeof(buf),
+                              "agg=0x%08X weap=\"%.*s\" (0x%08X) flags=0x%X limb=%d phys=%.2f total=%.2f health=%.2f "
+                              "dmgTypes=[%s]",
+                              aggID,
+                              static_cast<int>(weapName.size()),
+                              weapName.data() ? weapName.data() : "",
+                              weapID,
+                              a_hitData->flags.underlying(),
+                              static_cast<std::int32_t>(limb),
+                              rawHitPhys,
+                              oldTotal,
+                              finalHitHealthDmg,
+                              dtList.c_str());
+                missedDiag = buf;
+            }
         }
     }
 
@@ -579,18 +745,13 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
         const float paDmg = std::max(0.0f, paHealthBefore - paHealthAfter);
 
         const char* partLabel = useLocationalPart ? BodyPartName(hitPart) : "Global";
-        const char* expTag = isExplosion ? " [EXPLOSION]" : "";
-        std::string paTag;
-        if (paNegateParts >= kBodyPartCount) {
-            paTag = " [PA-NEGATE]";
-        } else if (paNegateParts > 0) {
-            paTag = " [PA-NEGATE " + std::to_string(paNegateParts) + "/" + std::to_string(kBodyPartCount) + "]";
-        }
+        const auto dtTags = FormatHitContextTags(a_hitData, isExplosion, res.hasUnbreakablePA, paNegateParts, true);
+        const auto otherTags = FormatHitContextTags(a_hitData, isExplosion, false, 0, false);
 
         const auto logHit = [&](const char* a_tag, float a_inDmg, const ThresholdResult& a_tr) {
             const float hdmg = a_tr.damageThrough * limbMod * (1.0f - paNegateFraction);
             logger::info("A=\"{}\" (0x{:08X}) IDR={:.2f} IER={:.2f} ADR={:.2f} AER={:.2f} [{}]DMG={:.2f} "
-                         "DT={:.2f} AP={:.2f} DMGT={:.2f} [{}]LMB={:.2f} HDMG={:.2f} PADMG={:.2f}{}{}",
+                         "DT={:.2f} AP={:.2f} DMGT={:.2f} [{}]LMB={:.2f} HDMG={:.2f} PADMG={:.2f}{}",
                          victimName,
                          victimFormID,
                          res.innateDR,
@@ -606,8 +767,7 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
                          limbMod,
                          hdmg,
                          paDmg,
-                         expTag,
-                         paTag);
+                         dtTags);
         };
 
         if (appliedPD) {
@@ -616,6 +776,30 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
         if (appliedED) {
             const auto edTag = FormatEnergyTag(pending.energySourceMask);
             logHit(edTag.c_str(), inED, edRes);
+        }
+        if (paNegateParts > 0 && paDmg <= 0.001f) {
+            const float suitPAHealthAfter =
+                (suitPAHealthBefore > 0.0f) ? GetPowerArmorHealthForMask(a_victim, kPartBit_All) : 0.0f;
+            const float suitPADmg = std::max(0.0f, suitPAHealthBefore - suitPAHealthAfter);
+            std::array<float, 6> paCondAfter{};
+            readPAConditions(paCondAfter);
+            logger::info("PA-0-wear diag on \"{}\" (0x{:08X}): rawLimb={} part={} totalDmg={:.2f} "
+                         "partHP={:.3f}->{:.3f} suitPADMG={:.3f} "
+                         "dCond=[H={:.3f} T={:.3f} LA={:.3f} RA={:.3f} LL={:.3f} RL={:.3f}]",
+                         victimName,
+                         victimFormID,
+                         static_cast<std::int32_t>(limb),
+                         partLabel,
+                         finalTotalDmg,
+                         paHealthBefore,
+                         paHealthAfter,
+                         suitPADmg,
+                         paCondBefore[0] - paCondAfter[0],
+                         paCondBefore[1] - paCondAfter[1],
+                         paCondBefore[2] - paCondAfter[2],
+                         paCondBefore[3] - paCondAfter[3],
+                         paCondBefore[4] - paCondAfter[4],
+                         paCondBefore[5] - paCondAfter[5]);
         }
         if (otherTyped > 0.005f) {
             const float otherHdmg = otherTyped * limbMod;
@@ -633,11 +817,12 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
                          limbMod,
                          otherHdmg,
                          paDmg,
-                         expTag);
+                         otherTags);
         } else if (!appliedPD && !appliedED && finalHitHealthDmg > 0.0f) {
             const float otherIn = (oldTotal > 0.0f) ? oldTotal : finalHitHealthDmg;
+            const char* missTag = !hasPending ? " [NO-PENDING]" : "";
             logger::info("A=\"{}\" (0x{:08X}) IDR={:.2f} IER={:.2f} ADR={:.2f} AER={:.2f} [Other]DMG={:.2f} "
-                         "DT=0.00 AP=0.00 DMGT={:.2f} [{}]LMB={:.2f} HDMG={:.2f} PADMG={:.2f}{}",
+                         "DT=0.00 AP=0.00 DMGT={:.2f} [{}]LMB={:.2f} HDMG={:.2f} PADMG={:.2f}{}{}",
                          victimName,
                          victimFormID,
                          res.innateDR,
@@ -650,7 +835,11 @@ void Actor_DoHitMe_Hook(RE::Actor* a_victim, RE::HitData* a_hitData) {
                          limbMod,
                          finalHitHealthDmg,
                          paDmg,
-                         expTag);
+                         otherTags,
+                         missTag);
+            if (!missedDiag.empty()) {
+                logger::warn("PendingHit miss on \"{}\" (0x{:08X}): {}", victimName, victimFormID, missedDiag);
+            }
         }
     }
 }

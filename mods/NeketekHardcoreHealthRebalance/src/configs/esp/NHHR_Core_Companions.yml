@@ -1,8 +1,9 @@
-description: "Neketek Hardcore Health Rebalance - Companion Bonus Scaling (abCompanionResistAdjust +{dr_per_tier} DR / +{er_per_tier} ER per tier, abDogmeatHealthBonus +{hp_per_tier} HP per tier; ESL-flagged, zero NPC edits)."
+description: "Neketek Hardcore Health Rebalance - Companion Bonus Scaling ({summary}; ESL-flagged, zero NPC edits)."
 
 # abCompanionResistAdjust (Codsworth & Nick Valentine): 5 level tiers (>10, >20, >30, >40, >50).
-# At fixed NPC level 50 (NHHR npcs.ini), 4 tiers apply: 4 x dr_per_tier DR and 4 x er_per_tier ER.
+# Disabled under the vanilla summed-armor curve (vanilla +10/tier = +40 DR/ER at Lv50 fits vanilla scaling).
 companion_resist:
+  enabled: false
   formid: 0x00225F7C  # abCompanionResistAdjust (Companion Resist Adjust)
   edid: abCompanionResistAdjust
   full: "Companion Resist Adjust"
@@ -12,6 +13,7 @@ companion_resist:
 # abDogmeatHealthBonus (Dogmeat): 5 level tiers (>=10, >=20, >=30, >=40, >=50).
 # At fixed NPC level 50 (NHHR npcs.ini), all 5 tiers apply: 5 x hp_per_tier Max HP.
 dogmeat_health:
+  enabled: true
   formid: 0x00215CD3  # abDogmeatHealthBonus (Dogmeat Health Bonus)
   edid: abDogmeatHealthBonus
   full: "Dogmeat Health Bonus"

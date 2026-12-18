@@ -30,7 +30,13 @@ inline constexpr auto kSecLocational = L"LocationalArmor";
 inline constexpr auto kKeyLocationalArmor = L"bLocationalArmor";
 inline constexpr auto kKeySplitMultiSlot = L"bSplitMultiSlot";
 inline constexpr auto kKeyUnderarmorCoversLimbs = L"bUnderarmorCoversLimbs";
+
+inline constexpr auto kSecPowerArmor = L"PowerArmor";
 inline constexpr auto kKeyPowerArmorNegation = L"bPowerArmorNegation";
+inline constexpr auto kKeyPowerArmorDTRatio = L"fPowerArmorDTRatio";
+inline constexpr auto kKeyPowerArmorMaxReductionCap = L"fPowerArmorMaxReductionCap";
+inline constexpr auto kKeyPlayerPADamageMult = L"fPlayerPADamageMult";
+inline constexpr auto kKeyNPCPADamageMult = L"fNPCPADamageMult";
 } // namespace Ini
 
 // Vanilla Fallout4.esm FormIDs
@@ -47,6 +53,12 @@ inline constexpr std::uint32_t kCryoDamageType = 0x00060A83;               // DM
 inline constexpr std::uint32_t kPhysicalDamageType = 0x00060A87;           // DMGT: dtPhysical
 inline constexpr std::uint32_t kArmorTypePower = 0x0004D8A1;               // KYWD: ArmorTypePower
 inline constexpr std::uint32_t kPowerArmorPreventArmorDamage = 0x001EDF43; // KYWD: PowerArmorPreventArmorDamageKeyword
+inline constexpr std::uint32_t kPALeftArmCondition = 0x00060BDD;           // AVIF: PowerArmorLeftArmCondition
+inline constexpr std::uint32_t kPARightArmCondition = 0x00060BDE;          // AVIF: PowerArmorRightArmCondition
+inline constexpr std::uint32_t kPAHeadCondition = 0x00060BDF;              // AVIF: PowerArmorHeadCondition
+inline constexpr std::uint32_t kPATorsoCondition = 0x00060BE0;             // AVIF: PowerArmorTorsoCondition
+inline constexpr std::uint32_t kPARightLegCondition = 0x00060BE1;          // AVIF: PowerArmorRightLegCondition
+inline constexpr std::uint32_t kPALeftLegCondition = 0x00060BE2;           // AVIF: PowerArmorLeftLegCondition
 } // namespace FormID
 
 // Address Library IDs & F4SE multi-runtime constants (OG 1.10.163 / NG 1.10.980+ / AE 1.11.137+)
@@ -120,6 +132,13 @@ enum class Limb : std::int32_t {
     kRightLeg2 = 14,
     kRightLeg3 = 15,
     kBrain = 16,
+    kWeapon = 17,
+    kRoot = 18,
+    kCOM = 19,
+    kPelvis = 20,
+    kCamera = 21,
+    kLeftFoot = 23,
+    kRightFoot = 24,
 };
 
 // Creation Kit biped editor slots (Slot 30 = bit 0)

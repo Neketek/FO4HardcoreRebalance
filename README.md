@@ -6,10 +6,10 @@ Unified source monorepo for Neketek's Fallout 4 hardcore combat overhaul suite �
 
 | Alias | Mod | Scope | Nexus |
 |:-----:|-----|-------|-------|
-| **NHHR** | `mods/NeketekHardcoreHealthRebalance` | Normalized human & creature health (`120–160 HP`), Damage-Threshold-calibrated DR/ER tiers (`0/5/15/30/45`), and core GMST/perk ESLs | [Nexus #112502](https://www.nexusmods.com/fallout4/mods/112502) |
-| **NHWR** | `mods/NeketekHardcoreWeaponRebalance` | Vanilla-scale (`1×`) kinetic-energy ammo, Laser/Plasma, creature/robot, Power Armor durability, shotgun spread, and perk overhauls (Vanilla + DLC only) | [Nexus #112504](https://www.nexusmods.com/fallout4/mods/112504) |
+| **NHHR** | `mods/NeketekHardcoreHealthRebalance` | Normalized human & creature health (`120–160 HP`), vanilla-curve summed-armor DR/ER tiers, and core GMST/perk ESLs | [Nexus #112502](https://www.nexusmods.com/fallout4/mods/112502) |
+| **NHWR** | `mods/NeketekHardcoreWeaponRebalance` | Vanilla-scale (`1×`) kinetic-energy ammo, Laser/Plasma, creature/robot, shotgun spread, vehicle durability, and perk overhauls (Vanilla + DLC only) | [Nexus #112504](https://www.nexusmods.com/fallout4/mods/112504) |
 | **NHWRP** | `mods/NeketekHardcoreWeaponRebalancePatches` | Pure RobCo Patcher compatibility patches for third-party ammo, energy, shotgun AimModel, and armored outfit mods (zero ESPs / zero hard masters) | [Nexus #112508](https://www.nexusmods.com/fallout4/mods/112508) |
-| **NDTR** | `mods/NeketekDamageThresholdRebalance` | Universal OG/NG/AE CommonLibF4 F4SE plugin implementing FNV-style Damage Threshold, built-in locational armor (equal multi-slot split), and Power Armor health negation | — |
+| **NDTR** | `mods/NeketekDamageThresholdRebalance` | **[Archived — On Hold]** Potential standalone optional addon (CommonLibF4 F4SE plugin: FNV-style DT, locational armor, PA negation; tested on Steam OG only — see `ARCHIVED.md` for missing `NHHR`/`NHWR` overrides) | — |
 
 ## Repository Structure
 

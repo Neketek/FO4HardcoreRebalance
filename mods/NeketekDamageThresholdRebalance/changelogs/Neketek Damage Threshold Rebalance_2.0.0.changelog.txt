@@ -1,5 +1,5 @@
 - Initial Release (v2.0.0 — part of the Neketek Hardcore Fallout Overhaul v2.0.0 suite):
-  * Pure CommonLibF4 F4SE C++ plugin (zero ESPs, zero Papyrus scripts, zero armor/NPC patching) in a single universal DLL supporting Fallout 4 OG (1.10.163), Next-Gen (1.10.980/984), and Anniversary Edition (1.11.x).
+  * Pure CommonLibF4 F4SE C++ plugin (zero ESPs, zero Papyrus scripts, zero armor/NPC patching) in a single universal DLL targeting Fallout 4 OG (1.10.163), Next-Gen (1.10.980/984), and Anniversary Edition (1.11.x) — tested only on Steam OG (1.10.163); NG and AE are untested.
   * Replaces Fallout 4's non-linear armor resistance curve for Physical and Energy damage with a Fallout: New Vegas-style Damage Threshold (DT) formula with configurable max reduction cap (default 80% -> 20% minimum bleed-through) and full armor-penetration (AP) support:
       DT = (innate * fInnateDTRatio + armor * fArmorDTRatio) * (1 - AP)
       DMGT = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - DT)

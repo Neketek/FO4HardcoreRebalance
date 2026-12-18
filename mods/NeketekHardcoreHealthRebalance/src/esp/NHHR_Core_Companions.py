@@ -24,8 +24,14 @@ class Builder(EspBuilder):
     def description_fields(self) -> dict[str, Any]:
         cr = self.cfg["companion_resist"]
         dh = self.cfg["dogmeat_health"]
+        parts: list[str] = []
+        if cr.get("enabled", True):
+            parts.append(f"abCompanionResistAdjust +{cr['dr_per_tier']:g} DR / +{cr['er_per_tier']:g} ER per tier")
+        if dh.get("enabled", True):
+            parts.append(f"abDogmeatHealthBonus +{dh['hp_per_tier']:g} HP per tier")
         return {
             **super().description_fields(),
+            "summary": ", ".join(parts),
             "dr_per_tier": f"{cr['dr_per_tier']:g}",
             "er_per_tier": f"{cr['er_per_tier']:g}",
             "hp_per_tier": f"{dh['hp_per_tier']:g}",
@@ -54,21 +60,26 @@ class Builder(EspBuilder):
     def groups(self) -> list[tuple[str, list[bytes]]]:
         cr = self.cfg["companion_resist"]
         dh = self.cfg["dogmeat_health"]
-        spells = [
-            self.override_spell(
-                SPEL_COMPANION_RESIST_ADJUST,
-                cr["full"],
-                {
-                    int(MGEF_RESIST_DAMAGE): float(cr["dr_per_tier"]),
-                    int(MGEF_RESIST_ENERGY): float(cr["er_per_tier"]),
-                },
-            ),
-            self.override_spell(
-                SPEL_DOGMEAT_HEALTH_BONUS,
-                dh["full"],
-                {int(MGEF_FORTIFY_HEALTH): float(dh["hp_per_tier"])},
-            ),
-        ]
+        spells: list[bytes] = []
+        if cr.get("enabled", True):
+            spells.append(
+                self.override_spell(
+                    SPEL_COMPANION_RESIST_ADJUST,
+                    cr["full"],
+                    {
+                        int(MGEF_RESIST_DAMAGE): float(cr["dr_per_tier"]),
+                        int(MGEF_RESIST_ENERGY): float(cr["er_per_tier"]),
+                    },
+                )
+            )
+        if dh.get("enabled", True):
+            spells.append(
+                self.override_spell(
+                    SPEL_DOGMEAT_HEALTH_BONUS,
+                    dh["full"],
+                    {int(MGEF_FORTIFY_HEALTH): float(dh["hp_per_tier"])},
+                )
+            )
         return [("SPEL", spells)]
 
     def verify(self, esp: ParsedEsp) -> None:
@@ -76,18 +87,25 @@ class Builder(EspBuilder):
         dh = self.cfg["dogmeat_health"]
         spels = esp.by_fid("SPEL")
 
-        resist_rec = spels[int(SPEL_COMPANION_RESIST_ADJUST)]
-        resist_efids = [struct.unpack("<I", d)[0] for d in resist_rec.all("EFID")]
-        resist_mags = [struct.unpack("<fII", d)[0] for d in resist_rec.all("EFIT")]
-        assert len(resist_efids) == len(resist_mags) == 10
-        for efid, mag in zip(resist_efids, resist_mags, strict=True):
-            want = float(cr["dr_per_tier"]) if efid == int(MGEF_RESIST_DAMAGE) else float(cr["er_per_tier"])
-            assert abs(mag - want) < 1e-5
+        expected_fids: set[int] = set()
+        if cr.get("enabled", True):
+            expected_fids.add(int(SPEL_COMPANION_RESIST_ADJUST))
+            resist_rec = spels[int(SPEL_COMPANION_RESIST_ADJUST)]
+            resist_efids = [struct.unpack("<I", d)[0] for d in resist_rec.all("EFID")]
+            resist_mags = [struct.unpack("<fII", d)[0] for d in resist_rec.all("EFIT")]
+            assert len(resist_efids) == len(resist_mags) == 10
+            for efid, mag in zip(resist_efids, resist_mags, strict=True):
+                want = float(cr["dr_per_tier"]) if efid == int(MGEF_RESIST_DAMAGE) else float(cr["er_per_tier"])
+                assert abs(mag - want) < 1e-5
 
-        dog_rec = spels[int(SPEL_DOGMEAT_HEALTH_BONUS)]
-        dog_mags = [struct.unpack("<fII", d)[0] for d in dog_rec.all("EFIT")]
-        assert len(dog_mags) == 5
-        assert all(abs(m - float(dh["hp_per_tier"])) < 1e-5 for m in dog_mags)
+        if dh.get("enabled", True):
+            expected_fids.add(int(SPEL_DOGMEAT_HEALTH_BONUS))
+            dog_rec = spels[int(SPEL_DOGMEAT_HEALTH_BONUS)]
+            dog_mags = [struct.unpack("<fII", d)[0] for d in dog_rec.all("EFIT")]
+            assert len(dog_mags) == 5
+            assert all(abs(m - float(dh["hp_per_tier"])) < 1e-5 for m in dog_mags)
+
+        assert set(spels) == expected_fids
 
 
 def build(*, check: bool = False) -> tuple[EspPaths, bool]:

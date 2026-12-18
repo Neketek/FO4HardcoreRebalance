@@ -8,7 +8,7 @@ iEnableReCalculateStatsWithSaveLoad=0 in F4SE\Plugins\RobCo_Patcher.ini.
 
 Runtime health and resistance normalization for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World),
 balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) for Neketek Hardcore Weapon Rebalance
-and Neketek Damage Threshold Rebalance (NDTR).
+using Fallout 4's vanilla damage curve (with optional DirectHit locational armor support).
 
 What's Included
 ---------------
@@ -23,9 +23,10 @@ What's Included
    - Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures,
      robots, turrets, vertibirds, Synth Coursers (including CompanionX6-88), named bosses (Lorenzo Cabot,
      Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
-   - Innate DR/ER follows a clean Damage-Threshold-ready tier ladder (0 = unarmored, 5 = light / skin-only cap,
-     15 = medium shells & standard robots, 20-30 = heavy apex & military bots capped at 30 to match unarmored
-     perks, 35-45 = super-heavy Vertibird hull; robots keep low 0-5 ER except Assaultrons & Sentry Bots at 15 ER).
+   - Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored,
+     15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces,
+     standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull;
+     standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER).
    - Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions,
      mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 
@@ -41,11 +42,11 @@ What's Included
        * 10 END + Life Giver Rank 3 (+60) = 160 HP
 
 4. NHHR_Core_Companions.esp (ESL-flagged, core, zero NPC edits)
-   - Downscales vanilla companion level-scaling abilities so followers match the NHHR/NDTR tier scale:
-       * abCompanionResistAdjust (00225F7C — Codsworth & Nick Valentine): +1.25 / +2.5 / +3.75 / +5 DR & ER
-         across levels 15 / 25 / 35 / 50 (vanilla: +10 / +20 / +30 / +40).
+   - Downscales Dogmeat's vanilla level-scaling health bonus to match NHHR's flat health scale:
        * abDogmeatHealthBonus (00215CD3 — Dogmeat): +5 / +10 / +15 / +20 / +25 HP across levels
          15 / 25 / 35 / 45 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
+     (Vanilla abCompanionResistAdjust on Codsworth & Nick Valentine is left untouched because its
+     +40 DR/ER fits Fallout 4's vanilla damage curve.)
 
 5. NHHR_Opt_Limbs.esp (ESL-flagged, zero NPC edits)
    - Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health,
@@ -57,7 +58,7 @@ What's Included
        * Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x,
          Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved.
        * Unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted.
-   - Fully compatible with NDTR, DirectHit, and Bastion.
+   - Fully compatible with DirectHit and Bastion.
 
 6. NHHR_Core_Perk_LoneWanderer.esp (ESL-flagged, core, zero scripts)
    - Complete remake of Lone Wanderer across all 4 ranks (Fallout4.esm + DLCCoast.esm, level reqs
@@ -93,8 +94,8 @@ Installation & Notes
       player.setav endurance <different_number>
       player.setav endurance <your_original_endurance>
   * Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn.
-  * To refresh already-loaded companions (Codsworth, Nick Valentine, Dogmeat) mid-save for
-    NHHR_Core_Companions.esp, select them in console and toggle level:
+  * To refresh an already-loaded Dogmeat mid-save for NHHR_Core_Companions.esp, select Dogmeat
+    in console and toggle level:
       setlevel 1   (unpause briefly)   ->   setlevel 50
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
   symmetric multipliers configured in Game Configuration Menu). Vanilla Very Hard (0.5x outgoing)
@@ -102,9 +103,8 @@ Installation & Notes
 - Recommended Companion Mods:
   * Neketek Hardcore Weapon Rebalance (v2.0.0) — Kinetic-energy caliber, energy, creature/robot,
     bash, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
-  * Neketek Damage Threshold Rebalance (NDTR) — Fallout: New Vegas-style Damage Threshold +
-    built-in locational armor (equal multi-slot splitting & destructible Power Armor negation).
-    (Alternatively, DirectHit at 1.0x DR/ER also works.)
+  * DirectHit (Optional) — Locational armor and destructible Power Armor health negation
+    (use NHWR's included 3.0x DirectHit.ini so locational armor matches vanilla summed armor).
 
 Credits & Inspiration
 ---------------------

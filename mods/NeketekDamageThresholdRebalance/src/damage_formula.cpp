@@ -11,12 +11,15 @@ namespace NDTR {
 //        ap = 1 - clamp(effectiveResist / totalActorResist, 0, 1)
 //
 //   2. Damage Threshold:
-//        Locational / Explosion: baseDT = innate * fInnateDTRatio + armor * fArmorDTRatio
+//        Locational / Explosion: baseDT = innate * fInnateDTRatio
+//                                       + armor * fArmorDTRatio
+//                                       + powerArmor * fPowerArmorDTRatio
 //        Global fallback:        baseDT = totalActorResist * fDTRatio
 //        Effective DT:           DT     = baseDT * (1 - ap)
 //
 //   3. Applied damage (with bleed-through floor so hits never hit 0 via DT):
-//        minFactor     = clamp(1 - fMaxReductionCap, 0, 1)
+//        cap           = isPowerArmorHit ? fPowerArmorMaxReductionCap : fMaxReductionCap
+//        minFactor     = clamp(1 - cap, 0, 1)
 //        damageThrough = max(incomingDamage * minFactor, incomingDamage - DT)
 // ============================================================================
 
@@ -41,13 +44,15 @@ ThresholdResult EvaluateDamageThreshold(const ThresholdInput& a_input, const Con
 
     if (a_input.useLocational) {
         out.baseThreshold = std::max(0.0f, a_input.innateResist) * a_cfg.innateDTRatio +
-                            std::max(0.0f, a_input.armorResist) * a_cfg.armorDTRatio;
+                            std::max(0.0f, a_input.armorResist) * a_cfg.armorDTRatio +
+                            std::max(0.0f, a_input.powerArmorResist) * a_cfg.powerArmorDTRatio;
     } else {
         out.baseThreshold = std::max(0.0f, baseTotal) * a_cfg.dtRatio;
     }
 
+    const float cap = a_input.isPowerArmorHit ? a_cfg.powerArmorMaxReductionCap : a_cfg.maxReductionCap;
     out.effectiveThreshold = out.baseThreshold * (1.0f - out.armorPen);
-    out.damageThrough = ApplyDamageThreshold(a_input.incomingDamage, out.effectiveThreshold, a_cfg.maxReductionCap);
+    out.damageThrough = ApplyDamageThreshold(a_input.incomingDamage, out.effectiveThreshold, cap);
     return out;
 }
 

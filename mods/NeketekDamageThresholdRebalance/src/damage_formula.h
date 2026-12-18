@@ -8,10 +8,12 @@ namespace NDTR {
 struct ThresholdInput {
     float incomingDamage{0.0f};   // Per-hit / per-pellet damage before DT
     float innateResist{0.0f};     // Unscaled innate/perk/chem DR or ER
-    float armorResist{0.0f};      // Unscaled worn armor DR/ER (hit body part, or 6-part average on explosions)
+    float armorResist{0.0f};      // Unscaled regular worn armor DR/ER (hit body part, or 6-part avg on explosions)
+    float powerArmorResist{0.0f}; // Unscaled Power Armor piece & frame DR/ER (hit body part, or 6-part avg)
     float totalActorResist{0.0f}; // Actor's total sheet DR or ER (before armor-penetration perks)
     float effectiveResist{0.0f};  // Resistance passed by the engine (after armor-penetration perks)
     bool useLocational{true};     // True when bLocationalArmor=1; false for global/non-HitData fallback
+    bool isPowerArmorHit{false};  // True when intact/unbreakable PA plating guards the hit (uses PA reduction cap)
 };
 
 struct ThresholdResult {

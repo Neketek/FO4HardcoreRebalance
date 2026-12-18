@@ -7,10 +7,12 @@ built-in standalone locational armor, and destructible Power Armor health negati
 
 Damage Formula
 --------------
-  baseDT      = innate * fInnateDTRatio + armor * fArmorDTRatio   (hit part, or 6-part avg on explosions)
+  baseDT      = innate * fInnateDTRatio + armor * fArmorDTRatio + powerArmor * fPowerArmorDTRatio
+                                                                  (hit part, or 6-part avg on explosions)
               = totalResist * fDTRatio                            (bLocationalArmor=0 / magic-effect fallback)
   effectiveDT = baseDT * (1 - AP)
-  DMGT        = max(incoming_damage * (1 - fMaxReductionCap), incoming_damage - effectiveDT)
+  cap         = fPowerArmorMaxReductionCap (intact PA plating) or fMaxReductionCap (regular/unarmored)
+  DMGT        = max(incoming_damage * (1 - cap), incoming_damage - effectiveDT)
   HDMG        = DMGT * limb_multiplier * (1 - pa_negate_fraction)
 
 - Preserves Fallout 4 armor penetration (Piercing magazines, Big Leagues, Iron Fist, etc.).
@@ -25,7 +27,8 @@ Damage Formula
 Key Features
 ------------
 - Zero ESPs, zero Papyrus scripts, zero armor or NPC patching required.
-- Single universal DLL supporting Fallout 4 OG (1.10.163), NG (1.10.980/984), and AE (1.11.x).
+- Single universal DLL targeting Fallout 4 OG (1.10.163), NG (1.10.980/984), and AE (1.11.x)
+  (tested only on Steam OG 1.10.163; NG and AE are untested).
 - Built-in locational armor (Head, Torso, Left/Right Arm, Left/Right Leg) with equal multi-slot
   splitting so full-body outfits and underarmor match Pip-Boy totals rather than duplicating full
   chest DR onto every limb:
@@ -54,7 +57,7 @@ Key Features
 
 Requirements & Compatibility
 ----------------------------
-- Fallout 4 (OG 1.10.163, NG 1.10.980/984, or AE 1.11.x)
+- Fallout 4 (tested only on Steam OG 1.10.163; targets NG 1.10.980/984 and AE 1.11.x via Address Library, untested)
 - F4SE
 - Address Library for F4SE Plugins
 - Disable DirectHit when bLocationalArmor=1 (NDTR replaces DirectHit's locational armor & PA negation).
@@ -75,10 +78,16 @@ Configuration (F4SE/Plugins/NeketekDamageThresholdRebalance.ini)
   fMaxReductionCap=0.80     ; max DT reduction fraction (0.80 = 20% minimum bleed-through)
 
 [LocationalArmor]
-  bLocationalArmor=1        ; 1 = built-in locational armor (disable DirectHit when enabled)
-  bSplitMultiSlot=1         ; 1 = split multi-slot armor equally across covered body parts
-  bUnderarmorCoversLimbs=1  ; 1 = underarmor (Slot 33) covers torso + limbs (0 = torso only)
-  bPowerArmorNegation=1     ; 1 = intact destructible PA pieces negate health damage until broken
+  bLocationalArmor=1          ; 1 = built-in locational armor (disable DirectHit when enabled)
+  bSplitMultiSlot=1           ; 1 = split multi-slot armor equally across covered body parts
+  bUnderarmorCoversLimbs=1    ; 1 = underarmor (Slot 33) covers torso + limbs (0 = torso only)
+
+[PowerArmor]
+  bPowerArmorNegation=1       ; 1 = intact destructible PA pieces negate health damage until broken
+  fPowerArmorDTRatio=1.0      ; Power Armor piece & frame DR/ER -> DT multiplier (1.0 = 1:1)
+  fPowerArmorMaxReductionCap=0.80 ; max DT reduction fraction on intact PA plating (0.80 = 20% bleed-through)
+  fPlayerPADamageMult=2.0     ; Player PA durability wear multiplier (vanilla NPC PA wears at 3.0x)
+  fNPCPADamageMult=1.0        ; NPC PA durability wear multiplier (vanilla NPC GMST is already 3.0x)
 
 Debug Log Legend (bDebugLog=1)
 ------------------------------
@@ -91,4 +100,8 @@ Debug Log Legend (bDebugLog=1)
   - [Part]LMB : Hit body part (or Global for explosions) and engine limb/weakspot multiplier
   - HDMG      : Final health damage dealt to actor
   - PADMG     : Power Armor durability damage taken (hit piece on direct hits, full suit on [EXPLOSION])
-  - Suffixes  : [EXPLOSION], [PA-NEGATE] (full / 6/6 PA), [PA-NEGATE k/6] (partial explosion PA coverage)
+  - Suffixes  : [EXPLOSION], [MELEE], [BASH], [SNEAK], [CRIT], [BLOCK], [PA-NEGATE] (full / 6/6 PA),
+                [PA-NEGATE k/6] (partial explosion PA), [PA-UNBREAKABLE] (unbreakable-PA keyword),
+                [NO-PENDING] (pipeline miss; also emits a [warning] line with aggressor/weapon/flags/dmgTypes)
+  - Anomalies : One-time-per-FormID [info] line when an unmapped custom-slot armor is ignored, plus
+                [warning] lines on worn-armor > sheet-AV mismatches or non-finite HitData damage.
