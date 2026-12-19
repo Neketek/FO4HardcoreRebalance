@@ -5,10 +5,12 @@ from __future__ import annotations
 from typing import Any
 
 from src.common.robco import PatchPaths, format_damage_types, render_patch, run_cli
+from src.common.weapons import format_weapon_text, load_weapon_context, resolve_rule_damage
 
 
 def transform(cfg: dict[str, Any]) -> dict[str, Any]:
     dt_map = cfg["damage_types"]
+    ctx = load_weapon_context()
     rendered_sections = []
     for sec in cfg["sections"]:
         entries = []
@@ -16,11 +18,13 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
             parts = [f"filterByWeapons={','.join(entry['weapons'])}"]
             if entry.get("new_ammo"):
                 parts.append(f"setNewAmmo={entry['new_ammo']}")
-            parts.append(f"attackDamage={entry['attack_damage']}")
-            if entry.get("typed_damage"):
-                parts.append(f"changeDamageTypes={format_damage_types(entry['typed_damage'], dt_map)}")
-            entries.append({"name": entry.get("name", ""), "line": ":".join(parts)})
-        rendered_sections.append({"title": sec["title"], "entries": entries})
+            attack_damage, typed_damage = resolve_rule_damage(entry, ctx)
+            if attack_damage is not None:
+                parts.append(f"attackDamage={attack_damage}")
+            if typed_damage:
+                parts.append(f"changeDamageTypes={format_damage_types(typed_damage, dt_map)}")
+            entries.append({"name": format_weapon_text(entry.get("name", ""), ctx), "line": ":".join(parts)})
+        rendered_sections.append({"title": format_weapon_text(sec["title"], ctx), "entries": entries})
     return {**cfg, "rendered_sections": rendered_sections}
 
 

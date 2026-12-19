@@ -24,14 +24,44 @@ class BalanceBasis:
     frag_hp_rel: float
 
 
-def load_balance_basis(config_path: Path = BALANCE_CONFIG) -> BalanceBasis:
-    """Load shared Fallout 4 combat balance basis from root balance.yml."""
+@dataclass(frozen=True)
+class AmmoFormulaDefaults:
+    ke_mult: float
+    ke_exp: float
+    damage_mult: float
+    damage_offset: int
+
+    def as_dict(self) -> dict[str, int | float]:
+        return {
+            "ke_mult": self.ke_mult,
+            "ke_exp": self.ke_exp,
+            "damage_mult": self.damage_mult,
+            "damage_offset": self.damage_offset,
+        }
+
+
+@dataclass(frozen=True)
+class WeaponBaseDamage:
+    pistol: int
+    rifle: int
+
+    def as_dict(self) -> dict[str, int]:
+        return {"pistol": self.pistol, "rifle": self.rifle}
+
+
+def _load_balance_yaml(config_path: Path = BALANCE_CONFIG) -> dict[str, Any]:
     if not config_path.is_file():
         raise FileNotFoundError(f"Balance config not found: {config_path}")
     with config_path.open("r", encoding="utf-8") as fh:
         cfg: dict[str, Any] = yaml.safe_load(fh)
     if not isinstance(cfg, dict):
         raise ValueError(f"Expected YAML mapping in {config_path}")
+    return cfg
+
+
+def load_balance_basis(config_path: Path = BALANCE_CONFIG) -> BalanceBasis:
+    """Load shared Fallout 4 combat balance basis from root balance.yml."""
+    cfg = _load_balance_yaml(config_path)
     return BalanceBasis(
         human_health_max=float(cfg["human_health_max"]),
         max_dr=float(cfg["max_dr"]),
@@ -40,6 +70,32 @@ def load_balance_basis(config_path: Path = BALANCE_CONFIG) -> BalanceBasis:
         max_coeff=float(cfg.get("max_coeff", 0.99)),
         round_step=int(cfg["round_step"]),
         frag_hp_rel=float(cfg.get("frag_hp_rel", 1.1)),
+    )
+
+
+def load_ammo_formula(config_path: Path = BALANCE_CONFIG) -> AmmoFormulaDefaults:
+    """Load shared kinetic-energy ammo formula defaults from root balance.yml."""
+    cfg = _load_balance_yaml(config_path)
+    raw = cfg.get("ammo_formula")
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected 'ammo_formula' mapping in {config_path}")
+    return AmmoFormulaDefaults(
+        ke_mult=float(raw["ke_mult"]),
+        ke_exp=float(raw["ke_exp"]),
+        damage_mult=float(raw["damage_mult"]),
+        damage_offset=int(raw["damage_offset"]),
+    )
+
+
+def load_weapon_base(config_path: Path = BALANCE_CONFIG) -> WeaponBaseDamage:
+    """Load shared ballistic weapon base damages from root balance.yml."""
+    cfg = _load_balance_yaml(config_path)
+    raw = cfg.get("weapon_base")
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected 'weapon_base' mapping in {config_path}")
+    return WeaponBaseDamage(
+        pistol=int(raw["pistol"]),
+        rifle=int(raw["rifle"]),
     )
 
 

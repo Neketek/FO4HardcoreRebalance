@@ -1,10 +1,6 @@
 target_plugin: "Munitions - An Ammo Expansion.esl"
 
-formula:
-  ke_mult: 1.0
-  ke_exp: 0.5
-  damage_mult: 1.0
-  damage_offset: 5
+# Inherits ammo_formula defaults from root balance.yml (ke_mult, ke_exp, damage_mult, damage_offset).
 
 sections:
   - title: "1. PISTOL & RIMFIRE"

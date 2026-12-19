@@ -3,31 +3,30 @@ target_plugin: "Munitions - An Ammo Expansion.esl"
 damage_types:
   energy: Fallout4.esm|00060A81  # dtEnergy
 
+# Local Munitions energy tiers extending NHWR ammo.yml + balance.yml weapon_base + NHWR energy_tiers.
+energy_tiers:
+  sec_laser: { ammo: "10mm", base: pistol }
+  heavy_plasma: { split: rapid_laser }
+
 entries:
-  - name: "Small Energy Cell Lasers -> 38 Energy (matches 10mm pistol)"
-    note: "Excludes WeaponTypePlasma (00092A85) so Plasma Defender keeps full 50+50 Plasma damage"
+  - name: "Small Energy Cell Lasers -> {tier[sec_laser]} Energy (matches 10mm pistol)"
+    note: "Excludes WeaponTypePlasma (00092A85) so Plasma Defender keeps full {tier[plasma_pistol]}+{tier[plasma_pistol]} Plasma damage"
     ammos:
       - Munitions - An Ammo Expansion.esl|00000FD3  # Munitions_AmmoSmallEnergyCell (Energy Cell)
     excluded_keywords:
       - Fallout4.esm|00092A85  # WeaponTypePlasma
-    attack_damage: 0
-    typed_damage:
-      energy: 38
+    tier_ref: sec_laser
     out_of_range_damage_mult: "0.60"
 
-  - name: "Electron Charge Pack (Laser RCW / rapid laser) -> 44 Energy"
+  - name: "Electron Charge Pack (Laser RCW / rapid laser) -> {tier[rapid_laser]} Energy"
     ammos:
       - Munitions - An Ammo Expansion.esl|00000FA8  # Munitions_AmmoElectronChargePack (Electron Charge Pack)
-    attack_damage: 0
-    typed_damage:
-      energy: 44
+    tier_ref: rapid_laser
     out_of_range_damage_mult: "0.70"
 
-  - name: "Rapid-Fire / Heavy Plasma Core & Plasma Fuse -> 44 Ballistic + 44 Energy = 88 Total (matches rapid laser per split)"
+  - name: "Rapid-Fire / Heavy Plasma Core & Plasma Fuse -> {tier[heavy_plasma]} Ballistic + {tier[heavy_plasma]} Energy = {total[heavy_plasma]} Total (matches rapid laser per split)"
     ammos:
       - Munitions - An Ammo Expansion.esl|000006DD  # Munitions_AmmoPlasmaCore (Plasma Core)
       - Munitions - An Ammo Expansion.esl|00000075  # Munitions_AmmoPlasmaFuse (Plasma Fuse)
-    attack_damage: 44
-    typed_damage:
-      energy: 44
+    tier_ref: heavy_plasma
     out_of_range_damage_mult: "0.70"

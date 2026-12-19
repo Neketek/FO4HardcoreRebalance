@@ -1,52 +1,55 @@
-formula:
-  ke_mult: 1.0
-  ke_exp: 0.5
-  damage_mult: 1.0
-  damage_offset: 5
+# Inherits ammo_formula defaults from root balance.yml (ke_mult, ke_exp, damage_mult, damage_offset).
 
 sections:
   - title: "1. VANILLA FALLOUT 4 BALLISTIC & PHYSICAL AMMO (Fallout4.esm)"
     entries:
-      - name: ".38 Round"
+      - id: "38"
+        name: ".38 Round"
         ke_joules: 340
         category: pistol
         ammos:
           - Fallout4.esm|0004CE87  # Ammo38Caliber
 
-      - name: ".45 Round"
+      - id: "45"
+        name: ".45 Round"
         ke_joules: 500
         category: pistol
         ammos:
           - Fallout4.esm|0001F66A  # Ammo45Caliber
           - Fallout4.esm|00245D6B  # CompanionAmmo45Caliber
 
-      - name: "10mm Round"
+      - id: "10mm"
+        name: "10mm Round"
         ke_joules: 750
         category: pistol
         ammos:
           - Fallout4.esm|0001F276  # Ammo10mm
           - Fallout4.esm|00245D6A  # CompanionAmmo10mm
 
-      - name: ".44 Round"
+      - id: "44"
+        name: ".44 Round"
         ke_joules: 1320
         category: pistol
         ammos:
           - Fallout4.esm|0009221C  # Ammo44
 
-      - name: "5mm Round"
+      - id: "5mm"
+        name: "5mm Round"
         ke_joules: 1100
         category: rifle
         ammos:
           - Fallout4.esm|0001F66C  # Ammo5mm
           - Fallout4.esm|001943D0  # Ammo5mm_NonPlayable
 
-      - name: "5.56mm Round"
+      - id: "556"
+        name: "5.56mm Round"
         ke_joules: 1740
         category: rifle
         ammos:
           - Fallout4.esm|0001F278  # Ammo556
 
-      - name: "12 Gauge Shotgun Shell"
+      - id: "12ga"
+        name: "12 Gauge Shotgun Shell"
         ke_joules: 3200
         damage_mult: 1.5
         category: rifle
@@ -54,7 +57,8 @@ sections:
           - Fallout4.esm|0001F673  # AmmoShotgunShell
           - Fallout4.esm|00245D68  # CompanionAmmoShotgunShell
 
-      - name: ".308 Round"
+      - id: "308"
+        name: ".308 Round"
         ke_joules: 3590
         damage_mult: 1.2
         category: rifle
@@ -62,28 +66,32 @@ sections:
           - Fallout4.esm|0001F66B  # Ammo308Caliber
           - Fallout4.esm|00245D53  # CompanionAmmo308Caliber
 
-      - name: ".50 Caliber BMG"
+      - id: "50bmg"
+        name: ".50 Caliber BMG"
         ke_joules: 16800
         damage_mult: 3.4
         category: rifle
         ammos:
           - Fallout4.esm|0001F279  # Ammo50Caliber
 
-      - name: "Railway Spike"
+      - id: "railway"
+        name: "Railway Spike"
         ke_joules: 4500
         damage_mult: 1.3
         category: rifle
         ammos:
           - Fallout4.esm|000FE269  # AmmoRRSpike
 
-      - name: "2mm Electromagnetic Cartridge"
+      - id: "2mm_ec"
+        name: "2mm Electromagnetic Cartridge"
         ke_joules: 15000
         damage_mult: 3.0
         category: rifle
         ammos:
           - Fallout4.esm|0018ABDF  # Ammo2mmEC
 
-      - name: "Cannonball"
+      - id: "cannonball"
+        name: "Cannonball"
         ke_joules: 25000
         damage_mult: 3.5
         category: rifle
@@ -111,7 +119,8 @@ sections:
         ammos:
           - DLCCoast.esm|00054449  # DLC03WorkshopTeammate_Ammo38Caliber
 
-      - name: "DLCCoast - .45-70 Round"
+      - id: "4570"
+        name: "DLCCoast - .45-70 Round"
         ke_joules: 3190
         damage_mult: 1.15
         category: rifle
@@ -119,14 +128,16 @@ sections:
           - DLCCoast.esm|0002C8B1  # DLC03_Ammo4570
           - DLCCoast.esm|0004D39C  # DLC03_CompAmmo4570
 
-      - name: "DLCCoast - Harpoon"
+      - id: "harpoon"
+        name: "DLCCoast - Harpoon"
         ke_joules: 7500
         damage_mult: 2.0
         category: rifle
         ammos:
           - DLCCoast.esm|00010B80  # DLC03_AmmoHarpoon
 
-      - name: "DLCNukaWorld - 7.62x39mm Handmade Round"
+      - id: "762"
+        name: "DLCNukaWorld - 7.62x39mm Handmade Round"
         ke_joules: 2120
         category: rifle
         ammos:

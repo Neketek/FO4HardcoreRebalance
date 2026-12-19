@@ -6,3 +6,15 @@ scaling_exp: 0.65
 max_coeff: 0.99
 round_step: 5
 frag_hp_rel: 0.95  # Vanilla Frag Grenade = 150 (~0.95x human_health_max)
+
+# Shared kinetic-energy ammo formula defaults (inherited by NHWR and NHWRP ammo configs).
+ammo_formula:
+  ke_mult: 1.0
+  ke_exp: 0.5
+  damage_mult: 1.0
+  damage_offset: 5
+
+# Shared ballistic weapon base damages (added on top of ammo damage in weapons.yml).
+weapon_base:
+  pistol: 6
+  rifle: 7
