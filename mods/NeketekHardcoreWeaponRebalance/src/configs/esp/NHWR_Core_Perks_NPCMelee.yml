@@ -6,18 +6,18 @@ perks:
   - form_id: 0x01000800  # NHWR_NPCMelee_Human (NPC Melee Training (Human))
     edid: NHWR_NPCMelee_Human
     name: NPC Melee Training (Human)
-    desc: "Hidden NPC melee bonus: +75% melee weapon damage; melee & unarmed ignore 30% armor."
-    dmg_mult: 1.75
+    desc: "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 30% armor."
+    dmg_mult: 2.00
     dr_mult: 0.70
   - form_id: 0x01000802  # NHWR_NPCMelee_Synth (NPC Melee Precision (Synth))
     edid: NHWR_NPCMelee_Synth
     name: NPC Melee Precision (Synth)
-    desc: "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 40% armor."
-    dmg_mult: 2.00
+    desc: "Hidden NPC melee bonus: +125% melee weapon damage; melee & unarmed ignore 40% armor."
+    dmg_mult: 2.25
     dr_mult: 0.60
   - form_id: 0x01000803  # NHWR_NPCMelee_SuperMutant (NPC Melee Might (Super Mutant))
     edid: NHWR_NPCMelee_SuperMutant
     name: NPC Melee Might (Super Mutant)
-    desc: "Hidden NPC melee bonus: +125% melee weapon damage; melee & unarmed ignore 50% armor."
-    dmg_mult: 2.25
+    desc: "Hidden NPC melee bonus: +150% melee weapon damage; melee & unarmed ignore 50% armor."
+    dmg_mult: 2.50
     dr_mult: 0.50

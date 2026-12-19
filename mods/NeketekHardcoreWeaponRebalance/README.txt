@@ -98,7 +98,7 @@ What's Included (Core Vanilla + DLC Only)
     - NHWR_Core_Perks_Unarmored.esp (Toughness & Refractor +20..100 unarmored / +10..50 armored Lv 1/5/10/15/20;
       Rooted +25/+50 DR & ER standing still Lv 1/10)
     - NHWR_Core_Perks_NPCMelee.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_melee_perks.ini
-      (Humans +75% / 30% AP, Synths +100% / 40% AP, Super Mutants +125% / 50% AP)
+      (Humans +100% / 30% AP, Synths +125% / 40% AP, Super Mutants +150% / 50% AP)
 13. Optional ESLs (ESL-flagged, zero scripts):
     - NHWR_Opt_GMST_Experience.esp (fXPModBase = 2.0, fXPModMult = 0.05)
     - NHWR_Opt_Vehicles.esp (1,200 HP Cars, 2,000 HP Vans/Trucks, 30% Physical / 25% Energy resistance)
@@ -163,7 +163,7 @@ Perk Overhaul Summary
   * Gunslinger / Rifleman / Commando / Heavy Gunner (5 ranks): +10/20/30/40/50% accuracy, -10..50% VATS AP,
     +10..50% reload speed, +10..50% range (+20..100% for Gunslinger).
 - Melee (NHWR_Core_Perks_Melee.esp — Lv 1/5/10/15/20):
-  * Iron Fist / Big Leagues (5 ranks): +25/50/75/100/125% damage, 10/20/30/40/50% armor penetration,
+  * Iron Fist / Big Leagues (5 ranks): +50/75/100/125/200% damage, 10/20/30/40/50% armor penetration,
     -10..50% VATS AP, incoming damage reduction (-10..30% unarmed / -5..25% melee), 5/10% disarm at R4-5,
     sweep attack on Big Leagues R4.
 - Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1/8/16):

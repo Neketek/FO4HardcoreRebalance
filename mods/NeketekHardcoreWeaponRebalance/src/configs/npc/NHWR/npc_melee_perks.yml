@@ -4,15 +4,15 @@ perks:
   human:
     form_id: "00000800"
     edid: "NHWR_NPCMelee_Human"
-    summary: "+75% melee weapon dmg, 30% melee/unarmed AP"
+    summary: "+100% melee weapon dmg, 30% melee/unarmed AP"
   synth:
     form_id: "00000802"
     edid: "NHWR_NPCMelee_Synth"
-    summary: "+100% melee weapon dmg, 40% melee/unarmed AP"
+    summary: "+125% melee weapon dmg, 40% melee/unarmed AP"
   super_mutant:
     form_id: "00000803"
     edid: "NHWR_NPCMelee_SuperMutant"
-    summary: "+125% melee weapon dmg, 50% melee/unarmed AP"
+    summary: "+150% melee weapon dmg, 50% melee/unarmed AP"
 
 shared_lists:
   player:

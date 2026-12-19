@@ -13,11 +13,11 @@ families:
       base: "Unarmed attacks deal +{damage}% damage, ignore {armor_pen}% armor, cost {ap}% less AP in V.A.T.S., and reduce incoming damage by {incoming}% while unarmed."
       disarm: "Unarmed attacks deal +{damage}% damage, ignore {armor_pen}% armor, cost {ap}% less AP in V.A.T.S., reduce incoming damage by {incoming}% while unarmed, and have a {disarm}% chance to disarm."
     ranks:
-      - { edid: IronFist01, level: 0, damage: 25, armor_pen: 10, incoming: 10, ap: 10, disarm: 0 }
-      - { edid: IronFist02, level: 5, damage: 50, armor_pen: 20, incoming: 15, ap: 20, disarm: 0 }
-      - { edid: IronFist03, level: 10, damage: 75, armor_pen: 30, incoming: 20, ap: 30, disarm: 0 }
-      - { edid: IronFist04, level: 15, damage: 100, armor_pen: 40, incoming: 25, ap: 40, disarm: 5, text: disarm }
-      - { edid: IronFist05, level: 20, damage: 125, armor_pen: 50, incoming: 30, ap: 50, disarm: 10, text: disarm }
+      - { edid: IronFist01, level: 0, damage: 50, armor_pen: 10, incoming: 10, ap: 10, disarm: 0 }
+      - { edid: IronFist02, level: 5, damage: 75, armor_pen: 20, incoming: 15, ap: 20, disarm: 0 }
+      - { edid: IronFist03, level: 10, damage: 100, armor_pen: 30, incoming: 20, ap: 30, disarm: 0 }
+      - { edid: IronFist04, level: 15, damage: 125, armor_pen: 40, incoming: 25, ap: 40, disarm: 5, text: disarm }
+      - { edid: IronFist05, level: 20, damage: 200, armor_pen: 50, incoming: 30, ap: 50, disarm: 10, text: disarm }
 
   - name: Big Leagues
     weapons: melee
@@ -27,8 +27,8 @@ families:
       disarm: "Melee weapons deal +{damage}% damage, ignore {armor_pen}% armor, cost {ap}% less AP in V.A.T.S., reduce incoming damage by {incoming}%, and have a {disarm}% chance to disarm."
       sweep: "Melee weapons deal +{damage}% damage, ignore {armor_pen}% armor, cost {ap}% less AP in V.A.T.S., reduce incoming damage by {incoming}%, hit all targets in front of you, and have a {disarm}% chance to disarm."
     ranks:
-      - { edid: BigLeagues01, level: 0, damage: 25, armor_pen: 10, incoming: 5, ap: 10, disarm: 0 }
-      - { edid: BigLeagues02, level: 5, damage: 50, armor_pen: 20, incoming: 10, ap: 20, disarm: 0 }
-      - { edid: BigLeagues03, level: 10, damage: 75, armor_pen: 30, incoming: 15, ap: 30, disarm: 0 }
-      - { edid: BigLeagues04, level: 15, damage: 100, armor_pen: 40, incoming: 20, ap: 40, disarm: 5, text: sweep, keep_eps: [50] }
-      - { edid: BigLeagues05, level: 20, damage: 125, armor_pen: 50, incoming: 25, ap: 50, disarm: 10, text: disarm }
+      - { edid: BigLeagues01, level: 0, damage: 50, armor_pen: 10, incoming: 5, ap: 10, disarm: 0 }
+      - { edid: BigLeagues02, level: 5, damage: 75, armor_pen: 20, incoming: 10, ap: 20, disarm: 0 }
+      - { edid: BigLeagues03, level: 10, damage: 100, armor_pen: 30, incoming: 15, ap: 30, disarm: 0 }
+      - { edid: BigLeagues04, level: 15, damage: 125, armor_pen: 40, incoming: 20, ap: 40, disarm: 5, text: sweep, keep_eps: [50] }
+      - { edid: BigLeagues05, level: 20, damage: 200, armor_pen: 50, incoming: 25, ap: 50, disarm: 10, text: disarm }
