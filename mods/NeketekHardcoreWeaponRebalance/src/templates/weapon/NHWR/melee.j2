@@ -2,28 +2,24 @@
 // Neketek Hardcore Weapon Rebalance - Playable Melee & Unarmed (RobCo Patcher)
 // Auto-generated from {{ _meta.config }} + {{ _meta.template }}
 // =============================================================================
-// Scaling Philosophy:
-//   1. Universal {{ melee_mult }}x fallback via QuickkeyMelee (catches modded melee weapons)
-//   2. Explicit Vanilla & DLC melee/unarmed overrides (computed via src/compute/melee_weapons.py)
+// Universal {{ melee_mult }}x playable melee & unarmed multiplier (Vanilla, DLC & modded):
+//   1. QuickkeyMelee keyword catch-all (excludes grenades/explosives & bot melee)
+//   2. Playable Vanilla/DLC melee weapons missing QuickkeyMelee
+//   3. Base energy damage sync for hybrid elemental melee (Shishkebab)
 // =============================================================================
 
-// -----------------------------------------------------------------------------
-// 1. UNIVERSAL FALLBACK FOR ANY MOD-ADDED MELEE/UNARMED WEAPON ({{ melee_mult }}x)
-// -----------------------------------------------------------------------------
+// Universal playable melee/unarmed multiplier ({{ melee_mult }}x)
 filterByKeywords={{ universal_fallback.keyword }}:filterByKeywordsExcluded={{ universal_fallback.excluded_keywords | comma }}:filterByWeaponsExcluded={{ universal_fallback.excluded_weapons | comma }}:attackDamageMult={{ melee_mult }}
-{% for section in rendered_sections %}
+{% if missing_quickkey_weapons %}
 
-// -----------------------------------------------------------------------------
-// {{ section.title }}
-// -----------------------------------------------------------------------------
-{% for group in section.groups %}
-// --- {{ group.title }} ---
-{% for entry in group.entries %}
+// Playable Vanilla/DLC melee & unarmed missing QuickkeyMelee ({{ melee_mult }}x)
+filterByWeapons={{ missing_quickkey_weapons | comma }}:attackDamageMult={{ melee_mult }}
+{% endif %}
+{% if rendered_energy_sync %}
+
+// Hybrid elemental melee energy damage sync ({{ melee_mult }}x)
+{% for entry in rendered_energy_sync %}
 // {{ entry.comment }}
 {{ entry.line }}
 {% endfor %}
-{% if not loop.last %}
-
 {% endif %}
-{% endfor %}
-{% endfor %}
