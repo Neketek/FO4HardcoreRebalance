@@ -1,0 +1,22 @@
+# Paired ESL plugin; perk FormID, EDID, and explosive_mult are read live from src/configs/esp/<stem>.yml.
+perk_plugin: "NHWR_Core_Perks_ExplosiveScaling.esp"
+
+rules:
+  - comment: "1. Player (explicit match so player grenades, mines, and launchers scale cleanly)"
+    npcs:
+      - Fallout4.esm|00000007  # Player
+
+  - comment: "2. All explosive-capable NPCs (Humans, Ghouls, Synths, Super Mutants, Robots & Turrets; excludes Player, Children & Liberty Prime)"
+    keywords_or:
+      - Fallout4.esm|0002CB72  # ActorTypeHuman
+      - Fallout4.esm|000EAFB7  # ActorTypeGhoul
+      - Fallout4.esm|0010C3CE  # ActorTypeSynth
+      - Fallout4.esm|0006D7B6  # ActorTypeSuperMutant
+      - Fallout4.esm|0002CB73  # ActorTypeRobot
+      - Fallout4.esm|000B2BF3  # ActorTypeTurret
+    excluded_npcs:
+      - Fallout4.esm|00000007  # Player
+    excluded_races:
+      - Fallout4.esm|0011D83F  # HumanChildRace
+      - Fallout4.esm|0011EB96  # GhoulChildRace
+      - Fallout4.esm|00108019  # LibertyPrimeRace

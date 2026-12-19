@@ -29,9 +29,12 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
       (each split matches the corresponding Laser tier so split Physical + Energy damage stays
       competitive against armor)
 - Playable Melee & Explosives:
-    * Left at vanilla values! At the 1x / 160 HP scale, vanilla melee weapons and
-      explosives (Frag 150, Plasma 150P+150E, Pulse 150E, Nuka 300, Fat Man 468) fit naturally
-      with zero override patches and broad compatibility with third-party mods.
+    * Playable Melee: Left at vanilla base values (scaled via Big Leagues / Iron Fist +100..200%
+      and NPC melee perks +100..150%) for broad compatibility with third-party melee weapon mods.
+    * Explosives: Vanilla EXPL records stay untouched (broad compatibility with third-party explosive
+      mods), while NHWR_Core_Perks_ExplosiveScaling.esp + npc_explosive_perks.ini applies a broad
+      2.0x global explosive damage perk to the Player and explosive-capable NPCs (Frag -> 300,
+      stacking with Demolition Expert up to 3.5x -> 525 for the Player).
 - Destructible Vehicles (Optional ESL):
     * NHWR_Opt_Vehicles.esp raises destructible vehicle durability (1,200 HP Cars, 2,000 HP
       Vans/Trucks, 30% Physical / 25% Energy resistance) so cars provide viable cover under
@@ -88,11 +91,14 @@ What's Included (Core Vanilla + DLC Only)
     - Optional pre-configured 3.0x DirectHit config (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0,
       iPowerArmorNegation=1) if running DirectHit for locational armor (harmless if DirectHit is not
       installed).
-12. Core Perk Overhaul ESLs (8 modular ESL-flagged plugins, zero scripts):
+12. Core Perk Overhaul ESLs (9 modular ESL-flagged plugins, zero scripts):
     - NHWR_Core_Perks_Ranged.esp (Gunslinger, Rifleman, Commando, Heavy Gunner — Lv 1/5/10/15/20)
     - NHWR_Core_Perks_Melee.esp (Big Leagues, Iron Fist — Lv 1/5/10/15/20)
     - NHWR_Core_Perks_Stealth.esp (Ninja, Mister Sandman — Lv 1/8/16)
     - NHWR_Core_Perks_Explosives.esp (Demolition Expert — Lv 1/6/12/18)
+    - NHWR_Core_Perks_ExplosiveScaling.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_explosive_perks.ini
+      (Global 2.0x broad explosive damage perk distributed to Player + Humans, Ghouls, Synths,
+      Super Mutants, Robots & Turrets)
     - NHWR_Core_Perks_Combat.esp (Bloody Mess Lv 1/6/12/18; Black Widow/Lady Killer & Nerd Rage! Lv 1/8/16)
     - NHWR_Core_Perks_DLCFactions.esp (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
     - NHWR_Core_Perks_Unarmored.esp (Toughness & Refractor +20..100 unarmored / +10..50 armored Lv 1/5/10/15/20;
@@ -116,8 +122,10 @@ Installation Notes
     the best available option until Neketek Damage Threshold Rebalance (NDTR) is ever released).
     Load NHWR below DirectHit to use the included 3.0x DirectHit.ini, and disable any separate
     "DirectHit - Armor x2/x3/x4" RobCo submod to avoid double-scaling.
-- Enable all 8 NHWR_Core_Perks_*.esp plugins (only _DLCFactions.esp requires DLCCoast.esm &
+- Enable all 9 NHWR_Core_Perks_*.esp plugins (only _DLCFactions.esp requires DLCCoast.esm &
   DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional GMST plugins as desired.
+  (Installing mid-save: RobCo adds NHWR_ExplosiveDamageScale automatically on new saves; on an
+  existing save, add it to the Player once via console: player.addperk <FE_xx_800>.)
 - Disable True Damage (including its Perk Module) so scaling and perks do not conflict.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
   symmetric multipliers configured in Game Configuration Menu).

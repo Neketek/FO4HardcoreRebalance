@@ -1,0 +1,12 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Global Explosive Damage Perk Distribution
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Paired with: {{ perk_plugin }} (ESL, 1 PERK)
+//   {{ perk_meta.form_id }} = {{ perk_meta.edid }} (x{{ perk_meta.explosive_mult }} broad explosive damage)
+// =============================================================================
+{% for rule in rendered_rules %}
+
+// {{ rule.comment }}
+{{ rule.line }}
+{% endfor %}
