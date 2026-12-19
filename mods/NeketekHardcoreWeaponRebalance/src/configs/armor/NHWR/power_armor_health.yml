@@ -1,6 +1,7 @@
 base_keyword: Fallout4.esm|0004D8A1  # ArmorTypePower
 
-# Vanilla T-45/T-51/T-60/X-01 non-torso pieces have 0.25x Torso HP; 3.0x brings them to 0.75x Torso.
+# Vanilla T-45/T-51/T-60/X-01 non-torso pieces have 0.25x Torso HP;
+# Helmet 3.0x -> 0.75x Torso HP; Arms/Legs 2.0x -> 0.50x Torso HP (~0.67x effective hits with 0.75x limb mult).
 slots:
   - name: "Helmet"
     keyword: Fallout4.esm|00182CD5  # ma_PA_Helmet
@@ -10,7 +11,7 @@ slots:
     health_mult: 1.0
   - name: "Arms"
     keyword: Fallout4.esm|0018DFC6  # ma_PA_Arm
-    health_mult: 3.0
+    health_mult: 2.0
   - name: "Legs"
     keyword: Fallout4.esm|0018DFCD  # ma_PA_Leg
-    health_mult: 3.0
+    health_mult: 2.0

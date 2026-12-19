@@ -27,8 +27,8 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
    - **Reference snapshot:** Git commit `fa3960e` (`mods/NeketekHardcoreWeaponRebalance/src/configs/esp/NHWR_Core_Perks_Unarmored.yml`).
 
 4. **`NHWR` Power Armor Limb Durability Override (`power_armor_health.ini` — missing / needs review)**
-   - **Why needed:** Base `NHWR` (`mods/NeketekHardcoreWeaponRebalance/src/configs/armor/NHWR/power_armor_health.yml`) re-enabled `3.0×` HP on PA Helmet/Arms/Legs (`0.75×` Torso HP) for the vanilla curve. Under `NDTR`'s PA health negation + `fPlayerPADamageMult=2.0`, tripled limb HP makes PA limbs much more durable unless compensated.
-   - **What to override:** Either ship an `NDTR` RobCo armor override resetting PA piece `healthMult` (or recalibrate `fPlayerPADamageMult` / `fNPCPADamageMult` in `NeketekDamageThresholdRebalance.ini` to account for `3.0×` limb HP).
+   - **Why needed:** Base `NHWR` (`mods/NeketekHardcoreWeaponRebalance/src/configs/armor/NHWR/power_armor_health.yml`) applies `3.0×` HP on PA Helmets (`0.75×` Torso HP) and `2.0×` HP on Arms/Legs (`0.50×` Torso HP) for the vanilla curve. Under `NDTR`'s PA health negation + `fPlayerPADamageMult=2.0`, boosted helmet/limb HP makes PA pieces more durable unless compensated.
+   - **What to override:** Either ship an `NDTR` RobCo armor override resetting PA piece `healthMult` (or recalibrate `fPlayerPADamageMult` / `fNPCPADamageMult` in `NeketekDamageThresholdRebalance.ini` to account for `3.0×` Helmet / `2.0×` limb HP).
 
 ## Other Open Notes Before Re-Enabling
 - **Runtime testing:** `NDTR` has only been tested on **Steam OG (`1.10.163`)**; Next-Gen (`1.10.980/984`) and Anniversary Edition (`1.11.x`) remain untested (see [KNOWN_BUGS.md](KNOWN_BUGS.md)).

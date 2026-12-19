@@ -41,8 +41,9 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
       v2.0.0 ballistic/energy weapon damage without exploding from a few stray hits.
 - Shotgun Spread: Vanilla 12 deg Aim Models tightened to 4.5 / 6.0 deg with 0.75x ADS (3.4 deg).
 - Power Armor Durability: Slot-specific piece health across vanilla, DLC, and modded Power Armor
-  (ArmorTypePower): Helmet 3.0x, Torso 1.0x, Arms 3.0x, Legs 3.0x (brings T-45/T-51/T-60/X-01
-  non-torso pieces from 0.25x up to 0.75x Torso HP).
+  (ArmorTypePower): Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs 2.0x (brings T-45/T-51/T-60/X-01
+  helmets to 0.75x Torso HP and limbs to 0.50x Torso HP, ~0.67x effective durability with 0.75x
+  limb damage).
 - Armor Damage Mechanics:
     * Base (Default): Balanced for Fallout 4's vanilla damage curve (0.15 / 0.365) with summed
       global armor — no extra F4SE armor plugin required.
@@ -82,7 +83,7 @@ What's Included (Core Vanilla + DLC Only)
       ballistic receivers and energy capacitors/barrels intact.
 9.  F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini
     - Slot-specific base piece health multipliers on all vanilla, DLC & modded Power Armor
-      (Helmet 3.0x, Torso 1.0x, Arms 3.0x, Legs 3.0x -> 0.75x Torso HP).
+      (Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs 2.0x).
 10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini
     - Tags 29 playable vanilla + DLC full-body armored outfits with ObjectTypeArmor (000F4AE9) so
       Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits,
