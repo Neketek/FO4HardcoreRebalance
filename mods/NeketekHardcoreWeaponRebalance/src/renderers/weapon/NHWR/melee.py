@@ -10,19 +10,42 @@ from src.common.robco import PatchPaths, render_patch, run_cli
 def transform(cfg: dict[str, Any]) -> dict[str, Any]:
     mult = float(cfg["melee_mult"])
     energy_dt = cfg["damage_types"]["energy"]
-    rendered_energy_sync = []
+    rendered_sections = []
 
-    for entry in cfg.get("typed_energy_sync", []):
-        edmg = round(int(entry["vanilla_energy"]) * mult)
-        line = f"filterByWeapons={','.join(entry['weapons'])}:changeDamageTypes={energy_dt}={edmg}"
-        rendered_energy_sync.append(
-            {
-                "comment": f"{entry['name']} ({edmg} Energy)",
-                "line": line,
-            }
-        )
+    for sec in cfg["sections"]:
+        groups = []
+        for grp in sec["groups"]:
+            entries = []
+            for entry in grp["entries"]:
+                if "attack_damage" in entry:
+                    dmg = int(entry["attack_damage"])
+                elif "damage_override" in entry:
+                    dmg = int(entry["damage_override"])
+                else:
+                    dmg = round(entry["vanilla_damage"] * mult)
 
-    return {**cfg, "rendered_energy_sync": rendered_energy_sync}
+                parts = [
+                    f"filterByWeapons={','.join(entry['weapons'])}",
+                    f"attackDamage={dmg}",
+                ]
+
+                if "energy_damage" in entry:
+                    parts.append(f"changeDamageTypes={energy_dt}={int(entry['energy_damage'])}")
+                elif "vanilla_energy" in entry:
+                    edmg = round(entry["vanilla_energy"] * mult)
+                    parts.append(f"changeDamageTypes={energy_dt}={edmg}")
+
+                note = f" ({entry['note']})" if entry.get("note") else ""
+                entries.append(
+                    {
+                        "comment": f"{entry['name']}{note}",
+                        "line": ":".join(parts),
+                    }
+                )
+            groups.append({"title": grp["title"], "entries": entries})
+        rendered_sections.append({"title": sec["title"], "groups": groups})
+
+    return {**cfg, "rendered_sections": rendered_sections}
 
 
 def render(*, check: bool = False) -> tuple[PatchPaths, bool]:

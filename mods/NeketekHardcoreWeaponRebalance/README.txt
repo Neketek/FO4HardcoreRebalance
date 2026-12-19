@@ -29,12 +29,9 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
       (each split matches the corresponding Laser tier so split Physical + Energy damage stays
       competitive against armor)
 - Playable Melee & Explosives:
-    * Playable Melee & Unarmed: Universal 1.25x base multiplier via QuickkeyMelee (plus Board,
-      Deathclaw Gauntlet, Pack Board, and Shishkebab energy sync), preserving out-of-the-box
-      compatibility with third-party melee weapon mods.
-    * Explosives: Left at vanilla values! At the 1x / 160 HP scale, vanilla explosives
-      (Frag 150, Plasma 150P+150E, Pulse 150E, Nuka 300, Fat Man 468) fit naturally with zero
-      override patches and broad compatibility with third-party mods.
+    * Left at vanilla values! At the 1x / 160 HP scale, vanilla melee weapons and
+      explosives (Frag 150, Plasma 150P+150E, Pulse 150E, Nuka 300, Fat Man 468) fit naturally
+      with zero override patches and broad compatibility with third-party mods.
 - Destructible Vehicles (Optional ESL):
     * NHWR_Opt_Vehicles.esp raises destructible vehicle durability (1,200 HP Cars, 2,000 HP
       Vans/Trucks, 30% Physical / 25% Energy resistance) so cars provide viable cover under
@@ -71,31 +68,27 @@ What's Included (Core Vanilla + DLC Only)
       Nuka-World CompanionAmmo10mm robot bug fixes).
 5.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\bash.ini
     - Unified ranged bash tiers across Ballistic, Laser, Plasma, and Heavy guns (5 / 8 / 12).
-6.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\melee.ini
-    - Universal 1.25x playable melee & unarmed damage multiplier via QuickkeyMelee (plus Board,
-      Deathclaw Gauntlet, Pack Board, and Shishkebab 16 Energy sync — automatically covers modded
-      melee weapons without per-weapon overrides).
-7.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\creature_melee_attack.ini
+6.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\creature_melee_attack.ini
     + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_creature_unarmed_attack.ini
     - Rebalances all Vanilla + DLC creature & robot melee weapons and scales level-based NPC
       UnarmedDamage (000002DF) cleanly around 160 HP and endgame armor.
-8.  F4SE\Plugins\RobCo_Patcher\aimModel\NHWR\shotgun_spread.ini
+7.  F4SE\Plugins\RobCo_Patcher\aimModel\NHWR\shotgun_spread.ini
     - Tightens Vanilla CombatShotgun_AM & DoubleBarrelShotgun_AM from 12/12 deg to 4.5/6.0 deg.
-9.  F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini
+8.  F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini
     - Zeroes attackDamage on caliber-conversion (Ammo) OMODs while leaving vanilla & modded
       ballistic receivers and energy capacitors/barrels intact.
-10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini
+9.  F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini
     - Slot-specific base piece health multipliers on all vanilla, DLC & modded Power Armor
       (Helmet 3.0x, Torso 1.0x, Arms 3.0x, Legs 3.0x -> 0.75x Torso HP).
-11. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini
+10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini
     - Tags 29 playable vanilla + DLC full-body armored outfits with ObjectTypeArmor (000F4AE9) so
       Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits,
       Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored.
-12. F4SE\Plugins\DirectHit.ini
+11. F4SE\Plugins\DirectHit.ini
     - Optional pre-configured 3.0x DirectHit config (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0,
       iPowerArmorNegation=1) if running DirectHit for locational armor (harmless if DirectHit is not
       installed).
-13. Core Perk Overhaul ESLs (8 modular ESL-flagged plugins, zero scripts):
+12. Core Perk Overhaul ESLs (8 modular ESL-flagged plugins, zero scripts):
     - NHWR_Core_Perks_Ranged.esp (Gunslinger, Rifleman, Commando, Heavy Gunner — Lv 1/5/10/15/20)
     - NHWR_Core_Perks_Melee.esp (Big Leagues, Iron Fist — Lv 1/5/10/15/20)
     - NHWR_Core_Perks_Stealth.esp (Ninja, Mister Sandman — Lv 1/8/16)
@@ -106,7 +99,7 @@ What's Included (Core Vanilla + DLC Only)
       Rooted +25/+50 DR & ER standing still Lv 1/10)
     - NHWR_Core_Perks_NPCMelee.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_melee_perks.ini
       (Humans +75% / 30% AP, Synths +100% / 40% AP, Super Mutants +125% / 50% AP)
-14. Optional ESLs (ESL-flagged, zero scripts):
+13. Optional ESLs (ESL-flagged, zero scripts):
     - NHWR_Opt_GMST_Experience.esp (fXPModBase = 2.0, fXPModMult = 0.05)
     - NHWR_Opt_Vehicles.esp (1,200 HP Cars, 2,000 HP Vans/Trucks, 30% Physical / 25% Energy resistance)
 

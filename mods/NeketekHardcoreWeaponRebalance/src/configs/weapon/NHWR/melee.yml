@@ -1,9 +1,10 @@
-melee_mult: 1.25
+enabled: false
+
+melee_mult: 5.0
 
 damage_types:
   energy: Fallout4.esm|00060A81  # dtEnergy
 
-# Scales all vanilla, DLC, and third-party playable melee/unarmed weapons tagged with QuickkeyMelee.
 universal_fallback:
   keyword: Fallout4.esm|0010C89B  # QuickkeyMelee
   excluded_keywords:
@@ -17,15 +18,172 @@ universal_fallback:
     - DLCRobot.esm|0001010E  # DLC01BotMeleeShishkebabLeft
     - DLCRobot.esm|0001010F  # DLC01BotMeleeShishkebabRight
 
-# Playable vanilla/DLC melee & unarmed weapons missing the QuickkeyMelee keyword in Bethesda's ESMs.
-missing_quickkey_weapons:
-  - Fallout4.esm|0005C250  # Board (Board)
-  - Fallout4.esm|000D8576  # DeathclawGauntlet (Deathclaw Gauntlet)
-  - DLCNukaWorld.esm|00052215  # DLC04_Board_Pack (Pack Board)
+sections:
+  - title: "2. VANILLA FALLOUT 4 PLAYABLE MELEE & UNARMED (Fallout4.esm)"
+    groups:
+      - title: "Fast 1H Knives & Auto-Melee"
+        entries:
+          - name: "Ripper"
+            weapons:
+              - Fallout4.esm|000FA2F6  # Ripper
+            attack_damage: 40
+          - name: "Switchblade"
+            weapons:
+              - Fallout4.esm|000FDC81  # Switchblade
+            attack_damage: 80
+          - name: "Combat Knife"
+            weapons:
+              - Fallout4.esm|000913CA  # Knife
+            attack_damage: 85
 
-# Playable melee weapons with base DAMA energy damage (attackDamageMult scales physical only).
-typed_energy_sync:
-  - name: "Shishkebab"
-    weapons:
-      - Fallout4.esm|000FA2FB  # Shishkebab (Shishkebab)
-    vanilla_energy: 13
+      - title: "Medium 1H Blunt & Blades"
+        entries:
+          - name: "Walking Cane"
+            weapons:
+              - Fallout4.esm|000FDC7D  # WalkingCane
+            attack_damage: 85
+          - name: "Rolling Pin"
+            weapons:
+              - Fallout4.esm|00142FAB  # RollingPin
+            attack_damage: 85
+          - name: "Security Baton"
+            weapons:
+              - Fallout4.esm|0008C14D  # Baton
+            attack_damage: 90
+          - name: "Lead Pipe"
+            weapons:
+              - Fallout4.esm|000FC9C3  # LeadPipe
+            attack_damage: 90
+          - name: "Tire Iron"
+            weapons:
+              - Fallout4.esm|00185D25  # TireIron
+            attack_damage: 95
+          - name: "Pipe Wrench"
+            weapons:
+              - Fallout4.esm|000D83BF  # PipeWrench
+            attack_damage: 95
+          - name: "Board"
+            weapons:
+              - Fallout4.esm|0005C250  # Board
+            attack_damage: 105
+          - name: "Machete"
+            weapons:
+              - Fallout4.esm|00033FE0  # Machete
+            attack_damage: 105
+          - name: "Chinese Officer Sword"
+            weapons:
+              - Fallout4.esm|00147BE4  # ChineseOfficerSword
+            attack_damage: 110
+          - name: "Revolutionary Sword"
+            weapons:
+              - Fallout4.esm|00143AB5  # RevolutionarySword
+            attack_damage: 110
+          - name: "Shishkebab"
+            weapons:
+              - Fallout4.esm|000FA2FB  # Shishkebab
+            attack_damage: 75
+            energy_damage: 75
+
+      - title: "Heavy 2H Weapons"
+        entries:
+          - name: "Pool Cue"
+            weapons:
+              - Fallout4.esm|000FA3E8  # PoolCue
+            attack_damage: 110
+          - name: "Baseball Bat"
+            weapons:
+              - Fallout4.esm|0008E736  # BaseballBat
+            attack_damage: 120
+          - name: "Sledgehammer"
+            weapons:
+              - Fallout4.esm|000E7AB9  # Sledgehammer
+            attack_damage: 135
+          - name: "Grognak's Axe"
+            weapons:
+              - Fallout4.esm|00183FCD  # DN160_GrognakAxe
+            attack_damage: 135
+          - name: "Super Sledge"
+            weapons:
+              - Fallout4.esm|000FF964  # SuperSledge
+            attack_damage: 155
+
+      - title: "Unarmed"
+        entries:
+          - name: "Bare Fists (UnarmedDefault fallback)"
+            weapons:
+              - Fallout4.esm|000001F4  # UnarmedDefault
+            attack_damage: 16
+          - name: "Boxing Glove"
+            weapons:
+              - Fallout4.esm|0016498F  # BoxingGlove
+            attack_damage: 80
+          - name: "Knuckles"
+            weapons:
+              - Fallout4.esm|0005524B  # Knuckles
+            attack_damage: 85
+          - name: "Power Fist"
+            weapons:
+              - Fallout4.esm|0011B336  # PowerFist
+            attack_damage: 120
+          - name: "Deathclaw Gauntlet"
+            weapons:
+              - Fallout4.esm|000D8576  # DeathclawGauntlet
+            attack_damage: 135
+
+      - title: "Companion Default Melee Weapons"
+        entries:
+          - name: "Hancock's Knife"
+            weapons:
+              - Fallout4.esm|00062AA3  # CompHancockKnife
+            attack_damage: 85
+          - name: "Strong's Sledgehammer"
+            weapons:
+              - Fallout4.esm|0005DF2E  # CompStrongSledgehammer
+            attack_damage: 120
+
+  - title: "3. DLC PLAYABLE MELEE & UNARMED (Automatron, Far Harbor, Nuka-World)"
+    groups:
+      - title: "Automatron (DLCRobot.esm)"
+        entries:
+          - name: "[Automatron] Mr. Handy Buzz Blade"
+            weapons:
+              - DLCRobot.esm|000020F8  # DLC01MrHandyBuzzBlade
+            attack_damage: 40
+          - name: "[Automatron] Assaultron Blade"
+            weapons:
+              - DLCRobot.esm|00008B8E  # DLC01_AssaultronBlade
+            attack_damage: 110
+
+      - title: "Far Harbor (DLCCoast.esm)"
+        entries:
+          - name: "[Far Harbor] Meat Hook"
+            weapons:
+              - DLCCoast.esm|0004B5F4  # DLC03_MeatHook
+            attack_damage: 110
+          - name: "[Far Harbor] Pole Hook"
+            weapons:
+              - DLCCoast.esm|00009582  # DLC03_PoleHook
+            attack_damage: 145
+
+      - title: "Nuka-World (DLCNukaWorld.esm)"
+        entries:
+          - name: "[Nuka-World] Commie Whacker"
+            weapons:
+              - DLCNukaWorld.esm|00052926  # DLC04_CommieWhacker
+            attack_damage: 85
+          - name: "[Nuka-World] Pack Board"
+            weapons:
+              - DLCNukaWorld.esm|00052215  # DLC04_Board_Pack
+            attack_damage: 105
+          - name: "[Nuka-World] Pack Baseball Bat"
+            weapons:
+              - DLCNukaWorld.esm|000396A7  # DLC04_BaseballBat_Pack
+            attack_damage: 120
+          - name: "[Nuka-World] Disciples Blade"
+            weapons:
+              - DLCNukaWorld.esm|0001AABC  # DLC04_DisciplesBlade
+            attack_damage: 90
+          - name: "[Nuka-World] Pack Sledgehammer"
+            weapons:
+              - DLCNukaWorld.esm|00046A29  # DLC04_Sledgehammer_Pack
+            attack_damage: 135
