@@ -163,7 +163,7 @@ Perk Overhaul Summary
   * Gunslinger / Rifleman / Commando / Heavy Gunner (5 ranks): +10/20/30/40/50% accuracy, -10..50% VATS AP,
     +10..50% reload speed, +10..50% range (+20..100% for Gunslinger).
 - Melee (NHWR_Core_Perks_Melee.esp — Lv 1/5/10/15/20):
-  * Iron Fist / Big Leagues (5 ranks): +50/75/100/125/200% damage, 10/20/30/40/50% armor penetration,
+  * Iron Fist / Big Leagues (5 ranks): +100/125/150/175/200% damage, 10/20/30/40/50% armor penetration,
     -10..50% VATS AP, incoming damage reduction (-10..30% unarmed / -5..25% melee), 5/10% disarm at R4-5,
     sweep attack on Big Leagues R4.
 - Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1/8/16):
