@@ -49,55 +49,55 @@ What's Included
 
 Munitions Caliber Table (ammo/NHWRP/munitions_ammo.ini)
 -------------------------------------------------------
-Formula: Ammo = 2 + round(1.0 * KE_Joules^0.5); Shotgun Shells x1.5 pellet-vs-armor compensation.
+Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + damage_offset  [defaults: x1.0, +5]
 
-| Caliber              | KE (J) | Ammo Damage |
-|----------------------|-------:|------------:|
-| .25 ACP              |     90 |          11 |
-| .22 LR [ANCHOR]      |    160 |          15 |
-| .32 ACP              |    180 |          15 |
-| .455 Webley          |    340 |          20 |
-| 5.7x28mm             |    350 |          21 |
-| 9x19mm Parabellum    |    480 |          24 |
-| 7.62x25mm Tokarev    |    540 |          25 |
-| .40 S&W              |    540 |          25 |
-| Gyrojet Round        |    650 |          27 |
-| 9x39mm Subsonic      |    690 |          28 |
-| .357 Magnum          |    740 |          29 |
-| .44-40 WCF           |    850 |          31 |
-| .30 Carbine          |  1,310 |          38 |
-| 5.45x39mm            |  1,350 |          39 |
-| 4.7mm Caseless       |  1,430 |          40 |
-| .223 Remington       |  1,690 |          43 |
-| .50 Caliber Ball     |  1,720 |          43 |
-| 12.7mm / .50 AE      |  1,960 |          46 |
-| .410 Gauge (x1.5)    |  1,100 |          52 |
-| .30-30 Winchester    |  2,580 |          53 |
-| .280 British         |  2,700 |          54 |
-| 6.5mm Creedmoor      |  3,070 |          57 |
-| .303 British         |  3,110 |          58 |
-| 14mm Heavy Pistol    |  3,200 |          59 |
-| 7.62x54mmR Rimmed    |  3,580 |          62 |
-| 7.92x57mm / 8mm      |  3,720 |          63 |
-| .30-06 Springfield   |  3,800 |          64 |
-| .300 Win. Magnum     |  4,750 |          71 |
-| 20 Gauge (x1.5)      |  2,200 |          74 |
-| .500 Nitro Express   |  7,940 |          91 |
-| 8 Gauge (x1.5)       |  5,500 |         114 |
-| 4 Gauge (x1.5)       |  8,500 |         141 |
-| 20mm Anti-Materiel   | 42,000 |         207 |
-| BB Pellet            |     10 |           3 |
-| Dart                 |     25 |           5 |
-| Nail                 |     90 |           7 |
-| Needler Cartridge    |    120 |           8 |
-| Arrow (broadhead)    |    110 |          15 |
-| Crossbow Bolt        |    165 |          18 |
+| Caliber                       | KE (J) | Ammo Damage |
+|-------------------------------|-------:|------------:|
+| .25 ACP                       |     90 |          14 |
+| .22 LR [ANCHOR]               |    160 |          18 |
+| .32 ACP                       |    180 |          18 |
+| .455 Webley                   |    340 |          23 |
+| 5.7x28mm                      |    350 |          24 |
+| 9x19mm Parabellum             |    480 |          27 |
+| 7.62x25mm Tokarev             |    540 |          28 |
+| .40 S&W                       |    540 |          28 |
+| Gyrojet Round                 |    650 |          30 |
+| 9x39mm Subsonic               |    690 |          31 |
+| .357 Magnum                   |    740 |          32 |
+| .44-40 WCF                    |    850 |          34 |
+| .30 Carbine                   |  1,310 |          41 |
+| 5.45x39mm                     |  1,350 |          42 |
+| 4.7mm Caseless                |  1,430 |          43 |
+| .223 Remington                |  1,690 |          46 |
+| .50 Caliber Ball              |  1,720 |          46 |
+| 12.7mm / .50 AE               |  1,960 |          49 |
+| .410 Gauge (x1.5)             |  1,100 |          55 |
+| .30-30 Winchester (x1.1)      |  2,580 |          61 |
+| .280 British (x1.1)           |  2,700 |          62 |
+| 6.5mm Creedmoor (x1.15)       |  3,070 |          69 |
+| .303 British (x1.15)          |  3,110 |          69 |
+| 14mm Heavy Pistol (x1.15)     |  3,200 |          70 |
+| 20 Gauge (x1.5)               |  2,200 |          75 |
+| 7.62x54mmR Rimmed (x1.2)      |  3,580 |          77 |
+| 7.92x57mm / 8mm (x1.2)        |  3,720 |          78 |
+| .30-06 Springfield (x1.2)     |  3,800 |          79 |
+| .300 Win. Magnum (x1.35)      |  4,750 |          98 |
+| 8 Gauge (x1.75)               |  5,500 |         135 |
+| .500 Nitro Express (x2)       |  7,940 |         183 |
+| 4 Gauge (x2)                  |  8,500 |         189 |
+| 20mm Anti-Materiel (x3.5)     | 42,000 |         722 |
+| BB Pellet                     |     10 |           3 |
+| Dart                          |     25 |           5 |
+| Nail                          |     90 |           7 |
+| Needler Cartridge             |    120 |           8 |
+| Arrow (broadhead)             |    110 |          15 |
+| Crossbow Bolt                 |    165 |          18 |
 
 Munitions Energy Weapons (weapon/NHWRP/munitions_energy.ini)
 ------------------------------------------------------------
-- Small Energy Cell Lasers (excludes WeaponTypePlasma): 29 Energy (matches 10mm)
-- Electron Charge Pack (Laser RCW / rapid laser):       38 Energy (matches Gatling Laser)
-- Heavy / Rapid Plasma (Plasma Core & Plasma Fuse):     38 Ballistic + 38 Energy = 76 Total
+- Small Energy Cell Lasers (excludes WeaponTypePlasma): 38 Energy (matches 10mm pistol)
+- Electron Charge Pack (Laser RCW / rapid laser):       44 Energy (matches Gatling Laser)
+- Heavy / Rapid Plasma (Plasma Core & Plasma Fuse):     44 Ballistic + 44 Energy = 88 Total
   (matches rapid laser per split, synced with NHWR v2.0.0 Plasma)
 
 ================================================================================

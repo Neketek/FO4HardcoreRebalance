@@ -1,8 +1,8 @@
 formula:
-  floor: 2
   ke_mult: 1.0
   ke_exp: 0.5
-  shotgun_mult: 1.5
+  damage_mult: 1.0
+  damage_offset: 5
 
 sections:
   - title: "1. VANILLA FALLOUT 4 BALLISTIC & PHYSICAL AMMO (Fallout4.esm)"
@@ -48,7 +48,7 @@ sections:
 
       - name: "12 Gauge Shotgun Shell"
         ke_joules: 3200
-        shotgun: true
+        damage_mult: 1.5
         category: rifle
         ammos:
           - Fallout4.esm|0001F673  # AmmoShotgunShell
@@ -56,6 +56,7 @@ sections:
 
       - name: ".308 Round"
         ke_joules: 3590
+        damage_mult: 1.2
         category: rifle
         ammos:
           - Fallout4.esm|0001F66B  # Ammo308Caliber
@@ -63,24 +64,28 @@ sections:
 
       - name: ".50 Caliber BMG"
         ke_joules: 16800
+        damage_mult: 3.4
         category: rifle
         ammos:
           - Fallout4.esm|0001F279  # Ammo50Caliber
 
       - name: "Railway Spike"
         ke_joules: 4500
+        damage_mult: 1.3
         category: rifle
         ammos:
           - Fallout4.esm|000FE269  # AmmoRRSpike
 
       - name: "2mm Electromagnetic Cartridge"
         ke_joules: 15000
+        damage_mult: 3.0
         category: rifle
         ammos:
           - Fallout4.esm|0018ABDF  # Ammo2mmEC
 
       - name: "Cannonball"
         ke_joules: 25000
+        damage_mult: 3.5
         category: rifle
         ammos:
           - Fallout4.esm|000FD11C  # AmmoCannonBall
@@ -95,6 +100,7 @@ sections:
 
       - name: "DLCRobot - Bot Railway Spike"
         ke_joules: 4500
+        damage_mult: 1.3
         category: rifle
         ammos:
           - DLCRobot.esm|000009F8  # DLC01BotAmmoRRSpike
@@ -107,6 +113,7 @@ sections:
 
       - name: "DLCCoast - .45-70 Round"
         ke_joules: 3190
+        damage_mult: 1.15
         category: rifle
         ammos:
           - DLCCoast.esm|0002C8B1  # DLC03_Ammo4570
@@ -114,6 +121,7 @@ sections:
 
       - name: "DLCCoast - Harpoon"
         ke_joules: 7500
+        damage_mult: 2.0
         category: rifle
         ammos:
           - DLCCoast.esm|00010B80  # DLC03_AmmoHarpoon

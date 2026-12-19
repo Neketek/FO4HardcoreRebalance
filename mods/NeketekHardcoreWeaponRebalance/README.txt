@@ -12,19 +12,20 @@ the companion mod: Neketek Hardcore Weapon Rebalance Patches.
 
 Core Formulas (v2.0.0 — 1x Vanilla Scale)
 -----------------------------------------
-- Firearm Caliber Damage:  Ammo = 2 + round(1.0 * KE_Joules^0.5)   [square-root KE curve + 2 floor]
-    * Shotgun Shells (12ga): x1.5 ammo multiplier to counteract per-pellet armor mitigation
-      (12ga = 88 ammo).
-- Ballistic Weapon Base:   Pistols = +2   |   Rifles / Assault Rifles / Shotguns = +3   |   Minigun = 0   |   Gauss = +35
+- Firearm Caliber Damage:  Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + damage_offset
+    * Defaults: damage_mult = 1.0, damage_offset = 5 (overridable per caliber for large-caliber
+      bonuses and shotgun pellet-vs-DR multipliers: e.g. .308 x1.2, 12ga x1.5, Harpoon x2.0,
+      2mm EC x3.0, .50 BMG x3.4, Cannonball x3.5).
+- Ballistic Weapon Base:   Pistols = +6   |   Rifles / Assault Rifles / Shotguns = +7   |   Minigun = 0   |   Gauss = +35
 - Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers are left
-  unpatched so OMOD MUL+ADD applies subtly to the +2/+3 base without 2x damage jumps.
+  unpatched so OMOD MUL+ADD applies subtly to the +6/+7 base without 2x damage jumps.
   Caliber-conversion OMODs (Ammo property) are zeroed so caliber swaps never double-dip.
 - Energy Weapons (Hardware-Scaled Capacitors & Barrels):
     * Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.
-    * Standard Laser (MFC / WeaponTypeLaser):  44 Energy (Pistol/Base) / 47 Energy (Rifle)  [~= 5.56mm]
-    * Rapid Laser (Fusion Core Gatling Laser): 38 Energy
-    * Alien Blaster:                           44 Energy
-    * Standard Plasma (Cartridge / Plasma):    44P + 44E = 88 (Pistol/Base) / 47P + 47E = 94 (Rifle)
+    * Standard Laser (MFC / WeaponTypeLaser):  50 Energy (Pistol/Base) / 54 Energy (Rifle)  [~= 5.56mm]
+    * Rapid Laser (Fusion Core Gatling Laser): 44 Energy
+    * Alien Blaster:                           50 Energy
+    * Standard Plasma (Cartridge / Plasma):    50P + 50E = 100 (Pistol/Base) / 54P + 54E = 108 (Rifle)
       (each split matches the corresponding Laser tier so split Physical + Energy damage stays
       competitive against armor)
 - Playable Melee & Explosives:
@@ -53,12 +54,13 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
 1.  F4SE\Plugins\RobCo_Patcher\ammo\NHWR\ammo.ini
-    - Kinetic-energy caliber damage for all Vanilla + DLC ballistic/physical ammos (12ga x1.5).
+    - Kinetic-energy caliber damage for all Vanilla + DLC ballistic/physical ammos (with per-caliber
+      damage_mult and +5 default offset).
 2.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons.ini
-    - Ballistic weapon base (+2 Pistols, +3 Rifles/ARs/Shotguns), out-of-range dropoff,
+    - Ballistic weapon base (+6 Pistols, +7 Rifles/ARs/Shotguns), out-of-range dropoff,
       shotgun 0.75x ADS tightening, and Vanilla Laser & Plasma balance.
 3.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_exotics.ini
-    - Minigun (0 base -> pure 35 from 5mm), Gauss Rifle (+35 base on 124 2mm EC -> 159),
+    - Minigun (0 base -> pure 38 from 5mm), Gauss Rifle (+35 base on 372 2mm EC -> 407),
       Flamer (17 Energy/tick), Cryolator (18 Energy/tick), Junk Jet (50), Acid Soaker (15 Poison).
 4.  F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_turret_robot_ranged.ini
     - Normalizes turret, Vertibird, and robot ranged weapons (including fire-rate-balanced robot flamers:
@@ -122,25 +124,25 @@ Installation Notes
 
 Vanilla & DLC Caliber Table (ammo/NHWR/ammo.ini)
 ------------------------------------------------
-(Ballistic weapons add +2 Pistol / +3 Rifle & Shotgun base from weapons.ini; Minigun = 0, Gauss = +35.)
+(Ballistic weapons add +6 Pistol / +7 Rifle & Shotgun base from weapons.ini; Minigun = 0, Gauss = +35.)
 
-| Source   | Caliber            | KE (J) | Ammo Damage |
-|----------|--------------------|-------:|------------:|
-| Vanilla  | .38 Round          |    340 |          20 |
-| Vanilla  | .45 Round          |    500 |          24 |
-| Vanilla  | 10mm Round         |    750 |          29 |
-| Vanilla  | 5mm Round          |  1,100 |          35 |
-| Vanilla  | .44 Round          |  1,320 |          38 |
-| Vanilla  | 5.56mm Round       |  1,740 |          44 |
-| DLC (NW) | 7.62mm Round       |  2,120 |          48 |
-| DLC (FH) | .45-70 Round       |  3,190 |          58 |
-| Vanilla  | .308 Round         |  3,590 |          62 |
-| Vanilla  | Railway Spike      |  4,500 |          69 |
-| Vanilla  | 12 Gauge (x1.5)    |  3,200 |          88 |
-| DLC (FH) | Harpoon            |  7,500 |          89 |
-| Vanilla  | 2mm EC (Gauss)     | 15,000 |         124 |
-| Vanilla  | .50 Caliber BMG    | 16,800 |         132 |
-| Vanilla  | Cannonball         | 25,000 |         160 |
+| Source   | Caliber               | KE (J) | Ammo Damage |
+|----------|-----------------------|-------:|------------:|
+| Vanilla  | .38 Round             |    340 |          23 |
+| Vanilla  | .45 Round             |    500 |          27 |
+| Vanilla  | 10mm Round            |    750 |          32 |
+| Vanilla  | 5mm Round             |  1,100 |          38 |
+| Vanilla  | .44 Round             |  1,320 |          41 |
+| Vanilla  | 5.56mm Round          |  1,740 |          47 |
+| DLC (NW) | 7.62mm Round          |  2,120 |          51 |
+| DLC (FH) | .45-70 Round (x1.15)  |  3,190 |          70 |
+| Vanilla  | .308 Round (x1.2)     |  3,590 |          77 |
+| Vanilla  | 12 Gauge (x1.5)       |  3,200 |          90 |
+| Vanilla  | Railway Spike (x1.3)  |  4,500 |          92 |
+| DLC (FH) | Harpoon (x2)          |  7,500 |         178 |
+| Vanilla  | 2mm EC (x3)           | 15,000 |         372 |
+| Vanilla  | .50 Caliber BMG (x3.4)| 16,800 |         446 |
+| Vanilla  | Cannonball (x3.5)     | 25,000 |         558 |
 
 Creature & Robot Melee Summary (creature_melee_attack.ini + npc_creature_unarmed_attack.ini)
 --------------------------------------------------------------------------------------------

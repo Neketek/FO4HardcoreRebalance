@@ -4,8 +4,8 @@
 // Core Vanilla + DLC Only (Third-party ammo mods are in Neketek Hardcore Weapon Rebalance Patches)
 // =============================================================================
 // Formula (Firearms):
-//   Ammo Damage = {{ formula.floor }} + round({{ formula.ke_mult }} * KE_Joules^{{ formula.ke_exp }})
-//   Shotgun Shells: x{{ formula.shotgun_mult }} ammo multiplier to counteract per-pellet DR mitigation.
+//   Ammo Damage = round({{ formula.ke_mult }} * KE_Joules^{{ formula.ke_exp }} * damage_mult) + damage_offset
+//   Defaults: damage_mult = {{ formula.damage_mult }}, damage_offset = {{ formula.damage_offset }} (overridable per caliber).
 // =============================================================================
 {% for section in sections %}
 

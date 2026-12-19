@@ -1,10 +1,10 @@
 target_plugin: "Munitions - An Ammo Expansion.esl"
 
 formula:
-  floor: 2
   ke_mult: 1.0
   ke_exp: 0.5
-  shotgun_mult: 1.5
+  damage_mult: 1.0
+  damage_offset: 5
 
 sections:
   - title: "1. PISTOL & RIMFIRE"
@@ -66,6 +66,7 @@ sections:
           - Munitions - An Ammo Expansion.esl|00000FAE  # Munitions_Ammo127mm (12.7mm Round)
       - name: "14mm Heavy Pistol"
         ke_joules: 3200
+        damage_mult: 1.15
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|000007EF  # Munitions_Ammo14mm (14mm Round)
@@ -99,78 +100,88 @@ sections:
           - Munitions - An Ammo Expansion.esl|00000FAA  # Munitions_Ammo223Caliber (.223 Round)
       - name: ".30-30 Winchester"
         ke_joules: 2580
+        damage_mult: 1.1
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000022  # Munitions_Ammo3030Caliber (.30-30 Round)
       - name: ".280 British"
         ke_joules: 2700
+        damage_mult: 1.1
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000006D8  # Munitions_Ammo280Caliber (.280 Round)
       - name: "6.5mm Creedmoor"
         ke_joules: 3070
+        damage_mult: 1.15
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000007A1  # Munitions_Ammo65mm (6.5mm Round)
       - name: ".303 British"
         ke_joules: 3110
+        damage_mult: 1.15
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000006D7  # Munitions_Ammo303Caliber (.303 Round)
       - name: "7.62x54mmR Rimmed"
         ke_joules: 3580
+        damage_mult: 1.2
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000029  # Munitions_Ammo762x54R (7.62mm Rimmed Round)
       - name: "7.92x57mm / 8mm Mauser"
         ke_joules: 3720
+        damage_mult: 1.2
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000006E3  # Munitions_Ammo792mm (8mm Round)
       - name: ".30-06 Springfield"
         ke_joules: 3800
+        damage_mult: 1.2
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000006E2  # Munitions_Ammo3006Caliber (.30-06 Round)
       - name: ".300 Winchester Magnum"
         ke_joules: 4750
+        damage_mult: 1.35
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000000BB  # Munitions_Ammo300Magnum (300 Magnum Round)
       - name: ".500 Nitro Express"
         ke_joules: 7940
+        damage_mult: 2.0
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000007F3  # Munitions_Ammo500Express (.500 Express Round)
       - name: "20mm Anti-Materiel"
         ke_joules: 42000
+        damage_mult: 3.5
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|000006E4  # Munitions_Ammo20mm (20mm Round)
 
-  - title: "3. SHOTGUN SHELLS (Total Energy x1.5 Pellet-vs-DR Compensation)"
+  - title: "3. SHOTGUN SHELLS (Pellet-vs-DR Multipliers)"
     entries:
       - name: ".410 Gauge Shell"
         ke_joules: 1100
-        shotgun: true
+        damage_mult: 1.5
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000796  # Munitions_Ammo410GaugeShell (.410 Gauge Shell)
       - name: "20 Gauge Shell"
         ke_joules: 2200
-        shotgun: true
+        damage_mult: 1.5
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FAC  # Munitions_Ammo20GaugeShell (20 Gauge Shell)
       - name: "8 Gauge Shell"
         ke_joules: 5500
-        shotgun: true
+        damage_mult: 1.75
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000001  # Munitions_Ammo8GaugeShell (8 Gauge Shell)
       - name: "4 Gauge Shell"
         ke_joules: 8500
-        shotgun: true
+        damage_mult: 2.0
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000005  # Munitions_Ammo4GaugeShell (4 Gauge Shell)
