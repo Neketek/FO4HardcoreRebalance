@@ -33,8 +33,8 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
       and NPC melee perks +100..150%) for broad compatibility with third-party melee weapon mods.
     * Explosives: Vanilla EXPL records stay untouched (broad compatibility with third-party explosive
       mods), while NHWR_Core_Perks_ExplosiveScaling.esp + npc_explosive_perks.ini applies a broad
-      2.0x global explosive damage perk to the Player and explosive-capable NPCs (Frag -> 300,
-      stacking with Demolition Expert up to 3.5x -> 525 for the Player).
+      2.0x global explosive damage perk (excluding Explosive legendary guns) to the Player and
+      explosive-capable NPCs (Frag -> 300, stacking with Demolition Expert up to 3.5x -> 525).
 - Destructible Vehicles (Optional ESL):
     * NHWR_Opt_Vehicles.esp raises destructible vehicle durability (1,200 HP Cars, 2,000 HP
       Vans/Trucks, 30% Physical / 25% Energy resistance) so cars provide viable cover under
@@ -97,8 +97,8 @@ What's Included (Core Vanilla + DLC Only)
     - NHWR_Core_Perks_Stealth.esp (Ninja, Mister Sandman — Lv 1/8/16)
     - NHWR_Core_Perks_Explosives.esp (Demolition Expert — Lv 1/6/12/18)
     - NHWR_Core_Perks_ExplosiveScaling.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_explosive_perks.ini
-      (Global 2.0x broad explosive damage perk distributed to Player + Humans, Ghouls, Synths,
-      Super Mutants, Robots & Turrets)
+      (Global 2.0x explosive damage perk excluding Explosive legendary guns, distributed to Player
+      + Humans, Ghouls, Synths, Super Mutants, Robots & Turrets)
     - NHWR_Core_Perks_Combat.esp (Bloody Mess Lv 1/6/12/18; Black Widow/Lady Killer & Nerd Rage! Lv 1/8/16)
     - NHWR_Core_Perks_DLCFactions.esp (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
     - NHWR_Core_Perks_Unarmored.esp (Toughness & Refractor +20..100 unarmored / +10..50 armored Lv 1/5/10/15/20;

@@ -1,4 +1,4 @@
-"""Builder for NHWR_Core_Perks_ExplosiveScaling.esp (hidden broad global explosive damage perk).
+"""Builder for NHWR_Core_Perks_ExplosiveScaling.esp (hidden global explosive damage perk).
 
 Values: src/configs/esp/NHWR_Core_Perks_ExplosiveScaling.yml.
 """
@@ -8,12 +8,24 @@ from __future__ import annotations
 import struct
 from typing import Any
 
-from src.common.esp import EspBuilder, EspPaths, ParsedEsp, build_esp, pack_rec, pack_sub, run_cli, zstr
+from src.common.esp import (
+    EspBuilder,
+    EspPaths,
+    ParsedEsp,
+    build_esp,
+    ctda_has_keyword,
+    pack_rec,
+    pack_sub,
+    run_cli,
+    zstr,
+)
 from src.common.esp_constants import (
     DEFAULT_NEXT_OBJECT_ID,
     EP_EXPLOSIVE_DAMAGE,
     EP_FN_MULTIPLY,
     EPFT_FLOAT,
+    KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS,
+    PRKC_WEAPON_OR_SPELL,
     PRKE_ENTRY_POINT,
     RECORD_VERSION_CURRENT,
     TABS_OWNER_WEAPON,
@@ -23,10 +35,12 @@ ALLOCATED_LOCAL_PERKS = 1  # 0x800
 
 
 def explosive_entry_point(mult: float) -> list[bytes]:
-    """Broad Multiply-Value EP_EXPLOSIVE_DAMAGE entry point (Owner/Weapon tabs, unconditional)."""
+    """Multiply-Value EP_EXPLOSIVE_DAMAGE entry point excluding Explosive legendary guns."""
     return [
         pack_sub("PRKE", struct.pack("<BBB", PRKE_ENTRY_POINT, 0, 0)),
         pack_sub("DATA", struct.pack("<BBB", EP_EXPLOSIVE_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON)),
+        pack_sub("PRKC", struct.pack("<B", PRKC_WEAPON_OR_SPELL)),
+        pack_sub("CTDA", ctda_has_keyword(KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS, want=0.0)),
         pack_sub("EPFT", struct.pack("<B", EPFT_FLOAT)),
         pack_sub("EPFD", struct.pack("<f", mult)),
         pack_sub("PRKF", b""),
@@ -64,6 +78,8 @@ class Builder(EspBuilder):
         assert len(ep_data) == 2  # PERK header DATA + entry-point DATA
         ep_id, ep_fn, ep_tabs = struct.unpack("<BBB", ep_data[1])
         assert (ep_id, ep_fn, ep_tabs) == (EP_EXPLOSIVE_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON)
+        assert rec.all("PRKC") == [struct.pack("<B", PRKC_WEAPON_OR_SPELL)]
+        assert rec.all("CTDA") == [ctda_has_keyword(KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS, want=0.0)]
         values = [round(struct.unpack("<f", d)[0], 4) for d in rec.all("EPFD")]
         assert values == [round(float(perk["explosive_mult"]), 4)]
 

@@ -1,10 +1,10 @@
-description: "Neketek Hardcore Weapon Rebalance - Hidden Global Explosive Damage Scaling (x{explosive_mult}; ESL-flagged, zero scripts)."
+description: "Neketek Hardcore Weapon Rebalance - Hidden Global Explosive Damage Scaling (x{explosive_mult}, excludes Explosive legendary guns; ESL-flagged, zero scripts)."
 
-# Broad hidden PERK using EP_EXPLOSIVE_DAMAGE (Entry Point 99, Multiply Value, no weapon conditions).
+# Broad hidden PERK using EP_EXPLOSIVE_DAMAGE (Entry Point 99, Multiply Value) excluding Explosive legendary guns.
 # Distributed to the Player and explosive-capable NPCs via npc/NHWR/npc_explosive_perks.ini.
 perk:
   form_id: 0x01000800  # NHWR_ExplosiveDamageScale (Global Explosive Damage Scaling)
   edid: NHWR_ExplosiveDamageScale
   name: Global Explosive Damage Scaling
-  desc: "Hidden global explosive damage scaling: x{explosive_mult} explosive damage."
+  desc: "Hidden global explosive damage scaling: x{explosive_mult} explosive damage (excludes Explosive legendary bullets)."
   explosive_mult: 2.0

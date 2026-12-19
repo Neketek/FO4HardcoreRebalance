@@ -212,6 +212,7 @@ KW_WEAPON_BALLISTIC = VanillaForm(0x00092A86, "WeaponTypeBallistic", "KYWD")
 KW_WEAPON_LASER = VanillaForm(0x00092A84, "WeaponTypeLaser", "KYWD")
 KW_WEAPON_PLASMA = VanillaForm(0x00092A85, "WeaponTypePlasma", "KYWD")
 KW_HAS_SILENCER = VanillaForm(0x001E05D6, "HasSilencer", "KYWD")
+KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS = VanillaForm(0x001E73BC, "HasLegendary_Weapon_ExplosiveBullets", "KYWD")
 
 # Keywords (KYWD) — armor & chems
 KW_OBJECT_TYPE_ARMOR = VanillaForm(0x000F4AE9, "ObjectTypeArmor", "KYWD")
