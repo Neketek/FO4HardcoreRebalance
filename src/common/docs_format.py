@@ -21,7 +21,7 @@ def _replace_inline(text: str, *, mode: str) -> str:
     """Convert lightweight Markdown inline markup to plain text or Nexus BBCode.
 
     Supported inline forms:
-      - `` `code` `` -> plain ``code`` | BBCode ``[code]code[/code]``
+      - `` `code` `` -> plain ``code`` | BBCode ``[font=Courier New]code[/font]`` (Nexus ``[code]`` is block-level)
       - ``[label](https://...)`` -> plain ``label`` | BBCode ``[url=...]label[/url]``
       - ``**bold**`` -> plain ``bold`` | BBCode ``[b]bold[/b]``
       - ``*italic*`` -> plain ``italic`` | BBCode ``[i]italic[/i]`` (leaves math ``a * b`` intact)
@@ -31,7 +31,7 @@ def _replace_inline(text: str, *, mode: str) -> str:
     def _stash_code(match: re.Match[str]) -> str:
         inner = match.group(1)
         idx = len(code_tokens)
-        code_tokens.append(f"[code]{inner}[/code]" if mode == "bbcode" else inner)
+        code_tokens.append(f"[font=Courier New]{inner}[/font]" if mode == "bbcode" else inner)
         return f"\x00CODE{idx}\x00"
 
     out = _CODE_RE.sub(_stash_code, str(text))

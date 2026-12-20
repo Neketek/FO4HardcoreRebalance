@@ -15,22 +15,22 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements (Runtime):[/b] Fallout 4 + Automatron ([code]DLCRobot.esm[/code]), Far Harbor ([code]DLCCoast.esm[/code]), Nuka-World ([code]DLCNukaWorld.esm[/code]), F4SE, Address Library, and RobCo Patcher ([code]iEnableNPCPatching=1[/code] and [code]iEnableRacePatching=1[/code]). [b]No other mods are hard-required.[/b]
+[*][b]Hard Requirements (Runtime):[/b] Fallout 4 + Automatron ([font=Courier New]DLCRobot.esm[/font]), Far Harbor ([font=Courier New]DLCCoast.esm[/font]), Nuka-World ([font=Courier New]DLCNukaWorld.esm[/font]), F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableNPCPatching=1[/font] and [font=Courier New]iEnableRacePatching=1[/font]). [b]No other mods are hard-required.[/b]
 [*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 — NHHR is designed around it, though it has no hard dependency on it.
-[*][b]Plugin Load Order:[/b] All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep [code]Core[/code] plugins enabled for intended balance ([code]Opt[/code] plugins can be toggled freely). Place [code]NHHR_Core_GMST.esp[/code] near the bottom of your load order so nothing overwrites the 4 health GMSTs.
+[*][b]Plugin Load Order:[/b] All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep [font=Courier New]Core[/font] plugins enabled for intended balance ([font=Courier New]Opt[/font] plugins can be toggled freely). Place [font=Courier New]NHHR_Core_GMST.esp[/font] near the bottom of your load order so nothing overwrites the 4 health GMSTs.
 [*][b]Installing or Updating Mid-Save:[/b]
 [list]
-[*]Replace the mod folder cleanly when updating from v1.x so removed plugins (e.g. [code]NHHR_Opt_Perk_Cannibal.esp[/code]) are not left behind.
-[*]To refresh the Player's max HP on an existing save, open the console and toggle Endurance ([code]player.setav endurance <different_number>[/code] then [code]player.setav endurance <your_original_endurance>[/code]).
+[*]Replace the mod folder cleanly when updating from v1.x so removed plugins (e.g. [font=Courier New]NHHR_Opt_Perk_Cannibal.esp[/font]) are not left behind.
+[*]To refresh the Player's max HP on an existing save, open the console and toggle Endurance ([font=Courier New]player.setav endurance <different_number>[/font] then [font=Courier New]player.setav endurance <your_original_endurance>[/font]).
 [*]Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn.
-[*]To refresh an already-loaded Dogmeat mid-save for [code]NHHR_Core_Companions.esp[/code], select Dogmeat in console and run [code]setlevel 1[/code] (unpause briefly), then [code]setlevel 50[/code].
+[*]To refresh an already-loaded Dogmeat mid-save for [font=Courier New]NHHR_Core_Companions.esp[/font], select Dogmeat in console and run [font=Courier New]setlevel 1[/font] (unpause briefly), then [font=Courier New]setlevel 50[/font].
 [/list]
 [*][b]Difficulty Note:[/b] Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or symmetric multipliers configured via a difficulty mod). Vanilla Very Hard (0.5x outgoing) or unmodified Survival (0.75x / 4.0x) will skew intended lethality.
 [/list]
 
 [size=4][b]Incompatibilities[/b][/size]
 [color=#ff9933][b]Potential Incompatibility — Game Configuration Menu (GCM):[/b][/color]
-Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or disable its [i]"Apply settings on load"[/i] option), or set [code]iEnableReCalculateStatsWithSaveLoad=0[/code] in [code]F4SE\Plugins\RobCo_Patcher.ini[/code]. Also ensure GCM does not overwrite [code]NHHR_Core_GMST.esp[/code]'s 4 health Game Settings.
+Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or disable its [i]"Apply settings on load"[/i] option), or set [font=Courier New]iEnableReCalculateStatsWithSaveLoad=0[/font] in [font=Courier New]F4SE\Plugins\RobCo_Patcher.ini[/font]. Also ensure GCM does not overwrite [font=Courier New]NHHR_Core_GMST.esp[/font]'s 4 health Game Settings.
 
 [list]
 [*][b]Other Health / Race Normalization Mods:[/b] Do not combine with SCOURGE, Hardcore Health Overhaul, or other mods that patch NPC/Race Health, DR, or ER.
@@ -40,47 +40,47 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [list]
 [*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Soft Requirement / Strongly Recommended):[/b] Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
 [*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url] (v2.0.0 — Optional):[/b] Pure RobCo Patcher support for Munitions and DegenerateDak custom shotguns & armored outfits.
-[*][b]DirectHit (Optional):[/b] Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x [code]DirectHit.ini[/code] so locational armor matches summed vanilla armor.
+[*][b]DirectHit (Optional):[/b] Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x [font=Courier New]DirectHit.ini[/font] so locational armor matches summed vanilla armor.
 [/list]
 
 [line]
 [size=5][b]Technical Details[/b][/size]
 
 [size=4][b]What's Included[/b][/size]
-[i]All plugins are ESL-flagged with zero NPC edits and zero Papyrus scripts. Plugins prefixed with [code]Core[/code] should stay enabled for intended balance; plugins prefixed with [code]Opt[/code] can be toggled freely.[/i]
+[i]All plugins are ESL-flagged with zero NPC edits and zero Papyrus scripts. Plugins prefixed with [font=Courier New]Core[/font] should stay enabled for intended balance; plugins prefixed with [font=Courier New]Opt[/font] can be toggled freely.[/i]
 
 [list=1]
-[*][code]F4SE\Plugins\RobCo_Patcher\race\NHHR\races.ini[/code]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\race\NHHR\races.ini[/font]
 [list]
-[*]Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla + DLC races (including [code]PowerArmorRace[/code] and mod-added humanoid races via keywords). Equipped armor and Power Armor stats are unaffected.
-[*][code]LibertyPrimeRace[/code] and [code]DLC03VRDataRetrieverRace[/code] are intentionally untouched for quest safety.
+[*]Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla + DLC races (including [font=Courier New]PowerArmorRace[/font] and mod-added humanoid races via keywords). Equipped armor and Power Armor stats are unaffected.
+[*][font=Courier New]LibertyPrimeRace[/font] and [font=Courier New]DLC03VRDataRetrieverRace[/font] are intentionally untouched for quest safety.
 [/list]
-[*][code]F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini[/code]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini[/font]
 [list]
-[*]Strips [code]PCLevelMult[/code] (sets fixed level 50) and disables [code]AutoCalcStats[/code] globally (excluding the Player).
-[*]Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including [code]CompanionX6-88[/code]), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
+[*]Strips [font=Courier New]PCLevelMult[/font] (sets fixed level 50) and disables [font=Courier New]AutoCalcStats[/font] globally (excluding the Player).
+[*]Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including [font=Courier New]CompanionX6-88[/font]), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
 [*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER).
 [*]Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 [/list]
-[*][code]NHHR_Core_GMST.esp[/code] (Core ESL, zero NPC edits)
+[*][font=Courier New]NHHR_Core_GMST.esp[/font] (Core ESL, zero NPC edits)
 [list]
-[*]Sets 4 Game Settings so leveling up never adds bullet-sponge health: [code]fNPCHealthLevelBonus = 0.0[/code] (vanilla 5.0), [code]fAVDHealthStartEndMult = 5.0[/code] (+5 HP/END), [code]fHealthEnduranceMult = 0.0[/code] (vanilla 0.5), [code]fHealthEnduranceOffset = 0.0[/code] (vanilla 2.5).
-[*]Player Health Formula: [code]50 + (END * 5) + Perks[/code] -> 55 HP at 1 END, 100 HP at 10 END, 160 HP with Life Giver Rank 3.
+[*]Sets 4 Game Settings so leveling up never adds bullet-sponge health: [font=Courier New]fNPCHealthLevelBonus = 0.0[/font] (vanilla 5.0), [font=Courier New]fAVDHealthStartEndMult = 5.0[/font] (+5 HP/END), [font=Courier New]fHealthEnduranceMult = 0.0[/font] (vanilla 0.5), [font=Courier New]fHealthEnduranceOffset = 0.0[/font] (vanilla 2.5).
+[*]Player Health Formula: [font=Courier New]50 + (END * 5) + Perks[/font] -> 55 HP at 1 END, 100 HP at 10 END, 160 HP with Life Giver Rank 3.
 [/list]
-[*][code]NHHR_Core_Companions.esp[/code] (Core ESL, zero NPC edits)
+[*][font=Courier New]NHHR_Core_Companions.esp[/font] (Core ESL, zero NPC edits)
 [list]
-[*]Downscales Dogmeat's vanilla level-scaling health bonus ([code]abDogmeatHealthBonus[/code], [code]00215CD3[/code]): +5 / +10 / +15 / +20 / +25 HP across levels 10 / 20 / 30 / 40 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
-[*]Vanilla [code]abCompanionResistAdjust[/code] on Codsworth & Nick Valentine is left untouched because its +40 DR/ER fits Fallout 4's vanilla damage curve.
+[*]Downscales Dogmeat's vanilla level-scaling health bonus ([font=Courier New]abDogmeatHealthBonus[/font], [font=Courier New]00215CD3[/font]): +5 / +10 / +15 / +20 / +25 HP across levels 10 / 20 / 30 / 40 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
+[*]Vanilla [font=Courier New]abCompanionResistAdjust[/font] on Codsworth & Nick Valentine is left untouched because its +40 DR/ER fits Fallout 4's vanilla damage curve.
 [/list]
-[*][code]NHHR_Opt_Limbs.esp[/code] (Optional ESL, zero NPC edits)
+[*][font=Courier New]NHHR_Opt_Limbs.esp[/font] (Optional ESL, zero NPC edits)
 [list]
 [*]Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:
 [*]Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = 2.5x (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = 2.0x; Body / Torso = 1.0x (buffs armored 0.33x-0.5x torsos up to 1.0x); Arms / Legs / Feet / Claws / Wings / Tails = 0.75x.
 [*]Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x, Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved; unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted. Fully compatible with DirectHit and Bastion.
 [/list]
-[*][code]NHHR_Core_Perk_LoneWanderer.esp[/code] (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes).
-[*][code]NHHR_Opt_Perk_LifeGiver.esp[/code] (Optional ESL, zero scripts) — Keeps vanilla +20 / +40 / +60 Max HP with reduced 0.1%/s Rank 3 regen (see Perk Changes).
-[*][code]NHHR_Opt_Perk_Medic.esp[/code] (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes).
+[*][font=Courier New]NHHR_Core_Perk_LoneWanderer.esp[/font] (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes).
+[*][font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font] (Optional ESL, zero scripts) — Keeps vanilla +20 / +40 / +60 Max HP with reduced 0.1%/s Rank 3 regen (see Perk Changes).
+[*][font=Courier New]NHHR_Opt_Perk_Medic.esp[/font] (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes).
 [/list]
 
 [size=4][b]HP, DR & ER Reference[/b][/size]
@@ -189,15 +189,15 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 
 [size=4][b]Perk Changes[/b][/size]
 [list]
-[*][b]Lone Wanderer ([code]NHHR_Core_Perk_LoneWanderer.esp[/code], CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires [code]Fallout4.esm[/code] + [code]DLCCoast.esm[/code]). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via [code]AbPerkLoneWandererCarryWeight[/code] ([code]00248901[/code]) with:
+[*][b]Lone Wanderer ([font=Courier New]NHHR_Core_Perk_LoneWanderer.esp[/font], CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires [font=Courier New]Fallout4.esm[/font] + [font=Courier New]DLCCoast.esm[/font]). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via [font=Courier New]AbPerkLoneWandererCarryWeight[/font] ([font=Courier New]00248901[/font]) with:
 [list]
 [*]Rank 1 (Lv 1): +10 Max HP, +50 Carry Weight
 [*]Rank 2 (Lv 10): +20 Max HP, +100 Carry Weight
 [*]Rank 3 (Lv 20): +30 Max HP, +150 Carry Weight
 [*]Rank 4 (Lv 30): +40 Max HP, +200 Carry Weight
 [/list]
-[*][b]Life Giver ([code]NHHR_Opt_Perk_LifeGiver.esp[/code], END 3, levels 1 / 8 / 20):[/b] Keeps vanilla's +20 / +40 / +60 Max HP bonus (aligned to the 160 HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to 0.1% Max HP/s so it slowly tops off chip damage without trivializing healing items.
-[*][b]Medic ([code]NHHR_Opt_Perk_Medic.esp[/code], INT 2, levels 1 / 6 / 12 / 18):[/b] Rebalances base Stimpak and RadAway healing/rad-removal effects (20% HP / 200 Rads over 4s, preserving limb healing and Survival debuffs) alongside Medic so healing caps at 50% (2 Stimpaks = full heal) with a 2x speed capstone without invalidating food or Cannibal. Also converts the Medicine Bobblehead ([code]PerkBobbleheadMedicine[/code]) from vanilla's hardcoded per-rank bonuses to a clean +10% (x1.10) Stimpak multiplier at all ranks:
+[*][b]Life Giver ([font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font], END 3, levels 1 / 8 / 20):[/b] Keeps vanilla's +20 / +40 / +60 Max HP bonus (aligned to the 160 HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to 0.1% Max HP/s so it slowly tops off chip damage without trivializing healing items.
+[*][b]Medic ([font=Courier New]NHHR_Opt_Perk_Medic.esp[/font], INT 2, levels 1 / 6 / 12 / 18):[/b] Rebalances base Stimpak and RadAway healing/rad-removal effects (20% HP / 200 Rads over 4s, preserving limb healing and Survival debuffs) alongside Medic so healing caps at 50% (2 Stimpaks = full heal) with a 2x speed capstone without invalidating food or Cannibal. Also converts the Medicine Bobblehead ([font=Courier New]PerkBobbleheadMedicine[/font]) from vanilla's hardcoded per-rank bonuses to a clean +10% (x1.10) Stimpak multiplier at all ranks:
 [list]
 [*]Base (no perk): 20% HP / 200 Rads over 4s (5.00%/s)
 [*]Rank 1 (Lv 1): 30% HP / 300 Rads over 6s (5.00%/s)

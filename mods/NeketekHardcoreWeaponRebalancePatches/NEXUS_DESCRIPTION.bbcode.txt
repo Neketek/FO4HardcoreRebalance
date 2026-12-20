@@ -1,6 +1,6 @@
 Modular RobCo Patcher compatibility patch collection extending [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply skips records for any plugin not present in your load order. Even if you only use one of the supported mods, you can safely install this entire patch pack.
 
-[i]Note (v2.0.0): Because NHHR & NHWR v2.0.0 run on a vanilla-aligned 1x scale (with melee scaled via perks and explosives scaled globally via [code]NHWR_Core_Perks_ExplosiveScaling.esp[/code]), third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) work out of the box and no longer require override patches here.[/i]
+[i]Note (v2.0.0): Because NHHR & NHWR v2.0.0 run on a vanilla-aligned 1x scale (with melee scaled via perks and explosives scaled globally via [font=Courier New]NHWR_Core_Perks_ExplosiveScaling.esp[/font]), third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) work out of the box and no longer require override patches here.[/i]
 
 [size=4][b]Author's Note[/b][/size]
 I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
@@ -15,9 +15,9 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher ([code]iEnableAmmoPatching=1[/code], [code]iEnableWeaponPatching=1[/code], [code]iEnableArmorPatching=1[/code], [code]iEnableAimModelPatching=1[/code]).
+[*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableAmmoPatching=1[/font], [font=Courier New]iEnableWeaponPatching=1[/font], [font=Courier New]iEnableArmorPatching=1[/font], [font=Courier New]iEnableAimModelPatching=1[/font]).
 [*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url][/b] v2.0.0 — strongly recommended alongside NHWR, not a hard requirement.
-[*][b]Install Order:[/b] Pure RobCo Patcher INI files with zero [code].esp[/code] plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
+[*][b]Install Order:[/b] Pure RobCo Patcher INI files with zero [font=Courier New].esp[/font] plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
 [*][b]Other Weapon Mods:[/b] Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or standard keywords are already handled automatically by core NHWR + the Munitions patch.
 [/list]
 
@@ -40,38 +40,38 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [size=4][b]Patched Mods (Optional — Grouped by Author)[/b][/size]
 [b]Codeblackcrash & DegenerateDak — Ammo & Energy Calibers[/b]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - An Ammo Expansion Project[/url][/b] ([code]Munitions - An Ammo Expansion.esl[/code]) — Kinetic-energy caliber damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [14] up to 20mm Anti-Materiel [722]) + SEC (38E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88 total).
+[*][b][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - An Ammo Expansion Project[/url][/b] ([font=Courier New]Munitions - An Ammo Expansion.esl[/font]) — Kinetic-energy caliber damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [14] up to 20mm Anti-Materiel [722]) + SEC (38E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88 total).
 [/list]
 
 [b]DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods)[/b]
 [i]Tightens non-vanilla shotgun Aim Models to match NHWR's close-quarters spread.[/i]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/78898]The Assault Shotgun (Prototype AA12)[/url][/b] ([code]DakProtoAA12.esp[/code])
-[*][b][url=https://www.nexusmods.com/fallout4/mods/84092]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/url][/b] ([code]Dak1887.esp[/code])
-[*][b][url=https://www.nexusmods.com/fallout4/mods/97161]The Marine Shotgun - Prototype SW Burst Shotgun[/url][/b] ([code]CWBurstShotgun.esp[/code])
-[*][b][url=https://www.nexusmods.com/fallout4/mods/94268]Commonwealth Weaponry Shotgun Revolver[/url][/b] ([code]CWShotgunRevolver.esp[/code])
+[*][b][url=https://www.nexusmods.com/fallout4/mods/78898]The Assault Shotgun (Prototype AA12)[/url][/b] ([font=Courier New]DakProtoAA12.esp[/font])
+[*][b][url=https://www.nexusmods.com/fallout4/mods/84092]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/url][/b] ([font=Courier New]Dak1887.esp[/font])
+[*][b][url=https://www.nexusmods.com/fallout4/mods/97161]The Marine Shotgun - Prototype SW Burst Shotgun[/url][/b] ([font=Courier New]CWBurstShotgun.esp[/font])
+[*][b][url=https://www.nexusmods.com/fallout4/mods/94268]Commonwealth Weaponry Shotgun Revolver[/url][/b] ([font=Courier New]CWShotgunRevolver.esp[/font])
 [/list]
 
 [b]DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods)[/b]
 [i]Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor halve consistently when wearing them.[/i]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/97011]The Minutemen Outfit Pack (Militia)[/url][/b] ([code]DakMinmenOutfits.esp[/code]) — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues; tiny DR 1-4 masks/caps stay unarmored)
-[*][b][url=https://www.nexusmods.com/fallout4/mods/95859]Vintage Revolver - Smith and Wesson Schofield Model 3[/url][/b] ([code]CWSchofeild.esp[/code]) — Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
-[*][b][url=https://www.nexusmods.com/fallout4/mods/95163]The Light Machine Gun - Fallout New Vegas LMG[/url][/b] ([code]CW-NVLMG.esp[/code]) — Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
-[*][b][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url][/b] ([code]CWWratchet.esp[/code]) — Armored Letterman's Jacket (12/22)
+[*][b][url=https://www.nexusmods.com/fallout4/mods/97011]The Minutemen Outfit Pack (Militia)[/url][/b] ([font=Courier New]DakMinmenOutfits.esp[/font]) — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues; tiny DR 1-4 masks/caps stay unarmored)
+[*][b][url=https://www.nexusmods.com/fallout4/mods/95859]Vintage Revolver - Smith and Wesson Schofield Model 3[/url][/b] ([font=Courier New]CWSchofeild.esp[/font]) — Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
+[*][b][url=https://www.nexusmods.com/fallout4/mods/95163]The Light Machine Gun - Fallout New Vegas LMG[/url][/b] ([font=Courier New]CW-NVLMG.esp[/font]) — Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
+[*][b][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url][/b] ([font=Courier New]CWWratchet.esp[/font]) — Armored Letterman's Jacket (12/22)
 [/list]
 
 [size=4][b]What's Included[/b][/size]
 [list=1]
 [*][b]Munitions (Codeblackcrash & DegenerateDak):[/b]
 [list]
-[*][code]F4SE\Plugins\RobCo_Patcher\ammo\NHWRP\munitions_ammo.ini[/code]
-[*][code]F4SE\Plugins\RobCo_Patcher\weapon\NHWRP\munitions_energy.ini[/code]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\ammo\NHWRP\munitions_ammo.ini[/font]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\NHWRP\munitions_energy.ini[/font]
 [/list]
 [*][b]DegenerateDak (Commonwealth Weaponry):[/b]
 [list]
-[*][code]F4SE\Plugins\RobCo_Patcher\aimModel\NHWRP\degenerate_dak_shotgun_spread.ini[/code]
-[*][code]F4SE\Plugins\RobCo_Patcher\armor\NHWRP\degenerate_dak_armored_outfits.ini[/code]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\aimModel\NHWRP\degenerate_dak_shotgun_spread.ini[/font]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\armor\NHWRP\degenerate_dak_armored_outfits.ini[/font]
 [/list]
 [/list]
 
@@ -125,7 +125,7 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]Munitions Energy Weapons[/b][/size]
 [list]
-[*][b]Small Energy Cell Lasers[/b] (excludes [code]WeaponTypePlasma[/code]): 38 Energy (matches 10mm pistol total)
+[*][b]Small Energy Cell Lasers[/b] (excludes [font=Courier New]WeaponTypePlasma[/font]): 38 Energy (matches 10mm pistol total)
 [*][b]Electron Charge Pack[/b] (Laser RCW / rapid laser): 44 Energy (matches Gatling Laser)
 [*][b]Heavy / Rapid Plasma[/b] (Plasma Core & Plasma Fuse): 44 Ballistic + 44 Energy = 88 Total (matches rapid laser per split, synced with NHWR v2.0.0 Plasma)
 [/list]
@@ -145,10 +145,10 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [size=4][b]DegenerateDak Armored Outfits (+ObjectTypeArmor)[/b][/size]
 [i]Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across 4 mods so Toughness & Refractor halve consistently:[/i]
 [list]
-[*][b]The Minutemen Outfit Pack (Militia)[/b] ([code]DakMinmenOutfits.esp[/code]): 8 full-body armored outfits (DR 6-16 / ER 8-14): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
-[*][b]Vintage Revolver (S&W Schofield Model 3)[/b] ([code]CWSchofeild.esp[/code]): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
-[*][b]The Light Machine Gun (FNV LMG)[/b] ([code]CW-NVLMG.esp[/code]): Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
-[*][b]The Wratchet (Makeshift Tomahawk)[/b] ([code]CWWratchet.esp[/code]): Armored Letterman's Jacket (12/22)
+[*][b]The Minutemen Outfit Pack (Militia)[/b] ([font=Courier New]DakMinmenOutfits.esp[/font]): 8 full-body armored outfits (DR 6-16 / ER 8-14): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
+[*][b]Vintage Revolver (S&W Schofield Model 3)[/b] ([font=Courier New]CWSchofeild.esp[/font]): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
+[*][b]The Light Machine Gun (FNV LMG)[/b] ([font=Courier New]CW-NVLMG.esp[/font]): Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
+[*][b]The Wratchet (Makeshift Tomahawk)[/b] ([font=Courier New]CWWratchet.esp[/font]): Armored Letterman's Jacket (12/22)
 [/list]
 
 [line]
