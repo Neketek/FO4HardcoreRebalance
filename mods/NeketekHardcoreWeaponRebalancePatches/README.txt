@@ -1,16 +1,16 @@
 Neketek Hardcore Weapon Rebalance Patches (RobCo Patcher Edition)
 =================================================================
 
-Modular RobCo Patcher compatibility patch collection extending Neketek Hardcore Weapon Rebalance
-v2.0.0 to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored
-outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo
-Patcher simply skips records for any plugin not present in your load order. Even if you only use one
-of the supported mods, you can safely install this entire patch pack.
+Modular RobCo Patcher compatibility patch collection extending Neketek Hardcore Weapon Rebalance to
+third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All
+patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply
+skips records for any plugin not present in your load order. Even if you only use one of the
+supported mods, you can safely install this entire patch pack.
 
-Note (v2.0.0): Because NHHR & NHWR v2.0.0 run on a vanilla-aligned 1x scale (with melee scaled via
-perks and explosives scaled globally via NHWR_Core_Perks_ExplosiveScaling.esp), third-party melee
-weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack,
-Munitions explosives) work out of the box and no longer require override patches here.
+Note (v2.0.0): Because NHWR v2.0.0 runs on a vanilla-aligned 1x scale (with melee scaled via perks
+and explosives scaled globally via NHWR_Core_Perks_ExplosiveScaling.esp), third-party melee weapon
+mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions
+explosives) work out of the box and no longer require override patches here.
 
 Author's Note
 -------------
@@ -48,11 +48,9 @@ Source Code & Balance Configs (GitHub): https://github.com/Neketek/FO4HardcoreRe
 
 Installation & Requirements
 ---------------------------
-- Hard Requirements: Neketek Hardcore Weapon Rebalance v2.0.0 (the only mod hard requirement), plus
-  F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1, iEnableWeaponPatching=1,
+- Hard Requirements: Neketek Hardcore Weapon Rebalance (the only mod hard requirement), plus F4SE,
+  Address Library, and RobCo Patcher (iEnableAmmoPatching=1, iEnableWeaponPatching=1,
   iEnableArmorPatching=1, iEnableAimModelPatching=1).
-- Soft Requirement (Recommended): Neketek Hardcore Health Rebalance v2.0.0 — strongly recommended
-  alongside NHWR, not a hard requirement.
 - Install Order: Pure RobCo Patcher INI files with zero .esp plugins. Install cleanly (replacing the
   mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
 - Other Weapon Mods: Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim
@@ -64,15 +62,6 @@ Incompatibilities
   safely skipped by RobCo Patcher.
 - Other Munitions Damage Overhauls: Disable other RobCo patches that overwrite Munitions ammo damage
   (e.g. True Damage Munitions patches) so values do not conflict.
-
-Recommendations & Companion Mods
---------------------------------
-- Neketek Hardcore Weapon Rebalance (v2.0.0 — Hard Requirement): Core Vanilla + DLC weapon, ammo,
-  explosive scaling, and perk overhaul that this patch pack extends.
-- Neketek Hardcore Health Rebalance (v2.0.0 — Soft Requirement / Strongly Recommended): Core 120-160
-  HP & vanilla-curve resistance rebalance designed to pair with NHWR.
-- Munitions - An Ammo Expansion Project: Highly recommended if using modern or lore-friendly weapon
-  mods — all 39 calibers and Munitions energy weapons are pre-calibrated here.
 
 ================================================================================
 TECHNICAL DETAILS

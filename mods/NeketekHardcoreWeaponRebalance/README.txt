@@ -67,8 +67,8 @@ Installation & Requirements
   Nuka-World (DLCNukaWorld.esm), F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1,
   iEnableWeaponPatching=1, iEnableArmorPatching=1, iEnableObjectModificationPatching=1,
   iEnableNPCPatching=1, iEnableAimModelPatching=1). No other mods are hard-required.
-- Soft Requirement (Recommended): Neketek Hardcore Health Rebalance v2.0.0 — NHWR is designed around
-  it, though it has no hard dependency on it.
+- Soft Requirement: Neketek Hardcore Health Rebalance — companion mod that rebalances health &
+  resistances around these damage values.
 - Plugins: Enable all 9 NHWR_Core_Perks_*.esp ESL plugins (only _DLCFactions.esp requires
   DLCCoast.esm & DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional plugins
   (NHWR_Opt_GMST_Experience.esp, NHWR_Opt_Vehicles.esp) as desired.
@@ -96,11 +96,9 @@ Incompatibilities
 
 Recommendations & Companion Mods
 --------------------------------
-- Neketek Hardcore Health Rebalance (v2.0.0 — Soft Requirement / Strongly Recommended): Provides the
-  120-160 HP pools, vanilla-curve creature DR/ER tiers, and 2.5x headshot / 0.75x limb multipliers
-  NHWR is designed around.
-- Neketek Hardcore Weapon Rebalance Patches (v2.0.0 — Recommended for Modded Load Orders): Pure
-  RobCo Patcher companion pack for Munitions and DegenerateDak custom shotguns & armored outfits.
+- Neketek Hardcore Health Rebalance — companion mod that rebalances health & resistances around
+  these damage values.
+- Neketek Hardcore Weapon Rebalance Patches — compatibility patches for third-party mods.
 - Armor Formula Options:
   * Default — Vanilla Damage Curve (Summed Armor): Balanced directly for Fallout 4's vanilla damage
     curve (0.15 / 0.365) and summed global armor — no extra F4SE armor plugin required.

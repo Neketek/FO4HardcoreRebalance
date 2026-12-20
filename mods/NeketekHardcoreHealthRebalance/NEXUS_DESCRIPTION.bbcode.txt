@@ -16,7 +16,7 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
 [*][b]Hard Requirements (Runtime):[/b] Fallout 4 + Automatron ([font=Courier New]DLCRobot.esm[/font]), Far Harbor ([font=Courier New]DLCCoast.esm[/font]), Nuka-World ([font=Courier New]DLCNukaWorld.esm[/font]), F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableNPCPatching=1[/font] and [font=Courier New]iEnableRacePatching=1[/font]). [b]No other mods are hard-required.[/b]
-[*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 — NHHR is designed around it, though it has no hard dependency on it.
+[*][b]Soft Requirement:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] — companion mod that rebalances damage around this health pool.
 [*][b]Plugin Load Order:[/b] All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep [font=Courier New]Core[/font] plugins enabled for intended balance ([font=Courier New]Opt[/font] plugins can be toggled freely). Place [font=Courier New]NHHR_Core_GMST.esp[/font] near the bottom of your load order so nothing overwrites the 4 health GMSTs.
 [*][b]Installing or Updating Mid-Save:[/b]
 [list]
@@ -38,9 +38,9 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 
 [size=4][b]Recommendations & Companion Mods[/b][/size]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Soft Requirement / Strongly Recommended):[/b] Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url] (v2.0.0 — Optional):[/b] Pure RobCo Patcher support for Munitions and DegenerateDak custom shotguns & armored outfits.
-[*][b]DirectHit (Optional):[/b] Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x [font=Courier New]DirectHit.ini[/font] so locational armor matches summed vanilla armor.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] — companion mod that rebalances damage around this health pool.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url][/b] — compatibility patches for third-party mods.
+[*][b]DirectHit[/b] [i](Optional)[/i] — locational armor and destructible Power Armor health negation (use NHWR's included 3.0x [font=Courier New]DirectHit.ini[/font]).
 [/list]
 
 [line]

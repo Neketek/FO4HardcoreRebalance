@@ -1,6 +1,6 @@
-Modular RobCo Patcher compatibility patch collection extending [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply skips records for any plugin not present in your load order. Even if you only use one of the supported mods, you can safely install this entire patch pack.
+Modular RobCo Patcher compatibility patch collection extending [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply skips records for any plugin not present in your load order. Even if you only use one of the supported mods, you can safely install this entire patch pack.
 
-[i]Note (v2.0.0): Because NHHR & NHWR v2.0.0 run on a vanilla-aligned 1x scale (with melee scaled via perks and explosives scaled globally via [font=Courier New]NHWR_Core_Perks_ExplosiveScaling.esp[/font]), third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) work out of the box and no longer require override patches here.[/i]
+[i]Note (v2.0.0): Because NHWR v2.0.0 runs on a vanilla-aligned 1x scale (with melee scaled via perks and explosives scaled globally via [font=Courier New]NHWR_Core_Perks_ExplosiveScaling.esp[/font]), third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) work out of the box and no longer require override patches here.[/i]
 
 [size=4][b]Author's Note[/b][/size]
 I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
@@ -15,8 +15,7 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableAmmoPatching=1[/font], [font=Courier New]iEnableWeaponPatching=1[/font], [font=Courier New]iEnableArmorPatching=1[/font], [font=Courier New]iEnableAimModelPatching=1[/font]).
-[*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url][/b] v2.0.0 — strongly recommended alongside NHWR, not a hard requirement.
+[*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableAmmoPatching=1[/font], [font=Courier New]iEnableWeaponPatching=1[/font], [font=Courier New]iEnableArmorPatching=1[/font], [font=Courier New]iEnableAimModelPatching=1[/font]).
 [*][b]Install Order:[/b] Pure RobCo Patcher INI files with zero [font=Courier New].esp[/font] plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
 [*][b]Other Weapon Mods:[/b] Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or standard keywords are already handled automatically by core NHWR + the Munitions patch.
 [/list]
@@ -25,13 +24,6 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [list]
 [*][b]None (Zero Plugin Conflicts):[/b] Ships pure RobCo Patcher INIs only; unloaded third-party plugins are safely skipped by RobCo Patcher.
 [*][b]Other Munitions Damage Overhauls:[/b] Disable other RobCo patches that overwrite Munitions ammo damage (e.g. True Damage Munitions patches) so values do not conflict.
-[/list]
-
-[size=4][b]Recommendations & Companion Mods[/b][/size]
-[list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Hard Requirement):[/b] Core Vanilla + DLC weapon, ammo, explosive scaling, and perk overhaul that this patch pack extends.
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (v2.0.0 — Soft Requirement / Strongly Recommended):[/b] Core 120-160 HP & vanilla-curve resistance rebalance designed to pair with NHWR.
-[*][b][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - An Ammo Expansion Project[/url]:[/b] Highly recommended if using modern or lore-friendly weapon mods — all 39 calibers and Munitions energy weapons are pre-calibrated here.
 [/list]
 
 [line]

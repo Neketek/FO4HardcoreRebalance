@@ -41,8 +41,8 @@ Installation & Requirements
 - Hard Requirements (Runtime): Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm),
   Nuka-World (DLCNukaWorld.esm), F4SE, Address Library, and RobCo Patcher (iEnableNPCPatching=1 and
   iEnableRacePatching=1). No other mods are hard-required.
-- Soft Requirement (Recommended): Neketek Hardcore Weapon Rebalance v2.0.0 — NHHR is designed around
-  it, though it has no hard dependency on it.
+- Soft Requirement: Neketek Hardcore Weapon Rebalance — companion mod that rebalances damage around
+  this health pool.
 - Plugin Load Order: All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep Core
   plugins enabled for intended balance (Opt plugins can be toggled freely). Place NHHR_Core_GMST.esp
   near the bottom of your load order so nothing overwrites the 4 health GMSTs.
@@ -73,14 +73,10 @@ overwrite NHHR_Core_GMST.esp's 4 health Game Settings.
 
 Recommendations & Companion Mods
 --------------------------------
-- Neketek Hardcore Weapon Rebalance (v2.0.0 — Soft Requirement / Strongly Recommended):
-  Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and
-  perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
-- Neketek Hardcore Weapon Rebalance Patches (v2.0.0 — Optional): Pure RobCo Patcher support for
-  Munitions and DegenerateDak custom shotguns & armored outfits.
-- DirectHit (Optional): Locational armor and destructible Power Armor health negation. If using
-  DirectHit, install NHWR's included 3.0x DirectHit.ini so locational armor matches summed vanilla
-  armor.
+- Neketek Hardcore Weapon Rebalance — companion mod that rebalances damage around this health pool.
+- Neketek Hardcore Weapon Rebalance Patches — compatibility patches for third-party mods.
+- DirectHit (Optional) — locational armor and destructible Power Armor health negation (use NHWR's
+  included 3.0x DirectHit.ini).
 
 ================================================================================
 TECHNICAL DETAILS
