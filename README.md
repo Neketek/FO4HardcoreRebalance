@@ -2,6 +2,11 @@
 
 Source monorepo for Neketek's Fallout 4 hardcore combat overhaul suite — config-driven [RobCo Patcher](https://www.nexusmods.com/fallout4/mods/69798) INIs, binary ESL plugin builders, and 1-to-1 rendered documentation.
 
+## Goals
+
+1. Develop solid Fallout 4 mods tailored to what I personally enjoy playing.
+2. Test the capabilities of agentic/semantic programming and learn new workflows in this direction.
+
 ## Mods
 
 See each mod's dedicated `README.txt` for gameplay details, installation, and balance tables:
