@@ -20,12 +20,15 @@ groups:
       - Fallout4.esm|0012A332  # ClothesCourserJacket
 
   - name: "Automatron"
-    note: "Mechanist's Armor"
+    note: "Mechanist's Armor & Robot Helmets (Assaultron, Eyebot, Sentry Bot)"
     armors:
       - DLCRobot.esm|00008BC1  # DLC01_ClothesMechanistArmor
+      - DLCRobot.esm|0000864A  # DLC01_Armor_Robot_Helmet_Assaultron (Assaultron Helmet)
+      - DLCRobot.esm|0000864C  # DLC01_Armor_Robot_Helmet_Eyebot (Eyebot Helmet)
+      - DLCRobot.esm|0000864E  # DLC01_Armor_Robot_Helmet_SentryBot (Sentry Bot Helmet)
 
   - name: "Far Harbor"
-    note: "Longfellow's Coat, Erikson's, Chase's, High Confessor Robes, Coastal & Hunter Trapper Suits"
+    note: "Longfellow's Coat, Erikson's, Chase's, High Confessor Robes, Coastal & Hunter Trapper Suits, Marine Tactical Helmet"
     armors:
       - DLCCoast.esm|00046027  # DLC03_Clothes_OldLongfellow_Outfit
       - DLCCoast.esm|0002E026  # DLC03_Armor_EriksonOutfit
@@ -33,9 +36,10 @@ groups:
       - DLCCoast.esm|000391E6  # DLC03_Armor_HighConfessorRobes
       - DLCCoast.esm|0004FA88  # DLC03_Armor_Trapper_Suit_Coastal
       - DLCCoast.esm|0004E698  # DLC03_Armor_Trapper_Suit_Hunter
+      - DLCCoast.esm|0003A557  # DLC03_Armor_Marine_UnderArmor_Helmet (Marine Tactical Helmet)
 
   - name: "Nuka-World"
-    note: "Operators Heavy/Light, Space Suit, Nuka-Girl, Pack Underarmors (Light/Mason), Western Armored (03/05)"
+    note: "Operators Heavy/Light, Space Suit, Nuka-Girl, Pack Underarmors (Light/Mason), Western Armored (03/05), Disciples & Pack Helmets"
     armors:
       - DLCNukaWorld.esm|00039568  # DLC04_Armor_Operators_Heavy_TorsoLegsUnderarmorSkirt
       - DLCNukaWorld.esm|00039562  # DLC04_Armor_Operators_Light_TorsoLegsUnderarmorSkirt
@@ -45,3 +49,21 @@ groups:
       - DLCNukaWorld.esm|0004A6A1  # DLC04_Armor_Pack_Mason
       - DLCNukaWorld.esm|00029C0A  # DLC04_Armor_Western_03
       - DLCNukaWorld.esm|00042325  # DLC04_Armor_Western_05
+      - DLCNukaWorld.esm|00026BBD  # DLC04_Armor_Disciples_Heavy_Helmet (Disciples Head Covering)
+      - DLCNukaWorld.esm|00026BB7  # DLC04_Armor_Disciples_Helmet_Dixie (Disciples Banded Helmet)
+      - DLCNukaWorld.esm|00026BB6  # DLC04_Armor_Disciples_Helmet_Male (Disciples Spiked Helmet)
+      - DLCNukaWorld.esm|00026BB5  # DLC04_Armor_Disciples_Helmet_Nisha (Disciples Bladed Helmet)
+      - DLCNukaWorld.esm|00026BB0  # DLC04_Armor_Disciples_Light_Helmet_01 (Disciples Cowl)
+      - DLCNukaWorld.esm|0003B557  # DLC04_Armor_Disciples_Light_Helmet_02 (Disciples Hood)
+      - DLCNukaWorld.esm|0002740F  # DLC04_Armor_Pack_Heavy_Helmet (Pack Moose Helmet)
+      - DLCNukaWorld.esm|00027705  # DLC04_Armor_Pack_Heavy_Helmet_Animal_01 (Pack Elephant Helmet)
+      - DLCNukaWorld.esm|00027706  # DLC04_Armor_Pack_Heavy_Helmet_Animal_02 (Pack Jaguar Helmet)
+      - DLCNukaWorld.esm|00027707  # DLC04_Armor_Pack_Heavy_Helmet_Animal_03 (Pack Buffalo Helmet)
+      - DLCNukaWorld.esm|00027419  # DLC04_Armor_Pack_Light_Helmet (Pack Helmet)
+      - DLCNukaWorld.esm|0002770D  # DLC04_Armor_Pack_Light_Helmet_Hat_01 (Pack Beanie)
+      - DLCNukaWorld.esm|0002770E  # DLC04_Armor_Pack_Light_Helmet_Hat_02 (Pack Horned Helm)
+      - DLCNukaWorld.esm|00027708  # DLC04_Armor_Pack_Light_Helmet_MaskAndHat_01 (Pack Deer Mask)
+      - DLCNukaWorld.esm|0002770B  # DLC04_Armor_Pack_Light_Helmet_MaskAndHat_04 (Pack Beanie and Crow Mask)
+      - DLCNukaWorld.esm|0002770C  # DLC04_Armor_Pack_Light_Helmet_MaskAndHat_05 (Pack Masked Helm)
+      - DLCNukaWorld.esm|00027709  # DLC04_Armor_Pack_Light_Helmet_Mask_02 (Pack Carnival Mask)
+      - DLCNukaWorld.esm|0002770A  # DLC04_Armor_Pack_Light_Helmet_Mask_03 (Pack Crow Mask)

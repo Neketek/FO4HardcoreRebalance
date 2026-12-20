@@ -1,0 +1,7 @@
+- Bug fixes (ESM & binary audit pass):
+  * Added Far Harbor Synth Courser Chase (DLC03Chase, DLCCoast.esm|0000463A) to the Synth Coursers group in npc/NHHR/npcs.ini (135-180 HP, 30-40 DR / 25-30 ER; previously received ordinary Human stats).
+  * Unskipped two Automatron combat Body Part Data records in NHHR_Opt_Limbs.esp (50 -> 52 modified BPTDs):
+    - MrHandyCreateABotBodyPartData (DLCRobot.esm|00009A19): Automatron Create-a-Bot Handys now receive 2.5x Head & Combat Inhibitor, 2.0x Eyes, and 0.75x Arms (including Handy Left/Right/Mid Arms).
+    - DLC01_TurretBubbleBodyPartData (DLCRobot.esm|0000287C): Mechanist's Lair bubble turrets now match base-game bubble turrets (Body 0.5x -> 1.0x).
+  * Fixed stale header comment in npc/NHHR/npcs.ini (fAVDHealthStartEndMult = 5.0).
+- Safe to update mid-save over v2.0.0.

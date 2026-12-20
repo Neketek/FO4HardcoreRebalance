@@ -41,6 +41,8 @@ from src.common.esp_constants import (
     FORMID_MASTER_MASK,
     FORMID_MASTER_SHIFT,
     KW_HAS_SILENCER,
+    KW_WEAPON_ALIEN_BLASTER,
+    KW_WEAPON_ASSAULT_RIFLE,
     KW_WEAPON_AUTOMATIC,
     KW_WEAPON_BALLISTIC,
     KW_WEAPON_HEAVY,
@@ -50,6 +52,7 @@ from src.common.esp_constants import (
     KW_WEAPON_PISTOL,
     KW_WEAPON_PLASMA,
     KW_WEAPON_RIFLE,
+    KW_WEAPON_SHOTGUN,
     KW_WEAPON_UNARMED,
     OP_EQ,
     OP_EQ_OR,
@@ -162,9 +165,12 @@ WORN_EQUIPPED_CONDS: dict[str, list[bytes]] = {
             KW_WEAPON_BALLISTIC,
             KW_WEAPON_LASER,
             KW_WEAPON_PLASMA,
+            KW_WEAPON_ALIEN_BLASTER,
             KW_WEAPON_HEAVY,
             KW_WEAPON_PISTOL,
             KW_WEAPON_RIFLE,
+            KW_WEAPON_ASSAULT_RIFLE,
+            KW_WEAPON_SHOTGUN,
             KW_WEAPON_MELEE_1H,
             KW_WEAPON_MELEE_2H,
         )
@@ -277,6 +283,7 @@ class PerkBuilder(EspBuilder):
         effects: list[bytes],
         *,
         level: int | None = None,
+        num_ranks: int | None = None,
         keep_non_ep: bool = False,
         keep_eps: Iterable[int] = (),
     ) -> None:
@@ -290,8 +297,10 @@ class PerkBuilder(EspBuilder):
                 data = zstr(full)
             elif tag == "DESC":
                 data = zstr(desc)
-            elif tag == "DATA" and level is not None and len(data) >= 2:
-                data = data[:1] + bytes([level]) + data[2:]
+            elif tag == "DATA" and len(data) >= 3:
+                lvl_byte = bytes([level]) if level is not None else data[1:2]
+                ranks_byte = bytes([num_ranks]) if num_ranks is not None else data[2:3]
+                data = data[:1] + lvl_byte + ranks_byte + data[3:]
             elif tag == "NNAM" and len(data) == 4:
                 data = struct.pack("<I", remap_fid(struct.unpack("<I", data)[0], esm_idx))
             subs.append(pack_sub(tag, data))

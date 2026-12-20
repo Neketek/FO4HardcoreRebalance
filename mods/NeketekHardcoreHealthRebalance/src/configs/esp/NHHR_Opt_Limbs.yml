@@ -25,6 +25,9 @@ part_names:
     - Left Arm
     - Right Arm
     - Mid Arm
+    - Handy Left Arm
+    - Handy Right Arm
+    - Handy Mid Arm
     - LeftArm
     - RightArm
     - Left Leg
@@ -61,9 +64,7 @@ skip_edids:
   - VertibirdBodyPartData
   - EyeBotBodyPartData
   - DLC04_SwarmBodyPartData
-  - DLC01_TurretBubbleBodyPartData
   - DLC04_AnimatronicAlienBodyPartData
-  - MrHandyCreateABotBodyPartData
 
 # Per-record exceptions to the category rules.
 special_cases:

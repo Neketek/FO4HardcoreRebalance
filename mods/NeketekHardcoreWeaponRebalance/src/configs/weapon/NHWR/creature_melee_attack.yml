@@ -374,9 +374,16 @@ unarmed_sections:
         unarmed_damage: 8
 
       - name: "Synth Gen 1/2 Unarmed"
+        note: "Gen 1/2 Synth races use UnarmedHuman (5) + UnarmedDamage AV (25) = 30"
         weapons:
           - Fallout4.esm|0023F492  # SynthMelee
         attack_damage: 30
+        races:
+          - Fallout4.esm|000E8D09  # SynthGen1Race
+          - Fallout4.esm|0010BD65  # SynthGen2Race
+          - Fallout4.esm|002261A4  # SynthGen2RaceValentine
+          - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
+        unarmed_damage: 25
 
       - name: "Super Mutant Unarmed"
         weapons:

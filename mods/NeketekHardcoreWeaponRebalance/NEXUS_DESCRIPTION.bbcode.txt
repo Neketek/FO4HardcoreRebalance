@@ -78,9 +78,9 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\NHWR\bash.ini[/font] — Unified ranged bash tiers across Ballistic, Laser, Plasma, and Heavy guns (5 / 8 / 12).
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\NHWR\creature_melee_attack.ini[/font] + [font=Courier New]npc\NHWR\npc_creature_unarmed_attack.ini[/font] — Rebalances all Vanilla + DLC creature & robot melee weapons and scales level-based NPC [font=Courier New]UnarmedDamage[/font] ([font=Courier New]000002DF[/font]) cleanly around 160 HP and endgame armor.
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\aimModel\NHWR\shotgun_spread.ini[/font] — Tightens Vanilla [font=Courier New]CombatShotgun_AM[/font] & [font=Courier New]DoubleBarrelShotgun_AM[/font] from 12/12 deg to 4.5/6.0 deg.
-[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini[/font] — Zeroes [font=Courier New]attackDamage[/font] on caliber-conversion ([font=Courier New]Ammo[/font]) OMODs while leaving vanilla & modded ballistic receivers and energy capacitors/barrels intact.
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini[/font] — Zeroes [font=Courier New]attackDamage[/font] on caliber-conversion ([font=Courier New]Ammo[/font]) OMODs (excluding [i]The Striker[/i] bowling ball barrel) while leaving vanilla & modded ballistic receivers and energy capacitors/barrels intact.
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini[/font] — Slot-specific base piece health multipliers on all vanilla, DLC & modded Power Armor (Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs 2.0x).
-[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini[/font] — Tags 29 playable vanilla + DLC full-body armored outfits with [font=Courier New]ObjectTypeArmor[/font] ([font=Courier New]000F4AE9[/font]) so Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored.
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini[/font] — Tags 51 playable vanilla + DLC armored outfits and DLC armored helmets with [font=Courier New]ObjectTypeArmor[/font] ([font=Courier New]000F4AE9[/font]) so Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored.
 [*][font=Courier New]F4SE\Plugins\DirectHit.ini[/font] — Optional pre-configured 3.0x DirectHit config ([font=Courier New]fArmorMultiplier=3.0[/font], [font=Courier New]fArmorTypedMultiplier=3.0[/font], [font=Courier New]iPowerArmorNegation=1[/font]); harmless if DirectHit is not installed.
 [*][b]Core Perk Overhaul ESLs (9 modular ESL-flagged plugins, zero scripts):[/b]
 [list]
@@ -172,7 +172,7 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [b]Stealth ([font=Courier New]NHWR_Core_Perks_Stealth.esp[/font] — Lv 1 / 8 / 16)[/b]
 [list]
-[*][b]Ninja (3 ranks):[/b] Ranged sneak 2.15x / 2.3x / 2.5x; melee sneak 4x / 6x / 8x (fixes vanilla 2H melee bug).
+[*][b]Ninja (3 ranks):[/b] Ranged sneak 2.15x / 2.3x / 2.5x; melee/unarmed sneak 4x / 6x / 8x (fixes vanilla 2H melee and unarmed bugs).
 [*][b]Mister Sandman (3 ranks):[/b] Instant sleep kills, 15/25/35% better silenced accuracy, +0/15/30% silenced crit damage.
 [/list]
 
@@ -185,7 +185,7 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [b]General Combat ([font=Courier New]NHWR_Core_Perks_Combat.esp[/font])[/b]
 [list]
 [*][b]Bloody Mess (4 ranks, Lv 1 / 6 / 12 / 18):[/b] +15/30/45/60% limb crippling damage + vanilla gore and R4 chain explosion.
-[*][b]Black Widow / Lady Killer (3 ranks, Lv 1 / 8 / 16):[/b] +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite sex, plus vanilla persuasion and intimidation.
+[*][b]Black Widow / Lady Killer (3 ranks, Lv 1 / 8 / 16):[/b] +5/10/15% VATS hit chance, +10/20/30% crit damage vs opposite-sex humanoids, plus vanilla persuasion and intimidation.
 [*][b]Nerd Rage! (3 ranks, Lv 1 / 8 / 16, below 20% HP):[/b] Vanilla slow-time and R3 heal-on-kill, +10/20/30 DR and ER, -5/15/25% incoming damage, and -5/15/25% VATS AP cost.
 [/list]
 

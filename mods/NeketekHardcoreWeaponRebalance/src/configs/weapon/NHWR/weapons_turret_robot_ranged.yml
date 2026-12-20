@@ -59,6 +59,12 @@ sections:
           - Fallout4.esm|00148B45  # MrGutsy_44_Right
         attack_damage: 0
 
+      - name: "[Nuka-World] Animatronic Alien 5.56mm Turrets (5.56mm -> pure {ammo[556]}/shot)"
+        weapons:
+          - DLCNukaWorld.esm|0001FAAA  # DLC04AnimatronicAlienGun
+          - DLCNukaWorld.esm|0001FAB0  # DLC04AnimatronicAlienWeapon
+        attack_damage: 0
+
   - title: "2. LASER & LIGHTNING TURRETS ({tier[rapid_laser]} Energy — rapid-fire automatic laser tier)"
     entries:
       - weapons:
@@ -70,6 +76,10 @@ sections:
           - Fallout4.esm|00019B52  # TurretBubbleLaserGun04
           - DLCRobot.esm|00008B24  # DLC01_TurretMountedLightningGun
           - DLCNukaWorld.esm|0004BEFC  # DLC04_TurretMountedLaserGunSpaceBlue
+          - DLCNukaWorld.esm|000394DF  # DLC04AnimatronicLaserGunMkI
+          - DLCNukaWorld.esm|000394E0  # DLC04AnimatronicLaserGunMkIII
+          - DLCNukaWorld.esm|000394E1  # DLC04AnimatronicLaserGunMkV
+          - DLCNukaWorld.esm|000394E2  # DLC04AnimatronicLaserGunMkVII
         tier_ref: rapid_laser
 
   - title: "3. EYEBOT SCOUT LASERS ({tier[eyebot_laser]} Energy — light drone laser, ~.38 tier)"
@@ -208,6 +218,13 @@ sections:
         new_ammo: DLCNukaWorld.esm|00032F5F  # DLC04_Ammo_Nukatron_Quantum
         attack_damage: 3
 
+      - name: "[Nuka-World Fix] Sentry Bot Shoulder Cluster Launchers wired to CompanionAmmo10mm -> switch to Missile ammo"
+        weapons:
+          - DLCNukaWorld.esm|0004A37F  # DLC04Bot_Weap_SentryBotLeftShoulderClusterLauncher
+          - DLCNukaWorld.esm|0004A380  # DLC04Bot_Weap_SentryBotRightShoulderClusterLauncher
+        new_ammo: Fallout4.esm|000CABA3  # AmmoMissile
+        attack_damage: 1
+
       - name: "Sentry Bot Heavy Flamers (35 Energy — 1.0s delay)"
         weapons:
           - DLCRobot.esm|0000F58F  # DLC01BotWeapSentryBotLeftFlamer
@@ -240,3 +257,20 @@ sections:
           - DLCRobot.esm|0001115E  # DLC01BotWeapLaserSuperLeft
           - DLCRobot.esm|0001115F  # DLC01BotWeapLaserSuperRight
         tier_ref: laser_rifle
+
+  - title: "7. SPECIAL & QUEST WEAPON RESTORATIONS (Override weapons.ini matches)"
+    entries:
+      - name: "Liberty Prime Eye Laser (restore vanilla 50 Ballistic + 25 Energy, 0.80 out-of-range)"
+        weapons:
+          - Fallout4.esm|00110414  # LibertyPrimeLaser
+        attack_damage: 50
+        typed_damage:
+          energy: 25
+        out_of_range_damage_mult: "0.80"
+
+      - name: "[Far Harbor] DiMA Memory Puzzle VR Beam (restore vanilla 0 damage — non-lethal puzzle beam)"
+        weapons:
+          - DLCCoast.esm|0000848E  # DLC03VRBeam
+        attack_damage: 0
+        typed_damage:
+          energy: 0

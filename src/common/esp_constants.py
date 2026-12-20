@@ -202,7 +202,8 @@ ETYP_EITHER_HAND = VanillaForm(0x00013F44, "EitherHand", "EQUP")
 # Actor values (AVIF)
 AV_RADS = VanillaForm(0x000002E1, "Rads", "AVIF")
 
-# Keywords (KYWD) — weapons
+# Keywords (KYWD) — actors & weapons
+KW_ACTOR_TYPE_NPC = VanillaForm(0x00013794, "ActorTypeNPC", "KYWD")
 KW_WEAPON_PISTOL = VanillaForm(0x0004A0A0, "WeaponTypePistol", "KYWD")
 KW_WEAPON_RIFLE = VanillaForm(0x0004A0A1, "WeaponTypeRifle", "KYWD")
 KW_WEAPON_AUTOMATIC = VanillaForm(0x0004A0A2, "WeaponTypeAutomatic", "KYWD")
@@ -213,6 +214,9 @@ KW_WEAPON_UNARMED = VanillaForm(0x0005240E, "WeaponTypeUnarmed", "KYWD")
 KW_WEAPON_BALLISTIC = VanillaForm(0x00092A86, "WeaponTypeBallistic", "KYWD")
 KW_WEAPON_LASER = VanillaForm(0x00092A84, "WeaponTypeLaser", "KYWD")
 KW_WEAPON_PLASMA = VanillaForm(0x00092A85, "WeaponTypePlasma", "KYWD")
+KW_WEAPON_ALIEN_BLASTER = VanillaForm(0x0016968B, "WeaponTypeAlienBlaster", "KYWD")
+KW_WEAPON_SHOTGUN = VanillaForm(0x00226454, "WeaponTypeShotgun", "KYWD")
+KW_WEAPON_ASSAULT_RIFLE = VanillaForm(0x00226455, "WeaponTypeAssaultRifle", "KYWD")
 KW_HAS_SILENCER = VanillaForm(0x001E05D6, "HasSilencer", "KYWD")
 KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS = VanillaForm(0x001E73BC, "HasLegendary_Weapon_ExplosiveBullets", "KYWD")
 

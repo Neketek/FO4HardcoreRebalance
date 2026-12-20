@@ -11,5 +11,5 @@
 {% if rule.note is defined and rule.note %}
 // {{ rule.note }}
 {% endif %}
-filterByPropertiesAnd={{ rule.properties_and | comma }}:changeOModPropertiesFloat={{ rule.float_expr }}
+{{ rule.line }}
 {% endfor %}

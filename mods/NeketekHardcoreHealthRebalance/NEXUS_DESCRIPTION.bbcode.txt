@@ -74,7 +74,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [/list]
 [*][font=Courier New]NHHR_Opt_Limbs.esp[/font] (Optional ESL, zero NPC edits)
 [list]
-[*]Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:
+[*]Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 52 BPTD records where damage multipliers improve combat:
 [*]Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = 2.5x (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = 2.0x; Body / Torso = 1.0x (buffs armored 0.33x-0.5x torsos up to 1.0x); Arms / Legs / Feet / Claws / Wings / Tails = 0.75x.
 [*]Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x, Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved; unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted. Fully compatible with DirectHit and Bastion.
 [/list]
@@ -180,7 +180,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 
 [b]Special NPCs & Bosses[/b]
 [list]
-[*][b]Synth Coursers:[/b] 135-180 HP | 30-40 DR | 25-30 ER [i](incl. CompanionX6-88; stacks with Courser Uniform)[/i]
+[*][b]Synth Coursers:[/b] 135-180 HP | 30-40 DR | 25-30 ER [i](incl. CompanionX6-88 & Chase; stacks with Courser Uniform)[/i]
 [*][b]Lorenzo Cabot:[/b] 160 HP | 20 DR | 50 ER
 [*][b]Shipbreaker (Far Harbor):[/b] 1825 HP | 105 DR | 85 ER
 [*][b]The Red Death (Far Harbor):[/b] 20 HP | 5 DR | 5 ER
@@ -208,7 +208,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [/list]
 
 [size=4][b]Locational Damage Modifiers Comparison (Vanilla -> Modified)[/b][/size]
-[spoiler="50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"]
+[spoiler="52 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"]
 [i]Only changed values are listed below. Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin.[/i]
 [list]
 [*][b]Alien:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
@@ -218,6 +218,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [*][b]Brahmin:[/b] Head 0.5x -> 2.5x | Limbs 1x -> 0.75x
 [*][b]Cat:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
 [*][b]Deathclaw:[/b] Head 1x -> 2.5x | Body 0.33x -> 1x | Limbs 0.5x-1x -> 0.75x
+[*][b]DLC01_TurretBubble:[/b] Body 0.5x -> 1x
 [*][b]DLC03_Angler:[/b] Head 1.25x -> 2.5x | Limbs 1x -> 0.75x
 [*][b]DLC03_FogCrawler:[/b] Head 1.25x -> 2.5x | Limbs 1x -> 0.75x
 [*][b]DLC03_Gulper:[/b] Head 1.5x -> 2.5x | Limbs 1x -> 0.75x
@@ -243,6 +244,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [*][b]MirelurkQueen:[/b] Head 1x -> 2.5x | Body 0.5x -> 1x | Limbs 0.5x-1x -> 0.75x | Spouts: 1x -> 2.5x
 [*][b]Molerat:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
 [*][b]MrHandy:[/b] Limbs 1x -> 0.75x | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x
+[*][b]MrHandyCreateABot:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x
 [*][b]PowerArmor:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
 [*][b]Protectron:[/b] Head 0.33x -> 2.5x | Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
 [*][b]RadRoach:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x

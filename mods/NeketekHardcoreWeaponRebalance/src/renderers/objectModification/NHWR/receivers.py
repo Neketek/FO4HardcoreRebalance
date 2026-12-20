@@ -8,13 +8,14 @@ from src.common.robco import PatchPaths, render_patch, run_cli
 
 
 def transform(cfg: dict[str, Any]) -> dict[str, Any]:
-    rules = [
-        {
-            **r,
-            "float_expr": ",".join(f"{k}={v}" for k, v in r["float_properties"].items()),
-        }
-        for r in cfg["rules"]
-    ]
+    rules = []
+    for r in cfg["rules"]:
+        parts = [f"filterByPropertiesAnd={','.join(r['properties_and'])}"]
+        if r.get("excluded_omods"):
+            parts.append(f"filterByOModExcluded={','.join(r['excluded_omods'])}")
+        float_expr = ",".join(f"{k}={v}" for k, v in r["float_properties"].items())
+        parts.append(f"changeOModPropertiesFloat={float_expr}")
+        rules.append({**r, "line": ":".join(parts)})
     return {**cfg, "rules": rules}
 
 

@@ -15,6 +15,7 @@ from src.common.esp_constants import (
     EP_PERSUASION_CHANCE,
     EP_VATS_AP_COST,
     EP_VATS_HIT_CHANCE,
+    KW_ACTOR_TYPE_NPC,
     MGEF_NERD_RAGE_SLOW_TIME,
     MGEF_RESIST_DAMAGE,
     MGEF_RESIST_ENERGY,
@@ -24,7 +25,7 @@ from src.common.esp_constants import (
     TABS_OWNER_WEAPON,
     TABS_OWNER_WEAPON_TARGET,
 )
-from src.common.esp_perks import PerkBuilder, cond_health_le, cond_sex, ep_float, next_rank_conds
+from src.common.esp_perks import PerkBuilder, cond_has_keyword, cond_health_le, cond_sex, ep_float, next_rank_conds
 
 
 class Builder(PerkBuilder):
@@ -59,6 +60,7 @@ class Builder(PerkBuilder):
     def seducer(self, fam: dict) -> None:
         fids = self.rank_fids([r["edid"] for r in fam["ranks"]])
         sex = [cond_sex(fam["sex"])]
+        npc_sex = [cond_has_keyword(KW_ACTOR_TYPE_NPC), *sex]
         for i, r in enumerate(fam["ranks"]):
             c0 = next_rank_conds(fids, i)
             effects = (
@@ -75,7 +77,7 @@ class Builder(PerkBuilder):
                     EP_FN_ADD,
                     TABS_OWNER_WEAPON_TARGET,
                     r["crit"],
-                    {PRKC_OWNER: c0, PRKC_TARGET: sex},
+                    {PRKC_OWNER: c0, PRKC_TARGET: npc_sex},
                 )
             )
             self.perk(r["edid"], fam["name"], r["desc"].format(target=fam["target"]), effects, level=r.get("level"))

@@ -54,7 +54,7 @@ class Builder(PerkBuilder):
                 EP_FN_ADD,
                 TABS_OWNER_WEAPON_TARGET,
                 r["melee"],
-                {PRKC_OWNER: c0, PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS["melee"]},
+                {PRKC_OWNER: c0, PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS["unarmed_or_melee"]},
                 prio=0,
             )
             self.perk(r["edid"], ninja["name"], r["desc"], effects, level=r.get("level"))

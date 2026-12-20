@@ -85,9 +85,9 @@ technical_details:
           - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\bash.ini` — Unified ranged bash tiers across Ballistic, Laser, Plasma, and Heavy guns (5 / 8 / 12)."
           - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\creature_melee_attack.ini` + `npc\\NHWR\\npc_creature_unarmed_attack.ini` — Rebalances all Vanilla + DLC creature & robot melee weapons and scales level-based NPC `UnarmedDamage` (`000002DF`) cleanly around {{ balance.human_health_max | num }} HP and endgame armor."
           - "`F4SE\\Plugins\\RobCo_Patcher\\aimModel\\NHWR\\shotgun_spread.ini` — Tightens Vanilla `CombatShotgun_AM` & `DoubleBarrelShotgun_AM` from 12/12 deg to {{ spread.min | fixed(1) }}/{{ spread.max | fixed(1) }} deg."
-          - "`F4SE\\Plugins\\RobCo_Patcher\\objectModification\\NHWR\\receivers.ini` — Zeroes `attackDamage` on caliber-conversion (`Ammo`) OMODs while leaving vanilla & modded ballistic receivers and energy capacitors/barrels intact."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\objectModification\\NHWR\\receivers.ini` — Zeroes `attackDamage` on caliber-conversion (`Ammo`) OMODs (excluding *The Striker* bowling ball barrel) while leaving vanilla & modded ballistic receivers and energy capacitors/barrels intact."
           - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWR\\power_armor_health.ini` — Slot-specific base piece health multipliers on all vanilla, DLC & modded Power Armor (Helmet {{ pa.helmet | mult(1) }}, Torso {{ pa.torso | mult(1) }}, Arms {{ pa.arms | mult(1) }}, Legs {{ pa.legs | mult(1) }})."
-          - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWR\\armored_outfits.ini` — Tags {{ armored_outfit_count }} playable vanilla + DLC full-body armored outfits with `ObjectTypeArmor` (`000F4AE9`) so Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWR\\armored_outfits.ini` — Tags {{ armored_outfit_count }} playable vanilla + DLC armored outfits and DLC armored helmets with `ObjectTypeArmor` (`000F4AE9`) so Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored."
           - "`F4SE\\Plugins\\DirectHit.ini` — Optional pre-configured {{ directhit.armor_mult | mult(1) }} DirectHit config (`fArmorMultiplier={{ directhit.armor_mult | fixed(1) }}`, `fArmorTypedMultiplier={{ directhit.armor_typed_mult | fixed(1) }}`, `iPowerArmorNegation={{ directhit.pa_negation }}`); harmless if DirectHit is not installed."
           - text: "**Core Perk Overhaul ESLs (9 modular ESL-flagged plugins, zero scripts):**"
             subitems:
@@ -163,7 +163,7 @@ technical_details:
       - type: bullets
         title: "Stealth (`NHWR_Core_Perks_Stealth.esp` — Lv {{ esp.stealth.levels | series('', ' / ') }})"
         items:
-          - "**Ninja (3 ranks):** Ranged sneak {{ esp.stealth.ninja_ranged | series('', ' / ', '', 'x') }}; melee sneak {{ esp.stealth.ninja_melee | series('', ' / ', '', 'x') }} (fixes vanilla 2H melee bug)."
+          - "**Ninja (3 ranks):** Ranged sneak {{ esp.stealth.ninja_ranged | series('', ' / ', '', 'x') }}; melee/unarmed sneak {{ esp.stealth.ninja_melee | series('', ' / ', '', 'x') }} (fixes vanilla 2H melee and unarmed bugs)."
           - "**Mister Sandman (3 ranks):** Instant sleep kills, {{ esp.stealth.sandman_acc | series('', '/', '%') }} better silenced accuracy, +{{ esp.stealth.sandman_crit | series('', '/', '%') }} silenced crit damage."
       - type: bullets
         title: "Explosives (`NHWR_Core_Perks_Explosives.esp` & `NHWR_Core_Perks_ExplosiveScaling.esp`)"
@@ -174,7 +174,7 @@ technical_details:
         title: "General Combat (`NHWR_Core_Perks_Combat.esp`)"
         items:
           - "**Bloody Mess (4 ranks, Lv {{ esp.combat.bm_levels | series('', ' / ') }}):** +{{ esp.combat.bm_limb | series('', '/', '%') }} limb crippling damage + vanilla gore and R4 chain explosion."
-          - "**Black Widow / Lady Killer (3 ranks, Lv {{ esp.combat.bw_levels | series('', ' / ') }}):** +{{ esp.combat.bw_vats | series('', '/', '%') }} VATS hit chance, +{{ esp.combat.bw_crit | series('', '/', '%') }} crit damage vs opposite sex, plus vanilla persuasion and intimidation."
+          - "**Black Widow / Lady Killer (3 ranks, Lv {{ esp.combat.bw_levels | series('', ' / ') }}):** +{{ esp.combat.bw_vats | series('', '/', '%') }} VATS hit chance, +{{ esp.combat.bw_crit | series('', '/', '%') }} crit damage vs opposite-sex humanoids, plus vanilla persuasion and intimidation."
           - "**Nerd Rage! (3 ranks, Lv {{ esp.combat.nr_levels | series('', ' / ') }}, below 20% HP):** Vanilla slow-time and R3 heal-on-kill, +{{ esp.combat.nr_resist | series }} DR and ER, -{{ esp.combat.nr_inc | series('', '/', '%') }} incoming damage, and -{{ esp.combat.nr_ap | series('', '/', '%') }} VATS AP cost."
       - type: bullets
         title: "DLC Factions (`NHWR_Core_Perks_DLCFactions.esp`)"

@@ -32,6 +32,8 @@ shared_lists:
     - Fallout4.esm|001F252B  # InstituteCourserPatroller2_Institute
     - Fallout4.esm|0010C4FA  # RR301InstituteCourser
     - Fallout4.esm|0017CA16  # Inst307CourserTeleport
+    - Fallout4.esm|000BBEE6  # CompanionX6-88 (X6-88)
+    - DLCCoast.esm|0000463A  # DLC03Chase (Chase)
 
 rules:
   - comment: "1. Humans & Non-Feral Ghouls (excludes Player and Gen-3 Synth Coursers)"

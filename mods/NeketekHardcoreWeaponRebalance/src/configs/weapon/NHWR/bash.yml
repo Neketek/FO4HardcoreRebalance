@@ -22,6 +22,9 @@ sections:
         filter_values:
           - Fallout4.esm|00092A84  # WeaponTypeLaser
           - Fallout4.esm|00092A85  # WeaponTypePlasma
+          - Fallout4.esm|0016968B  # WeaponTypeAlienBlaster
+          - Fallout4.esm|00225761  # WeaponTypeFlareGun
+          - Fallout4.esm|00225765  # WeaponTypeSyringer
         tier: pistol
 
   - title: "2. Explicit Pistols (Ballistic, Laser, Plasma, Specialty)"
@@ -44,5 +47,5 @@ sections:
     rules:
       - filter_key: filterByKeywords
         filter_values:
-          - Fallout4.esm|0004A0A2  # WeaponTypeAutomatic
+          - Fallout4.esm|0004A0A3  # WeaponTypeHeavyGun
         tier: heavy

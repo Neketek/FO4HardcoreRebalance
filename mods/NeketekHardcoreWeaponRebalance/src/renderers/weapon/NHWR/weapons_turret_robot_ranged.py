@@ -23,6 +23,8 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
                 parts.append(f"attackDamage={attack_damage}")
             if typed_damage:
                 parts.append(f"changeDamageTypes={format_damage_types(typed_damage, dt_map)}")
+            if "out_of_range_damage_mult" in entry:
+                parts.append(f"outOfRangeDamageMult={entry['out_of_range_damage_mult']}")
             entries.append({"name": format_weapon_text(entry.get("name", ""), ctx), "line": ":".join(parts)})
         rendered_sections.append({"title": format_weapon_text(sec["title"], ctx), "entries": entries})
     return {**cfg, "rendered_sections": rendered_sections}

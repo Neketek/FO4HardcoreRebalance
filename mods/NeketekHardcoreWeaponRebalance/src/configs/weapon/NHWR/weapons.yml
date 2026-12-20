@@ -62,9 +62,17 @@ sections:
         out_of_range_damage_mult: 0.5
         cone_iron_sights_multiplier: 0.75
 
+      - comment: "Companion Double-Barrel Shotguns (lack WeaponTypeShotgun on base WEAP)"
+        filter_key: filterByWeapons
+        filter_values:
+          - Fallout4.esm|0005DF30  # CompCaitDoubleBarrelShotgun (Cait's Double-Barrel Shotgun)
+          - Fallout4.esm|00062AA4  # CompHancockDoubleBarrelShotgun (Hancock's Double-Barrel Shotgun)
+        out_of_range_damage_mult: 0.5
+        cone_iron_sights_multiplier: 0.75
+
   - title: "3. ENERGY WEAPONS (Laser ~= 5.56mm [{tier[laser_pistol]}/{tier[laser_rifle]}], Plasma = Laser PD + Laser ED [{tier[plasma_pistol]}+{tier[plasma_pistol]} / {tier[plasma_rifle]}+{tier[plasma_rifle]}])"
     rules:
-      - comment: "Standard Laser Weapons (MFC / WeaponTypeLaser): Pistol/Base = {tier[laser_pistol]} Energy, Rifle = {tier[laser_rifle]} Energy"
+      - comment: "Standard Laser Weapons (MFC / WeaponTypeLaser): Pistol/Modular Base = {tier[laser_pistol]}E; Standalone Rifle WEAPs = {tier[laser_rifle]}E"
         filter_key: filterByAmmos
         filter_values:
           - Fallout4.esm|000C1897  # AmmoFusionCell
@@ -114,7 +122,7 @@ sections:
         tier_ref: plasma_pistol
         out_of_range_damage_mult: 0.65
 
-      - comment: "Rifle Plasma: {tier[plasma_rifle]} Ballistic + {tier[plasma_rifle]} Energy = {total[plasma_rifle]} Total (matches Laser Rifle per split)"
+      - comment: "Standalone Rifle Plasma WEAPs (mod weapons): {tier[plasma_rifle]} Ballistic + {tier[plasma_rifle]} Energy = {total[plasma_rifle]} Total"
         filter_key: filterByKeywords
         filter_values:
           - Fallout4.esm|00092A85  # WeaponTypePlasma

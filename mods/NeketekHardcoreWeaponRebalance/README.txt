@@ -169,15 +169,15 @@ What's Included (Core Vanilla + DLC Only)
 7. F4SE\Plugins\RobCo_Patcher\aimModel\NHWR\shotgun_spread.ini — Tightens Vanilla CombatShotgun_AM &
    DoubleBarrelShotgun_AM from 12/12 deg to 4.5/6.0 deg.
 8. F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini — Zeroes attackDamage on
-   caliber-conversion (Ammo) OMODs while leaving vanilla & modded ballistic receivers and energy
-   capacitors/barrels intact.
+   caliber-conversion (Ammo) OMODs (excluding The Striker bowling ball barrel) while leaving vanilla
+   & modded ballistic receivers and energy capacitors/barrels intact.
 9. F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini — Slot-specific base piece health
    multipliers on all vanilla, DLC & modded Power Armor (Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs
    2.0x).
-10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini — Tags 29 playable vanilla + DLC
-    full-body armored outfits with ObjectTypeArmor (000F4AE9) so Toughness & Refractor halve
-    consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats
-    & glasses remain unarmored.
+10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini — Tags 51 playable vanilla + DLC
+    armored outfits and DLC armored helmets with ObjectTypeArmor (000F4AE9) so Toughness & Refractor
+    halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat
+    Suit, hats & glasses remain unarmored.
 11. F4SE\Plugins\DirectHit.ini — Optional pre-configured 3.0x DirectHit config
     (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0, iPowerArmorNegation=1); harmless if DirectHit
     is not installed.
@@ -276,8 +276,8 @@ Melee & Unarmed (NHWR_Core_Perks_Melee.esp — Lv 1 / 5 / 10 / 15 / 20)
   chance at R4-5, sweep attack at R4 (no goofy launch/fly).
 
 Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1 / 8 / 16)
-- Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; melee sneak 4x / 6x / 8x (fixes vanilla 2H
-  melee bug).
+- Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; melee/unarmed sneak 4x / 6x / 8x (fixes vanilla
+  2H melee and unarmed bugs).
 - Mister Sandman (3 ranks): Instant sleep kills, 15/25/35% better silenced accuracy, +0/15/30%
   silenced crit damage.
 
@@ -294,7 +294,7 @@ General Combat (NHWR_Core_Perks_Combat.esp)
 - Bloody Mess (4 ranks, Lv 1 / 6 / 12 / 18): +15/30/45/60% limb crippling damage + vanilla gore and
   R4 chain explosion.
 - Black Widow / Lady Killer (3 ranks, Lv 1 / 8 / 16): +5/10/15% VATS hit chance, +10/20/30% crit
-  damage vs opposite sex, plus vanilla persuasion and intimidation.
+  damage vs opposite-sex humanoids, plus vanilla persuasion and intimidation.
 - Nerd Rage! (3 ranks, Lv 1 / 8 / 16, below 20% HP): Vanilla slow-time and R3 heal-on-kill,
   +10/20/30 DR and ER, -5/15/25% incoming damage, and -5/15/25% VATS AP cost.
 

@@ -1,0 +1,3 @@
+- Unified v2.0.1 maintenance release synced with NHHR v2.0.1 and NHWR v2.0.1:
+  * Full plugin audit confirmed all 4 RobCo INIs (Munitions calibers, Munitions energy weapons, DegenerateDak shotgun AimModels, and DegenerateDak armored outfits) have zero broken FormIDs or conflicts.
+  * No INI or balance changes from v2.0.0; safe to skip or update cleanly over v2.0.0.

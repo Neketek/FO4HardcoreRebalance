@@ -25,7 +25,7 @@ _ENTRY_SUFFIXES = {
     "Super Mutants": " *(stacks with worn Super Mutant armor)*",
     "Synth Gen 1": " *(stacks with worn Synth armor)*",
     "Synth Gen 2 (includes Nick Valentine & DiMA)": " *(stacks with worn Synth armor)*",
-    "Synth Coursers (augmented Gen-3 humans)": " *(incl. CompanionX6-88; stacks with Courser Uniform)*",
+    "Synth Coursers (augmented Gen-3 humans)": " *(incl. CompanionX6-88 & Chase; stacks with Courser Uniform)*",
 }
 
 _ENTRY_LABELS = {

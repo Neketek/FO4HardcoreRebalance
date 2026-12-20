@@ -1,6 +1,7 @@
 """
-Purpose: Verify every VanillaForm constant in src/common/esp_constants.py and every vanilla FormID in
-         mods/*/src/configs/esp/*.yml against the installed Fallout 4 ESMs, and guard against bytes.fromhex()
+Purpose: Verify every VanillaForm constant in src/common/esp_constants.py, every vanilla FormID in
+         mods/*/src/configs/esp/*.yml, and every vanilla/DLC Plugin|FormID (plus inline # EDID comment) in
+         active RobCo YAML configs against the installed Fallout 4 ESMs, and guard against bytes.fromhex()
          regressions in ESP builder code.
 Prereqs: Fallout 4 install (FO4_DATA_DIR, default D:\\Modding\\StockGame\\Fallout 4\\Data).
 Outputs: Verification report to stdout (exit code 0 on pass).
@@ -27,7 +28,28 @@ from src.common.strings import string_tables
 from src.common.vanilla import clear_vanilla_cache, game_fingerprint, vanilla_record, vanilla_records
 
 HEX_FORMID_RE = re.compile(r"0x([0-9A-Fa-f]{6,8})\b")
-VANILLA_SIGS = ("ALCH", "AVIF", "DMGT", "ENCH", "EQUP", "GLOB", "GMST", "KYWD", "MGEF", "PERK", "SPEL")
+ROBCO_FORMID_RE = re.compile(r"\b(Fallout4\.esm|DLCRobot\.esm|DLCCoast\.esm|DLCNukaWorld\.esm)\|([0-9A-Fa-f]{8})\b")
+VANILLA_SIGS = (
+    "ALCH",
+    "AMDL",
+    "AMMO",
+    "ARMO",
+    "AVIF",
+    "DMGT",
+    "ENCH",
+    "EQUP",
+    "EXPL",
+    "GLOB",
+    "GMST",
+    "KYWD",
+    "MGEF",
+    "NPC_",
+    "OMOD",
+    "PERK",
+    "RACE",
+    "SPEL",
+    "WEAP",
+)
 FORMID_KEYS = {
     "ability",
     "avif",
@@ -78,8 +100,7 @@ def verify_constants() -> int:
     return len(VANILLA_FORMS)
 
 
-def verify_yaml_configs() -> tuple[int, int]:
-    index = _all_vanilla_by_plugin_and_local()
+def verify_yaml_configs(index: dict[tuple[str, int], tuple[str, str]]) -> tuple[int, int]:
     checked_vanilla = 0
     skipped_mod_owned = 0
     for mod in discover_mods():
@@ -115,6 +136,37 @@ def verify_yaml_configs() -> tuple[int, int]:
     return checked_vanilla, skipped_mod_owned
 
 
+def verify_robco_yaml_configs(index: dict[tuple[str, int], tuple[str, str]]) -> int:
+    """Verify every vanilla/DLC Plugin|FormID and inline `# <EDID>` comment in active RobCo YAML configs."""
+    checked = 0
+    for mod in discover_mods():
+        for yml in sorted(mod.configs_dir.rglob("*.yml")):
+            if yml.parent.name == "esp" or yml.name == "docs.yml" or yml.name.endswith(".compute.config.yml"):
+                continue
+            cfg = load_config(yml)
+            if not cfg.get("enabled", True):
+                continue
+            rel = yml.relative_to(REPO_ROOT).as_posix()
+            for lineno, line in enumerate(yml.read_text(encoding="utf-8").splitlines(), 1):
+                stripped = line.lstrip()
+                if not stripped or stripped.startswith("#"):
+                    continue
+                code, _, comment = line.partition("#")
+                for match in ROBCO_FORMID_RE.finditer(code):
+                    esm, hx = match.group(1), match.group(2)
+                    hit = index.get((esm, int(hx, 16)))
+                    assert hit is not None, f"{rel}:{lineno}: vanilla FormID {esm}|{hx} not found in {esm}"
+                    _sig, actual_edid = hit
+                    comment_tok = comment.strip().split()[0] if comment.strip() else ""
+                    assert comment_tok, f"{rel}:{lineno}: missing inline `# {actual_edid}` comment for {esm}|{hx}"
+                    assert comment_tok.lower() == actual_edid.lower(), (
+                        f"{rel}:{lineno}: {esm}|{hx} inline comment EDID mismatch: "
+                        f"comment has {comment_tok!r}, ESM has {actual_edid!r}"
+                    )
+                    checked += 1
+    return checked
+
+
 def verify_no_hex_blobs() -> int:
     targets = sorted((REPO_ROOT / "src" / "common").glob("esp*.py"))
     for mod in discover_mods():
@@ -140,12 +192,15 @@ def main() -> int:
         print(f"  {esm:18s} | {size:12,d} B | HEDR {ver:.2f} | {count:7,d} records")
 
     const_count = verify_constants()
-    yaml_vanilla, yaml_local = verify_yaml_configs()
+    index = _all_vanilla_by_plugin_and_local()
+    yaml_vanilla, yaml_local = verify_yaml_configs(index)
+    robco_vanilla = verify_robco_yaml_configs(index)
     scanned = verify_no_hex_blobs()
     print(f"\nOK {const_count} VanillaForm constants verified against installed ESMs.")
     print(
         f"OK {yaml_vanilla} vanilla FormIDs in ESP YAML configs verified ({yaml_local} mod-owned ESL FormIDs skipped)."
     )
+    print(f"OK {robco_vanilla} vanilla/DLC FormIDs and EDID comments in active RobCo YAML configs verified.")
     print(f"OK {scanned} ESP framework/builder modules verified free of bytes.fromhex() blobs.")
     print("\nALL VANILLA FORM ASSERTIONS PASSED!")
     return 0

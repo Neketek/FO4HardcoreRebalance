@@ -1,6 +1,8 @@
 rules:
-  - note: "Zero attackDamage on caliber-conversion OMODs (Ammo property) so caliber swaps do not double-dip"
+  - note: "Zero attackDamage on caliber-conversion OMODs (Ammo property) so caliber swaps do not double-dip (excludes The Striker bowling ball barrel)"
     properties_and:
       - Ammo
+    excluded_omods:
+      - DLCCoast.esm|0002740C  # DLC03_mod_Fatman_Barrel_BowlingBall (The Striker)
     float_properties:
       attackDamage: 0

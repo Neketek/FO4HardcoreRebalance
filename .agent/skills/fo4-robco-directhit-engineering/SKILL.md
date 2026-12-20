@@ -26,22 +26,22 @@ description: >-
   - Engine formula: `Base Melee Damage = WEAP.attackDamage + NPC AV UnarmedDamage (000002DF)`.
   - Unarmed creatures/robots set `WEAP.attackDamage = dmg_min` and scale `0~(dmg_max - dmg_min)` on `UnarmedDamage (000002DF)` across `levelRange` in `npc_creature_unarmed_attack.ini`.
   - Dedicated equipped weapons (e.g., Behemoth Fire Hydrant, Swan Anchor, Assaultron Blades) scale on `WEAP` only in `creature_melee_attack.ini`.
-- **DirectHit DR damage math (`src/common/balance.py`):**
-  - `calc_fo4_final_damage(raw, dr, ap_fraction=0.0)` and `invert_fo4_raw_damage(target_final, dr, ap_fraction=0.0)` implement the DirectHit curve (`damage_factor=0.344`, `scaling_exp=0.65`, `max_coeff=0.99`, `max_dr=165`).
-  - `max_dr = 165` represents Assault Marine / Heavy Metal chest ×3 DirectHit without Toughness/Refractor.
+- **Damage curve math (`src/common/balance.py`):**
+  - `calc_fo4_final_damage(raw, dr, ap_fraction=0.0)` and `invert_fo4_raw_damage(target_final, dr, ap_fraction=0.0)` implement the vanilla FO4 curve (`damage_factor=0.15`, `scaling_exp=0.365`, `max_coeff=0.99`, `max_dr=230`).
+  - `max_dr = 230` represents Assault Marine / Heavy Metal chest ×3 DirectHit (or summed vanilla armor) without Toughness/Refractor.
 - **Ammo KE scaling (`src/common/ammo.py`):**
-  - `3.0 * KE^0.5 + floor` (`floor = 5`); Gauss 2mm EC adds `+100` base energy damage.
-- **Explosives scaling (`src/common/explosives.py`):**
-  - Anchored to `frag_damage = round_value(human_health_max * frag_hp_rel, round_step)` (`470 * 1.1 -> 520`), perkless basis (1-shot at epicenter vs `max_dr`, survivable with radius falloff). All other explosives scale relative to Frag.
-- **Power Armor piece health (`NHHR`):**
-  - Split by slot via `ArmorTypePower` + slot keyword: Arms & Legs `5.0x`, Helmet `3.0x`, Torso `2.0x`.
+  - `round(1.0 * KE^0.5 * damage_mult) + damage_offset` (`damage_mult=1.0`, `damage_offset=5`, overridable per caliber); weapon bases add `+6` pistol / `+7` rifle (`+35` Gauss Rifle).
+- **Explosives scaling (`NHWR_Core_Perks_ExplosiveScaling.esp`):**
+  - Global hidden perk (`NHWR_ExplosiveDamageScale`) distributed to the Player and all NPCs/creatures/robots/turrets via `npc_explosive_perks.ini`: `EP 124` (`Mod Incoming Explosion Damage`) `×2.0`, paired with `EP 99` (`Mod Explosive Damage`) `×0.5` gated on `HasLegendary_Weapon_ExplosiveBullets` (`001E73BC`) so Explosive legendary guns stay `1.0×`. Legacy per-explosion `explosives.ini` / `NHWR_Core_Explosives.esp` are disabled.
+- **Power Armor piece health (`NHWR`):**
+  - Split by slot via `ArmorTypePower` + slot keyword (`power_armor_health.ini`): Helmet `3.0×`, Arms & Legs `2.0×`, Torso `1.0×`.
 - **Reload speed perks (no native Entry Point):**
   - FO4 has no native `Mod Reload Speed` PERK Entry Point. Implement reload speed bonuses via `PRKE type 1` conditional Ability `SPEL` applying `MGEF 0x00127560` (`AbFortifyReloadSpeedMult` -> AV `0x2D3`).
 
 ## Binary ESL `.esp` Builder Conventions
 - **Framework:** each plugin is `src/esp/<Name>.py` (a `Builder(EspBuilder)` from `src/common/esp.py`) + `src/configs/esp/<Name>.yml`; all format/engine constants and `VanillaForm` refs live in `src/common/esp_constants.py` (no magic numbers or `bytes.fromhex()` vanilla payload copies); shared helpers live in `esp_gmst.py`, `esp_perks.py`, `esp_spells.py`, `vanilla.py` / `strings.py` (fingerprint-cached in gitignored `.cache/vanilla/`, auto-invalidating on OG ↔ Next-Gen/AE updates). Build with `uv run scripts/build_esps.py [--check] [--refresh-cache] [--only <Name>]`.
 - Header: ESL (`0x0200`), HEDR `0.95`, `numRecords` = records + GRUPs (TES4 excluded), one `MAST`+`DATA` pair per master (`masters:` list in the YAML overrides the class default); `INTV` is emitted unless the builder sets `include_intv = False`.
-- RobCo Patcher cannot patch `ENCH` (enchantment) records. Energy damage of Plasma/Pulse grenades lives in `ENCH` effects, so `NHWR_Core_Explosives.esp` overrides them (derived from the `balance.yml` Frag anchor).
+- RobCo Patcher cannot patch `ENCH` (enchantment) records or perk entry points; those live in ESL builders (`src/esp/<Name>.py` + `src/configs/esp/<Name>.yml`).
 - Never emit `NPC_` overrides or Papyrus scripts.
 - Unlocalized `.esp` files overriding localized `.esm` records must emit null-terminated ASCII strings (not string table indices); resolve vanilla localized names with `src.common.strings.localized_string`.
 - Preserve existing FormIDs across rebuilds (e.g., `NHWR_Core_Perks_NPCMelee.esp`: `0x01000800` Human, `0x01000802` Synth, `0x01000803` Super Mutant; Feral Ghouls intentionally excluded).
