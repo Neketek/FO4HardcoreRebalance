@@ -167,6 +167,7 @@ EPFT_FORMID = 5
 PRKC_OWNER = 0
 PRKC_WEAPON_OR_SPELL = 1
 PRKC_TARGET = 2
+TABS_OWNER_ONLY = 1
 TABS_OWNER_WEAPON = 2
 TABS_OWNER_WEAPON_TARGET = 3
 TABS_SPELL = 3
@@ -187,6 +188,7 @@ EP_PERSUASION_CHANCE = 95  # Mod Speech Challenge Success
 EP_EXPLOSIVE_DAMAGE = 99  # Mod Explosive Damage
 EP_LIMB_DAMAGE = 115  # Mod Limb Damage
 EP_VATS_HIT_CHANCE = 122  # Mod V.A.T.S. Hit Chance
+EP_INCOMING_EXPLOSION_DAMAGE = 124  # Mod Incoming Explosion Damage (0x7C)
 EP_WEAPON_SPREAD = 134  # Mod Weapon Spread (accuracy)
 EP_WEAPON_RANGE = 141  # Mod Weapon Range
 

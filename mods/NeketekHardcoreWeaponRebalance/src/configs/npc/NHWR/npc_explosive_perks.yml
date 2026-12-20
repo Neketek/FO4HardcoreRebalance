@@ -2,18 +2,11 @@
 perk_plugin: "NHWR_Core_Perks_ExplosiveScaling.esp"
 
 rules:
-  - comment: "1. Player (explicit match so player grenades, mines, and launchers scale cleanly)"
+  - comment: "1. Player (scales incoming explosions 2.0x and cancels Explosive legendary guns back to 1.0x)"
     npcs:
       - Fallout4.esm|00000007  # Player
 
-  - comment: "2. All explosive-capable NPCs (Humans, Ghouls, Synths, Super Mutants, Robots & Turrets; excludes Player, Children & Liberty Prime)"
-    keywords_or:
-      - Fallout4.esm|0002CB72  # ActorTypeHuman
-      - Fallout4.esm|000EAFB7  # ActorTypeGhoul
-      - Fallout4.esm|0010C3CE  # ActorTypeSynth
-      - Fallout4.esm|0006D7B6  # ActorTypeSuperMutant
-      - Fallout4.esm|0002CB73  # ActorTypeRobot
-      - Fallout4.esm|000B2BF3  # ActorTypeTurret
+  - comment: "2. All NPCs, creatures, robots & turrets (vanilla, DLC & modded; excludes Player, Children & Liberty Prime)"
     excluded_npcs:
       - Fallout4.esm|00000007  # Player
     excluded_races:
