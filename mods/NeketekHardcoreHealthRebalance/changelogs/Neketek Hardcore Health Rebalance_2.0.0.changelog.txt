@@ -1,20 +1,18 @@
-- Major v2.0.0 Vanilla-Scale & Damage-Threshold Overhaul (switching to SCOURGE + True Damage 1x scaling, calibrated for Neketek Damage Threshold Rebalance [NDTR] and NHWR v2.0.0):
-  * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, vehicles, and third-party mods. Scaling around vanilla 1x DR/ER keeps the same lethality and TTK while dramatically reducing the number of patches needed.
+- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage style 1x scaling on Fallout 4's vanilla damage curve, paired with NHWR v2.0.0 and optional DirectHit 3.0x):
+  * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, vehicles, and third-party mods. Scaling around vanilla 1x DR/ER and summed global armor keeps the same lethality and TTK while dramatically reducing compatibility overhead.
   * Rescaled Player Health to vanilla-aligned progression: 50 base + 5 HP/END (0 HP/level) -> 55 HP at 1 END, 100 HP at 10 END, 160 HP with Life Giver R3.
   * Rescaled all 61 base-game and DLC races/NPCs to the new 120-160 HP human anchor.
-  * Rebalanced all creature, humanoid, robot, turret, and Vertibird innate DR/ER around NDTR's flat Damage Threshold system (0 / 5 / 15 / 30 / 45 tier scale, capping normal innate armor at 30 to match unarmored Toughness/Refractor R5):
-    - Unarmored flesh & pests: 0 DR / 0 ER (mutated soft flesh & Feral Ghouls: 0 DR / 5 ER).
-    - Skin-only creatures & skin-only health tanks (Super Mutants, Mutant Hounds, Yao Guai, Ghoulrillas, Gulpers, Mirelurk Kings, Super Mutant Behemoths): capped at Light 5 DR / 5 ER (Glowing Ones & Anglers 5 DR / 10 ER; Lorenzo Cabot 5 DR / 15 ER).
-    - Chitin, carapaces & armored apex beasts: 5 (Stingwings/Rad-Ants) -> 10 (Cave Crickets) -> 15 (Mirelurks/Hunters/Radscorpions) -> 15-20 (Gatorclaws/Hermit Crabs/Queens) -> 20-25 (Deathclaws) -> 25-30 (Fog Crawlers, Shipbreaker 30/25, Quantum Deathclaw 25/30).
-    - Synths, turrets, robots & Vertibirds: metal ballistic plating from 5 (Eyebots/Bubble Turrets/Synth Gen 1) -> 10 (Synth Gen 2/Workshop Turrets) -> 15 (Protectrons/Handys/Gutsies/Robobrains/Tripod Turrets) -> 15-20 (Assaultrons) -> 25-30 (Sentry Bots) -> 35-45 (Vertibirds super-heavy hull); robot ER kept low at 0-5, except military Assaultrons and Sentry Bots at medium 15 ER.
+  * Rebalanced all creature, humanoid, robot, turret, and Vertibird innate DR/ER on Fallout 4's vanilla damage curve with summed global armor:
+    - Unarmored flesh & pests: 0 DR / 0 ER (Radstags, Mongrels, Mutated Wolves: 0 DR / 10 ER; Feral Ghouls: 0 DR / 15 ER).
+    - Tough hides & skin-only HP tanks (Super Mutants, Mutant Hounds, Yao Guai, Ghoulrillas, Gulpers, Mirelurk Kings, Super Mutant Behemoths): 15-20 DR / 15-20 ER (Glowing Ones 15 / 25-30; Anglers 15 / 30-35; Lorenzo Cabot 20 / 50).
+    - Chitin, carapaces & armored apex beasts: 15 (Stingwings/Rad-Ants) -> 30-35 (Cave Crickets) -> 40-50 (Mirelurks/Hunters/Radscorpions) -> 45-65 (Mirelurk Queens, Hermit Crabs) -> 55-70 (Gatorclaws) -> 65-85 (Deathclaws, Quantum Deathclaw 85 / 100) -> 75-95 (Fog Crawlers, Shipbreaker 105 / 85).
+    - Synths, turrets, robots & Vertibirds: metal ballistic plating from 25-30 (Synth Gen 1, Bubble Turrets, Animatronic Aliens) -> 30-40 (Eyebots, Synth Gen 2, Workshop Turrets, Synth Gorillas, Coursers) -> 45-65 (Tripod Turrets, Protectrons, Handys/Gutsies, Robobrains) -> 65-85 (Assaultrons) -> 90-115 (Sentry Bots) -> 120-160 (Vertibirds); standard robots and turrets stay weak to energy at 0-15 ER, while military Assaultrons and Sentry Bots carry 45-65 ER.
 - Companion balance & fixes:
-  * Added NHHR_Core_Companions.esp (ESL-flagged, zero NPC edits) to bring vanilla companion scaling abilities in line with NHHR/NDTR:
-    - abCompanionResistAdjust (00225F7C — Codsworth & Nick Valentine): reduced from +10/+20/+30/+40 DR & ER to +1.25/+2.5/+3.75/+5 DR & ER (+5 DR / +5 ER cap at Level 50).
-    - abDogmeatHealthBonus (00215CD3 — Dogmeat): reduced from +25/+50/+75/+100/+125 HP to +5/+10/+15/+20/+25 HP (90 HP total at Level 50 instead of 190 HP).
-  * Added CompanionX6-88 (000BBEE6) to the Synth Coursers group in npcs.ini (75 HP, 10 DR / 5 ER).
+  * Added NHHR_Core_Companions.esp (ESL-flagged, zero NPC edits) to downscale Dogmeat's vanilla level-scaling health bonus (abDogmeatHealthBonus 00215CD3) from +25..+125 HP to +5/+10/+15/+20/+25 HP across levels 10/20/30/40/50 (90 HP total at Level 50 instead of 190 HP; vanilla abCompanionResistAdjust on Codsworth & Nick Valentine is left untouched as +40 DR/ER fits the vanilla damage curve).
+  * Added CompanionX6-88 (000BBEE6) to the Synth Coursers group in npcs.ini (135-180 HP, 30-40 DR / 25-30 ER).
 - Perk adjustments:
   * Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp): flat Max HP bonus rescaled to +10 / +20 / +30 / +40 (was +25 / +50 / +75 / +100).
   * Life Giver (NHHR_Opt_Perk_LifeGiver.esp): Max HP bonus restored to vanilla +20 / +40 / +60 while keeping the reduced Rank 3 out-of-combat regeneration rate (0.1%/s vs vanilla 0.5%/s).
   * Medic (NHHR_Opt_Perk_Medic.esp): lowered level requirements to Lv 1 / 6 / 12 / 18 (was Lv 1 / 12 / 24 / 36) to align with the 4-rank perk cadence.
   * Removed NHHR_Opt_Perk_Cannibal.esp (vanilla Cannibal healing fits the new 160 HP scale without an override).
-- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 requires NHWR v2.0.0 (and pairs cleanly with NDTR v2.0.0 or DirectHit at 1x).
+- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 requires NHWR v2.0.0 (and pairs cleanly with optional DirectHit using NHWR's included 3.0x DirectHit.ini).

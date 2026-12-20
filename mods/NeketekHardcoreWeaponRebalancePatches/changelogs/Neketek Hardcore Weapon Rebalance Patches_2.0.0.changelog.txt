@@ -1,12 +1,12 @@
-- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage 1x DR/ER scaling, synced with NHWR v2.0.0):
+- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage style 1x scaling on Fallout 4's vanilla damage curve, synced with NHWR v2.0.0):
   * Previous versions scaled closer to Better Locational Damage, which required patching melee, explosives, and other mod categories to keep up. Scaling around vanilla 1x DR/ER eliminates most of those patches while keeping the same lethality.
-  * Synced all Munitions firearm and shotgun calibers to NHWR v2.0.0's formula: Ammo = 2 + round(1.0 * KE^0.5) (shotguns x1.5; special physical projectiles rescaled proportionally: BB 3, Dart 5, Nail 7, Needler 8, Arrow 15, Crossbow Bolt 18).
-  * Synced Munitions Energy weapons to the new NHWR v2.0.0 anchors (including the split-damage Plasma buff):
-    - Small Energy Cell Lasers: 29 Energy (matches 10mm).
-    - Electron Charge Pack (Laser RCW): 38 Energy (matches Gatling Laser).
-    - Heavy / Rapid Plasma (Plasma Core & Fuse): 38 Ballistic + 38 Energy (76 total; matches rapid laser per split).
-- Removed redundant patches (vanilla/mod-default values now work out of the box at 1x scale):
+  * Synced all 39 Munitions ballistic, shotgun, and special calibers to NHWR v2.0.0's unified formula: Ammo = round(1.0 * KE^0.5 * damage_mult) + 5 (with large-caliber and shotgun multipliers matching NHWR — e.g. .30-30/.280 x1.1, 6.5mm/.303/14mm x1.15, 7.62x54R/8mm/.30-06 x1.2, .300 WM x1.35, .410/20ga x1.5, 8ga x1.75, 4ga/.500 Nitro x2.0, 20mm Anti-Materiel x3.5 -> 722; special physical projectiles: BB 3, Dart 5, Nail 7, Needler 8, Arrow 15, Crossbow Bolt 18).
+  * Synced Munitions Energy weapons to the new NHWR v2.0.0 anchors (including the split-damage Plasma parity):
+    - Small Energy Cell Lasers: 38 Energy (matches 10mm pistol total).
+    - Electron Charge Pack (Laser RCW): 44 Energy (matches Gatling Laser).
+    - Heavy / Rapid Plasma (Plasma Core & Fuse): 44 Ballistic + 44 Energy (88 total; matches rapid laser per split).
+- Removed redundant patches (vanilla/mod-default values now work out of the box at 1x scale, with melee scaled via NHWR perks and explosives scaled globally via NHWR_Core_Perks_ExplosiveScaling.esp):
   * Removed DegenerateDak Melee Pack patch (weapon/NHWRP/degenerate_dak_melee.ini).
   * Removed Munitions Explosives patch (explosion/NHWRP/munitions_explosives.ini).
   * Removed DegenerateDak Explosive Pack patches (explosion/NHWRP/degenerate_dak_explosive_pack.ini and weapon/NHWRP/degenerate_dak_explosive_pack.ini).
-- Updating mid-save: install cleanly (replacing the mod folder so removed INIs are cleared). Requires NHWR v2.0.0.
+- Updating mid-save: install cleanly (replacing the mod folder so removed INIs are cleared). Requires NHHR v2.0.0 and NHWR v2.0.0.

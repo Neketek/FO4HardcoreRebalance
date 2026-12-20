@@ -1,59 +1,65 @@
 In its core concept, the mod is simple: make everyone and everything suffer.
 
-As of v2.0.0, the suite switched to a vanilla-aligned 1x scale (SCOURGE + True Damage style) paired with [url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (120–160 HP humans) and [b]Neketek Damage Threshold Rebalance (NDTR)[/b] (or DirectHit at 1x). Because weapons, armor, and health stay on vanilla Fallout 4's number scale, vanilla and modded melee weapons, explosives, and vehicles work out of the box with far fewer compatibility patches.
+As of v2.0.0, the suite runs on a vanilla-aligned 1x scale (SCOURGE + True Damage style) paired with [url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (120–160 HP humans, 2.5x headshots, 1x torso, 0.75x limbs) using Fallout 4's [b]vanilla damage curve with summed global armor[/b] (plus optional [b]DirectHit[/b] 3.0x locational armor support). Because weapons, armor, and health stay on vanilla Fallout 4's number scale, vanilla and modded melee weapons and explosives work out of the box with far fewer compatibility patches.
 
 [list]
-[*]Ballistic weapon damage is tied to ammunition, not to base weapon damage as in the vanilla game. Weapons still keep a tiny base damage (+2 Pistols, +3 Rifles/Shotguns; Gauss Rifle +35 hybrid base) so receiver mods still make a subtle difference without 2x damage swings.
-[*]Shotgun spread is tightened for crisp close-quarters lethality (balanced around 10–15m, not sniping).
-[*]Energy weapons are hardware-driven: their base damage sets output and all capacitors/barrels scale just like vanilla. Standard Laser weapons match 5.56mm (44 / 47 Energy), while Plasma weapons deal Laser-tier damage on [b]each[/b] split (44P + 44E Pistol / 47P + 47E Rifle) so their split Physical + Energy damage stays rewarding under Damage Threshold.
-[*]Vanilla melee weapons, explosives, and destructible vehicles fit the 160 HP / 55 max DR scale natively — no melee, explosive, or vehicle overrides required. Humanoid NPC melee fighters receive tailored melee perks (NHWR_Core_Perks_NPCMelee.esp), and creature/robot melee attacks scale deterministically by level so high-tier monsters remain terrifying.
+[*]Ballistic weapon damage is tied to ammunition using a kinetic-energy curve with per-caliber multipliers for shotguns and heavy rounds ([code]round(1.0 × KE^0.5 × damage_mult) + 5[/code], e.g. .308 x1.2, 12ga x1.5, Harpoon x2, 2mm EC x3, .50 BMG x3.4, Cannonball x3.5). Weapons keep a small base damage (+6 Pistols, +7 Rifles/Shotguns, 0 Minigun, +35 Gauss Rifle) so receiver mods still make a subtle difference without 2x damage swings.
+[*]Shotgun spread is tightened for crisp close-quarters lethality (4.5/6.0 deg with 0.75x ADS, balanced around 10–15m).
+[*]Energy weapons are hardware-driven: their base damage sets output and all capacitors/barrels scale just like vanilla. Standard Laser weapons match 5.56mm (50 Energy Pistol / 54 Energy Rifle; Gatling Laser 44 Energy), while Plasma weapons deal Laser-tier damage on [b]each[/b] split (50P + 50E = 100 Pistol / 54P + 54E = 108 Rifle) so their split Physical + Energy damage stays competitive against armor. Turret and robot lasers (and fire-rate-balanced robot flamers) are synced to the same scale.
+[*]Playable melee weapons stay at vanilla base values for broad mod compatibility: player melee perks ([b]Big Leagues[/b] / [b]Iron Fist[/b]: +100–200% damage, 10–50% AP, incoming damage reduction) and humanoid NPC melee perks ([code]NHWR_Core_Perks_NPCMelee.esp[/code]: Humans +100% / 30% AP, Synths +125% / 40% AP, Super Mutants +150% / 50% AP) keep close-quarters combat lethal, while creature/robot melee attacks scale deterministically by level.
+[*]Vanilla and modded explosives stay unpatched at the record level for full compatibility; instead, [code]NHWR_Core_Perks_ExplosiveScaling.esp[/code] + [code]npc_explosive_perks.ini[/code] weakens explosive resistance across every actor (Player, NPCs, creatures, robots, turrets & Vertibirds) via a 2.0x incoming explosion damage perk — making grenades, mines, traps, car blasts, and modded explosives genuinely terrifying (effective Frag → 300, up to 525 with Demolition Expert R4), while cancelling Explosive legendary guns back to 1.0x.
 [*]Ranged weapon damage and armor penetration modifiers in perks were removed and replaced with handling/proficiency bonuses (accuracy, range, VATS AP, and reload speed), with sneak multipliers toned down and perk level requirements lowered to match Toughness/Refractor.
-[*]Melee perks remain lethal (+25–125% damage, 10–50% armor penetration, and incoming damage reduction while wielding melee/unarmed).
-[*]Power Armor piece durability is tuned per body slot across vanilla, DLC, and modded sets (Helmet 1.25x, Torso 1.0x, Arms & Legs 2.0x) so limbs stop shattering prematurely while headshots remain a meaningful anti-PA weakpoint.
-[*]Experience gain is increased: base modifier is 2x and Intelligence modifier is 5% per point instead of 3%, giving a smooth early-game XP boost. Can be disabled by disabling NHWR_Opt_GMST_Experience.esp.
-[*]IMPORTANT (Armor Formula Choice):
+[*]Power Armor piece durability is tuned per body slot across vanilla, DLC, and modded sets (Helmet 3.0x, Torso 1.0x, Arms & Legs 2.0x — bringing helmets to 0.75x Torso HP and limbs to 0.50x Torso HP, ~0.67x effective durability with 0.75x limb damage).
+[*]Optional destructible vehicle durability ([code]NHWR_Opt_Vehicles.esp[/code]): raises Cars to 1,200 HP and Vans/Trucks to 2,000 HP (30% Physical / 25% Energy resistance) so cars provide viable combat cover under v2.0.0 weapon damage without exploding from a few stray hits.
+[*]Optional XP boost ([code]NHWR_Opt_GMST_Experience.esp[/code]): base modifier is 2x and Intelligence modifier is 5% per point instead of 3%, giving a smooth early-game XP curve.
+[*]IMPORTANT (Armor Formula & DirectHit):
 [list]
-[*][b]Recommended — Neketek Damage Threshold Rebalance (NDTR):[/b] Replaces Fallout 4's power-law curve with Fallout: New Vegas-style Damage Threshold + built-in locational armor and Power Armor negation. Disable [b]DirectHit[/b] when using NDTR.
-[*][b]Alternative — DirectHit (1.0x):[/b] Includes a pre-configured [code]DirectHit.ini[/code] (1.0x armor multiplier + PA negation) using vanilla Fallout 4's resistance curve.
+[*][b]Default — Vanilla Damage Curve (Summed Armor):[/b] Balanced directly for Fallout 4's vanilla damage curve and summed global armor — no extra F4SE armor plugin required.
+[*][b]Optional — DirectHit (3.0x):[/b] Currently the best available option for locational armor and destructible Power Armor health negation. DirectHit is optional, and NHWR ships a pre-configured [code]DirectHit.ini[/code] ([code]fArmorMultiplier=3.0[/code], [code]fArmorTypedMultiplier=3.0[/code], [code]iPowerArmorNegation=1[/code]) matching summed vanilla armor — load NHWR below DirectHit and disable any separate DirectHit Armor x2/x3/x4 RobCo submod.
+[*][b]Future / Unreleased — Neketek Damage Threshold Rebalance (NDTR):[/b] An unreleased Damage Threshold + locational armor addon that may serve as a future replacement; until then, DirectHit (with the included config) is the recommended locational armor option.
 [/list]
 [/list]
 
-That's all folks.
-I still playtest it when I have time and make tweaks. You are welcome to post your suggestions and bug reports.
+[size=4][b]Author's Note[/b][/size]
+I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
+
+I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic, but overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way. Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit abomination, but in the end I'm using standard damage logic with shared armor because I can wear a hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you progress to better equipment, while never staying 100% safe for the player. One-shots will happen — that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes things reasonably less difficult.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
 [line]
 [size=4][b]Weapon & Caliber Reference[/b][/size]
 
 [spoiler="Ballistic Calibers (Kinetic Energy → Ammo Damage)"]
-[i]Formula: Ammo = 2 + round(1.0 × KE^0.5); 12 Gauge gets 1.5x to offset per-pellet armor mitigation. Guns add +2 Pistol / +3 Rifle & Shotgun base (Minigun = 0, Gauss Rifle = +35).[/i]
+[i]Formula: Ammo = round(1.0 × KE^0.5 × damage_mult) + 5 (defaults: damage_mult = 1.0, damage_offset = 5, with per-caliber multipliers for shotguns and large calibers). Guns add +6 Pistol / +7 Rifle & Shotgun base (Minigun = 0, Gauss Rifle = +35).[/i]
 [list]
-[*][b].38 Round:[/b] 340 J → [b]20[/b] dmg
-[*][b].45 Round:[/b] 500 J → [b]24[/b] dmg
-[*][b]10mm Round:[/b] 750 J → [b]29[/b] dmg
-[*][b]5mm Round:[/b] 1,100 J → [b]35[/b] dmg
-[*][b].44 Round:[/b] 1,320 J → [b]38[/b] dmg
-[*][b]5.56mm Round:[/b] 1,740 J → [b]44[/b] dmg
-[*][b]7.62mm Round (Nuka-World):[/b] 2,120 J → [b]48[/b] dmg
-[*][b].45-70 Round (Far Harbor):[/b] 3,190 J → [b]58[/b] dmg
-[*][b].308 Round:[/b] 3,590 J → [b]62[/b] dmg
-[*][b]Railway Spike:[/b] 4,500 J → [b]69[/b] dmg
-[*][b]12 Gauge (1.5x):[/b] 3,200 J → [b]88[/b] dmg
-[*][b]Harpoon (Far Harbor):[/b] 7,500 J → [b]89[/b] dmg
-[*][b]2mm EC (Gauss):[/b] 15,000 J → [b]124[/b] dmg (+35 Gauss Rifle base = 159)
-[*][b].50 Caliber BMG:[/b] 16,800 J → [b]132[/b] dmg
-[*][b]Cannonball:[/b] 25,000 J → [b]160[/b] dmg
+[*][b].38 Round:[/b] 340 J → [b]23[/b] dmg
+[*][b].45 Round:[/b] 500 J → [b]27[/b] dmg
+[*][b]10mm Round:[/b] 750 J → [b]32[/b] dmg
+[*][b]5mm Round:[/b] 1,100 J → [b]38[/b] dmg
+[*][b].44 Round:[/b] 1,320 J → [b]41[/b] dmg
+[*][b]5.56mm Round:[/b] 1,740 J → [b]47[/b] dmg
+[*][b]7.62mm Round (Nuka-World):[/b] 2,120 J → [b]51[/b] dmg
+[*][b].45-70 Round (Far Harbor, x1.15):[/b] 3,190 J → [b]70[/b] dmg
+[*][b].308 Round (x1.2):[/b] 3,590 J → [b]77[/b] dmg
+[*][b]12 Gauge (x1.5):[/b] 3,200 J → [b]90[/b] dmg
+[*][b]Railway Spike (x1.3):[/b] 4,500 J → [b]92[/b] dmg
+[*][b]Harpoon (Far Harbor, x2):[/b] 7,500 J → [b]178[/b] dmg
+[*][b]2mm EC (Gauss, x3):[/b] 15,000 J → [b]372[/b] dmg (+35 Gauss Rifle base = 407)
+[*][b].50 Caliber BMG (x3.4):[/b] 16,800 J → [b]446[/b] dmg (+7 Rifle base = 453)
+[*][b]Cannonball (x3.5):[/b] 25,000 J → [b]558[/b] dmg
 [/list]
 [/spoiler]
 
 [spoiler="Laser, Plasma & Exotic Base Damage"]
 [i]Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.[/i]
 [list]
-[*][b]Standard Laser (Pistol / Base):[/b] 44 Energy
-[*][b]Standard Laser (Rifle):[/b] 47 Energy
-[*][b]Gatling Laser (Fusion Core):[/b] 38 Energy
-[*][b]Alien Blaster:[/b] 44 Energy
-[*][b]Standard Plasma (Pistol / Base):[/b] 44 Physical + 44 Energy (88 total)
-[*][b]Standard Plasma (Rifle):[/b] 47 Physical + 47 Energy (94 total)
+[*][b]Standard Laser (Pistol / Base):[/b] 50 Energy
+[*][b]Standard Laser (Rifle):[/b] 54 Energy
+[*][b]Gatling Laser (Fusion Core):[/b] 44 Energy
+[*][b]Alien Blaster:[/b] 50 Energy
+[*][b]Standard Plasma (Pistol / Base):[/b] 50 Physical + 50 Energy (100 total)
+[*][b]Standard Plasma (Rifle):[/b] 54 Physical + 54 Energy (108 total)
 [*][b]Flamer:[/b] 17 Energy / tick
 [*][b]Cryolator:[/b] 18 Energy / tick (+ freeze)
 [*][b]Junk Jet:[/b] 50 Physical
@@ -75,8 +81,8 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 
 [b]Melee & Unarmed (NHWR_Core_Perks_Melee.esp — Lv 1 / 5 / 10 / 15 / 20)[/b]
 [list]
-[*][b]Iron Fist (5 ranks):[/b] +25/50/75/100/125% unarmed damage, 10/20/30/40/50% armor penetration, -10/20/30/40/50% VATS AP cost, -10/15/20/25/30% incoming damage while unarmed, 5/10% disarm chance at R4–5 (no paralyze).
-[*][b]Big Leagues (5 ranks):[/b] +25/50/75/100/125% melee damage, 10/20/30/40/50% armor penetration, -10/20/30/40/50% VATS AP cost, -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm chance at R4–5, sweep attack at R4 (no goofy launch/fly).
+[*][b]Iron Fist (5 ranks):[/b] +100/125/150/175/200% unarmed damage, 10/20/30/40/50% armor penetration, -10/20/30/40/50% VATS AP cost, -10/15/20/25/30% incoming damage while unarmed, 5/10% disarm chance at R4–5 (no paralyze).
+[*][b]Big Leagues (5 ranks):[/b] +100/125/150/175/200% melee damage, 10/20/30/40/50% armor penetration, -10/20/30/40/50% VATS AP cost, -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm chance at R4–5, sweep attack at R4 (no goofy launch/fly).
 [/list]
 
 [b]Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1 / 8 / 16)[/b]
@@ -85,9 +91,10 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 [*][b]Mister Sandman (3 ranks):[/b] Instant sleep kills, 15/25/35% better silenced accuracy, +0/15/30% silenced crit damage.
 [/list]
 
-[b]Explosives (NHWR_Core_Perks_Explosives.esp — Lv 1 / 6 / 12 / 18)[/b]
+[b]Explosives (NHWR_Core_Perks_Explosives.esp & NHWR_Core_Perks_ExplosiveScaling.esp)[/b]
 [list]
-[*][b]Demolition Expert (4 ranks):[/b] R1 unlocks explosive crafting (no damage boost); R2–R4 grant +25/50/75% explosive damage + vanilla throwing arc, +25% blast radius, and 2x VATS mine/grenade detonation.
+[*][b]Demolition Expert (4 ranks, Lv 1 / 6 / 12 / 18):[/b] R1 unlocks explosive crafting (no damage boost); R2–R4 grant +25/50/75% explosive damage + vanilla throwing arc, +25% blast radius, and 2x VATS mine/grenade detonation.
+[*][b]Global Explosive Scaling (hidden, Player + all NPCs/creatures/robots/turrets via npc_explosive_perks.ini):[/b] Weakens resistance against explosives across every actor (2.0x incoming explosion damage), keeping vanilla and modded grenades, mines, traps, and car blasts deadly without editing EXPL records; cancels Explosive legendary bullets back to 1.0x. [i](Mid-save note: add to Player once via console with [code]player.addperk <FE_xx_800>[/code].)[/i]
 [/list]
 
 [b]General Combat (NHWR_Core_Perks_Combat.esp)[/b]
@@ -106,15 +113,15 @@ I still playtest it when I have time and make tweaks. You are welcome to post yo
 
 [b]Unarmored, Rooted & NPC Melee[/b]
 [list]
-[*][b]Toughness & Refractor (NHWR_Core_Perks_Unarmored.esp, 5 ranks, Lv 1 / 5 / 10 / 15 / 20):[/b] +6/12/18/24/30 DR/ER while unarmored, or half (+3/6/9/12/15) while wearing armor, armored outfits, Ballistic Weave, or Power Armor.
-[*][b]Rooted (NHWR_Core_Perks_Unarmored.esp, 2 ranks, Lv 1 / 10):[/b] Rescaled to +10 / +20 DR and ER while standing still (preserving vanilla +25% / +50% melee and unarmed damage, with accurate DR+ER Perk Chart descriptions).
-[*][b]NPC Melee Perks (NHWR_Core_Perks_NPCMelee.esp):[/b] Non-player melee fighters receive tailored 1H/2H melee damage bonuses and melee/unarmed armor penetration (Humans +75% / 30% AP, Synths +100% / 40% AP, Super Mutants +125% / 50% AP — no disarm, no player effect).
+[*][b]Toughness & Refractor (NHWR_Core_Perks_Unarmored.esp, 5 ranks, Lv 1 / 5 / 10 / 15 / 20):[/b] +20/40/60/80/100 DR/ER while unarmored, or half (+10/20/30/40/50) while wearing armor, armored outfits, Ballistic Weave, or Power Armor.
+[*][b]Rooted (NHWR_Core_Perks_Unarmored.esp, 2 ranks, Lv 1 / 10):[/b] Grants +25 / +50 DR and ER while standing still (preserving vanilla +25% / +50% melee and unarmed damage, with accurate DR+ER Perk Chart descriptions).
+[*][b]NPC Melee Perks (NHWR_Core_Perks_NPCMelee.esp):[/b] Non-player melee fighters receive tailored 1H/2H melee damage bonuses and melee/unarmed armor penetration (Humans +100% / 30% AP, Synths +125% / 40% AP, Super Mutants +150% / 50% AP — no disarm, no player effect).
 [/list]
 
 [line]
 [size=4][b]Defensive Builds[/b][/size]
 [list=1]
-[*][b]Armored Build:[/b] Power Armor or heavy armor paired with [b]Toughness[/b] and [b]Refractor[/b]. You get strong localized armor protection (up to 45–55 DR/ER on Heavy Combat / Heavy Metal / Marine chests, or full negation in intact Power Armor), plus half of Toughness/Refractor (+3 to +15 DR/ER) on top.
-[*][b]Unarmored Build:[/b] Plain clothing (no armor pieces, armored coats, Ballistic Weave, or Power Armor) relying on [b]Toughness[/b] and [b]Refractor[/b] for their full +6 to +30 DR/ER bonus — rivaling sturdy combat armor on every body part without armor weight or hunting upgrades.
-[*][b]Shared Survivability Perks:[/b] Both builds benefit heavily from [b]Life Giver[/b] (+20/+40/+60 HP via Health Rebalance), [b]Lone Wanderer[/b] (+10/+20/+30/+40 HP and +50/+100/+150/+200 carry weight while solo via Health Rebalance), [b]Rooted[/b] (+10/+20 DR/ER standing still), [b]Medic[/b], and vanilla [b]Cannibal[/b].
+[*][b]Armored Build:[/b] Heavy armor or Power Armor paired with [b]Toughness[/b] and [b]Refractor[/b]. You get strong summed armor protection (up to ~140–170+ total DR/ER on full Heavy Combat / Heavy Metal / Assault Marine sets, or localized 3.0x protection / PA health negation with optional DirectHit), plus half of Toughness/Refractor (+10 to +50 DR/ER) on top.
+[*][b]Unarmored Build:[/b] Plain clothing (no armor pieces, armored coats, Ballistic Weave, or Power Armor) relying on [b]Toughness[/b] and [b]Refractor[/b] for their full +20 to +100 DR/ER bonus — matching sturdy combat armor without armor weight or wearing a helmet.
+[*][b]Shared Survivability Perks:[/b] Both builds benefit heavily from [b]Life Giver[/b] (+20/+40/+60 HP via Health Rebalance), [b]Lone Wanderer[/b] (+10/+20/+30/+40 HP and +50/+100/+150/+200 carry weight while solo via Health Rebalance), [b]Rooted[/b] (+25/+50 DR/ER standing still), [b]Medic[/b], and vanilla [b]Cannibal[/b].
 [/list]

@@ -2,9 +2,14 @@ This is a simple mod I felt the need to make because no other mod had the exact 
 
 In practical terms, this mod rebalances player, NPC, and creature HP, DR, and ER. It also disables HP level scaling so player health relies only on Endurance and perks.
 
-As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) around humans with HP pools in the 120–160 range (matching a max Life Giver player), with deterministic level scaling and clean Damage-Threshold-ready innate DR/ER tiers (0 = unarmored, 5 = light / skin-only cap, 15 = medium, 30 = heavy cap matching unarmored perks, 45 = super-heavy Vertibird armor).
+As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) around humans with HP pools in the 120–160 range (matching a max Life Giver player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage curve and summed global armor (0 = unarmored flesh, 15–20 = tough hides & skin-only HP tanks, 25–40 = light metal/synths/thin chitin, 40–70 = medium carapaces, standard robots & huge bosses, 65–115 = heavy military bots & apex predators, 120–160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0–15 ER, while Assaultrons & Sentry Bots carry 45–65 ER).
 
-The mod is designed to be used with its companion mods [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] and [b]Neketek Damage Threshold Rebalance (NDTR)[/b] (or DirectHit at 1x).
+The mod is designed to be used with its companion mod [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] on Fallout 4's vanilla damage curve (with optional [b]DirectHit[/b] locational armor support via NHWR's included 3.0x [code]DirectHit.ini[/code]).
+
+[size=4][b]Author's Note[/b][/size]
+I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
 [size=4][b]HP, DR & ER Reference[/b][/size]
 [spoiler="All Races, Player & Bosses (HP / DR / ER)"]
@@ -20,24 +25,24 @@ The mod is designed to be used with its companion mods [url=https://www.nexusmod
 [list]
 [*][b]Humans & Non-Feral Ghouls:[/b] 120–160 HP | 0 DR | 0 ER
 [*][b]Children (Human & Ghoul):[/b] 40–50 HP | 0 DR | 0 ER
-[*][b]Feral Ghouls:[/b] 170–225 HP | 0 DR | 5 ER
-[*][b]Feral Ghoul Glowing Ones:[/b] 230–305 HP | 5 DR | 10 ER
-[*][b]Super Mutants:[/b] 300–400 HP | 5 DR | 5 ER [i](stacks with worn Super Mutant armor)[/i]
-[*][b]Mutant Hounds (FEV Hounds):[/b] 205–275 HP | 5 DR | 5 ER
-[*][b]Super Mutant Behemoths:[/b] 2055–2740 HP | 5 DR | 5 ER
+[*][b]Feral Ghouls:[/b] 170–225 HP | 0 DR | 15 ER
+[*][b]Feral Ghoul Glowing Ones:[/b] 230–305 HP | 15 DR | 25–30 ER
+[*][b]Super Mutants:[/b] 300–400 HP | 15–20 DR | 15–20 ER [i](stacks with worn Super Mutant armor)[/i]
+[*][b]Mutant Hounds (FEV Hounds):[/b] 205–275 HP | 15–20 DR | 15–20 ER
+[*][b]Super Mutant Behemoths:[/b] 2055–2740 HP | 15–20 DR | 15–20 ER
 [/list]
 
 [b]Wasteland Animals & Apex Creatures[/b]
 [list]
-[*][b]Deathclaws:[/b] 1200–1600 HP | 20–25 DR | 15–20 ER
-[*][b]Yao Guai:[/b] 650–865 HP | 5 DR | 5 ER
-[*][b]Radstags:[/b] 160–210 HP | 0 DR | 5 ER
+[*][b]Deathclaws:[/b] 1200–1600 HP | 65–85 DR | 55–70 ER
+[*][b]Yao Guai:[/b] 650–865 HP | 15–20 DR | 15–20 ER
+[*][b]Radstags:[/b] 160–210 HP | 0 DR | 10 ER
 [*][b]Brahmin:[/b] 135–180 HP | 0 DR | 0 ER
 [*][b]Mole Rats:[/b] 75–100 HP | 0 DR | 0 ER
 [*][b]Raider / Guard Dogs:[/b] 85–115 HP | 0 DR | 0 ER
-[*][b]Vicious Dogs / Mongrels:[/b] 110–145 HP | 0 DR | 5 ER
-[*][b]Dogmeat:[/b] 65 HP | 0 DR | 0 ER
-[*][b]Synth Gorillas:[/b] 360–480 HP | 10 DR | 5 ER
+[*][b]Vicious Dogs / Mongrels:[/b] 110–145 HP | 0 DR | 10 ER
+[*][b]Dogmeat:[/b] 65 HP (+25 HP at Lv 50 via NHHR_Core_Companions.esp = 90 HP) | 0 DR | 0 ER
+[*][b]Synth Gorillas:[/b] 360–480 HP | 30–40 DR | 15 ER
 [*][b]Cats:[/b] 20 HP | 0 DR | 0 ER
 [*][b]Alien (Zetan):[/b] 50 HP | 0 DR | 0 ER
 [/list]
@@ -47,72 +52,75 @@ The mod is designed to be used with its companion mods [url=https://www.nexusmod
 [*][b]Radroaches:[/b] 25–35 HP | 0 DR | 0 ER
 [*][b]Bloatflies:[/b] 40–50 HP | 0 DR | 0 ER
 [*][b]Bloodbugs:[/b] 50–65 HP | 0 DR | 0 ER
-[*][b]Stingwings:[/b] 75–100 HP | 5 DR | 5 ER
-[*][b]Radscorpions:[/b] 410–545 HP | 15 DR | 15 ER
-[*][b]Mirelurks (Standard):[/b] 290–385 HP | 15 DR | 15 ER
-[*][b]Mirelurk Hunters:[/b] 350–465 HP | 15 DR | 15 ER
-[*][b]Mirelurk Kings:[/b] 410–545 HP | 5 DR | 5 ER
-[*][b]Mirelurk Queens:[/b] 2400–3200 HP | 15–20 DR | 15–20 ER
+[*][b]Stingwings:[/b] 75–100 HP | 15 DR | 15 ER
+[*][b]Radscorpions:[/b] 410–545 HP | 40–50 DR | 40–50 ER
+[*][b]Mirelurks (Standard):[/b] 290–385 HP | 40–50 DR | 40–50 ER
+[*][b]Mirelurk Hunters:[/b] 350–465 HP | 40–50 DR | 40–50 ER
+[*][b]Mirelurk Kings:[/b] 410–545 HP | 15–20 DR | 15–20 ER
+[*][b]Mirelurk Queens:[/b] 2400–3200 HP | 45–60 DR | 45–60 ER
 [/list]
 
 [b]Synths, Robots, Turrets & Vertibirds[/b]
 [list]
-[*][b]Synth Gen 1:[/b] 110–145 HP | 5 DR | 0 ER [i](stacks with worn Synth armor)[/i]
-[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 110–145 HP | 10 DR | 0 ER [i](stacks with worn Synth armor)[/i]
-[*][b]Eyebots:[/b] 100 HP | 5 DR | 0 ER
-[*][b]Protectrons:[/b] 170–225 HP | 15 DR | 5 ER
-[*][b]Mr. Handys & Mr. Gutsies:[/b] 205–275 HP | 15 DR | 5 ER
-[*][b]Assaultrons:[/b] 255–340 HP | 15–20 DR | 15 ER
-[*][b]Sentry Bots:[/b] 685–915 HP | 25–30 DR | 15 ER
-[*][b]Turrets (Tripod / Mounted):[/b] 110–145 HP | 15 DR | 0 ER
-[*][b]Turrets (Bubble / Ceiling):[/b] 50–65 HP | 5 DR | 0 ER
-[*][b]Turrets (Workshop):[/b] 110–145 HP | 10 DR | 0 ER
-[*][b]Vertibirds:[/b] 1035–1380 HP | 35–45 DR | 5 ER
+[*][b]Synth Gen 1:[/b] 110–145 HP | 25–30 DR | 0 ER [i](stacks with worn Synth armor)[/i]
+[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 110–145 HP | 30–40 DR | 0 ER [i](stacks with worn Synth armor)[/i]
+[*][b]Eyebots:[/b] 100 HP | 30 DR | 0 ER
+[*][b]Protectrons:[/b] 170–225 HP | 50–65 DR | 15 ER
+[*][b]Mr. Handys & Mr. Gutsies:[/b] 205–275 HP | 50–65 DR | 15 ER
+[*][b]Assaultrons:[/b] 255–340 HP | 65–85 DR | 45–60 ER
+[*][b]Sentry Bots:[/b] 685–915 HP | 90–115 DR | 50–65 ER
+[*][b]Turrets (Tripod / Mounted):[/b] 110–145 HP | 45–55 DR | 0 ER
+[*][b]Turrets (Bubble / Ceiling):[/b] 50–65 HP | 25–30 DR | 0 ER
+[*][b]Turrets (Workshop):[/b] 110–145 HP | 30–40 DR | 0 ER
+[*][b]Vertibirds:[/b] 1035–1380 HP | 120–160 DR | 20–25 ER
 [/list]
 
 [b]DLC — Automatron[/b]
 [list]
-[*][b]Robobrains (Automatron & Far Harbor):[/b] 205–275 HP | 15 DR | 5 ER
-[*][b]Create-a-Bot Handys:[/b] 160–210 HP | 15 DR | 5 ER
+[*][b]Robobrains (Automatron & Far Harbor):[/b] 205–275 HP | 50–65 DR | 15 ER
+[*][b]Create-a-Bot Handys:[/b] 160–210 HP | 50–65 DR | 15 ER
 [/list]
 
 [b]DLC — Far Harbor[/b]
 [list]
-[*][b]Anglers:[/b] 520–690 HP | 5 DR | 10 ER
-[*][b]Fog Crawlers:[/b] 1200–1600 HP | 25–30 DR | 20–25 ER
-[*][b]Hermit Crabs:[/b] 1720–2290 HP | 15–20 DR | 15–20 ER
-[*][b]Gulpers (Small / Young):[/b] 290–385 HP | 5 DR | 5 ER
-[*][b]Gulpers (Adult / Devourer):[/b] 600–800 HP | 5 DR | 5 ER
-[*][b]Mutated Wolves:[/b] 110–145 HP | 0 DR | 5 ER
+[*][b]Anglers:[/b] 520–690 HP | 15 DR | 30–35 ER
+[*][b]Fog Crawlers:[/b] 1200–1600 HP | 75–95 DR | 60–80 ER
+[*][b]Hermit Crabs:[/b] 1720–2290 HP | 50–65 DR | 50–65 ER
+[*][b]Gulpers (Small / Young):[/b] 290–385 HP | 15–20 DR | 15–20 ER
+[*][b]Gulpers (Adult / Devourer):[/b] 600–800 HP | 15–20 DR | 15–20 ER
+[*][b]Mutated Wolves:[/b] 110–145 HP | 0 DR | 10 ER
 [*][b]Rad Chickens & Rad Rabbits:[/b] 15–20 HP | 0 DR | 0 ER
 [/list]
 
 [b]DLC — Nuka-World[/b]
 [list]
 [*][b]Bloodworms:[/b] 50–65 HP | 0 DR | 0 ER
-[*][b]Cave Crickets:[/b] 255–340 HP | 10 DR | 10 ER
+[*][b]Cave Crickets:[/b] 255–340 HP | 30–35 DR | 30–35 ER
 [*][b]Flying Ant Swarms:[/b] 35 HP | 0 DR | 0 ER
 [*][b]Rad-Rats:[/b] 75–100 HP | 0 DR | 0 ER
-[*][b]Rad-Ants:[/b] 85–115 HP | 5 DR | 5 ER
-[*][b]Quantum Deathclaw:[/b] 1600 HP | 25 DR | 30 ER
-[*][b]Gatorclaws:[/b] 1035–1380 HP | 15–20 DR | 15 ER
+[*][b]Rad-Ants:[/b] 85–115 HP | 15 DR | 15 ER
+[*][b]Quantum Deathclaw:[/b] 1600 HP | 85 DR | 100 ER
+[*][b]Gatorclaws:[/b] 1035–1380 HP | 55–70 DR | 45–60 ER
 [*][b]Brahmiluffs:[/b] 275 HP | 0 DR | 0 ER
-[*][b]Ghoulrillas:[/b] 470–625 HP | 5 DR | 5 ER
-[*][b]Animatronic Aliens:[/b] 110–145 HP | 5 DR | 0 ER
+[*][b]Ghoulrillas:[/b] 470–625 HP | 15–20 DR | 15–20 ER
+[*][b]Animatronic Aliens:[/b] 110–145 HP | 25–30 DR | 0 ER
 [/list]
 
 [b]Special NPCs & Bosses[/b]
 [list]
-[*][b]Synth Coursers:[/b] 135–180 HP | 10 DR | 5 ER [i](stacks with Courser Uniform)[/i]
-[*][b]Lorenzo Cabot:[/b] 160 HP | 5 DR | 15 ER
-[*][b]Shipbreaker (Far Harbor):[/b] 1825 HP | 30 DR | 25 ER
+[*][b]Synth Coursers (incl. CompanionX6-88):[/b] 135–180 HP | 30–40 DR | 25–30 ER [i](stacks with Courser Uniform)[/i]
+[*][b]Lorenzo Cabot:[/b] 160 HP | 20 DR | 50 ER
+[*][b]Shipbreaker (Far Harbor):[/b] 1825 HP | 105 DR | 85 ER
 [*][b]The Red Death (Far Harbor):[/b] 20 HP | 5 DR | 5 ER
 [/list]
 [/spoiler]
 
-[size=4][b]Perk Changes[/b][/size]
-[i]Plugins prefixed with Core should stay enabled for intended balance; plugins prefixed with Opt can be toggled freely.[/i]
+[size=4][b]Plugins & Perk Changes[/b][/size]
+[i]All plugins are ESL-flagged with zero NPC edits and zero scripts. Plugins prefixed with Core should stay enabled for intended balance; plugins prefixed with Opt can be toggled freely.[/i]
 [list]
+[*][b]Player Health GMSTs (NHHR_Core_GMST.esp):[/b] Disables NPC & Player HP per level-up while keeping [code]50 + (END × 5) + Perks[/code].
+[*][b]Companion Scaling (NHHR_Core_Companions.esp):[/b] Downscales Dogmeat's vanilla level-scaling health bonus ([code]abDogmeatHealthBonus[/code]) to +5/+10/+15/+20/+25 HP across levels 10/20/30/40/50 (90 HP cap instead of 190 HP; vanilla [code]abCompanionResistAdjust[/code] on Codsworth & Nick is left untouched as +40 DR/ER fits the vanilla curve).
+[*][b]Locational Multipliers (NHHR_Opt_Limbs.esp):[/b] Updates 50 vanilla + DLC Body Part Data records to 2.5x head/weakspots, 2.0x Mr. Handy eyes & Radscorpion stinger, 1.0x torso, and 0.75x limbs while preserving stronger vanilla weakpoints (e.g. Sentry Bot Fusion Cores 5.0x) and armored shells.
 [*][b]Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp, CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them with:
 [list]
 [*]Rank 1 (Lv 1): +10 Max HP, +50 Carry Weight

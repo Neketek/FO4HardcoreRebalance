@@ -32,4 +32,4 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
 
 ## Other Open Notes Before Re-Enabling
 - **Runtime testing:** `NDTR` has only been tested on **Steam OG (`1.10.163`)**; Next-Gen (`1.10.980/984`) and Anniversary Edition (`1.11.x`) remain untested (see [KNOWN_BUGS.md](KNOWN_BUGS.md)).
-- **Release script (`scripts/release.py`):** Remember to exclude `NDTR` (or keep it optional/separate) when running a unified release for `NHHR` + `NHWR` + `NHWRP`.
+- **Release/deploy exclusion:** `package.yml` is marked `archived: true`, so `scripts/release.py`, `scripts/package.py`, and `scripts/deploy_local.py` automatically skip `NDTR` unless explicitly targeted with `--mod NDTR`. Remove `archived: true` if `NDTR` is ever promoted to an active release.

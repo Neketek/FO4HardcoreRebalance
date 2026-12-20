@@ -44,7 +44,7 @@ What's Included
 4. NHHR_Core_Companions.esp (ESL-flagged, core, zero NPC edits)
    - Downscales Dogmeat's vanilla level-scaling health bonus to match NHHR's flat health scale:
        * abDogmeatHealthBonus (00215CD3 — Dogmeat): +5 / +10 / +15 / +20 / +25 HP across levels
-         15 / 25 / 35 / 45 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
+         10 / 20 / 30 / 40 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
      (Vanilla abCompanionResistAdjust on Codsworth & Nick Valentine is left untouched because its
      +40 DR/ER fits Fallout 4's vanilla damage curve.)
 
@@ -105,6 +105,22 @@ Installation & Notes
     bash, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
   * DirectHit (Optional) — Locational armor and destructible Power Armor health negation
     (use NHWR's included 3.0x DirectHit.ini so locational armor matches vanilla summed armor).
+
+Author's Note
+-------------
+I spent the better part of a week tailoring values, trying different approaches, and ended up with
+something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered
+me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I
+don't feel like there will be a lot of them. Still, if you notice that something feels stupidly
+balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is
+ridiculous, but that's the point. In such cases, please consider that you can make it harder by
+simply not going the most OP route — in this specific case, by building her as a melee bot or just
+not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is
+yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability
+to challenge yourself, and the challenge will be challenging.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
+because it seems I found zen.
 
 Credits & Inspiration
 ---------------------

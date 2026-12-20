@@ -28,14 +28,15 @@ class ModInfo:
     esp_dir: Path
     esp_configs_dir: Path
     robco_out_dir: Path
+    archived: bool = False
 
 
-def _read_mod_name(package_config: Path) -> str:
+def _read_package_meta(package_config: Path) -> tuple[str, bool]:
     with package_config.open("r", encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     if not isinstance(cfg, dict) or not cfg.get("mod_name"):
         raise ValueError(f"{package_config} must define a non-empty 'mod_name'")
-    return str(cfg["mod_name"])
+    return str(cfg["mod_name"]), bool(cfg.get("archived", False))
 
 
 def _build_mod_info(mod_root: Path) -> ModInfo:
@@ -46,9 +47,10 @@ def _build_mod_info(mod_root: Path) -> ModInfo:
     slug = resolved.name
     alias = "".join(ch for ch in slug if ch.isupper()) or slug.upper()
     src_dir = resolved / "src"
+    mod_name, archived = _read_package_meta(package_config)
     return ModInfo(
         slug=slug,
-        mod_name=_read_mod_name(package_config),
+        mod_name=mod_name,
         alias=alias,
         root=resolved,
         package_config=package_config,
@@ -59,6 +61,7 @@ def _build_mod_info(mod_root: Path) -> ModInfo:
         esp_dir=src_dir / "esp",
         esp_configs_dir=src_dir / "configs" / "esp",
         robco_out_dir=resolved / "F4SE" / "Plugins" / "RobCo_Patcher",
+        archived=archived,
     )
 
 
@@ -72,13 +75,13 @@ def discover_mods() -> list[ModInfo]:
     return mods
 
 
-def resolve_mods(selectors: list[str] | None = None) -> list[ModInfo]:
-    """Return all mods, or the subset matching slug, alias (NHHR/NHWR/NHWRP), or mod_name."""
+def resolve_mods(selectors: list[str] | None = None, *, include_archived: bool = False) -> list[ModInfo]:
+    """Return active mods (skipping archived unless requested), or the subset matching selectors."""
     all_mods = discover_mods()
     if not all_mods:
         raise FileNotFoundError(f"No mods with package.yml found under {MODS_DIR}")
     if not selectors:
-        return all_mods
+        return [mod for mod in all_mods if include_archived or not mod.archived]
 
     lookup: dict[str, ModInfo] = {}
     for mod in all_mods:

@@ -1,27 +1,31 @@
-- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage 1x DR/ER scaling, designed for Neketek Damage Threshold Rebalance [NDTR] or DirectHit at 1x):
-  * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, vehicles, and third-party mods. Scaling around vanilla 1x DR/ER keeps the same HTK and lethality while drastically reducing patching overhead.
-  * Removed DirectHit's 3x armor multiplier (fArmorMultiplier=1.0, fArmorTypedMultiplier=1.0) so Pip-Boy DR/ER equals actual combat DR/ER (or disable DirectHit when running NDTR).
-  * Rescaled all ballistic ammo, weapon base damages, energy weapons, exotics, turrets, robot weapons, bash tiers, and creature/robot melee attacks proportionally to the new 160 HP / 55 max DR anchor:
-    - Ballistic ammo curve: Ammo = 2 + round(1.0 * KE^0.5) (shotguns x1.5).
-    - Ballistic weapon bases: +2 Pistol, +3 Rifle & Shotgun, +35 Gauss Rifle.
-    - Energy weapons: Laser Pistol & Alien Blaster 44 E, Laser Rifle 47 E, Gatling Laser 38 E, Flamer 17 E, Cryolator 18 E, Junk Jet 50 P, Acid Soaker 15 Poison.
-    - Robot flamethrowers tuned to fire-rate cadence (weapons_turret_robot_ranged.ini): Mr. Handy & Codsworth rapid flamers 3 E/tick, Protectron flamer arms 5 E/tick, Sentry Bot burst heavy flamers 35 E.
-    - Plasma weapons buffed for split-damage parity under Damage Threshold (each split matches its Laser tier): Plasma Pistol 44P + 44E (88 total), Plasma Rifle 47P + 47E (94 total).
+- Major v2.0.0 Vanilla-Scale Overhaul (switching to SCOURGE + True Damage style 1x scaling on Fallout 4's vanilla damage curve with summed global armor, plus optional DirectHit 3.0x):
+  * Previous versions scaled closer to Better Locational Damage, which required heavy patching across melee, explosives, and third-party mods. Scaling around vanilla 1x DR/ER keeps combat brutal and decisive while drastically reducing patching overhead.
+  * Balanced directly for Fallout 4's vanilla damage curve (0.15 / 0.365) with summed global armor; DirectHit is optional and NHWR ships a pre-configured 3.0x DirectHit.ini (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0, iPowerArmorNegation=1) matching summed vanilla armor.
+  * Rescaled all ballistic ammo, weapon base damages, energy weapons, exotics, turrets, robot weapons, bash tiers, and creature/robot melee attacks to the 120-160 HP human anchor:
+    - Ballistic ammo curve: Ammo = round(1.0 * KE^0.5 * damage_mult) + 5 (with per-caliber multipliers for shotguns and large calibers: .45-70 x1.15 -> 70, .308 x1.2 -> 77, 12ga x1.5 -> 90, Railway x1.3 -> 92, Harpoon x2 -> 178, 2mm EC x3 -> 372, .50 BMG x3.4 -> 446, Cannonball x3.5 -> 558).
+    - Ballistic weapon bases: +6 Pistol, +7 Rifle & Shotgun, 0 Minigun, +35 Gauss Rifle (407 total with 2mm EC).
+    - Energy weapons: Standard Laser 50 E (Pistol/Base) / 54 E (Rifle), Gatling Laser 44 E, Alien Blaster 50 E, Flamer 17 E, Cryolator 18 E, Junk Jet 50 P, Acid Soaker 15 Poison.
+    - Plasma weapons buffed so each split matches its Laser tier against armor: Plasma Pistol 50P + 50E (100 total), Plasma Rifle 54P + 54E (108 total).
+    - Turret and robot lasers synced to the new energy tiers (25 / 32 / 38 / 44 / 50 / 54 E) and robot flamethrowers tuned to fire-rate cadence (Mr. Handy & Codsworth 3 E/tick, Protectron 5 E/tick, Sentry Bot burst heavy flamer 35 E).
     - Weapon bash tiers: 5 Pistol / 8 Rifle / 12 Heavy.
-    - Power Armor durability multipliers: Helmet 1.25x, Torso 1.0x, Arms & Legs 2.0x.
+    - Power Armor durability multipliers (armor/NHWR/power_armor_health.ini): Helmet 3.0x (0.75x Torso HP), Torso 1.0x, Arms & Legs 2.0x (0.50x Torso HP, ~0.67x effective durability with 0.75x limb damage).
     - Optional Vehicle durability (NHWR_Opt_Vehicles.esp): retuned to 1,200 HP Cars / 2,000 HP Vans & Trucks with 30% Physical / 25% Energy resistance so vehicles hold up as combat cover under v2.0.0 weapon damage.
-- Eliminated redundant patches (vanilla values now fit the 1x scale natively, improving compatibility with weapon/explosive mods):
-  * Removed NHWR_Core_Explosives.esp and explosion/NHWR/explosives.ini (vanilla explosives now scale cleanly against 160 HP / 55 DR).
-  * Removed weapon/NHWR/melee.ini (vanilla melee weapons now fit the 160 HP / 55 DR curve with NHWR_Core_Perks_NPCMelee.esp).
+- Universal Explosive Scaling (broad mod compatibility without EXPL overrides):
+  * Added NHWR_Core_Perks_ExplosiveScaling.esp + npc/NHWR/npc_explosive_perks.ini (ESL-flagged, zero scripts): weakens resistance against explosives across Player + all NPCs, creatures, robots, turrets & Vertibirds via a 2.0x incoming explosion damage perk (effective Frag -> 300, up to 525 with Demolition Expert R4), while cancelling Explosive legendary bullets back to 1.0x.
+  * Removed NHWR_Core_Explosives.esp and explosion/NHWR/explosives.ini (vanilla and third-party explosive mods now scale automatically via the global explosive perk).
+- Eliminated redundant patches:
+  * Removed weapon/NHWR/melee.ini (vanilla and modded melee weapons now scale natively via buffed player and NPC melee perks).
   * Removed NHWR_Opt_Perk_Rooted.esp (merged into NHWR_Core_Perks_Unarmored.esp).
-  * Removed NHWR_Opt_GMST_DamageFormula.esp (superseded by Neketek Damage Threshold Rebalance [NDTR]).
+  * Removed NHWR_Opt_GMST_DamageFormula.esp (balanced directly for Fallout 4's vanilla damage curve).
 - Perk rebalances & level requirement pass:
-  * Toughness & Refractor (NHWR_Core_Perks_Unarmored.esp): rescaled to +6 / +12 / +18 / +24 / +30 DR/ER unarmored (+3 / +6 / +9 / +12 / +15 armored).
-  * Rooted (merged into NHWR_Core_Perks_Unarmored.esp): rescaled DR & ER while standing still to +10 / +20 (preserving vanilla +25% / +50% melee/unarmed damage and fixed DR+ER descriptions).
-  * Nerd Rage! (NHWR_Core_Perks_Combat.esp): rescaled DR & ER bonus to +10 / +20 / +30.
+  * Iron Fist & Big Leagues (NHWR_Core_Perks_Melee.esp): raised damage bonus to +100 / +125 / +150 / +175 / +200% (preserving 10-50% AP, VATS AP reduction, incoming damage reduction, disarm at R4-5, and sweep at Big Leagues R4).
+  * NPC Melee Perks (NHWR_Core_Perks_NPCMelee.esp): raised humanoid melee weapon damage bonuses to Humans +100% / 30% AP, Synths +125% / 40% AP, Super Mutants +150% / 50% AP.
+  * Toughness & Refractor (NHWR_Core_Perks_Unarmored.esp): calibrated for vanilla summed armor at +20 / +40 / +60 / +80 / +100 DR/ER unarmored (+10 / +20 / +30 / +40 / +50 armored).
+  * Rooted (merged into NHWR_Core_Perks_Unarmored.esp): +25 / +50 DR & ER while standing still (preserving vanilla +25% / +50% melee/unarmed damage and fixed DR+ER descriptions).
+  * Nerd Rage! (NHWR_Core_Perks_Combat.esp): +10 / +20 / +30 DR & ER.
   * Lowered perk level requirements across NHWR core perks to align with Toughness/Refractor:
     - 5-rank perks (Gunslinger, Rifleman, Commando, Heavy Gunner, Big Leagues, Iron Fist): Lv 1 / 5 / 10 / 15 / 20.
     - 4-rank perks (Demolition Expert, Bloody Mess): Lv 1 / 6 / 12 / 18.
     - 3-rank perks (Mister Sandman, Ninja, Black Widow, Lady Killer, Nerd Rage!): Lv 1 / 8 / 16.
     - 2-rank perks (Rooted): Lv 1 / 10.
-- Updating mid-save: install cleanly (replacing the mod folder so removed ESPs and INIs are cleared). NHWR v2.0.0 requires NHHR v2.0.0.
+- Updating mid-save: install cleanly (replacing the mod folder so removed ESPs and INIs are cleared). NHWR v2.0.0 requires NHHR v2.0.0. On existing saves, add the new global explosive scaling perk to the Player once via console: player.addperk <FE_xx_800>.

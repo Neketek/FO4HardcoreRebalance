@@ -32,9 +32,12 @@ Core Formulas (v2.0.0 — 1x Vanilla Scale)
     * Playable Melee: Left at vanilla base values (scaled via Big Leagues / Iron Fist +100..200%
       and NPC melee perks +100..150%) for broad compatibility with third-party melee weapon mods.
     * Explosives: Vanilla EXPL records stay untouched (broad compatibility with third-party explosive
-      mods), while NHWR_Core_Perks_ExplosiveScaling.esp + npc_explosive_perks.ini applies a broad
-      2.0x global explosive damage perk (excluding Explosive legendary guns) to the Player and
-      explosive-capable NPCs (Frag -> 300, stacking with Demolition Expert up to 3.5x -> 525).
+      mods). Instead, NHWR_Core_Perks_ExplosiveScaling.esp + npc_explosive_perks.ini weakens
+      resistance against explosives across every actor (Player, NPCs, creatures, robots, turrets &
+      Vertibirds) via a 2.0x incoming explosion damage perk — making grenades, mines, traps, car
+      blasts, and modded explosives significantly deadlier (effective Frag -> 300, stacking with
+      Demolition Expert up to 3.5x -> 525; Explosive legendary guns are cancelled back to 1.0x, and
+      anti-explosive armor mods like Padded/Dense/Explosive Shielding still mitigate multiplicatively).
 - Destructible Vehicles (Optional ESL):
     * NHWR_Opt_Vehicles.esp raises destructible vehicle durability (1,200 HP Cars, 2,000 HP
       Vans/Trucks, 30% Physical / 25% Energy resistance) so cars provide viable cover under
@@ -98,8 +101,8 @@ What's Included (Core Vanilla + DLC Only)
     - NHWR_Core_Perks_Stealth.esp (Ninja, Mister Sandman — Lv 1/8/16)
     - NHWR_Core_Perks_Explosives.esp (Demolition Expert — Lv 1/6/12/18)
     - NHWR_Core_Perks_ExplosiveScaling.esp + F4SE\Plugins\RobCo_Patcher\npc\NHWR\npc_explosive_perks.ini
-      (Global 2.0x explosive damage perk excluding Explosive legendary guns, distributed to Player
-      + Humans, Ghouls, Synths, Super Mutants, Robots & Turrets)
+      (Weakens resistance against explosives across Player + all NPCs, creatures, robots & turrets
+      via 2.0x incoming explosion damage; cancels Explosive legendary bullets back to 1.0x)
     - NHWR_Core_Perks_Combat.esp (Bloody Mess Lv 1/6/12/18; Black Widow/Lady Killer & Nerd Rage! Lv 1/8/16)
     - NHWR_Core_Perks_DLCFactions.esp (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom)
     - NHWR_Core_Perks_Unarmored.esp (Toughness & Refractor +20..100 unarmored / +10..50 armored Lv 1/5/10/15/20;
@@ -124,7 +127,7 @@ Installation Notes
     Load NHWR below DirectHit to use the included 3.0x DirectHit.ini, and disable any separate
     "DirectHit - Armor x2/x3/x4" RobCo submod to avoid double-scaling.
 - Enable all 9 NHWR_Core_Perks_*.esp plugins (only _DLCFactions.esp requires DLCCoast.esm &
-  DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional GMST plugins as desired.
+  DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional plugins as desired.
   (Installing mid-save: RobCo adds NHWR_ExplosiveDamageScale automatically on new saves; on an
   existing save, add it to the Player once via console: player.addperk <FE_xx_800>.)
 - Disable True Damage (including its Perk Module) so scaling and perks do not conflict.
@@ -178,8 +181,11 @@ Perk Overhaul Summary
 - Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1/8/16):
   * Mister Sandman (3 ranks): Instant sleep kills, 15/25/35% silenced accuracy, +0/15/30% silenced crit dmg.
   * Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; Melee sneak 4x / 6x / 8x.
-- Explosives (NHWR_Core_Perks_Explosives.esp — Lv 1/6/12/18):
-  * Demolition Expert (4 ranks): R1 crafting unlock; R2-R4 +25/50/75% explosive dmg + vanilla utility.
+- Explosives (NHWR_Core_Perks_Explosives.esp & NHWR_Core_Perks_ExplosiveScaling.esp):
+  * Demolition Expert (4 ranks, Lv 1/6/12/18): R1 crafting unlock; R2-R4 +25/50/75% explosive dmg + vanilla utility.
+  * Global Explosive Scaling (hidden, Player + all NPCs/creatures/robots/turrets via npc_explosive_perks.ini):
+    Weakens resistance against explosives across every actor (2.0x incoming explosion damage); cancels Explosive
+    legendary bullets back to 1.0x.
 - General Combat (NHWR_Core_Perks_Combat.esp):
   * Bloody Mess (Lv 1/6/12/18): +15/30/45/60% limb damage + gore & R4 chain explosion.
   * Black Widow / Lady Killer (Lv 1/8/16): +5/10/15% VATS hit, +10/20/30% crit dmg vs opposite sex + persuasion.
@@ -187,9 +193,40 @@ Perk Overhaul Summary
 - Unarmored & Rooted (NHWR_Core_Perks_Unarmored.esp):
   * Toughness & Refractor (Lv 1/5/10/15/20): +20/40/60/80/100 DR/ER unarmored, halved (+10..50) when armored.
   * Rooted (Lv 1/10): +25/+50 DR & ER standing still + vanilla +25%/+50% melee/unarmed damage.
+- NPC Melee (NHWR_Core_Perks_NPCMelee.esp + npc_melee_perks.ini):
+  * Hidden humanoid NPC melee bonuses: Humans +100% dmg / 30% AP, Synths +125% / 40% AP,
+    Super Mutants +150% / 50% AP (no disarm, no player effect).
 - DLC Factions (NHWR_Core_Perks_DLCFactions.esp):
   * Ace Operator (+10% shadow stealth, silenced accuracy & VATS AP), Pack Alpha (-10% incoming, +10% melee),
     Crusader/Inquisitor of Atom (up to +10% dmg at 900+ Rads).
+
+Author's Note
+-------------
+I spent the better part of a week tailoring values, trying different approaches, and ended up with
+something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered
+me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I
+don't feel like there will be a lot of them. Still, if you notice that something feels stupidly
+balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is
+ridiculous, but that's the point. In such cases, please consider that you can make it harder by
+simply not going the most OP route — in this specific case, by building her as a melee bot or just
+not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is
+yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability
+to challenge yourself, and the challenge will be challenging.
+
+I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic, but
+overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way.
+Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's
+weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I
+recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit
+abomination, but in the end I'm using standard damage logic with shared armor because I can wear a
+hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more
+fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you
+progress to better equipment, while never staying 100% safe for the player. One-shots will happen —
+that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes
+things reasonably less difficult.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
+because it seems I found zen.
 
 Credits & Inspiration
 ---------------------

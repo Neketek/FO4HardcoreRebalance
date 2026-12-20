@@ -1,4 +1,5 @@
 mod_name: "Neketek Damage Threshold Rebalance"
+archived: true
 files:
   - "F4SE/Plugins/NeketekDamageThresholdRebalance.dll"
   - "F4SE/Plugins/NeketekDamageThresholdRebalance.ini"
