@@ -110,6 +110,36 @@ def format_ascii_table(table: dict[str, Any]) -> str:
     return "\n".join([header, separator, *body])
 
 
+def format_table_list_items(table: dict[str, Any]) -> list[str]:
+    """Convert a structured table into concise Markdown bullet strings for Nexus BBCode lists.
+
+    Supports either an explicit ``bbcode_row`` format string (e.g. ``"**{0}:** {1} J -> **{2}** dmg"``)
+    or change-list formatting using ``list_labels`` (omitting unchanged ``"-"`` cells).
+    """
+    columns = [str(c) for c in table["columns"]]
+    row_fmt = table.get("bbcode_row")
+    labels = table.get("list_labels")
+    items: list[str] = []
+
+    for raw_row in table["rows"]:
+        cells = [str(cell) for cell in raw_row]
+        if row_fmt:
+            items.append(str(row_fmt).format(*cells))
+            continue
+
+        key = cells[0]
+        parts: list[str] = []
+        for idx in range(1, len(cells)):
+            val = cells[idx].strip()
+            if not val or val == "-":
+                continue
+            label = labels[idx] if labels and idx < len(labels) else columns[idx]
+            parts.append(f"{label} {val}" if label else val)
+        items.append(f"**{key}:** {' | '.join(parts)}" if parts else f"**{key}**")
+
+    return items
+
+
 def fmt_num(val: int | float) -> str:
     """Format an integer-valued float as '160' and fractional floats cleanly as '2.5'."""
     if isinstance(val, int) or float(val).is_integer():
@@ -162,6 +192,7 @@ DOC_FILTERS: dict[str, Any] = {
     "bbcode": format_bbcode,
     "wrap_plain": wrap_plain,
     "ascii_table": format_ascii_table,
+    "table_list_items": format_table_list_items,
     "num": fmt_num,
     "comma": fmt_comma,
     "fixed": fmt_fixed,

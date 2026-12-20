@@ -19,12 +19,6 @@ short_description:
       weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions
       explosives) work out of the box and no longer require override patches here.
 
-authors_note_sections:
-  - shared_intro
-  - weapon_rebalance
-  - shared_background
-  - shared_outro
-
 installation:
   - type: bullets
     items:
@@ -81,6 +75,7 @@ technical_details:
     blocks:
       - type: table
         table_ref: nhwrp_munitions_ammo
+        bbcode_row: "**{0}:** {1} J -> **{2}** dmg"
         note: "Formula: Ammo = round({{ balance.ammo_formula.ke_mult }} * KE_Joules^{{ balance.ammo_formula.ke_exp }} * damage_mult) + {{ balance.ammo_formula.damage_offset }} (defaults: x{{ balance.ammo_formula.damage_mult }}, +{{ balance.ammo_formula.damage_offset }})."
 
   - title: "Munitions Energy Weapons"
@@ -96,6 +91,7 @@ technical_details:
     blocks:
       - type: table
         table_ref: nhwrp_shotgun_spread
+        bbcode_row: "**{0}** (`{1}`): {2} (ADS: {3})"
 
   - title: "DegenerateDak Armored Outfits (+ObjectTypeArmor)"
     blocks:

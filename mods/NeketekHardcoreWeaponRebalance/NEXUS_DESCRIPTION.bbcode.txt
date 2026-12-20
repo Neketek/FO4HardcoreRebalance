@@ -105,25 +105,23 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [size=4][b]Vanilla & DLC Caliber Table[/b][/size]
 [spoiler="Ballistic Calibers (Kinetic Energy -> Ammo Damage)"]
 [i]Formula: Ammo = round(1.0 * KE^0.5 * damage_mult) + 5. Ballistic weapons add +6 Pistol / +7 Rifle & Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +35 -> 407 total; .50 BMG Rifle = 453 total).[/i]
-[code]
-| Source   | Caliber                | KE (J) | Ammo Damage |
-|----------|------------------------|-------:|------------:|
-| Vanilla  | .38 Round              |    340 |          23 |
-| Vanilla  | .45 Round              |    500 |          27 |
-| Vanilla  | 10mm Round             |    750 |          32 |
-| Vanilla  | 5mm Round              |  1,100 |          38 |
-| Vanilla  | .44 Round              |  1,320 |          41 |
-| Vanilla  | 5.56mm Round           |  1,740 |          47 |
-| DLC (NW) | 7.62mm Round           |  2,120 |          51 |
-| DLC (FH) | .45-70 Round (x1.15)   |  3,190 |          70 |
-| Vanilla  | .308 Round (x1.2)      |  3,590 |          77 |
-| Vanilla  | 12 Gauge (x1.5)        |  3,200 |          90 |
-| Vanilla  | Railway Spike (x1.3)   |  4,500 |          92 |
-| DLC (FH) | Harpoon (x2)           |  7,500 |         178 |
-| Vanilla  | 2mm EC (Gauss) (x3)    | 15,000 |         372 |
-| Vanilla  | .50 Caliber BMG (x3.4) | 16,800 |         446 |
-| Vanilla  | Cannonball (x3.5)      | 25,000 |         558 |
-[/code]
+[list]
+[*][b].38 Round[/b] (Vanilla): 340 J -> [b]23[/b] dmg
+[*][b].45 Round[/b] (Vanilla): 500 J -> [b]27[/b] dmg
+[*][b]10mm Round[/b] (Vanilla): 750 J -> [b]32[/b] dmg
+[*][b]5mm Round[/b] (Vanilla): 1,100 J -> [b]38[/b] dmg
+[*][b].44 Round[/b] (Vanilla): 1,320 J -> [b]41[/b] dmg
+[*][b]5.56mm Round[/b] (Vanilla): 1,740 J -> [b]47[/b] dmg
+[*][b]7.62mm Round[/b] (DLC (NW)): 2,120 J -> [b]51[/b] dmg
+[*][b].45-70 Round (x1.15)[/b] (DLC (FH)): 3,190 J -> [b]70[/b] dmg
+[*][b].308 Round (x1.2)[/b] (Vanilla): 3,590 J -> [b]77[/b] dmg
+[*][b]12 Gauge (x1.5)[/b] (Vanilla): 3,200 J -> [b]90[/b] dmg
+[*][b]Railway Spike (x1.3)[/b] (Vanilla): 4,500 J -> [b]92[/b] dmg
+[*][b]Harpoon (x2)[/b] (DLC (FH)): 7,500 J -> [b]178[/b] dmg
+[*][b]2mm EC (Gauss) (x3)[/b] (Vanilla): 15,000 J -> [b]372[/b] dmg
+[*][b].50 Caliber BMG (x3.4)[/b] (Vanilla): 16,800 J -> [b]446[/b] dmg
+[*][b]Cannonball (x3.5)[/b] (Vanilla): 25,000 J -> [b]558[/b] dmg
+[/list]
 [/spoiler]
 
 [size=4][b]Laser, Plasma & Exotic Base Damage[/b][/size]

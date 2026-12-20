@@ -250,8 +250,8 @@ Perk Changes
 
 Locational Damage Modifiers Comparison (Vanilla -> Modified)
 ------------------------------------------------------------
-Only changed values are listed below ('-' means unchanged from vanilla Fallout 4). Unchanged BPTD
-records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin.
+Only changed values are listed below. Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty
+Prime, Animatronic Alien) are omitted from the plugin.
 
 | Body Part Data       | Head (Vanilla -> Mod) | Body (Vanilla -> Mod) | Limbs (Vanilla -> Mod) | Special Parts (Vanilla -> Mod)                          |
 |----------------------|-----------------------|-----------------------|------------------------|---------------------------------------------------------|

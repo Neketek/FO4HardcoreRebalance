@@ -209,61 +209,59 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 
 [size=4][b]Locational Damage Modifiers Comparison (Vanilla -> Modified)[/b][/size]
 [spoiler="50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"]
-[i]Only changed values are listed below ('-' means unchanged from vanilla Fallout 4). Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin.[/i]
-[code]
-| Body Part Data       | Head (Vanilla -> Mod) | Body (Vanilla -> Mod) | Limbs (Vanilla -> Mod) | Special Parts (Vanilla -> Mod)                          |
-|----------------------|-----------------------|-----------------------|------------------------|---------------------------------------------------------|
-| Alien                | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Assaultron           | 0.33x -> 2.5x         | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
-| Bloatfly             | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Bloodbug             | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Brahmin              | 0.5x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
-| Cat                  | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Deathclaw            | 1x -> 2.5x            | 0.33x -> 1x           | 0.5x-1x -> 0.75x       | -                                                       |
-| DLC03_Angler         | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
-| DLC03_FogCrawler     | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
-| DLC03_Gulper         | 1.5x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
-| DLC03_HermitCrab     | 1.5x -> 2.5x          | -                     | 0.5x-1x -> 0.75x       | -                                                       |
-| DLC03_MutatedWolf    | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| DLC03_RadChicken     | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| DLC03_RadRabbit      | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| DLC03_TurretDefender | -                     | 0.5x -> 1x            | -                      | Combat Inhibitor: 0.1x -> 2.5x                          |
-| DLC03RoboBrain       | 0.8x -> 2.5x          | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
-| DLC04_Bloodworm      | 2x -> 2.5x            | -                     | -                      | -                                                       |
-| DLC04_CaveCricket    | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| DLC04_RadAnt         | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| DLC04_RadRat         | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Dogmeat              | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| FeralGhoul           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| FeralGhoulGlowingOne | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| FEVHound             | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
-| Gorilla              | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Human                | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Mirelurk             | 2x -> 2.5x            | -                     | 0.5x-1x -> 0.75x       | -                                                       |
-| MirelurkHunter       | 1.5x -> 2.5x          | -                     | 0.33x-1x -> 0.75x      | -                                                       |
-| MirelurkKing         | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| MirelurkQueen        | 1x -> 2.5x            | 0.5x -> 1x            | 0.5x-1x -> 0.75x       | Spouts: 1x -> 2.5x                                      |
-| Molerat              | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| MrHandy              | -                     | -                     | 1x -> 0.75x            | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x |
-| PowerArmor           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Protectron           | 0.33x -> 2.5x         | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
-| RadRoach             | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Radscorpion          | 2x -> 2.5x            | -                     | 0.5x-1x -> 0.75x       | Stinger: 1x -> 2x                                       |
-| RadStag              | 1.25x-2x -> 2.5x      | -                     | 1x -> 0.75x            | -                                                       |
-| RaiderDog            | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| RoboBrain            | 0.8x -> 2.5x          | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
-| SentryBot            | 0.8x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
-| Stingwing            | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| SuperMutant          | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| SupermutantBehemoth  | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| Synth (Gen 1)        | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| SynthGen2            | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| TurretBubble         | -                     | 0.5x -> 1x            | -                      | Combat Inhibitor: 0.1x -> 2.5x                          |
-| TurretTripod         | -                     | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
-| TurretWorkshop       | -                     | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
-| ViciousDog           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
-| YaoGuai              | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
-[/code]
+[i]Only changed values are listed below. Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin.[/i]
+[list]
+[*][b]Alien:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Assaultron:[/b] Head 0.33x -> 2.5x | Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
+[*][b]Bloatfly:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Bloodbug:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Brahmin:[/b] Head 0.5x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Cat:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Deathclaw:[/b] Head 1x -> 2.5x | Body 0.33x -> 1x | Limbs 0.5x-1x -> 0.75x
+[*][b]DLC03_Angler:[/b] Head 1.25x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC03_FogCrawler:[/b] Head 1.25x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC03_Gulper:[/b] Head 1.5x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC03_HermitCrab:[/b] Head 1.5x -> 2.5x | Limbs 0.5x-1x -> 0.75x
+[*][b]DLC03_MutatedWolf:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC03_RadChicken:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC03_RadRabbit:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC03_TurretDefender:[/b] Body 0.5x -> 1x | Combat Inhibitor: 0.1x -> 2.5x
+[*][b]DLC03RoboBrain:[/b] Head 0.8x -> 2.5x | Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
+[*][b]DLC04_Bloodworm:[/b] Head 2x -> 2.5x
+[*][b]DLC04_CaveCricket:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC04_RadAnt:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]DLC04_RadRat:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Dogmeat:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]FeralGhoul:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]FeralGhoulGlowingOne:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]FEVHound:[/b] Head 1.25x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Gorilla:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Human:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Mirelurk:[/b] Head 2x -> 2.5x | Limbs 0.5x-1x -> 0.75x
+[*][b]MirelurkHunter:[/b] Head 1.5x -> 2.5x | Limbs 0.33x-1x -> 0.75x
+[*][b]MirelurkKing:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]MirelurkQueen:[/b] Head 1x -> 2.5x | Body 0.5x -> 1x | Limbs 0.5x-1x -> 0.75x | Spouts: 1x -> 2.5x
+[*][b]Molerat:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]MrHandy:[/b] Limbs 1x -> 0.75x | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x
+[*][b]PowerArmor:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Protectron:[/b] Head 0.33x -> 2.5x | Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
+[*][b]RadRoach:[/b] Head 1x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Radscorpion:[/b] Head 2x -> 2.5x | Limbs 0.5x-1x -> 0.75x | Stinger: 1x -> 2x
+[*][b]RadStag:[/b] Head 1.25x-2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]RaiderDog:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]RoboBrain:[/b] Head 0.8x -> 2.5x | Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
+[*][b]SentryBot:[/b] Head 0.8x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Stingwing:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]SuperMutant:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]SupermutantBehemoth:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]Synth (Gen 1):[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]SynthGen2:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]TurretBubble:[/b] Body 0.5x -> 1x | Combat Inhibitor: 0.1x -> 2.5x
+[*][b]TurretTripod:[/b] Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
+[*][b]TurretWorkshop:[/b] Limbs 1x -> 0.75x | Combat Inhibitor: 1x -> 2.5x
+[*][b]ViciousDog:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x
+[*][b]YaoGuai:[/b] Head 1.25x -> 2.5x | Limbs 1x -> 0.75x
+[/list]
 [/spoiler]
 
 [line]

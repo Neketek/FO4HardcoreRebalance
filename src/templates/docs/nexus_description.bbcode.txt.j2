@@ -51,9 +51,11 @@
 {% if block.note is defined and block.note -%}
 [i]{{ block.note | bbcode }}[/i]
 {% endif -%}
-[code]
-{{ block | ascii_table }}
-[/code]
+[list]
+{% for row_item in block | table_list_items -%}
+[*]{{ row_item | bbcode }}
+{% endfor -%}
+[/list]
 {% elif block.type == "groups" -%}
 {% for group in block.groups -%}
 [b]{{ group.title | bbcode }}[/b]
@@ -88,10 +90,10 @@
 
 {% endif -%}
 {% endfor %}
-{% if github_url %}
-
-[b]Source Code & Balance Configs (GitHub):[/b] [url={{ github_url }}]{{ github_url }}[/url]
 {% endif %}
+
+{% if github_url %}
+[b]Source Code & Balance Configs (GitHub):[/b] [url={{ github_url }}]{{ github_url }}[/url]
 {% endif %}
 
 {% if doc.installation is defined and doc.installation %}

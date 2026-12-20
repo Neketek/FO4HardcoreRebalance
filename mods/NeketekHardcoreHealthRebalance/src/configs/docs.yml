@@ -124,8 +124,9 @@ technical_details:
     spoiler: "50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"
     blocks:
       - type: table
-        note: "Only changed values are listed below ('-' means unchanged from vanilla Fallout 4). Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin."
+        note: "Only changed values are listed below. Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin."
         columns: ["Body Part Data", "Head (Vanilla -> Mod)", "Body (Vanilla -> Mod)", "Limbs (Vanilla -> Mod)", "Special Parts (Vanilla -> Mod)"]
+        list_labels: ["", "Head", "Body", "Limbs", ""]
         align: ["l", "l", "l", "l", "l"]
         rows:
           - ["Alien", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]

@@ -110,6 +110,7 @@ technical_details:
     blocks:
       - type: table
         table_ref: nhwr_calibers
+        bbcode_row: "**{1}** ({0}): {2} J -> **{3}** dmg"
         note: "Formula: Ammo = round({{ ammo_formula.ke_mult }} * KE^{{ ammo_formula.ke_exp }} * damage_mult) + {{ ammo_formula.damage_offset }}. Ballistic weapons add +{{ weapon.base.pistol }} Pistol / +{{ weapon.base.rifle }} Rifle & Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +{{ weapon.gauss_base }} -> {{ weapon.gauss_total }} total; .50 BMG Rifle = {{ weapon['50bmg_total'] }} total)."
 
   - title: "Laser, Plasma & Exotic Base Damage"

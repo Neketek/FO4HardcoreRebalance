@@ -2,15 +2,6 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 
 [i]Note (v2.0.0): Because NHWR v2.0.0 runs on a vanilla-aligned 1x scale (with melee scaled via perks and explosives scaled globally via [font=Courier New]NHWR_Core_Perks_ExplosiveScaling.esp[/font]), third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) work out of the box and no longer require override patches here.[/i]
 
-[size=4][b]Author's Note[/b][/size]
-I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
-
-I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic, but overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way. Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit abomination, but in the end I'm using standard damage logic with shared armor because I can wear a hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you progress to better equipment, while never staying 100% safe for the player. One-shots will happen — that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes things reasonably less difficult.
-
-For a bit of context, this isn't my first modding rodeo — I've just never released anything before. I also picked this project to test and learn agentic/semantic programming and see how it works for me as a software engineer with years of experience.
-
-That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
-
 [b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]
 
 [size=4][b]Installation & Requirements[/b][/size]
@@ -70,49 +61,47 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [size=4][b]Munitions Caliber Table[/b][/size]
 [spoiler="All 39 Munitions Calibers (ammo/NHWRP/munitions_ammo.ini)"]
 [i]Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5).[/i]
-[code]
-| Caliber                        | KE (J) | Ammo Damage |
-|--------------------------------|-------:|------------:|
-| .25 ACP                        |     90 |          14 |
-| .22 LR [ANCHOR]                |    160 |          18 |
-| .32 ACP                        |    180 |          18 |
-| .455 Webley                    |    340 |          23 |
-| 5.7x28mm                       |    350 |          24 |
-| 9x19mm Parabellum              |    480 |          27 |
-| 7.62x25mm Tokarev              |    540 |          28 |
-| .40 S&W                        |    540 |          28 |
-| Gyrojet Round                  |    650 |          30 |
-| 9x39mm Subsonic                |    690 |          31 |
-| .357 Magnum                    |    740 |          32 |
-| .44-40 WCF                     |    850 |          34 |
-| .30 Carbine                    |  1,310 |          41 |
-| 5.45x39mm                      |  1,350 |          42 |
-| 4.7mm Caseless                 |  1,430 |          43 |
-| .223 Remington                 |  1,690 |          46 |
-| .50 Caliber Black Powder Ball  |  1,720 |          46 |
-| 12.7mm / .50 AE                |  1,960 |          49 |
-| .410 Gauge Shell (x1.5)        |  1,100 |          55 |
-| .30-30 Winchester (x1.1)       |  2,580 |          61 |
-| .280 British (x1.1)            |  2,700 |          62 |
-| 6.5mm Creedmoor (x1.15)        |  3,070 |          69 |
-| .303 British (x1.15)           |  3,110 |          69 |
-| 14mm Heavy Pistol (x1.15)      |  3,200 |          70 |
-| 20 Gauge Shell (x1.5)          |  2,200 |          75 |
-| 7.62x54mmR Rimmed (x1.2)       |  3,580 |          77 |
-| 7.92x57mm / 8mm Mauser (x1.2)  |  3,720 |          78 |
-| .30-06 Springfield (x1.2)      |  3,800 |          79 |
-| .300 Winchester Magnum (x1.35) |  4,750 |          98 |
-| 8 Gauge Shell (x1.75)          |  5,500 |         135 |
-| .500 Nitro Express (x2)        |  7,940 |         183 |
-| 4 Gauge Shell (x2)             |  8,500 |         189 |
-| 20mm Anti-Materiel (x3.5)      | 42,000 |         722 |
-| BB Pellet                      |     10 |           3 |
-| Dart                           |     25 |           5 |
-| Nail                           |     90 |           7 |
-| Needler Cartridge              |    120 |           8 |
-| Arrow (broadhead)              |    110 |          15 |
-| Crossbow Bolt (broadhead)      |    165 |          18 |
-[/code]
+[list]
+[*][b].25 ACP:[/b] 90 J -> [b]14[/b] dmg
+[*][b].22 LR [ANCHOR]:[/b] 160 J -> [b]18[/b] dmg
+[*][b].32 ACP:[/b] 180 J -> [b]18[/b] dmg
+[*][b].455 Webley:[/b] 340 J -> [b]23[/b] dmg
+[*][b]5.7x28mm:[/b] 350 J -> [b]24[/b] dmg
+[*][b]9x19mm Parabellum:[/b] 480 J -> [b]27[/b] dmg
+[*][b]7.62x25mm Tokarev:[/b] 540 J -> [b]28[/b] dmg
+[*][b].40 S&W:[/b] 540 J -> [b]28[/b] dmg
+[*][b]Gyrojet Round:[/b] 650 J -> [b]30[/b] dmg
+[*][b]9x39mm Subsonic:[/b] 690 J -> [b]31[/b] dmg
+[*][b].357 Magnum:[/b] 740 J -> [b]32[/b] dmg
+[*][b].44-40 WCF:[/b] 850 J -> [b]34[/b] dmg
+[*][b].30 Carbine:[/b] 1,310 J -> [b]41[/b] dmg
+[*][b]5.45x39mm:[/b] 1,350 J -> [b]42[/b] dmg
+[*][b]4.7mm Caseless:[/b] 1,430 J -> [b]43[/b] dmg
+[*][b].223 Remington:[/b] 1,690 J -> [b]46[/b] dmg
+[*][b].50 Caliber Black Powder Ball:[/b] 1,720 J -> [b]46[/b] dmg
+[*][b]12.7mm / .50 AE:[/b] 1,960 J -> [b]49[/b] dmg
+[*][b].410 Gauge Shell (x1.5):[/b] 1,100 J -> [b]55[/b] dmg
+[*][b].30-30 Winchester (x1.1):[/b] 2,580 J -> [b]61[/b] dmg
+[*][b].280 British (x1.1):[/b] 2,700 J -> [b]62[/b] dmg
+[*][b]6.5mm Creedmoor (x1.15):[/b] 3,070 J -> [b]69[/b] dmg
+[*][b].303 British (x1.15):[/b] 3,110 J -> [b]69[/b] dmg
+[*][b]14mm Heavy Pistol (x1.15):[/b] 3,200 J -> [b]70[/b] dmg
+[*][b]20 Gauge Shell (x1.5):[/b] 2,200 J -> [b]75[/b] dmg
+[*][b]7.62x54mmR Rimmed (x1.2):[/b] 3,580 J -> [b]77[/b] dmg
+[*][b]7.92x57mm / 8mm Mauser (x1.2):[/b] 3,720 J -> [b]78[/b] dmg
+[*][b].30-06 Springfield (x1.2):[/b] 3,800 J -> [b]79[/b] dmg
+[*][b].300 Winchester Magnum (x1.35):[/b] 4,750 J -> [b]98[/b] dmg
+[*][b]8 Gauge Shell (x1.75):[/b] 5,500 J -> [b]135[/b] dmg
+[*][b].500 Nitro Express (x2):[/b] 7,940 J -> [b]183[/b] dmg
+[*][b]4 Gauge Shell (x2):[/b] 8,500 J -> [b]189[/b] dmg
+[*][b]20mm Anti-Materiel (x3.5):[/b] 42,000 J -> [b]722[/b] dmg
+[*][b]BB Pellet:[/b] 10 J -> [b]3[/b] dmg
+[*][b]Dart:[/b] 25 J -> [b]5[/b] dmg
+[*][b]Nail:[/b] 90 J -> [b]7[/b] dmg
+[*][b]Needler Cartridge:[/b] 120 J -> [b]8[/b] dmg
+[*][b]Arrow (broadhead):[/b] 110 J -> [b]15[/b] dmg
+[*][b]Crossbow Bolt (broadhead):[/b] 165 J -> [b]18[/b] dmg
+[/list]
 [/spoiler]
 
 [size=4][b]Munitions Energy Weapons[/b][/size]
@@ -124,14 +113,12 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]DegenerateDak Custom Shotgun Spread Table[/b][/size]
 [spoiler="Custom Shotgun Aim Models (aimModel/NHWRP/degenerate_dak_shotgun_spread.ini)"]
-[code]
-| Mod                                                       | Aim Model (Plugin)                             | Cone Min/Max (Orig -> Mod) | ADS (0.75x) |
-|-----------------------------------------------------------|------------------------------------------------|----------------------------|------------:|
-| The Assault Shotgun (Prototype AA12)                      | 00DakAA12_AM (DakProtoAA12.esp)                | 12/12 deg -> 5.0/6.5 deg   |     3.8 deg |
-| Lever Action Shotgun (Winchester 1887 Terminator Shotgun) | 00Dak1887Shotgun_AM (Dak1887.esp)              | 12/12 deg -> 4.5/6.0 deg   |     3.4 deg |
-| The Marine Shotgun - Prototype SW Burst Shotgun           | 00CWBurstShotgun_AM (CWBurstShotgun.esp)       | 12/14 deg -> 5.0/7.0 deg   |     3.8 deg |
-| Commonwealth Weaponry Shotgun Revolver                    | 00CWShotgunRevolver_AM (CWShotgunRevolver.esp) | 16/16 deg -> 6.5/8.0 deg   |     4.9 deg |
-[/code]
+[list]
+[*][b]The Assault Shotgun (Prototype AA12)[/b] ([font=Courier New]00DakAA12_AM (DakProtoAA12.esp)[/font]): 12/12 deg -> 5.0/6.5 deg (ADS: 3.8 deg)
+[*][b]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/b] ([font=Courier New]00Dak1887Shotgun_AM (Dak1887.esp)[/font]): 12/12 deg -> 4.5/6.0 deg (ADS: 3.4 deg)
+[*][b]The Marine Shotgun - Prototype SW Burst Shotgun[/b] ([font=Courier New]00CWBurstShotgun_AM (CWBurstShotgun.esp)[/font]): 12/14 deg -> 5.0/7.0 deg (ADS: 3.8 deg)
+[*][b]Commonwealth Weaponry Shotgun Revolver[/b] ([font=Courier New]00CWShotgunRevolver_AM (CWShotgunRevolver.esp)[/font]): 16/16 deg -> 6.5/8.0 deg (ADS: 4.9 deg)
+[/list]
 [/spoiler]
 
 [size=4][b]DegenerateDak Armored Outfits (+ObjectTypeArmor)[/b][/size]

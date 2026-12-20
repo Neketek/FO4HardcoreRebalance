@@ -1,8 +1,7 @@
-# Master Author's Note shared across NHHR, NHWR, and NHWRP.
-# Rendered into each mod's README.txt and NEXUS_DESCRIPTION.bbcode.txt via `uv run scripts/render_docs.py`.
-# - NHHR:  [shared_intro, shared_background, shared_outro]
-# - NHWR:  [shared_intro, weapon_rebalance, shared_background, shared_outro]
-# - NHWRP: [shared_intro, weapon_rebalance, shared_background, shared_outro]
+# Master Author's Note shared across NHHR and NHWR (and GitHub URL shared across all active mods).
+# Rendered into README.txt and NEXUS_DESCRIPTION.bbcode.txt via `uv run scripts/render_docs.py`.
+# - NHHR: [shared_intro, shared_background, shared_outro]
+# - NHWR: [shared_intro, weapon_rebalance, shared_background, shared_outro]
 
 title: "Author's Note"
 github_url: "https://github.com/Neketek/FO4HardcoreRebalance"
