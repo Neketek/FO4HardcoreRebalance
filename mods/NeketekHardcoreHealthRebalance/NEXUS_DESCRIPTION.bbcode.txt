@@ -1,3 +1,8 @@
+I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
+
+[line]
 This is a simple mod I felt the need to make because no other mod had the exact parameters I wanted. I tried a lot of different health normalization mods, but some were not very reliable and others had extra features I didn't need — so the only way forward to enjoy the game was to make my own.
 
 In practical terms, this mod rebalances player, NPC, and creature HP, DR, and ER. It also disables HP level scaling so player health relies only on Endurance and perks.
@@ -5,11 +10,6 @@ In practical terms, this mod rebalances player, NPC, and creature HP, DR, and ER
 As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) around humans with HP pools in the 120–160 range (matching a max Life Giver player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage curve and summed global armor (0 = unarmored flesh, 15–20 = tough hides & skin-only HP tanks, 25–40 = light metal/synths/thin chitin, 40–70 = medium carapaces, standard robots & huge bosses, 65–115 = heavy military bots & apex predators, 120–160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0–15 ER, while Assaultrons & Sentry Bots carry 45–65 ER).
 
 The mod is designed to be used with its companion mod [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] on Fallout 4's vanilla damage curve (with optional [b]DirectHit[/b] locational armor support via NHWR's included 3.0x [code]DirectHit.ini[/code]).
-
-[size=4][b]Author's Note[/b][/size]
-I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
-
-That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
 [size=4][b]HP, DR & ER Reference[/b][/size]
 [spoiler="All Races, Player & Bosses (HP / DR / ER)"]

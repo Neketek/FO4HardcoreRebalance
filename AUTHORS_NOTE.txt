@@ -1,6 +1,7 @@
-Author's Note (Master Copy — NHHR, NHWR & NHWRP)
-================================================
-Keep this master file in sync when updating the author's message across released mods.
+Author's Intro Message (Master Copy — NHHR, NHWR & NHWRP)
+=========================================================
+Keep this master file in sync when updating the opening intro message across released mods.
+Placed at the top of each mod's NEXUS_DESCRIPTION.bbcode.txt and README.txt with NO "Author's Note" heading.
 - NHHR:  [Shared Intro] + [Shared Outro]
 - NHWR:  [Shared Intro] + [Weapon Rebalance Section] + [Shared Outro]
 - NHWRP: [Shared Intro] + [Weapon Rebalance Section] + [Shared Outro]

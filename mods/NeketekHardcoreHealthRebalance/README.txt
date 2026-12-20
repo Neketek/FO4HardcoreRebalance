@@ -6,6 +6,22 @@ scaling on reload. Either remove GCM (or disable its "Apply settings on load"), 
 iEnableReCalculateStatsWithSaveLoad=0 in F4SE\Plugins\RobCo_Patcher.ini.
 *****************************************************************
 
+I spent the better part of a week tailoring values, trying different approaches, and ended up with
+something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered
+me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I
+don't feel like there will be a lot of them. Still, if you notice that something feels stupidly
+balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is
+ridiculous, but that's the point. In such cases, please consider that you can make it harder by
+simply not going the most OP route — in this specific case, by building her as a melee bot or just
+not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is
+yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability
+to challenge yourself, and the challenge will be challenging.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
+because it seems I found zen.
+
+---
+
 Runtime health and resistance normalization for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World),
 balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) for Neketek Hardcore Weapon Rebalance
 using Fallout 4's vanilla damage curve (with optional DirectHit locational armor support).
@@ -105,22 +121,6 @@ Installation & Notes
     bash, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
   * DirectHit (Optional) — Locational armor and destructible Power Armor health negation
     (use NHWR's included 3.0x DirectHit.ini so locational armor matches vanilla summed armor).
-
-Author's Note
--------------
-I spent the better part of a week tailoring values, trying different approaches, and ended up with
-something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered
-me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I
-don't feel like there will be a lot of them. Still, if you notice that something feels stupidly
-balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is
-ridiculous, but that's the point. In such cases, please consider that you can make it harder by
-simply not going the most OP route — in this specific case, by building her as a melee bot or just
-not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is
-yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability
-to challenge yourself, and the challenge will be challenging.
-
-That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
-because it seems I found zen.
 
 Credits & Inspiration
 ---------------------

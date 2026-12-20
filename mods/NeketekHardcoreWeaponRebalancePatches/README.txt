@@ -1,6 +1,34 @@
 Neketek Hardcore Weapon Rebalance Patches (RobCo Patcher Edition)
 =================================================================
 
+I spent the better part of a week tailoring values, trying different approaches, and ended up with
+something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered
+me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I
+don't feel like there will be a lot of them. Still, if you notice that something feels stupidly
+balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is
+ridiculous, but that's the point. In such cases, please consider that you can make it harder by
+simply not going the most OP route — in this specific case, by building her as a melee bot or just
+not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is
+yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability
+to challenge yourself, and the challenge will be challenging.
+
+I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic, but
+overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way.
+Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's
+weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I
+recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit
+abomination, but in the end I'm using standard damage logic with shared armor because I can wear a
+hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more
+fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you
+progress to better equipment, while never staying 100% safe for the player. One-shots will happen —
+that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes
+things reasonably less difficult.
+
+That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
+because it seems I found zen.
+
+---
+
 Modular RobCo Patcher compatibility patch pack extending Neketek Hardcore Weapon Rebalance v2.0.0
 to third-party ammo, energy caliber, custom shotgun AimModel, and armored outfit mods — zero ESPs,
 zero hard masters. RobCo Patcher automatically skips rules for any plugin not present in your load order.
@@ -123,34 +151,6 @@ consistently when wearing them:
 - Vintage Revolver (CWSchofeild.esp): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
 - The Light Machine Gun (CW-NVLMG.esp): Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
 - The Wratchet (CWWratchet.esp): Armored Letterman's Jacket (12/22)
-
-Author's Note
--------------
-I spent the better part of a week tailoring values, trying different approaches, and ended up with
-something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered
-me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I
-don't feel like there will be a lot of them. Still, if you notice that something feels stupidly
-balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is
-ridiculous, but that's the point. In such cases, please consider that you can make it harder by
-simply not going the most OP route — in this specific case, by building her as a melee bot or just
-not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is
-yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability
-to challenge yourself, and the challenge will be challenging.
-
-I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic, but
-overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way.
-Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's
-weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I
-recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit
-abomination, but in the end I'm using standard damage logic with shared armor because I can wear a
-hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more
-fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you
-progress to better equipment, while never staying 100% safe for the player. One-shots will happen —
-that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes
-things reasonably less difficult.
-
-That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
-because it seems I found zen.
 
 Credits
 -------
