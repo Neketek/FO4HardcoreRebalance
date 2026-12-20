@@ -9,9 +9,12 @@ I tried a lot of values and ended up using a more arcadey approach to balancing 
 
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
+[b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]
+
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url][/b] v2.0.0, [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0, F4SE, Address Library, and RobCo Patcher ([code]iEnableAmmoPatching=1[/code], [code]iEnableWeaponPatching=1[/code], [code]iEnableArmorPatching=1[/code], [code]iEnableAimModelPatching=1[/code]).
+[*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher ([code]iEnableAmmoPatching=1[/code], [code]iEnableWeaponPatching=1[/code], [code]iEnableArmorPatching=1[/code], [code]iEnableAimModelPatching=1[/code]).
+[*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url][/b] v2.0.0 — strongly recommended alongside NHWR, not a hard requirement.
 [*][b]Install Order:[/b] Pure RobCo Patcher INI files with zero [code].esp[/code] plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
 [*][b]Other Weapon Mods:[/b] Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or standard keywords are already handled automatically by core NHWR + the Munitions patch.
 [/list]
@@ -24,8 +27,8 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]Recommendations & Companion Mods[/b][/size]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (v2.0.0 — Required):[/b] Core 120-160 HP & vanilla-curve resistance rebalance.
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Required):[/b] Core Vanilla + DLC weapon, ammo, explosive scaling, and perk overhaul.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Hard Requirement):[/b] Core Vanilla + DLC weapon, ammo, explosive scaling, and perk overhaul that this patch pack extends.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (v2.0.0 — Soft Requirement / Strongly Recommended):[/b] Core 120-160 HP & vanilla-curve resistance rebalance designed to pair with NHWR.
 [*][b][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - An Ammo Expansion Project[/url]:[/b] Highly recommended if using modern or lore-friendly weapon mods — all 39 calibers and Munitions energy weapons are pre-calibrated here.
 [/list]
 

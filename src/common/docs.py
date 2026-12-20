@@ -704,6 +704,7 @@ def render_mod_docs(mod: ModInfo, *, check: bool = False) -> DocsOutput:
         "doc": doc,
         "authors_note_title": authors_note.get("title", "Author's Note"),
         "authors_note_paragraphs": note_paragraphs,
+        "github_url": authors_note.get("github_url", ""),
     }
 
     readme_text = _normalize_output(env.get_template("readme.txt.j2").render(**render_ctx))

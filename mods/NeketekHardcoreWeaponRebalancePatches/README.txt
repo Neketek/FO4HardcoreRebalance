@@ -40,11 +40,15 @@ things reasonably less difficult.
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
 because it seems I found zen.
 
+Source Code & Balance Configs (GitHub): https://github.com/Neketek/FO4HardcoreRebalance
+
 Installation & Requirements
 ---------------------------
-- Hard Requirements: Neketek Hardcore Health Rebalance v2.0.0, Neketek Hardcore Weapon Rebalance
-  v2.0.0, F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1, iEnableWeaponPatching=1,
+- Hard Requirements: Neketek Hardcore Weapon Rebalance v2.0.0 (the only mod hard requirement), plus
+  F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1, iEnableWeaponPatching=1,
   iEnableArmorPatching=1, iEnableAimModelPatching=1).
+- Soft Requirement (Recommended): Neketek Hardcore Health Rebalance v2.0.0 — strongly recommended
+  alongside NHWR, not a hard requirement.
 - Install Order: Pure RobCo Patcher INI files with zero .esp plugins. Install cleanly (replacing the
   mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
 - Other Weapon Mods: Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim
@@ -59,10 +63,10 @@ Incompatibilities
 
 Recommendations & Companion Mods
 --------------------------------
-- Neketek Hardcore Health Rebalance (v2.0.0 — Required): Core 120-160 HP & vanilla-curve resistance
-  rebalance.
-- Neketek Hardcore Weapon Rebalance (v2.0.0 — Required): Core Vanilla + DLC weapon, ammo, explosive
-  scaling, and perk overhaul.
+- Neketek Hardcore Weapon Rebalance (v2.0.0 — Hard Requirement): Core Vanilla + DLC weapon, ammo,
+  explosive scaling, and perk overhaul that this patch pack extends.
+- Neketek Hardcore Health Rebalance (v2.0.0 — Soft Requirement / Strongly Recommended): Core 120-160
+  HP & vanilla-curve resistance rebalance designed to pair with NHWR.
 - Munitions - An Ammo Expansion Project: Highly recommended if using modern or lore-friendly weapon
   mods — all 39 calibers and Munitions energy weapons are pre-calibrated here.
 

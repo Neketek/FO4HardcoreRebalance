@@ -88,6 +88,10 @@
 
 {% endif -%}
 {% endfor %}
+{% if github_url %}
+
+[b]Source Code & Balance Configs (GitHub):[/b] [url={{ github_url }}]{{ github_url }}[/url]
+{% endif %}
 {% endif %}
 
 {% if doc.installation is defined and doc.installation %}

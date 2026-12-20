@@ -15,4 +15,4 @@
   * Life Giver (NHHR_Opt_Perk_LifeGiver.esp): Max HP bonus restored to vanilla +20 / +40 / +60 while keeping the reduced Rank 3 out-of-combat regeneration rate (0.1%/s vs vanilla 0.5%/s).
   * Medic (NHHR_Opt_Perk_Medic.esp): lowered level requirements to Lv 1 / 6 / 12 / 18 (was Lv 1 / 12 / 24 / 36) to align with the 4-rank perk cadence.
   * Removed NHHR_Opt_Perk_Cannibal.esp (vanilla Cannibal healing fits the new 160 HP scale without an override).
-- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 requires NHWR v2.0.0 (and pairs cleanly with optional DirectHit using NHWR's included 3.0x DirectHit.ini).
+- Updating mid-save: install cleanly (replacing the mod folder so removed plugins are not left behind). NHHR v2.0.0 has no hard mod dependencies (designed around NHWR v2.0.0 as a soft requirement / strongly recommended companion, and pairs cleanly with optional DirectHit using NHWR's included 3.0x DirectHit.ini).

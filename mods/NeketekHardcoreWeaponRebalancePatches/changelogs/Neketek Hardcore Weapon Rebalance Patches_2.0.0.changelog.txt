@@ -9,4 +9,4 @@
   * Removed DegenerateDak Melee Pack patch (weapon/NHWRP/degenerate_dak_melee.ini).
   * Removed Munitions Explosives patch (explosion/NHWRP/munitions_explosives.ini).
   * Removed DegenerateDak Explosive Pack patches (explosion/NHWRP/degenerate_dak_explosive_pack.ini and weapon/NHWRP/degenerate_dak_explosive_pack.ini).
-- Updating mid-save: install cleanly (replacing the mod folder so removed INIs are cleared). Requires NHHR v2.0.0 and NHWR v2.0.0.
+- Updating mid-save: install cleanly (replacing the mod folder so removed INIs are cleared). Hard requirement: NHWR v2.0.0 (NHHR v2.0.0 is strongly recommended as a soft requirement).

@@ -16,9 +16,12 @@ I tried a lot of values and ended up using a more arcadey approach to balancing 
 
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
+[b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]
+
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements:[/b] Fallout 4 + Automatron ([code]DLCRobot.esm[/code]), Far Harbor ([code]DLCCoast.esm[/code]), Nuka-World ([code]DLCNukaWorld.esm[/code]), F4SE, Address Library, RobCo Patcher ([code]iEnableAmmoPatching=1[/code], [code]iEnableWeaponPatching=1[/code], [code]iEnableArmorPatching=1[/code], [code]iEnableObjectModificationPatching=1[/code], [code]iEnableNPCPatching=1[/code], [code]iEnableAimModelPatching=1[/code]), and [b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url][/b] v2.0.0.
+[*][b]Hard Requirements (Runtime):[/b] Fallout 4 + Automatron ([code]DLCRobot.esm[/code]), Far Harbor ([code]DLCCoast.esm[/code]), Nuka-World ([code]DLCNukaWorld.esm[/code]), F4SE, Address Library, and RobCo Patcher ([code]iEnableAmmoPatching=1[/code], [code]iEnableWeaponPatching=1[/code], [code]iEnableArmorPatching=1[/code], [code]iEnableObjectModificationPatching=1[/code], [code]iEnableNPCPatching=1[/code], [code]iEnableAimModelPatching=1[/code]). [b]No other mods are hard-required.[/b]
+[*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url][/b] v2.0.0 — NHWR is designed around it, though it has no hard dependency on it.
 [*][b]Plugins:[/b] Enable all 9 [code]NHWR_Core_Perks_*.esp[/code] ESL plugins (only [code]_DLCFactions.esp[/code] requires [code]DLCCoast.esm[/code] & [code]DLCNukaWorld.esm[/code]; all others require [code]Fallout4.esm[/code] only) plus optional plugins ([code]NHWR_Opt_GMST_Experience.esp[/code], [code]NHWR_Opt_Vehicles.esp[/code]) as desired.
 [*][b]Installing or Updating Mid-Save:[/b]
 [list]
@@ -37,7 +40,7 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 
 [size=4][b]Recommendations & Companion Mods[/b][/size]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (v2.0.0 — Required):[/b] Provides the 120-160 HP pools, vanilla-curve creature DR/ER tiers, and 2.5x headshot / 0.75x limb multipliers NHWR is calibrated around.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112502]Neketek Hardcore Health Rebalance[/url] (v2.0.0 — Soft Requirement / Strongly Recommended):[/b] Provides the 120-160 HP pools, vanilla-curve creature DR/ER tiers, and 2.5x headshot / 0.75x limb multipliers NHWR is designed around.
 [*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url] (v2.0.0 — Recommended for Modded Load Orders):[/b] Pure RobCo Patcher companion pack for Munitions and DegenerateDak custom shotguns & armored outfits.
 [*][b]Armor Formula Options:[/b]
 [list]

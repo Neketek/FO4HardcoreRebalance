@@ -28,4 +28,4 @@
     - 4-rank perks (Demolition Expert, Bloody Mess): Lv 1 / 6 / 12 / 18.
     - 3-rank perks (Mister Sandman, Ninja, Black Widow, Lady Killer, Nerd Rage!): Lv 1 / 8 / 16.
     - 2-rank perks (Rooted): Lv 1 / 10.
-- Updating mid-save: install cleanly (replacing the mod folder so removed ESPs and INIs are cleared). NHWR v2.0.0 requires NHHR v2.0.0. On existing saves, add the new global explosive scaling perk to the Player once via console: player.addperk <FE_xx_800>.
+- Updating mid-save: install cleanly (replacing the mod folder so removed ESPs and INIs are cleared). NHWR v2.0.0 has no hard mod dependencies (designed around NHHR v2.0.0 as a soft requirement / strongly recommended companion). On existing saves, add the new global explosive scaling perk to the Player once via console: player.addperk <FE_xx_800>.

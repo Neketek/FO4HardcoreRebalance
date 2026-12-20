@@ -55,12 +55,16 @@ things reasonably less difficult.
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
 because it seems I found zen.
 
+Source Code & Balance Configs (GitHub): https://github.com/Neketek/FO4HardcoreRebalance
+
 Installation & Requirements
 ---------------------------
-- Hard Requirements: Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm), Nuka-World
-  (DLCNukaWorld.esm), F4SE, Address Library, RobCo Patcher (iEnableAmmoPatching=1,
+- Hard Requirements (Runtime): Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm),
+  Nuka-World (DLCNukaWorld.esm), F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1,
   iEnableWeaponPatching=1, iEnableArmorPatching=1, iEnableObjectModificationPatching=1,
-  iEnableNPCPatching=1, iEnableAimModelPatching=1), and Neketek Hardcore Health Rebalance v2.0.0.
+  iEnableNPCPatching=1, iEnableAimModelPatching=1). No other mods are hard-required.
+- Soft Requirement (Recommended): Neketek Hardcore Health Rebalance v2.0.0 — NHWR is designed around
+  it, though it has no hard dependency on it.
 - Plugins: Enable all 9 NHWR_Core_Perks_*.esp ESL plugins (only _DLCFactions.esp requires
   DLCCoast.esm & DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional plugins
   (NHWR_Opt_GMST_Experience.esp, NHWR_Opt_Vehicles.esp) as desired.
@@ -88,9 +92,9 @@ Incompatibilities
 
 Recommendations & Companion Mods
 --------------------------------
-- Neketek Hardcore Health Rebalance (v2.0.0 — Required): Provides the 120-160 HP pools,
-  vanilla-curve creature DR/ER tiers, and 2.5x headshot / 0.75x limb multipliers NHWR is calibrated
-  around.
+- Neketek Hardcore Health Rebalance (v2.0.0 — Soft Requirement / Strongly Recommended): Provides the
+  120-160 HP pools, vanilla-curve creature DR/ER tiers, and 2.5x headshot / 0.75x limb multipliers
+  NHWR is designed around.
 - Neketek Hardcore Weapon Rebalance Patches (v2.0.0 — Recommended for Modded Load Orders): Pure
   RobCo Patcher companion pack for Munitions and DegenerateDak custom shotguns & armored outfits.
 - Armor Formula Options:

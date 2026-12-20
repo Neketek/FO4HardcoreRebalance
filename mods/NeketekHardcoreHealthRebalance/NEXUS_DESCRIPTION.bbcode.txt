@@ -9,9 +9,12 @@ I spent the better part of a week tailoring values, trying different approaches,
 
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
+[b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]
+
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements:[/b] Fallout 4 + Automatron ([code]DLCRobot.esm[/code]), Far Harbor ([code]DLCCoast.esm[/code]), Nuka-World ([code]DLCNukaWorld.esm[/code]), F4SE, Address Library, and RobCo Patcher ([code]iEnableNPCPatching=1[/code] and [code]iEnableRacePatching=1[/code]).
+[*][b]Hard Requirements (Runtime):[/b] Fallout 4 + Automatron ([code]DLCRobot.esm[/code]), Far Harbor ([code]DLCCoast.esm[/code]), Nuka-World ([code]DLCNukaWorld.esm[/code]), F4SE, Address Library, and RobCo Patcher ([code]iEnableNPCPatching=1[/code] and [code]iEnableRacePatching=1[/code]). [b]No other mods are hard-required.[/b]
+[*][b]Soft Requirement (Recommended):[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] v2.0.0 — NHHR is designed around it, though it has no hard dependency on it.
 [*][b]Plugin Load Order:[/b] All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep [code]Core[/code] plugins enabled for intended balance ([code]Opt[/code] plugins can be toggled freely). Place [code]NHHR_Core_GMST.esp[/code] near the bottom of your load order so nothing overwrites the 4 health GMSTs.
 [*][b]Installing or Updating Mid-Save:[/b]
 [list]
@@ -33,7 +36,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 
 [size=4][b]Recommendations & Companion Mods[/b][/size]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Strongly Recommended):[/b] Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Soft Requirement / Strongly Recommended):[/b] Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
 [*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url] (v2.0.0 — Optional):[/b] Pure RobCo Patcher support for Munitions and DegenerateDak custom shotguns & armored outfits.
 [*][b]DirectHit (Optional):[/b] Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x [code]DirectHit.ini[/code] so locational armor matches summed vanilla armor.
 [/list]
