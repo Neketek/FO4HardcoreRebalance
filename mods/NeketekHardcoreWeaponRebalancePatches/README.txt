@@ -37,6 +37,10 @@ progress to better equipment, while never staying 100% safe for the player. One-
 that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes
 things reasonably less difficult.
 
+For a bit of context, this isn't my first modding rodeo — I've just never released anything before.
+I also picked this project to test and learn agentic/semantic programming and see how it works for
+me as a software engineer with years of experience.
+
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
 because it seems I found zen.
 

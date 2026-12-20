@@ -24,6 +24,7 @@ short_description:
 authors_note_sections:
   - shared_intro
   - weapon_rebalance
+  - shared_background
   - shared_outro
 
 installation:

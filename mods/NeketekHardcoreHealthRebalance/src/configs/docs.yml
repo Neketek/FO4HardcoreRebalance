@@ -23,6 +23,7 @@ short_description:
 
 authors_note_sections:
   - shared_intro
+  - shared_background
   - shared_outro
 
 installation:

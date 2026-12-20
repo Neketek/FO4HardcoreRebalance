@@ -7,6 +7,8 @@ I spent the better part of a week tailoring values, trying different approaches,
 
 I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic, but overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way. Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit abomination, but in the end I'm using standard damage logic with shared armor because I can wear a hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you progress to better equipment, while never staying 100% safe for the player. One-shots will happen — that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes things reasonably less difficult.
 
+For a bit of context, this isn't my first modding rodeo — I've just never released anything before. I also picked this project to test and learn agentic/semantic programming and see how it works for me as a software engineer with years of experience.
+
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
 [b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]

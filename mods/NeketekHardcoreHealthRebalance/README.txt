@@ -27,6 +27,10 @@ just not using Gatlings. Or another example: if you think automatic weapons are 
 is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the
 ability to challenge yourself, and the challenge will be challenging.
 
+For a bit of context, this isn't my first modding rodeo — I've just never released anything before.
+I also picked this project to test and learn agentic/semantic programming and see how it works for
+me as a software engineer with years of experience.
+
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
 because it seems I found zen.
 

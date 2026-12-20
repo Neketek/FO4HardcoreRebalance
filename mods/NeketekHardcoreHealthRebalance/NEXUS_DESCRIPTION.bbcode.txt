@@ -7,6 +7,8 @@ As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + Tr
 [size=4][b]Author's Note[/b][/size]
 I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
 
+For a bit of context, this isn't my first modding rodeo — I've just never released anything before. I also picked this project to test and learn agentic/semantic programming and see how it works for me as a software engineer with years of experience.
+
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
 [b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]
