@@ -42,7 +42,7 @@ recommendations:
   - type: bullets
     items:
       - "**[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504) (v2.0.0 — Hard Requirement):** Core Vanilla + DLC weapon, ammo, explosive scaling, and perk overhaul that this patch pack extends."
-      - "**[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502) (v2.0.0 — Soft Requirement / Strongly Recommended):** Core 120-{{ balance.human_health_max }} HP & vanilla-curve resistance rebalance designed to pair with NHWR."
+      - "**[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502) (v2.0.0 — Soft Requirement / Strongly Recommended):** Core {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} HP & vanilla-curve resistance rebalance designed to pair with NHWR."
       - "**[Munitions - An Ammo Expansion Project](https://www.nexusmods.com/fallout4/mods/66051):** Highly recommended if using modern or lore-friendly weapon mods — all {{ munitions.ammo_count }} calibers and Munitions energy weapons are pre-calibrated here."
 
 technical_details:
@@ -51,7 +51,7 @@ technical_details:
       - type: bullets
         title: "Codeblackcrash & DegenerateDak — Ammo & Energy Calibers"
         items:
-          - "**[Munitions - An Ammo Expansion Project](https://www.nexusmods.com/fallout4/mods/66051)** (`Munitions - An Ammo Expansion.esl`) — Kinetic-energy caliber damage for all {{ munitions.ammo_count }} Munitions ballistic/shotgun/special ammos (from .25 ACP [{{ munitions.min_caliber_dmg }}] up to 20mm Anti-Materiel [{{ munitions.max_caliber_dmg }}]) + SEC ({{ munitions.sec_laser }}E), Electron Charge Pack ({{ munitions.rapid_laser }}E), and Plasma Core/Fuse ({{ munitions.heavy_plasma }}P + {{ munitions.heavy_plasma }}E = {{ munitions.heavy_plasma_total }} total)."
+          - "**[Munitions - An Ammo Expansion Project](https://www.nexusmods.com/fallout4/mods/66051)** (`Munitions - An Ammo Expansion.esl`) — Kinetic-energy caliber damage for all {{ munitions.ammo_count }} Munitions ballistic/shotgun/special ammos (from {{ munitions.min_caliber_name }} [{{ munitions.min_caliber_dmg }}] up to {{ munitions.max_caliber_name }} [{{ munitions.max_caliber_dmg }}]) + SEC ({{ munitions.sec_laser }}E), Electron Charge Pack ({{ munitions.rapid_laser }}E), and Plasma Core/Fuse ({{ munitions.heavy_plasma }}P + {{ munitions.heavy_plasma }}E = {{ munitions.heavy_plasma_total }} total)."
       - type: bullets
         title: "DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods)"
         note: "Tightens non-vanilla shotgun Aim Models to match NHWR's close-quarters spread."

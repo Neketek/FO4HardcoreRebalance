@@ -4,8 +4,8 @@ Each active mod defines ``mods/<ModSlug>/src/configs/docs.yml`` containing its p
 installation/incompatibility/recommendation blocks, and technical detail layout. Shared author
 messaging is loaded from root ``authors_note.yml``, and live balance values/tables (61-race HP/DR/ER,
 ballistic calibers, energy/plasma tiers, PA durability, perks, Munitions tables, shotgun spreads,
-and armored outfits) are pulled directly from the mod's YAML configs so documentation never drifts
-from shipped INIs or ESPs.
+and armored outfits) are pulled directly as raw data from the mod's YAML configs and formatted
+in Jinja2 templates/filters so data stays pure data and formatting stays in the presentation layer.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import jinja2
 
 from src.common.ammo import resolve_ammo_formula, transform_ammo_config
 from src.common.balance import load_ammo_formula, load_balance_basis, load_weapon_base
-from src.common.paths import REPO_ROOT, ModInfo
+from src.common.paths import REPO_ROOT, ModInfo, resolve_mods
 from src.common.robco import format_human_range, load_config
 from src.common.weapons import load_weapon_context
 
@@ -141,22 +141,61 @@ def format_ascii_table(table: dict[str, Any]) -> str:
     return "\n".join([header, separator, *body])
 
 
-def _fmt_num(val: int | float) -> str:
+# ---------------------------------------------------------------------------
+# Presentation filters (keep numeric/list data pure in Python & YAML)
+# ---------------------------------------------------------------------------
+
+
+def fmt_num(val: int | float) -> str:
+    """Format an integer-valued float as '160' and fractional floats cleanly as '2.5'."""
     if isinstance(val, int) or float(val).is_integer():
         return str(int(val))
     return f"{float(val):g}"
 
 
-def _fmt_levels(ranks: list[dict[str, Any]]) -> str:
-    return " / ".join(str(max(1, int(r.get("level", 0)))) for r in ranks)
+def fmt_comma(val: int | float) -> str:
+    """Format an integer with thousands separators (e.g. 1200 -> '1,200')."""
+    return f"{int(round(float(val))):,}"
 
 
-def _fmt_pct_series(values: list[int | float], *, prefix: str = "") -> str:
-    return "/".join(f"{prefix}{_fmt_num(v)}" for v in values) + "%"
+def fmt_fixed(val: int | float, decimals: int = 1) -> str:
+    """Format a number to a fixed decimal width (e.g. 3 -> '3.0')."""
+    return f"{float(val):.{decimals}f}"
 
 
-def _fmt_val_series(values: list[int | float], *, prefix: str = "", sep: str = "/") -> str:
-    return sep.join(f"{prefix}{_fmt_num(v)}" for v in values)
+def fmt_mult(val: int | float, decimals: int | None = None) -> str:
+    """Format a multiplier (e.g. 2.5 -> '2.5x'; pass decimals=1 to force '1.0x')."""
+    if decimals is not None:
+        return f"{float(val):.{decimals}f}x"
+    return f"{fmt_num(val)}x"
+
+
+def fmt_series(
+    values: list[int | float],
+    prefix: str = "",
+    sep: str = "/",
+    suffix: str = "",
+    item_suffix: str = "",
+) -> str:
+    """Join a numeric progression into a formatted string (e.g. [20, 40, 60] -> '+20 / +40 / +60')."""
+    return sep.join(f"{prefix}{fmt_num(v)}{item_suffix}" for v in values) + suffix
+
+
+def fmt_span(
+    values: list[int | float],
+    prefix: str = "",
+    sep: str = "-",
+    suffix: str = "",
+    second_prefix: str = "",
+) -> str:
+    """Format first..last bounds of a numeric list (e.g. [100..200] -> '+100-200%')."""
+    lo, hi = values[0], values[-1]
+    return f"{prefix}{fmt_num(lo)}{sep}{second_prefix}{fmt_num(hi)}{suffix}"
+
+
+# ---------------------------------------------------------------------------
+# Live config data loaders (pure structured data; no display formatting baked in)
+# ---------------------------------------------------------------------------
 
 
 def _load_authors_note() -> dict[str, Any]:
@@ -169,30 +208,56 @@ def _load_directhit_ini(mod: ModInfo) -> dict[str, Any]:
     parser.read(ini_path, encoding="utf-8")
     settings = parser["Settings"]
     return {
-        "armor_mult": f"{float(settings['fArmorMultiplier']):.1f}",
-        "armor_typed_mult": f"{float(settings['fArmorTypedMultiplier']):.1f}",
+        "armor_mult": float(settings["fArmorMultiplier"]),
+        "armor_typed_mult": float(settings["fArmorTypedMultiplier"]),
         "pa_negation": int(settings["iPowerArmorNegation"]),
     }
 
 
-def _build_nhhr_context(mod: ModInfo) -> dict[str, Any]:
+def _load_shared_nhhr_data() -> dict[str, Any]:
+    """Load shared NHHR reference values (limbs & survivability perks) usable across all mods."""
+    nhhr = resolve_mods(["NHHR"])[0]
+    limbs_cfg = load_config(nhhr.esp_configs_dir / "NHHR_Opt_Limbs.yml")
+    lw_cfg = load_config(nhhr.esp_configs_dir / "NHHR_Core_Perk_LoneWanderer.yml")
+    lg_cfg = load_config(nhhr.esp_configs_dir / "NHHR_Opt_Perk_LifeGiver.yml")
+
+    lg_per_rank = int(lg_cfg["hp_bonus_per_rank"])
+    lg_hp = [lg_per_rank * (i + 1) for i in range(len(lg_cfg["ranks"]))]
+    lw_hp = [int(r["hp"]) for r in lw_cfg["ranks"]]
+    lw_cw = [int(r["carry"]) for r in lw_cfg["ranks"]]
+    return {
+        "limbs": {
+            "head": float(limbs_cfg["head_min"]),
+            "eye": float(limbs_cfg["special_eye_min"]),
+            "body": float(limbs_cfg["body_min"]),
+            "limb": float(limbs_cfg["limb"]),
+        },
+        "lg_hp": lg_hp,
+        "lw_hp": lw_hp,
+        "lw_cw": lw_cw,
+    }
+
+
+def _build_nhhr_context(mod: ModInfo, shared_nhhr: dict[str, Any]) -> dict[str, Any]:
     npcs_cfg = load_config(mod.configs_dir / "npc" / "NHHR" / "npcs.yml")
     gmst_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_GMST.yml")
     comp_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_Companions.yml")
     lw_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_Perk_LoneWanderer.yml")
     lg_cfg = load_config(mod.esp_configs_dir / "NHHR_Opt_Perk_LifeGiver.yml")
     medic_cfg = load_config(mod.esp_configs_dir / "NHHR_Opt_Perk_Medic.yml")
-    limbs_cfg = load_config(mod.esp_configs_dir / "NHHR_Opt_Limbs.yml")
 
-    gmst_map = {g["edid"]: g["value"] for g in gmst_cfg["gmsts"]}
+    gmst_map = {g["edid"]: float(g["value"]) for g in gmst_cfg["gmsts"]}
     player_base = int(npcs_cfg["player"]["hp"])
     end_mult = int(gmst_map["fAVDHealthStartEndMult"])
-    lg_per_rank = int(lg_cfg["hp_bonus_per_rank"])
-    lg_ranks = [lg_per_rank * (i + 1) for i in range(len(lg_cfg["ranks"]))]
-    lg_max = lg_ranks[-1]
+    lg_hp = shared_nhhr["lg_hp"]
+    lw_hp = shared_nhhr["lw_hp"]
+    lw_cw = shared_nhhr["lw_cw"]
+    lw_levels = [max(1, int(r["level"])) for r in lw_cfg["ranks"]]
+    lg_levels = [max(1, int(r["perk"]["level"])) for r in lg_cfg["ranks"]]
+
     player_1_end = player_base + end_mult
     player_10_end = player_base + 10 * end_mult
-    player_max = player_10_end + lg_max
+    player_max = player_10_end + lg_hp[-1]
 
     dog_per_tier = int(comp_cfg["dogmeat_health"]["hp_per_tier"])
     dog_tiers = [dog_per_tier * (i + 1) for i in range(5)]
@@ -205,32 +270,25 @@ def _build_nhhr_context(mod: ModInfo) -> dict[str, Any]:
                 break
     dog_total = dog_base + dog_bonus_max
 
-    lw_hps = [int(r["hp"]) for r in lw_cfg["ranks"]]
-    lw_cws = [int(r["carry"]) for r in lw_cfg["ranks"]]
-    lw_lvls = [max(1, int(r["level"])) for r in lw_cfg["ranks"]]
-
     medic_base_dur = int(medic_cfg["base"]["duration"])
     medic_base_rate = float(medic_cfg["base"]["stimpak_hp_per_second"])
     medic_base_rad_rate = float(medic_cfg["base"]["radaway_rads_per_second"])
     medic_base_pct = int(round(medic_base_rate * medic_base_dur))
     medic_base_rads = int(round(medic_base_rad_rate * medic_base_dur))
-    medic_bobble_pct = int(round((float(medic_cfg["bobblehead_mult"]) - 1.0) * 100))
-    medic_ranks = []
-    for idx, r in enumerate(medic_cfg["ranks"], start=1):
-        pct = int(r["heal_pct"])
-        dur = int(r["duration"])
-        rads = pct * 10
-        rate = pct / dur
-        medic_ranks.append(
-            {
-                "rank": idx,
-                "level": max(1, int(r["level"])),
-                "heal_pct": pct,
-                "rads": rads,
-                "duration": dur,
-                "rate": f"{rate:.2f}%/s",
-            }
-        )
+    medic_bobble_mult = float(medic_cfg["bobblehead_mult"])
+    medic_bobble_pct = int(round((medic_bobble_mult - 1.0) * 100))
+    medic_levels = [max(1, int(r["level"])) for r in medic_cfg["ranks"]]
+    medic_ranks = [
+        {
+            "rank": idx,
+            "level": max(1, int(r["level"])),
+            "heal_pct": int(r["heal_pct"]),
+            "rads": int(r["heal_pct"]) * 10,
+            "duration": int(r["duration"]),
+            "rate": int(r["heal_pct"]) / int(r["duration"]),
+        }
+        for idx, r in enumerate(medic_cfg["ranks"], start=1)
+    ]
 
     # Build live 61-race groups directly from npcs.yml.
     section_titles = {
@@ -267,9 +325,8 @@ def _build_nhhr_context(mod: ModInfo) -> dict[str, Any]:
         "Player": [
             f"**Formula:** {player_base} + (END * {end_mult}) + Perks (0 HP per level-up)",
             f"**Base Range:** {player_1_end} HP (1 END) to {player_10_end} HP (10 END)",
-            f"**With Life Giver (Opt ESL):** {_fmt_val_series(lg_ranks, prefix='+', sep=' / ')} HP "
-            f"(up to {player_max} HP at 10 END)",
-            f"**With Lone Wanderer (Core ESL):** {_fmt_val_series(lw_hps, prefix='+', sep=' / ')} HP while solo",
+            f"**With Life Giver (Opt ESL):** {fmt_series(lg_hp, '+', ' / ')} HP (up to {player_max} HP at 10 END)",
+            f"**With Lone Wanderer (Core ESL):** {fmt_series(lw_hp, '+', ' / ')} HP while solo",
         ]
     }
     for sec in npcs_cfg["sections"]:
@@ -290,8 +347,6 @@ def _build_nhhr_context(mod: ModInfo) -> dict[str, Any]:
             suffix = entry_suffixes.get(raw_name, "")
             bucket.append(f"**{label}:** {hp_display} | {dr_str} DR | {er_str} ER{suffix}")
 
-    race_groups = [{"title": k, "items": v} for k, v in grouped.items()]
-
     return {
         "esp": {
             "gmst": gmst_map,
@@ -300,33 +355,30 @@ def _build_nhhr_context(mod: ModInfo) -> dict[str, Any]:
             "player_1_end": player_1_end,
             "player_10_end": player_10_end,
             "player_max": player_max,
-            "dogmeat_tiers": _fmt_val_series(dog_tiers, prefix="+", sep=" / "),
+            "dogmeat_tiers": dog_tiers,
             "dogmeat_bonus_max": dog_bonus_max,
             "dogmeat_total": dog_total,
-            "lw_hp": _fmt_val_series(lw_hps, prefix="+", sep=" / "),
-            "lw_cw": _fmt_val_series(lw_cws, prefix="+", sep=" / "),
-            "lw_levels": " / ".join(str(lvl) for lvl in lw_lvls),
+            "lw_hp": lw_hp,
+            "lw_cw": lw_cw,
+            "lw_levels": lw_levels,
             "lw_ranks": [
-                {"rank": i + 1, "level": lw_lvls[i], "hp": lw_hps[i], "carry": lw_cws[i]} for i in range(len(lw_hps))
+                {"rank": i + 1, "level": lw_levels[i], "hp": lw_hp[i], "carry": lw_cw[i]} for i in range(len(lw_hp))
             ],
-            "lg_hp": _fmt_val_series(lg_ranks, prefix="+", sep=" / "),
-            "lg_levels": _fmt_levels([r["perk"] for r in lg_cfg["ranks"]]),
-            "lg_regen": f"{lg_cfg['heal_rate_rank3']:g}%",
+            "lg_hp": lg_hp,
+            "lg_levels": lg_levels,
+            "lg_regen": float(lg_cfg["heal_rate_rank3"]),
             "medic_base_pct": medic_base_pct,
             "medic_base_rads": medic_base_rads,
             "medic_base_dur": medic_base_dur,
-            "medic_base_rate": f"{medic_base_rate:.2f}%/s",
-            "medic_levels": _fmt_levels(medic_cfg["ranks"]),
+            "medic_base_rate": medic_base_rate,
+            "medic_levels": medic_levels,
             "medic_bobble_pct": medic_bobble_pct,
-            "medic_bobble_mult": f"{float(medic_cfg['bobblehead_mult']):.2f}",
+            "medic_bobble_mult": medic_bobble_mult,
             "medic_ranks": medic_ranks,
-            "limbs_head": f"{float(limbs_cfg['head_min']):.1f}x",
-            "limbs_eye": f"{float(limbs_cfg['special_eye_min']):.1f}x",
-            "limbs_body": f"{float(limbs_cfg['body_min']):.1f}x",
-            "limbs_limb": f"{float(limbs_cfg['limb']):g}x",
+            "limbs": shared_nhhr["limbs"],
         },
         "groups": {
-            "nhhr_races": race_groups,
+            "nhhr_races": [{"title": k, "items": v} for k, v in grouped.items()],
         },
         "tables": {},
     }
@@ -354,7 +406,6 @@ def _build_nhwr_context(mod: ModInfo) -> dict[str, Any]:
     explosives_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Explosives.yml")
     combat_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Combat.yml")
 
-    # Build canonical 15-row Vanilla + DLC caliber table sorted by (damage, ke_joules).
     source_labels = {
         "Fallout4.esm": "Vanilla",
         "DLCCoast.esm": "DLC (FH)",
@@ -390,17 +441,14 @@ def _build_nhwr_context(mod: ModInfo) -> dict[str, Any]:
     caliber_table = {
         "columns": ["Source", "Caliber", "KE (J)", "Ammo Damage"],
         "align": ["l", "l", "r", "r"],
-        "rows": [[e["source"], e["label"], f"{e['ke']:,}", f"{e['damage']:,}"] for e in caliber_entries],
+        "rows": [[e["source"], e["label"], fmt_comma(e["ke"]), fmt_comma(e["damage"])] for e in caliber_entries],
     }
 
-    exotic_by_name: dict[str, dict[str, Any]] = {}
-    for entry in exotics_cfg["entries"]:
-        exotic_by_name[entry["name"]] = entry
-
-    pa_slots = {s["name"].lower(): f"{float(s['health_mult']):.1f}x" for s in pa_cfg["slots"]}
+    exotic_by_name = {entry["name"]: entry for entry in exotics_cfg["entries"]}
+    pa_slots = {s["name"].lower(): float(s["health_mult"]) for s in pa_cfg["slots"]}
     armored_outfit_count = sum(len(g["armors"]) for g in outfits_cfg["groups"])
 
-    xp_map = {g["edid"]: g["value"] for g in xp_cfg["gmsts"]}
+    xp_map = {g["edid"]: float(g["value"]) for g in xp_cfg["gmsts"]}
     exp_mult = float(exp_scale_cfg["perk"]["explosive_mult"])
     frag_scaled = int(round(150 * exp_mult))
     demo_max_mult = float(explosives_cfg["demolition_expert"]["ranks"][-1]["damage"])
@@ -409,6 +457,10 @@ def _build_nhwr_context(mod: ModInfo) -> dict[str, Any]:
     iron_fist = melee_cfg["families"][0]
     big_leagues = melee_cfg["families"][1]
     npc_melee_map = {p["edid"]: p for p in npc_melee_cfg["perks"]}
+    npc_melee_dmgs = [
+        int(round((npc_melee_map[edid]["dmg_mult"] - 1) * 100))
+        for edid in ("NHWR_NPCMelee_Human", "NHWR_NPCMelee_Synth", "NHWR_NPCMelee_SuperMutant")
+    ]
     unarmored_arm = [int(x) for x in unarmored_cfg["unarmored_magnitudes"]]
     unarmored_unarm = [2 * x for x in unarmored_arm]
     rooted_vals = [int(x) for x in unarmored_cfg["rooted"]["dr_er"]]
@@ -445,85 +497,82 @@ def _build_nhwr_context(mod: ModInfo) -> dict[str, Any]:
         "pa": pa_slots,
         "directhit": dh,
         "spread": {
-            "min": f"{spread_min:.1f}",
-            "max": f"{spread_max:.1f}",
-            "ads": f"{spread_ads:.1f}",
+            "min": spread_min,
+            "max": spread_max,
+            "ads": spread_ads,
         },
         "armored_outfit_count": armored_outfit_count,
         "esp": {
             "vehicles": {
-                "car_hp": f"{int(vehicles_cfg['car_hp']):,}",
-                "truck_hp": f"{int(vehicles_cfg['truck_hp']):,}",
+                "car_hp": int(vehicles_cfg["car_hp"]),
+                "truck_hp": int(vehicles_cfg["truck_hp"]),
                 "phys_res": int(vehicles_cfg["phys_res"]),
                 "ener_res": int(vehicles_cfg["ener_res"]),
             },
             "xp": {
-                "base": f"{float(xp_map['fXPModBase']):.1f}",
-                "base_int": _fmt_num(xp_map["fXPModBase"]),
-                "mult": f"{float(xp_map['fXPModMult']):.2f}",
-                "mult_pct": int(round(float(xp_map["fXPModMult"]) * 100)),
+                "base": xp_map["fXPModBase"],
+                "mult": xp_map["fXPModMult"],
+                "mult_pct": int(round(xp_map["fXPModMult"] * 100)),
             },
             "explosive_scaling": {
-                "mult": f"{exp_mult:.1f}x",
+                "mult": exp_mult,
                 "frag_scaled": frag_scaled,
-                "max_stack_mult": f"{exp_mult * demo_max_mult:g}x",
+                "max_stack_mult": exp_mult * demo_max_mult,
                 "frag_demo_max": frag_demo_max,
             },
             "ranged": {
-                "levels": _fmt_levels(rf_ranks),
-                "acc": _fmt_pct_series([r["accuracy"] for r in rf_ranks]),
-                "ap": _fmt_pct_series([r["ap"] for r in rf_ranks]),
-                "range": _fmt_pct_series([r["range"] for r in rf_ranks]),
-                "gs_range": _fmt_pct_series([r["range"] for r in gs_ranks]),
-                "reload": _fmt_pct_series([r["reload"] for r in rf_ranks]),
+                "levels": [max(1, int(r["level"])) for r in rf_ranks],
+                "acc": [int(r["accuracy"]) for r in rf_ranks],
+                "ap": [int(r["ap"]) for r in rf_ranks],
+                "range": [int(r["range"]) for r in rf_ranks],
+                "gs_range": [int(r["range"]) for r in gs_ranks],
+                "reload": [int(r["reload"]) for r in rf_ranks],
             },
             "melee": {
-                "levels": _fmt_levels(iron_fist["ranks"]),
-                "dmg": _fmt_pct_series([r["damage"] for r in iron_fist["ranks"]], prefix="+"),
-                "dmg_range": f"+{iron_fist['ranks'][0]['damage']}-{iron_fist['ranks'][-1]['damage']}%",
-                "ap": _fmt_pct_series([r["armor_pen"] for r in iron_fist["ranks"]]),
-                "vats_ap": _fmt_pct_series([r["ap"] for r in iron_fist["ranks"]]),
-                "unarmed_inc": _fmt_pct_series([r["incoming"] for r in iron_fist["ranks"]]),
-                "melee_inc": _fmt_pct_series([r["incoming"] for r in big_leagues["ranks"]]),
+                "levels": [max(1, int(r["level"])) for r in iron_fist["ranks"]],
+                "dmg": [int(r["damage"]) for r in iron_fist["ranks"]],
+                "ap": [int(r["armor_pen"]) for r in iron_fist["ranks"]],
+                "vats_ap": [int(r["ap"]) for r in iron_fist["ranks"]],
+                "unarmed_inc": [int(r["incoming"]) for r in iron_fist["ranks"]],
+                "melee_inc": [int(r["incoming"]) for r in big_leagues["ranks"]],
             },
             "npc_melee": {
-                "human_dmg": f"+{int(round((npc_melee_map['NHWR_NPCMelee_Human']['dmg_mult'] - 1) * 100))}%",
-                "human_ap": f"{int(round((1 - npc_melee_map['NHWR_NPCMelee_Human']['dr_mult']) * 100))}%",
-                "synth_dmg": f"+{int(round((npc_melee_map['NHWR_NPCMelee_Synth']['dmg_mult'] - 1) * 100))}%",
-                "synth_ap": f"{int(round((1 - npc_melee_map['NHWR_NPCMelee_Synth']['dr_mult']) * 100))}%",
-                "sm_dmg": f"+{int(round((npc_melee_map['NHWR_NPCMelee_SuperMutant']['dmg_mult'] - 1) * 100))}%",
-                "sm_ap": f"{int(round((1 - npc_melee_map['NHWR_NPCMelee_SuperMutant']['dr_mult']) * 100))}%",
+                "dmgs": npc_melee_dmgs,
+                "human_dmg": npc_melee_dmgs[0],
+                "human_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_Human"]["dr_mult"]) * 100)),
+                "synth_dmg": npc_melee_dmgs[1],
+                "synth_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_Synth"]["dr_mult"]) * 100)),
+                "sm_dmg": npc_melee_dmgs[2],
+                "sm_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_SuperMutant"]["dr_mult"]) * 100)),
             },
             "stealth": {
-                "levels": _fmt_levels(ninja_ranks),
-                "ninja_ranged": " / ".join(f"{2.0 + float(r['ranged']):g}x" for r in ninja_ranks),
-                "ninja_melee": " / ".join(f"{3.0 + float(r['melee']):g}x" for r in ninja_ranks),
-                "sandman_acc": _fmt_pct_series([round((1 - r["accuracy"]) * 100) for r in sandman_ranks]),
-                "sandman_crit": _fmt_pct_series([round(r.get("crit", 0) * 100) for r in sandman_ranks]),
+                "levels": [max(1, int(r["level"])) for r in ninja_ranks],
+                "ninja_ranged": [2.0 + float(r["ranged"]) for r in ninja_ranks],
+                "ninja_melee": [3.0 + float(r["melee"]) for r in ninja_ranks],
+                "sandman_acc": [round((1 - float(r["accuracy"])) * 100) for r in sandman_ranks],
+                "sandman_crit": [round(float(r.get("crit", 0)) * 100) for r in sandman_ranks],
             },
             "explosives": {
-                "levels": _fmt_levels(demo_ranks),
-                "dmg": _fmt_pct_series([round((r["damage"] - 1) * 100) for r in demo_ranks if "damage" in r]),
+                "levels": [max(1, int(r["level"])) for r in demo_ranks],
+                "dmg": [round((float(r["damage"]) - 1) * 100) for r in demo_ranks if "damage" in r],
             },
             "combat": {
-                "bm_levels": _fmt_levels(bm_ranks),
-                "bm_limb": _fmt_pct_series([round((r["limb"] - 1) * 100) for r in bm_ranks]),
-                "bw_levels": _fmt_levels(bw_ranks),
-                "bw_vats": _fmt_pct_series([round(r["vats"] * 100) for r in bw_ranks]),
-                "bw_crit": _fmt_pct_series([round(r["crit"] * 100) for r in bw_ranks]),
-                "nr_levels": _fmt_levels(nr_ranks),
-                "nr_resist": _fmt_val_series([int(r["resist"]) for r in nr_ranks]),
-                "nr_inc": _fmt_pct_series([round((1 - r["incoming"]) * 100) for r in nr_ranks]),
-                "nr_ap": _fmt_pct_series([round((1 - r["ap"]) * 100) for r in nr_ranks]),
+                "bm_levels": [max(1, int(r["level"])) for r in bm_ranks],
+                "bm_limb": [round((float(r["limb"]) - 1) * 100) for r in bm_ranks],
+                "bw_levels": [max(1, int(r["level"])) for r in bw_ranks],
+                "bw_vats": [round(float(r["vats"]) * 100) for r in bw_ranks],
+                "bw_crit": [round(float(r["crit"]) * 100) for r in bw_ranks],
+                "nr_levels": [max(1, int(r["level"])) for r in nr_ranks],
+                "nr_resist": [int(r["resist"]) for r in nr_ranks],
+                "nr_inc": [round((1 - float(r["incoming"])) * 100) for r in nr_ranks],
+                "nr_ap": [round((1 - float(r["ap"])) * 100) for r in nr_ranks],
             },
             "unarmored": {
-                "levels": _fmt_levels(unarmored_cfg["families"][0]["perks"]),
-                "full": _fmt_val_series(unarmored_unarm),
-                "full_range": f"+{unarmored_unarm[0]} to +{unarmored_unarm[-1]}",
-                "half": _fmt_val_series(unarmored_arm),
-                "half_range": f"+{unarmored_arm[0]} to +{unarmored_arm[-1]}",
-                "rooted_levels": _fmt_levels(unarmored_cfg["rooted"]["perks"]),
-                "rooted": _fmt_val_series(rooted_vals, prefix="+", sep=" / "),
+                "levels": [max(1, int(p["level"])) for p in unarmored_cfg["families"][0]["perks"]],
+                "full": unarmored_unarm,
+                "half": unarmored_arm,
+                "rooted_levels": [max(1, int(p["level"])) for p in unarmored_cfg["rooted"]["perks"]],
+                "rooted": rooted_vals,
             },
         },
         "groups": {},
@@ -542,8 +591,7 @@ def _build_nhwrp_context(mod: ModInfo) -> dict[str, Any]:
     spread_cfg = load_config(mod.configs_dir / "aimModel" / "NHWRP" / "degenerate_dak_shotgun_spread.yml")
     outfits_cfg = load_config(mod.configs_dir / "armor" / "NHWRP" / "degenerate_dak_armored_outfits.yml")
 
-    # Sort regular firearms/shotguns by damage, followed by special low-KE projectiles (BB/Dart/Nail/etc.).
-    firearm_rows: list[tuple[int, int, str, int, int]] = []
+    firearm_rows: list[tuple[int, int, str, str, int, int]] = []
     special_rows: list[tuple[str, int, int]] = []
     for sec in mun_ammo["sections"]:
         for entry in sec["entries"]:
@@ -556,11 +604,11 @@ def _build_nhwrp_context(mod: ModInfo) -> dict[str, Any]:
             else:
                 mult = float(entry.get("damage_mult", mun_formula["damage_mult"]))
                 label = f"{name} (x{mult:g})" if mult != 1.0 else name
-                firearm_rows.append((dmg, ke, label, ke, dmg))
+                firearm_rows.append((dmg, ke, name, label, ke, dmg))
 
     firearm_rows.sort(key=lambda r: (r[0], r[1]))
-    all_mun_rows = [[label, f"{ke:,}", f"{dmg:,}"] for _, _, label, ke, dmg in firearm_rows]
-    all_mun_rows.extend([[label, f"{ke:,}", f"{dmg:,}"] for label, ke, dmg in special_rows])
+    all_mun_rows = [[label, fmt_comma(ke), fmt_comma(dmg)] for _, _, _, label, ke, dmg in firearm_rows]
+    all_mun_rows.extend([[label, fmt_comma(ke), fmt_comma(dmg)] for label, ke, dmg in special_rows])
 
     munitions_table = {
         "columns": ["Caliber", "KE (J)", "Ammo Damage"],
@@ -593,8 +641,10 @@ def _build_nhwrp_context(mod: ModInfo) -> dict[str, Any]:
     return {
         "munitions": {
             "ammo_count": len(all_mun_rows),
-            "min_caliber_dmg": firearm_rows[0][4],
-            "max_caliber_dmg": firearm_rows[-1][4],
+            "min_caliber_name": firearm_rows[0][2],
+            "min_caliber_dmg": firearm_rows[0][5],
+            "max_caliber_name": firearm_rows[-1][2],
+            "max_caliber_dmg": firearm_rows[-1][5],
             "sec_laser": mun_ctx.tier["sec_laser"],
             "rapid_laser": mun_ctx.tier["rapid_laser"],
             "heavy_plasma": mun_ctx.tier["heavy_plasma"],
@@ -615,18 +665,21 @@ def _build_nhwrp_context(mod: ModInfo) -> dict[str, Any]:
 
 def _build_live_context(mod: ModInfo) -> dict[str, Any]:
     basis = load_balance_basis()
+    shared_nhhr = _load_shared_nhhr_data()
     ctx: dict[str, Any] = {
         "mod": mod,
         "balance": {
-            "human_health_max": _fmt_num(basis.human_health_max),
+            "human_health_min": basis.human_health_min,
+            "human_health_max": basis.human_health_max,
             "ammo_formula": load_ammo_formula().as_dict(),
             "weapon_base": load_weapon_base().as_dict(),
         },
+        "nhhr": shared_nhhr,
         "groups": {},
         "tables": {},
     }
     if mod.alias == "NHHR":
-        ctx.update(_build_nhhr_context(mod))
+        ctx.update(_build_nhhr_context(mod, shared_nhhr))
     elif mod.alias == "NHWR":
         ctx.update(_build_nhwr_context(mod))
     elif mod.alias == "NHWRP":
@@ -677,6 +730,12 @@ def _get_docs_jinja_env() -> jinja2.Environment:
     env.filters["bbcode"] = format_bbcode
     env.filters["wrap_plain"] = wrap_plain
     env.filters["ascii_table"] = format_ascii_table
+    env.filters["num"] = fmt_num
+    env.filters["comma"] = fmt_comma
+    env.filters["fixed"] = fmt_fixed
+    env.filters["mult"] = fmt_mult
+    env.filters["series"] = fmt_series
+    env.filters["span"] = fmt_span
     return env
 
 

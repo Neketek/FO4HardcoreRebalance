@@ -17,7 +17,7 @@ short_description:
   - type: paragraph
     text: >-
       As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style)
-      around humans with HP pools in the 120-{{ balance.human_health_max }} range (matching a max Life Giver
+      around humans with HP pools in the {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} range (matching a max Life Giver
       player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's
       vanilla damage curve and summed global armor (with optional **DirectHit** locational armor support).
 
@@ -54,7 +54,7 @@ incompatibilities:
 recommendations:
   - type: bullets
     items:
-      - "**[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504) (v2.0.0 — Soft Requirement / Strongly Recommended):** Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-{{ balance.human_health_max }} HP & {{ esp.limbs_head }} headshot pool."
+      - "**[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504) (v2.0.0 — Soft Requirement / Strongly Recommended):** Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} HP & {{ esp.limbs.head | mult(1) }} headshot pool."
       - "**[Neketek Hardcore Weapon Rebalance Patches](https://www.nexusmods.com/fallout4/mods/112508) (v2.0.0 — Optional):** Pure RobCo Patcher support for Munitions and DegenerateDak custom shotguns & armored outfits."
       - "**DirectHit (Optional):** Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x `DirectHit.ini` so locational armor matches summed vanilla armor."
 
@@ -74,7 +74,7 @@ technical_details:
           - text: "`F4SE\\Plugins\\RobCo_Patcher\\npc\\NHHR\\npcs.ini`"
             subitems:
               - "Strips `PCLevelMult` (sets fixed level 50) and disables `AutoCalcStats` globally (excluding the Player)."
-              - "Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including `CompanionX6-88`), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-{{ balance.human_health_max }} HP human anchor."
+              - "Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including `CompanionX6-88`), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} HP human anchor."
               - "Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER)."
               - "Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching."
           - text: "`NHHR_Core_GMST.esp` (Core ESL, zero NPC edits)"
@@ -83,15 +83,15 @@ technical_details:
               - "Player Health Formula: `{{ esp.player_base }} + (END * {{ esp.end_mult }}) + Perks` -> {{ esp.player_1_end }} HP at 1 END, {{ esp.player_10_end }} HP at 10 END, {{ esp.player_max }} HP with Life Giver Rank 3."
           - text: "`NHHR_Core_Companions.esp` (Core ESL, zero NPC edits)"
             subitems:
-              - "Downscales Dogmeat's vanilla level-scaling health bonus (`abDogmeatHealthBonus`, `00215CD3`): {{ esp.dogmeat_tiers }} HP across levels 10 / 20 / 30 / 40 / 50 -> {{ esp.dogmeat_total }} HP cap (vanilla: +25..+125 -> 190 HP)."
+              - "Downscales Dogmeat's vanilla level-scaling health bonus (`abDogmeatHealthBonus`, `00215CD3`): {{ esp.dogmeat_tiers | series('+', ' / ') }} HP across levels 10 / 20 / 30 / 40 / 50 -> {{ esp.dogmeat_total }} HP cap (vanilla: +25..+125 -> 190 HP)."
               - "Vanilla `abCompanionResistAdjust` on Codsworth & Nick Valentine is left untouched because its +40 DR/ER fits Fallout 4's vanilla damage curve."
           - text: "`NHHR_Opt_Limbs.esp` (Optional ESL, zero NPC edits)"
             subitems:
               - "Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:"
-              - "Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = {{ esp.limbs_head }} (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = {{ esp.limbs_eye }}; Body / Torso = {{ esp.limbs_body }} (buffs armored 0.33x-0.5x torsos up to {{ esp.limbs_body }}); Arms / Legs / Feet / Claws / Wings / Tails = {{ esp.limbs_limb }}."
+              - "Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = {{ esp.limbs.head | mult(1) }} (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = {{ esp.limbs.eye | mult(1) }}; Body / Torso = {{ esp.limbs.body | mult(1) }} (buffs armored 0.33x-0.5x torsos up to {{ esp.limbs.body | mult(1) }}); Arms / Legs / Feet / Claws / Wings / Tails = {{ esp.limbs.limb | mult }}."
               - "Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x, Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved; unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted. Fully compatible with DirectHit and Bastion."
           - text: "`NHHR_Core_Perk_LoneWanderer.esp` (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes)."
-          - text: "`NHHR_Opt_Perk_LifeGiver.esp` (Optional ESL, zero scripts) — Keeps vanilla {{ esp.lg_hp }} Max HP with reduced {{ esp.lg_regen }}/s Rank 3 regen (see Perk Changes)."
+          - text: "`NHHR_Opt_Perk_LifeGiver.esp` (Optional ESL, zero scripts) — Keeps vanilla {{ esp.lg_hp | series('+', ' / ') }} Max HP with reduced {{ esp.lg_regen | num }}%/s Rank 3 regen (see Perk Changes)."
           - text: "`NHHR_Opt_Perk_Medic.esp` (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes)."
 
   - title: "HP, DR & ER Reference"
@@ -104,20 +104,20 @@ technical_details:
     blocks:
       - type: bullets
         items:
-          - text: "**Lone Wanderer (`NHHR_Core_Perk_LoneWanderer.esp`, CHA 3, levels {{ esp.lw_levels }}):** Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires `Fallout4.esm` + `DLCCoast.esm`). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via `AbPerkLoneWandererCarryWeight` (`00248901`) with:"
+          - text: "**Lone Wanderer (`NHHR_Core_Perk_LoneWanderer.esp`, CHA 3, levels {{ esp.lw_levels | series('', ' / ') }}):** Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires `Fallout4.esm` + `DLCCoast.esm`). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via `AbPerkLoneWandererCarryWeight` (`00248901`) with:"
             subitems:
               - "Rank 1 (Lv {{ esp.lw_ranks[0].level }}): +{{ esp.lw_ranks[0].hp }} Max HP, +{{ esp.lw_ranks[0].carry }} Carry Weight"
               - "Rank 2 (Lv {{ esp.lw_ranks[1].level }}): +{{ esp.lw_ranks[1].hp }} Max HP, +{{ esp.lw_ranks[1].carry }} Carry Weight"
               - "Rank 3 (Lv {{ esp.lw_ranks[2].level }}): +{{ esp.lw_ranks[2].hp }} Max HP, +{{ esp.lw_ranks[2].carry }} Carry Weight"
               - "Rank 4 (Lv {{ esp.lw_ranks[3].level }}): +{{ esp.lw_ranks[3].hp }} Max HP, +{{ esp.lw_ranks[3].carry }} Carry Weight"
-          - "**Life Giver (`NHHR_Opt_Perk_LifeGiver.esp`, END 3, levels {{ esp.lg_levels }}):** Keeps vanilla's {{ esp.lg_hp }} Max HP bonus (aligned to the {{ esp.player_max }} HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to {{ esp.lg_regen }} Max HP/s so it slowly tops off chip damage without trivializing healing items."
-          - text: "**Medic (`NHHR_Opt_Perk_Medic.esp`, INT 2, levels {{ esp.medic_levels }}):** Rebalances base Stimpak and RadAway healing/rad-removal effects ({{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s, preserving limb healing and Survival debuffs) alongside Medic so healing caps at 50% (2 Stimpaks = full heal) with a 2x speed capstone without invalidating food or Cannibal. Also converts the Medicine Bobblehead (`PerkBobbleheadMedicine`) from vanilla's hardcoded per-rank bonuses to a clean +{{ esp.medic_bobble_pct }}% (x{{ esp.medic_bobble_mult }}) Stimpak multiplier at all ranks:"
+          - "**Life Giver (`NHHR_Opt_Perk_LifeGiver.esp`, END 3, levels {{ esp.lg_levels | series('', ' / ') }}):** Keeps vanilla's {{ esp.lg_hp | series('+', ' / ') }} Max HP bonus (aligned to the {{ esp.player_max }} HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to {{ esp.lg_regen | num }}% Max HP/s so it slowly tops off chip damage without trivializing healing items."
+          - text: "**Medic (`NHHR_Opt_Perk_Medic.esp`, INT 2, levels {{ esp.medic_levels | series('', ' / ') }}):** Rebalances base Stimpak and RadAway healing/rad-removal effects ({{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s, preserving limb healing and Survival debuffs) alongside Medic so healing caps at {{ esp.medic_ranks[-1].heal_pct }}% (2 Stimpaks = full heal) with a 2x speed capstone without invalidating food or Cannibal. Also converts the Medicine Bobblehead (`PerkBobbleheadMedicine`) from vanilla's hardcoded per-rank bonuses to a clean +{{ esp.medic_bobble_pct }}% (x{{ esp.medic_bobble_mult | fixed(2) }}) Stimpak multiplier at all ranks:"
             subitems:
-              - "Base (no perk): {{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s ({{ esp.medic_base_rate }})"
-              - "Rank 1 (Lv {{ esp.medic_ranks[0].level }}): {{ esp.medic_ranks[0].heal_pct }}% HP / {{ esp.medic_ranks[0].rads }} Rads over {{ esp.medic_ranks[0].duration }}s ({{ esp.medic_ranks[0].rate }})"
-              - "Rank 2 (Lv {{ esp.medic_ranks[1].level }}): {{ esp.medic_ranks[1].heal_pct }}% HP / {{ esp.medic_ranks[1].rads }} Rads over {{ esp.medic_ranks[1].duration }}s ({{ esp.medic_ranks[1].rate }})"
-              - "Rank 3 (Lv {{ esp.medic_ranks[2].level }}): {{ esp.medic_ranks[2].heal_pct }}% HP / {{ esp.medic_ranks[2].rads }} Rads over {{ esp.medic_ranks[2].duration }}s ({{ esp.medic_ranks[2].rate }})"
-              - "Rank 4 (Lv {{ esp.medic_ranks[3].level }}): {{ esp.medic_ranks[3].heal_pct }}% HP / {{ esp.medic_ranks[3].rads }} Rads over {{ esp.medic_ranks[3].duration }}s ({{ esp.medic_ranks[3].rate }}, twice as fast)"
+              - "Base (no perk): {{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s ({{ esp.medic_base_rate | fixed(2) }}%/s)"
+              - "Rank 1 (Lv {{ esp.medic_ranks[0].level }}): {{ esp.medic_ranks[0].heal_pct }}% HP / {{ esp.medic_ranks[0].rads }} Rads over {{ esp.medic_ranks[0].duration }}s ({{ esp.medic_ranks[0].rate | fixed(2) }}%/s)"
+              - "Rank 2 (Lv {{ esp.medic_ranks[1].level }}): {{ esp.medic_ranks[1].heal_pct }}% HP / {{ esp.medic_ranks[1].rads }} Rads over {{ esp.medic_ranks[1].duration }}s ({{ esp.medic_ranks[1].rate | fixed(2) }}%/s)"
+              - "Rank 3 (Lv {{ esp.medic_ranks[2].level }}): {{ esp.medic_ranks[2].heal_pct }}% HP / {{ esp.medic_ranks[2].rads }} Rads over {{ esp.medic_ranks[2].duration }}s ({{ esp.medic_ranks[2].rate | fixed(2) }}%/s)"
+              - "Rank 4 (Lv {{ esp.medic_ranks[3].level }}): {{ esp.medic_ranks[3].heal_pct }}% HP / {{ esp.medic_ranks[3].rads }} Rads over {{ esp.medic_ranks[3].duration }}s ({{ esp.medic_ranks[3].rate | fixed(2) }}%/s, twice as fast)"
 
   - title: "Locational Damage Modifiers Comparison (Vanilla -> Modified)"
     spoiler: "50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"

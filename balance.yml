@@ -1,4 +1,5 @@
 # Shared Fallout 4 combat balance basis used across all compute scripts.
+human_health_min: 120
 human_health_max: 160
 max_dr: 55  # Assault Marine / Heavy Metal chest 55 x 1.0 DirectHit (no Toughness/Refractor)
 damage_factor: 0.344

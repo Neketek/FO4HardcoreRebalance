@@ -15,6 +15,7 @@ BALANCE_CONFIG = REPO_ROOT / "balance.yml"
 
 @dataclass(frozen=True)
 class BalanceBasis:
+    human_health_min: float
     human_health_max: float
     max_dr: float
     damage_factor: float
@@ -63,6 +64,7 @@ def load_balance_basis(config_path: Path = BALANCE_CONFIG) -> BalanceBasis:
     """Load shared Fallout 4 combat balance basis from root balance.yml."""
     cfg = _load_balance_yaml(config_path)
     return BalanceBasis(
+        human_health_min=float(cfg["human_health_min"]),
         human_health_max=float(cfg["human_health_max"]),
         max_dr=float(cfg["max_dr"]),
         damage_factor=float(cfg["damage_factor"]),
@@ -100,6 +102,7 @@ def load_weapon_base(config_path: Path = BALANCE_CONFIG) -> WeaponBaseDamage:
 
 
 _DEFAULT_BASIS = load_balance_basis()
+DEFAULT_HUMAN_HEALTH_MIN = _DEFAULT_BASIS.human_health_min
 DEFAULT_HUMAN_HEALTH_MAX = _DEFAULT_BASIS.human_health_max
 DEFAULT_MAX_DR = _DEFAULT_BASIS.max_dr
 DEFAULT_DAMAGE_FACTOR = _DEFAULT_BASIS.damage_factor
