@@ -1,0 +1,136 @@
+{% macro render_block(block) -%}
+{% if block.type == "warning" -%}
+[color=#ff9933][b]{{ block.title | bbcode }}:[/b][/color]
+{{ block.text | bbcode }}
+{% elif block.type == "paragraph" -%}
+{% if block.italic | default(false) -%}
+[i]{{ block.text | bbcode }}[/i]
+{% else -%}
+{{ block.text | bbcode }}
+{% endif -%}
+{% elif block.type == "code_block" -%}
+[code]
+{% for line in block.lines -%}
+{{ line }}
+{% endfor -%}
+[/code]
+{% elif block.type == "bullets" -%}
+{% if block.title is defined and block.title -%}
+[b]{{ block.title | bbcode }}[/b]
+{% endif -%}
+{% if block.note is defined and block.note -%}
+[i]{{ block.note | bbcode }}[/i]
+{% endif -%}
+[list{{ "=1" if block.ordered | default(false) else "" }}]
+{% for item in block["items"] -%}
+{% if item is string -%}
+[*]{{ item | bbcode }}
+{% else -%}
+[*]{{ item.text | bbcode }}
+{% if item.subitems is defined and item.subitems -%}
+[list]
+{% for sub in item.subitems -%}
+[*]{{ sub | bbcode }}
+{% endfor -%}
+[/list]
+{% endif -%}
+{% if item.code_lines is defined and item.code_lines -%}
+[code]
+{% for line in item.code_lines -%}
+{{ line }}
+{% endfor -%}
+[/code]
+{% endif -%}
+{% endif -%}
+{% endfor -%}
+[/list]
+{% elif block.type == "table" -%}
+{% if block.title is defined and block.title -%}
+[b]{{ block.title | bbcode }}[/b]
+{% endif -%}
+{% if block.note is defined and block.note -%}
+[i]{{ block.note | bbcode }}[/i]
+{% endif -%}
+[code]
+{{ block | ascii_table }}
+[/code]
+{% elif block.type == "groups" -%}
+{% for group in block.groups -%}
+[b]{{ group.title | bbcode }}[/b]
+[list]
+{% for item in group["items"] -%}
+[*]{{ item | bbcode }}
+{% endfor -%}
+[/list]
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor -%}
+{% endif -%}
+{%- endmacro -%}
+
+{% macro render_blocks(blocks) -%}
+{% for block in blocks -%}
+{{ render_block(block) }}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor -%}
+{%- endmacro -%}
+
+{{ render_blocks(doc.short_description) }}
+
+{% if authors_note_paragraphs %}
+[size=4][b]{{ authors_note_title }}[/b][/size]
+{% for para in authors_note_paragraphs -%}
+{{ para | bbcode }}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor %}
+{% endif %}
+
+{% if doc.installation is defined and doc.installation %}
+[size=4][b]Installation & Requirements[/b][/size]
+{{ render_blocks(doc.installation) }}
+{% endif %}
+
+{% if doc.incompatibilities is defined and doc.incompatibilities %}
+[size=4][b]Incompatibilities[/b][/size]
+{{ render_blocks(doc.incompatibilities) }}
+{% endif %}
+
+{% if doc.recommendations is defined and doc.recommendations %}
+[size=4][b]Recommendations & Companion Mods[/b][/size]
+{{ render_blocks(doc.recommendations) }}
+{% endif %}
+
+{% if doc.technical_details is defined and doc.technical_details %}
+[line]
+[size=5][b]Technical Details[/b][/size]
+
+{% for sec in doc.technical_details -%}
+{% if sec.spoiler is defined and sec.spoiler -%}
+[size=4][b]{{ sec.title | bbcode }}[/b][/size]
+[spoiler="{{ sec.spoiler | plain }}"]
+{{ render_blocks(sec.blocks).rstrip() }}
+[/spoiler]
+{% else -%}
+[size=4][b]{{ sec.title | bbcode }}[/b][/size]
+{{ render_blocks(sec.blocks).rstrip() }}
+{% endif -%}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor %}
+{% endif %}
+
+{% if doc.credits is defined and doc.credits %}
+[line]
+[size=4][b]Credits & Inspiration[/b][/size]
+[list]
+{% for item in doc.credits -%}
+[*]{{ item | bbcode }}
+{% endfor -%}
+[/list]
+{% endif %}

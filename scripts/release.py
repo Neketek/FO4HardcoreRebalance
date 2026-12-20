@@ -7,7 +7,7 @@ single shared SemVer version (`v<ver>`):
   1. Validate SemVer version and confirm Git tag `v<ver>` does not already exist.
   2. Verify every mod has its release changelog (`changelogs/<ModName>_<ver>.changelog.txt`)
      and Nexus description (`NEXUS_DESCRIPTION.bbcode.txt`).
-  3. Run all verification gates (RobCo `--check`, ESP `--check`, Ruff lint/format,
+  3. Run all verification gates (RobCo `--check`, docs `--check`, ESP `--check`, Ruff lint/format,
      and all 5 validators under `analysis/validate/`).
   4. Commit pending release changes (if any) and create annotated Git tag `v<ver>`.
   5. Package all three mods into `dist/`, placing `<ModName>-v<ver>.zip`,
@@ -39,6 +39,7 @@ SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
 
 VERIFICATION_COMMANDS: list[tuple[str, list[str]]] = [
     ("RobCo INI check", [sys.executable, "scripts/render_all.py", "--check"]),
+    ("Mod docs check", [sys.executable, "scripts/render_docs.py", "--check"]),
     ("ESP binary check", [sys.executable, "scripts/build_esps.py", "--check"]),
     ("Ruff lint", ["ruff", "check"]),
     ("Ruff format", ["ruff", "format", "--check"]),

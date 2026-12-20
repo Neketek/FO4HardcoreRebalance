@@ -19,16 +19,20 @@ Run the relevant compute scripts to inspect tables and verify numbers before upd
 - `NHWR` explosives: `uv run python mods/NeketekHardcoreWeaponRebalance/src/compute/explosives.py`
 - `NHWRP` explosives: `uv run python mods/NeketekHardcoreWeaponRebalancePatches/src/compute/explosives.py`
 
-## 2. Render RobCo Patches & Verify Clean Sync
+## 2. Render RobCo Patches & Mod Docs & Verify Clean Sync
 ```powershell
 uv run scripts/render_all.py
 uv run scripts/render_all.py --check
+uv run scripts/render_docs.py
+uv run scripts/render_docs.py --check
 ```
 Target a single mod or file when iterating:
 ```powershell
 uv run scripts/render_all.py --mod NHWR
 uv run scripts/render_all.py --mod NHWR --only melee
+uv run scripts/render_docs.py --mod NHWR
 ```
+Edit `authors_note.yml` or `mods/<ModSlug>/src/configs/docs.yml` (never `README.txt` or `NEXUS_DESCRIPTION.bbcode.txt` by hand), then run `uv run scripts/render_docs.py` to keep both files 1-to-1 in sync.
 
 ## 3. Build ESL Plugins from Configs
 All `.esp` files are generated; edit `mods/<ModSlug>/src/configs/esp/<Name>.yml` (values) or `mods/<ModSlug>/src/esp/<Name>.py` (structure), then rebuild. Plugins that transform vanilla records read the game install on demand (`FO4_DATA_DIR`; run those commands with network/outside-sandbox file access if the sandbox blocks the game folder).
@@ -67,7 +71,7 @@ uv run scripts/deploy_local.py --mod NHWR
 
 ## 7. Package Release Zips, Changelogs & Nexus Descriptions
 All three mods (`NHHR`, `NHWR`, `NHWRP`) share a single release version `<ver>`, while keeping separate per-mod changelogs and Nexus descriptions.
-1. Update each mod's `mods/<ModSlug>/NEXUS_DESCRIPTION.bbcode.txt` to reflect the release changes.
+1. Update `authors_note.yml` / each mod's `mods/<ModSlug>/src/configs/docs.yml` as needed and run `uv run scripts/render_docs.py` to regenerate `README.txt` and `NEXUS_DESCRIPTION.bbcode.txt` 1-to-1.
 2. Create each mod's `mods/<ModSlug>/changelogs/<ModName>_<ver>.changelog.txt` (plain text, Nexus-ready) and show them to the user in plain-text code blocks.
 3. Run the unified release script (validates all INIs/ESPs/Ruff/validators, commits, creates annotated tag `v<ver>`, packages all 3 mods + sidecars into `dist/`, and verifies every packaged `.esp` is a real `TES4` binary):
    ```powershell

@@ -1,0 +1,115 @@
+# Documentation data for Neketek Hardcore Weapon Rebalance Patches (NHWRP).
+# Rendered 1-to-1 into README.txt and NEXUS_DESCRIPTION.bbcode.txt via `uv run scripts/render_docs.py`.
+
+title: "Neketek Hardcore Weapon Rebalance Patches (RobCo Patcher Edition)"
+
+short_description:
+  - type: paragraph
+    text: >-
+      Modular RobCo Patcher compatibility patch collection extending **[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504)**
+      v2.0.0 to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits.
+      All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply
+      skips records for any plugin not present in your load order. Even if you only use one of the supported
+      mods, you can safely install this entire patch pack.
+  - type: paragraph
+    italic: true
+    text: >-
+      Note (v2.0.0): Because NHHR & NHWR v2.0.0 run on a vanilla-aligned 1x scale (with melee scaled via
+      perks and explosives scaled globally via `NHWR_Core_Perks_ExplosiveScaling.esp`), third-party melee
+      weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions
+      explosives) work out of the box and no longer require override patches here.
+
+authors_note_sections:
+  - shared_intro
+  - weapon_rebalance
+  - shared_outro
+
+installation:
+  - type: bullets
+    items:
+      - "**Hard Requirements:** **[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502)** v2.0.0, **[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504)** v2.0.0, F4SE, Address Library, and RobCo Patcher (`iEnableAmmoPatching=1`, `iEnableWeaponPatching=1`, `iEnableArmorPatching=1`, `iEnableAimModelPatching=1`)."
+      - "**Install Order:** Pure RobCo Patcher INI files with zero `.esp` plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared)."
+      - "**Other Weapon Mods:** Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or standard keywords are already handled automatically by core NHWR + the Munitions patch."
+
+incompatibilities:
+  - type: bullets
+    items:
+      - "**None (Zero Plugin Conflicts):** Ships pure RobCo Patcher INIs only; unloaded third-party plugins are safely skipped by RobCo Patcher."
+      - "**Other Munitions Damage Overhauls:** Disable other RobCo patches that overwrite Munitions ammo damage (e.g. True Damage Munitions patches) so values do not conflict."
+
+recommendations:
+  - type: bullets
+    items:
+      - "**[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502) (v2.0.0 — Required):** Core 120-{{ balance.human_health_max }} HP & vanilla-curve resistance rebalance."
+      - "**[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504) (v2.0.0 — Required):** Core Vanilla + DLC weapon, ammo, explosive scaling, and perk overhaul."
+      - "**[Munitions - An Ammo Expansion Project](https://www.nexusmods.com/fallout4/mods/66051):** Highly recommended if using modern or lore-friendly weapon mods — all {{ munitions.ammo_count }} calibers and Munitions energy weapons are pre-calibrated here."
+
+technical_details:
+  - title: "Patched Mods (Optional — Grouped by Author)"
+    blocks:
+      - type: bullets
+        title: "Codeblackcrash & DegenerateDak — Ammo & Energy Calibers"
+        items:
+          - "**[Munitions - An Ammo Expansion Project](https://www.nexusmods.com/fallout4/mods/66051)** (`Munitions - An Ammo Expansion.esl`) — Kinetic-energy caliber damage for all {{ munitions.ammo_count }} Munitions ballistic/shotgun/special ammos (from .25 ACP [{{ munitions.min_caliber_dmg }}] up to 20mm Anti-Materiel [{{ munitions.max_caliber_dmg }}]) + SEC ({{ munitions.sec_laser }}E), Electron Charge Pack ({{ munitions.rapid_laser }}E), and Plasma Core/Fuse ({{ munitions.heavy_plasma }}P + {{ munitions.heavy_plasma }}E = {{ munitions.heavy_plasma_total }} total)."
+      - type: bullets
+        title: "DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods)"
+        note: "Tightens non-vanilla shotgun Aim Models to match NHWR's close-quarters spread."
+        items:
+          - "**[The Assault Shotgun (Prototype AA12)](https://www.nexusmods.com/fallout4/mods/78898)** (`DakProtoAA12.esp`)"
+          - "**[Lever Action Shotgun (Winchester 1887 Terminator Shotgun)](https://www.nexusmods.com/fallout4/mods/84092)** (`Dak1887.esp`)"
+          - "**[The Marine Shotgun - Prototype SW Burst Shotgun](https://www.nexusmods.com/fallout4/mods/97161)** (`CWBurstShotgun.esp`)"
+          - "**[Commonwealth Weaponry Shotgun Revolver](https://www.nexusmods.com/fallout4/mods/94268)** (`CWShotgunRevolver.esp`)"
+      - type: bullets
+        title: "DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch ({{ outfits.mod_count }} mods)"
+        note: "Tags {{ outfits.item_count }} armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor halve consistently when wearing them."
+        items:
+          - "**[The Minutemen Outfit Pack (Militia)](https://www.nexusmods.com/fallout4/mods/97011)** (`DakMinmenOutfits.esp`) — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues; tiny DR 1-4 masks/caps stay unarmored)"
+          - "**[Vintage Revolver - Smith and Wesson Schofield Model 3](https://www.nexusmods.com/fallout4/mods/95859)** (`CWSchofeild.esp`) — Gunslinger Duster (35/35) & Gunslinger Hat (10/10)"
+          - "**[The Light Machine Gun - Fallout New Vegas LMG](https://www.nexusmods.com/fallout4/mods/95163)** (`CW-NVLMG.esp`) — Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)"
+          - "**[The Wratchet - A Makeshift Tomahawk](https://www.nexusmods.com/fallout4/mods/104770)** (`CWWratchet.esp`) — Armored Letterman's Jacket (12/22)"
+
+  - title: "What's Included"
+    blocks:
+      - type: bullets
+        ordered: true
+        items:
+          - text: "**Munitions (Codeblackcrash & DegenerateDak):**"
+            subitems:
+              - "`F4SE\\Plugins\\RobCo_Patcher\\ammo\\NHWRP\\munitions_ammo.ini`"
+              - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWRP\\munitions_energy.ini`"
+          - text: "**DegenerateDak (Commonwealth Weaponry):**"
+            subitems:
+              - "`F4SE\\Plugins\\RobCo_Patcher\\aimModel\\NHWRP\\degenerate_dak_shotgun_spread.ini`"
+              - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWRP\\degenerate_dak_armored_outfits.ini`"
+
+  - title: "Munitions Caliber Table"
+    spoiler: "All {{ munitions.ammo_count }} Munitions Calibers (ammo/NHWRP/munitions_ammo.ini)"
+    blocks:
+      - type: table
+        table_ref: nhwrp_munitions_ammo
+        note: "Formula: Ammo = round({{ balance.ammo_formula.ke_mult }} * KE_Joules^{{ balance.ammo_formula.ke_exp }} * damage_mult) + {{ balance.ammo_formula.damage_offset }} (defaults: x{{ balance.ammo_formula.damage_mult }}, +{{ balance.ammo_formula.damage_offset }})."
+
+  - title: "Munitions Energy Weapons"
+    blocks:
+      - type: bullets
+        items:
+          - "**Small Energy Cell Lasers** (excludes `WeaponTypePlasma`): {{ munitions.sec_laser }} Energy (matches 10mm pistol total)"
+          - "**Electron Charge Pack** (Laser RCW / rapid laser): {{ munitions.rapid_laser }} Energy (matches Gatling Laser)"
+          - "**Heavy / Rapid Plasma** (Plasma Core & Plasma Fuse): {{ munitions.heavy_plasma }} Ballistic + {{ munitions.heavy_plasma }} Energy = {{ munitions.heavy_plasma_total }} Total (matches rapid laser per split, synced with NHWR v2.0.0 Plasma)"
+
+  - title: "DegenerateDak Custom Shotgun Spread Table"
+    spoiler: "Custom Shotgun Aim Models (aimModel/NHWRP/degenerate_dak_shotgun_spread.ini)"
+    blocks:
+      - type: table
+        table_ref: nhwrp_shotgun_spread
+
+  - title: "DegenerateDak Armored Outfits (+ObjectTypeArmor)"
+    blocks:
+      - type: bullets
+        note: "Tags {{ outfits.item_count }} armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across {{ outfits.mod_count }} mods so Toughness & Refractor halve consistently:"
+        items_ref: outfits.items
+
+credits:
+  - "**DegenerateDak & Commonwealth Weaponry team** — Weapon and outfit mods."
+  - "**Codeblackcrash & DegenerateDak** — Munitions - An Ammo Expansion Project."
+  - "**Zzyxzz** — RobCo Patcher runtime framework."

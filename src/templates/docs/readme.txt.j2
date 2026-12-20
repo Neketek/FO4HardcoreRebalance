@@ -1,0 +1,123 @@
+{% macro render_block(block) -%}
+{% if block.type == "warning" -%}
+{% set banner = "*** " ~ (block.title | plain) ~ " ***" -%}
+{{ banner }}
+{{ block.text | wrap_plain(100) }}
+{{ "*" * (banner | length) }}
+{% elif block.type == "paragraph" -%}
+{{ block.text | wrap_plain(100) }}
+{% elif block.type == "code_block" -%}
+{% for line in block.lines %}
+    {{ line }}
+{% endfor %}
+{% elif block.type == "bullets" -%}
+{% if block.title is defined and block.title -%}
+{{ block.title | plain }}
+{% endif -%}
+{% if block.note is defined and block.note -%}
+{{ block.note | wrap_plain(100) }}
+{% endif -%}
+{% for item in block["items"] -%}
+{% if item is string -%}
+{% set prefix = (loop.index ~ ". ") if block.ordered | default(false) else "- " -%}
+{{ item | wrap_plain(100, initial_indent=prefix, subsequent_indent=(" " * (prefix | length))) }}
+{% else -%}
+{% set prefix = (loop.index ~ ". ") if block.ordered | default(false) else "- " -%}
+{{ item.text | wrap_plain(100, initial_indent=prefix, subsequent_indent=(" " * (prefix | length))) }}
+{% for sub in item.subitems | default([]) -%}
+{{ sub | wrap_plain(100, initial_indent="  * ", subsequent_indent="    ") }}
+{% endfor -%}
+{% if item.code_lines is defined and item.code_lines -%}
+{% for line in item.code_lines -%}
+      {{ line }}
+{% endfor -%}
+{% endif -%}
+{% endif -%}
+{% endfor -%}
+{% elif block.type == "table" -%}
+{% if block.title is defined and block.title -%}
+{{ block.title | plain }}
+{% endif -%}
+{% if block.note is defined and block.note -%}
+{{ block.note | wrap_plain(100) }}
+
+{% endif -%}
+{{ block | ascii_table }}
+{% elif block.type == "groups" -%}
+{% for group in block.groups -%}
+{{ group.title | plain }}
+{% for item in group["items"] -%}
+{{ item | wrap_plain(100, initial_indent="- ", subsequent_indent="  ") }}
+{% endfor -%}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor -%}
+{% endif -%}
+{%- endmacro -%}
+
+{% macro render_blocks(blocks) -%}
+{% for block in blocks -%}
+{{ render_block(block) }}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor -%}
+{%- endmacro -%}
+
+{{ doc.title | plain }}
+{{ "=" * (doc.title | plain | length) }}
+
+{{ render_blocks(doc.short_description) }}
+
+{% if authors_note_paragraphs %}
+{{ authors_note_title }}
+{{ "-" * (authors_note_title | length) }}
+{% for para in authors_note_paragraphs -%}
+{{ para | wrap_plain(100) }}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor %}
+{% endif %}
+
+{% if doc.installation is defined and doc.installation %}
+Installation & Requirements
+---------------------------
+{{ render_blocks(doc.installation) }}
+{% endif %}
+
+{% if doc.incompatibilities is defined and doc.incompatibilities %}
+Incompatibilities
+-----------------
+{{ render_blocks(doc.incompatibilities) }}
+{% endif %}
+
+{% if doc.recommendations is defined and doc.recommendations %}
+Recommendations & Companion Mods
+--------------------------------
+{{ render_blocks(doc.recommendations) }}
+{% endif %}
+
+{% if doc.technical_details is defined and doc.technical_details %}
+================================================================================
+TECHNICAL DETAILS
+================================================================================
+
+{% for sec in doc.technical_details -%}
+{{ sec.title | plain }}
+{{ "-" * (sec.title | plain | length) }}
+{{ render_blocks(sec.blocks) }}
+{% if not loop.last %}
+
+{% endif -%}
+{% endfor %}
+{% endif %}
+
+{% if doc.credits is defined and doc.credits %}
+Credits & Inspiration
+---------------------
+{% for item in doc.credits -%}
+{{ item | wrap_plain(100, initial_indent="- ", subsequent_indent="  ") }}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,183 @@
+# Documentation data for Neketek Hardcore Health Rebalance (NHHR).
+# Rendered 1-to-1 into README.txt and NEXUS_DESCRIPTION.bbcode.txt via `uv run scripts/render_docs.py`.
+
+title: "Neketek Hardcore Health Rebalance (RobCo Patcher Edition)"
+
+short_description:
+  - type: paragraph
+    text: >-
+      This is a simple mod I felt the need to make because no other mod had the exact parameters I wanted.
+      I tried a lot of different health normalization mods, but some were not very reliable and others had
+      extra features I didn't need — so the only way forward to enjoy the game was to make my own.
+  - type: paragraph
+    text: >-
+      In practical terms, this mod provides runtime health and resistance normalization across Fallout 4
+      (Base Game + Automatron + Far Harbor + Nuka-World) using RobCo Patcher, disabling HP level scaling
+      so player health relies strictly on Endurance and perks.
+  - type: paragraph
+    text: >-
+      As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style)
+      around humans with HP pools in the 120-{{ balance.human_health_max }} range (matching a max Life Giver
+      player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's
+      vanilla damage curve and summed global armor (with optional **DirectHit** locational armor support).
+
+authors_note_sections:
+  - shared_intro
+  - shared_outro
+
+installation:
+  - type: bullets
+    items:
+      - "**Hard Requirements:** Fallout 4 + Automatron (`DLCRobot.esm`), Far Harbor (`DLCCoast.esm`), Nuka-World (`DLCNukaWorld.esm`), F4SE, Address Library, and RobCo Patcher (`iEnableNPCPatching=1` and `iEnableRacePatching=1`)."
+      - "**Plugin Load Order:** All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep `Core` plugins enabled for intended balance (`Opt` plugins can be toggled freely). Place `NHHR_Core_GMST.esp` near the bottom of your load order so nothing overwrites the 4 health GMSTs."
+      - text: "**Installing or Updating Mid-Save:**"
+        subitems:
+          - "Replace the mod folder cleanly when updating from v1.x so removed plugins (e.g. `NHHR_Opt_Perk_Cannibal.esp`) are not left behind."
+          - "To refresh the Player's max HP on an existing save, open the console and toggle Endurance (`player.setav endurance <different_number>` then `player.setav endurance <your_original_endurance>`)."
+          - "Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn."
+          - "To refresh an already-loaded Dogmeat mid-save for `NHHR_Core_Companions.esp`, select Dogmeat in console and run `setlevel 1` (unpause briefly), then `setlevel 50`."
+      - "**Difficulty Note:** Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or symmetric multipliers configured via a difficulty mod). Vanilla Very Hard (0.5x outgoing) or unmodified Survival (0.75x / 4.0x) will skew intended lethality."
+
+incompatibilities:
+  - type: warning
+    title: "Potential Incompatibility — Game Configuration Menu (GCM)"
+    text: >-
+      Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on
+      reload. Either remove GCM (or disable its *"Apply settings on load"* option), or set
+      `iEnableReCalculateStatsWithSaveLoad=0` in `F4SE\Plugins\RobCo_Patcher.ini`. Also ensure GCM does
+      not overwrite `NHHR_Core_GMST.esp`'s 4 health Game Settings.
+  - type: bullets
+    items:
+      - "**Other Health / Race Normalization Mods:** Do not combine with SCOURGE, Hardcore Health Overhaul, or other mods that patch NPC/Race Health, DR, or ER."
+
+recommendations:
+  - type: bullets
+    items:
+      - "**[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504) (v2.0.0 — Strongly Recommended):** Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-{{ balance.human_health_max }} HP & {{ esp.limbs_head }} headshot pool."
+      - "**[Neketek Hardcore Weapon Rebalance Patches](https://www.nexusmods.com/fallout4/mods/112508) (v2.0.0 — Optional):** Pure RobCo Patcher support for Munitions and DegenerateDak custom shotguns & armored outfits."
+      - "**DirectHit (Optional):** Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x `DirectHit.ini` so locational armor matches summed vanilla armor."
+
+technical_details:
+  - title: "What's Included"
+    blocks:
+      - type: paragraph
+        italic: true
+        text: "All plugins are ESL-flagged with zero NPC edits and zero Papyrus scripts. Plugins prefixed with `Core` should stay enabled for intended balance; plugins prefixed with `Opt` can be toggled freely."
+      - type: bullets
+        ordered: true
+        items:
+          - text: "`F4SE\\Plugins\\RobCo_Patcher\\race\\NHHR\\races.ini`"
+            subitems:
+              - "Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla + DLC races (including `PowerArmorRace` and mod-added humanoid races via keywords). Equipped armor and Power Armor stats are unaffected."
+              - "`LibertyPrimeRace` and `DLC03VRDataRetrieverRace` are intentionally untouched for quest safety."
+          - text: "`F4SE\\Plugins\\RobCo_Patcher\\npc\\NHHR\\npcs.ini`"
+            subitems:
+              - "Strips `PCLevelMult` (sets fixed level 50) and disables `AutoCalcStats` globally (excluding the Player)."
+              - "Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including `CompanionX6-88`), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-{{ balance.human_health_max }} HP human anchor."
+              - "Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER)."
+              - "Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching."
+          - text: "`NHHR_Core_GMST.esp` (Core ESL, zero NPC edits)"
+            subitems:
+              - "Sets 4 Game Settings so leveling up never adds bullet-sponge health: `fNPCHealthLevelBonus = {{ esp.gmst.fNPCHealthLevelBonus }}` (vanilla 5.0), `fAVDHealthStartEndMult = {{ esp.gmst.fAVDHealthStartEndMult }}` (+{{ esp.end_mult }} HP/END), `fHealthEnduranceMult = {{ esp.gmst.fHealthEnduranceMult }}` (vanilla 0.5), `fHealthEnduranceOffset = {{ esp.gmst.fHealthEnduranceOffset }}` (vanilla 2.5)."
+              - "Player Health Formula: `{{ esp.player_base }} + (END * {{ esp.end_mult }}) + Perks` -> {{ esp.player_1_end }} HP at 1 END, {{ esp.player_10_end }} HP at 10 END, {{ esp.player_max }} HP with Life Giver Rank 3."
+          - text: "`NHHR_Core_Companions.esp` (Core ESL, zero NPC edits)"
+            subitems:
+              - "Downscales Dogmeat's vanilla level-scaling health bonus (`abDogmeatHealthBonus`, `00215CD3`): {{ esp.dogmeat_tiers }} HP across levels 10 / 20 / 30 / 40 / 50 -> {{ esp.dogmeat_total }} HP cap (vanilla: +25..+125 -> 190 HP)."
+              - "Vanilla `abCompanionResistAdjust` on Codsworth & Nick Valentine is left untouched because its +40 DR/ER fits Fallout 4's vanilla damage curve."
+          - text: "`NHHR_Opt_Limbs.esp` (Optional ESL, zero NPC edits)"
+            subitems:
+              - "Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:"
+              - "Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = {{ esp.limbs_head }} (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = {{ esp.limbs_eye }}; Body / Torso = {{ esp.limbs_body }} (buffs armored 0.33x-0.5x torsos up to {{ esp.limbs_body }}); Arms / Legs / Feet / Claws / Wings / Tails = {{ esp.limbs_limb }}."
+              - "Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x, Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved; unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted. Fully compatible with DirectHit and Bastion."
+          - text: "`NHHR_Core_Perk_LoneWanderer.esp` (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes)."
+          - text: "`NHHR_Opt_Perk_LifeGiver.esp` (Optional ESL, zero scripts) — Keeps vanilla {{ esp.lg_hp }} Max HP with reduced {{ esp.lg_regen }}/s Rank 3 regen (see Perk Changes)."
+          - text: "`NHHR_Opt_Perk_Medic.esp` (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes)."
+
+  - title: "HP, DR & ER Reference"
+    spoiler: "All Races, Player & Bosses (HP / DR / ER)"
+    blocks:
+      - type: groups
+        groups_ref: nhhr_races
+
+  - title: "Perk Changes"
+    blocks:
+      - type: bullets
+        items:
+          - text: "**Lone Wanderer (`NHHR_Core_Perk_LoneWanderer.esp`, CHA 3, levels {{ esp.lw_levels }}):** Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires `Fallout4.esm` + `DLCCoast.esm`). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via `AbPerkLoneWandererCarryWeight` (`00248901`) with:"
+            subitems:
+              - "Rank 1 (Lv {{ esp.lw_ranks[0].level }}): +{{ esp.lw_ranks[0].hp }} Max HP, +{{ esp.lw_ranks[0].carry }} Carry Weight"
+              - "Rank 2 (Lv {{ esp.lw_ranks[1].level }}): +{{ esp.lw_ranks[1].hp }} Max HP, +{{ esp.lw_ranks[1].carry }} Carry Weight"
+              - "Rank 3 (Lv {{ esp.lw_ranks[2].level }}): +{{ esp.lw_ranks[2].hp }} Max HP, +{{ esp.lw_ranks[2].carry }} Carry Weight"
+              - "Rank 4 (Lv {{ esp.lw_ranks[3].level }}): +{{ esp.lw_ranks[3].hp }} Max HP, +{{ esp.lw_ranks[3].carry }} Carry Weight"
+          - "**Life Giver (`NHHR_Opt_Perk_LifeGiver.esp`, END 3, levels {{ esp.lg_levels }}):** Keeps vanilla's {{ esp.lg_hp }} Max HP bonus (aligned to the {{ esp.player_max }} HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to {{ esp.lg_regen }} Max HP/s so it slowly tops off chip damage without trivializing healing items."
+          - text: "**Medic (`NHHR_Opt_Perk_Medic.esp`, INT 2, levels {{ esp.medic_levels }}):** Rebalances base Stimpak and RadAway healing/rad-removal effects ({{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s, preserving limb healing and Survival debuffs) alongside Medic so healing caps at 50% (2 Stimpaks = full heal) with a 2x speed capstone without invalidating food or Cannibal. Also converts the Medicine Bobblehead (`PerkBobbleheadMedicine`) from vanilla's hardcoded per-rank bonuses to a clean +{{ esp.medic_bobble_pct }}% (x{{ esp.medic_bobble_mult }}) Stimpak multiplier at all ranks:"
+            subitems:
+              - "Base (no perk): {{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s ({{ esp.medic_base_rate }})"
+              - "Rank 1 (Lv {{ esp.medic_ranks[0].level }}): {{ esp.medic_ranks[0].heal_pct }}% HP / {{ esp.medic_ranks[0].rads }} Rads over {{ esp.medic_ranks[0].duration }}s ({{ esp.medic_ranks[0].rate }})"
+              - "Rank 2 (Lv {{ esp.medic_ranks[1].level }}): {{ esp.medic_ranks[1].heal_pct }}% HP / {{ esp.medic_ranks[1].rads }} Rads over {{ esp.medic_ranks[1].duration }}s ({{ esp.medic_ranks[1].rate }})"
+              - "Rank 3 (Lv {{ esp.medic_ranks[2].level }}): {{ esp.medic_ranks[2].heal_pct }}% HP / {{ esp.medic_ranks[2].rads }} Rads over {{ esp.medic_ranks[2].duration }}s ({{ esp.medic_ranks[2].rate }})"
+              - "Rank 4 (Lv {{ esp.medic_ranks[3].level }}): {{ esp.medic_ranks[3].heal_pct }}% HP / {{ esp.medic_ranks[3].rads }} Rads over {{ esp.medic_ranks[3].duration }}s ({{ esp.medic_ranks[3].rate }}, twice as fast)"
+
+  - title: "Locational Damage Modifiers Comparison (Vanilla -> Modified)"
+    spoiler: "50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"
+    blocks:
+      - type: table
+        note: "Only changed values are listed below ('-' means unchanged from vanilla Fallout 4). Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin."
+        columns: ["Body Part Data", "Head (Vanilla -> Mod)", "Body (Vanilla -> Mod)", "Limbs (Vanilla -> Mod)", "Special Parts (Vanilla -> Mod)"]
+        align: ["l", "l", "l", "l", "l"]
+        rows:
+          - ["Alien", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Assaultron", "0.33x -> 2.5x", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
+          - ["Bloatfly", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Bloodbug", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Brahmin", "0.5x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Cat", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Deathclaw", "1x -> 2.5x", "0.33x -> 1x", "0.5x-1x -> 0.75x", "-"]
+          - ["DLC03_Angler", "1.25x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC03_FogCrawler", "1.25x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC03_Gulper", "1.5x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC03_HermitCrab", "1.5x -> 2.5x", "-", "0.5x-1x -> 0.75x", "-"]
+          - ["DLC03_MutatedWolf", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC03_RadChicken", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC03_RadRabbit", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC03_TurretDefender", "-", "0.5x -> 1x", "-", "Combat Inhibitor: 0.1x -> 2.5x"]
+          - ["DLC03RoboBrain", "0.8x -> 2.5x", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
+          - ["DLC04_Bloodworm", "2x -> 2.5x", "-", "-", "-"]
+          - ["DLC04_CaveCricket", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC04_RadAnt", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["DLC04_RadRat", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Dogmeat", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["FeralGhoul", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["FeralGhoulGlowingOne", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["FEVHound", "1.25x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Gorilla", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Human", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Mirelurk", "2x -> 2.5x", "-", "0.5x-1x -> 0.75x", "-"]
+          - ["MirelurkHunter", "1.5x -> 2.5x", "-", "0.33x-1x -> 0.75x", "-"]
+          - ["MirelurkKing", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["MirelurkQueen", "1x -> 2.5x", "0.5x -> 1x", "0.5x-1x -> 0.75x", "Spouts: 1x -> 2.5x"]
+          - ["Molerat", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["MrHandy", "-", "-", "1x -> 0.75x", "Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x"]
+          - ["PowerArmor", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Protectron", "0.33x -> 2.5x", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
+          - ["RadRoach", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Radscorpion", "2x -> 2.5x", "-", "0.5x-1x -> 0.75x", "Stinger: 1x -> 2x"]
+          - ["RadStag", "1.25x-2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["RaiderDog", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["RoboBrain", "0.8x -> 2.5x", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
+          - ["SentryBot", "0.8x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Stingwing", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["SuperMutant", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["SupermutantBehemoth", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["Synth (Gen 1)", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["SynthGen2", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["TurretBubble", "-", "0.5x -> 1x", "-", "Combat Inhibitor: 0.1x -> 2.5x"]
+          - ["TurretTripod", "-", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
+          - ["TurretWorkshop", "-", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
+          - ["ViciousDog", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
+          - ["YaoGuai", "1.25x -> 2.5x", "-", "1x -> 0.75x", "-"]
+
+credits:
+  - "**Hardcore Health Overhaul (ItsYaBoyBrandyBoy)** — Core health, resistance, and player scaling philosophy."
+  - "**Better Locational Damage & RobCo Patcher (Zzyxzz)** — Runtime patching framework and RobCo NPC/Race patching patterns."
+  - "**SCOURGE (GELUXRUM)** — Vanilla-scale race/boss categorization and modular health-normalization inspiration."

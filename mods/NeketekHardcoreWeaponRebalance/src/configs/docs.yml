@@ -1,0 +1,200 @@
+# Documentation data for Neketek Hardcore Weapon Rebalance (NHWR).
+# Rendered 1-to-1 into README.txt and NEXUS_DESCRIPTION.bbcode.txt via `uv run scripts/render_docs.py`.
+
+title: "Neketek Hardcore Weapon Rebalance (RobCo Patcher Edition)"
+
+short_description:
+  - type: paragraph
+    text: "In its core concept, the mod is simple: make everyone and everything suffer."
+  - type: paragraph
+    text: >-
+      Pure Vanilla + DLC kinetic-energy weapon, creature/robot, shotgun spread, Power Armor durability,
+      explosive scaling, and perk overhaul for Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World).
+      As of v2.0.0, the suite runs on a vanilla-aligned 1x scale (SCOURGE + True Damage style) paired with
+      **[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502)** (120-{{ balance.human_health_max }} HP
+      humans, 2.5x headshots, 1x torso, 0.75x limbs) using Fallout 4's **vanilla damage curve with summed
+      global armor** (plus optional **DirectHit** {{ directhit.armor_mult }}x locational armor support).
+  - type: bullets
+    items:
+      - "**Caliber-Driven Ballistics:** Firearm damage comes from ammunition kinetic energy with per-caliber multipliers for shotguns and heavy rounds, paired with small weapon bases (+{{ weapon.base.pistol }} Pistols, +{{ weapon.base.rifle }} Rifles/Shotguns, 0 Minigun, +{{ weapon.gauss_base }} Gauss Rifle) so receivers stay meaningful without 2x damage swings."
+      - "**Hardware-Driven Energy & Plasma:** Standard Laser weapons match 5.56mm ({{ weapon.tier.laser_pistol }}E Pistol / {{ weapon.tier.laser_rifle }}E Rifle; Gatling Laser {{ weapon.tier.rapid_laser }}E), while Plasma deals Laser-tier damage on **each** split ({{ weapon.tier.plasma_pistol }}P + {{ weapon.tier.plasma_pistol }}E Pistol / {{ weapon.tier.plasma_rifle }}P + {{ weapon.tier.plasma_rifle }}E Rifle) so split damage stays competitive against armor."
+      - "**Mod-Friendly Melee & Explosives:** Playable melee weapons and `EXPL` records stay untouched for broad third-party mod compatibility — melee scales via buffed player/NPC perks (`+100-200%` player, `+100-150%` humanoid NPCs), while `NHWR_Core_Perks_ExplosiveScaling.esp` weakens explosive resistance across every actor ({{ esp.explosive_scaling.mult }} incoming explosion damage; Explosive legendary guns cancelled back to 1.0x)."
+      - "**Tuned Combat Feel:** Tight close-quarters shotgun spread ({{ spread.min }}/{{ spread.max }} deg, {{ spread.ads }} deg ADS), slot-balanced Power Armor durability (Helmet {{ pa.helmet }}, Torso {{ pa.torso }}, Arms & Legs {{ pa.arms }}), proficiency-focused ranged perks, optional durable vehicles (`NHWR_Opt_Vehicles.esp`), and optional XP boost (`NHWR_Opt_GMST_Experience.esp`)."
+
+authors_note_sections:
+  - shared_intro
+  - weapon_rebalance
+  - shared_outro
+
+installation:
+  - type: bullets
+    items:
+      - "**Hard Requirements:** Fallout 4 + Automatron (`DLCRobot.esm`), Far Harbor (`DLCCoast.esm`), Nuka-World (`DLCNukaWorld.esm`), F4SE, Address Library, RobCo Patcher (`iEnableAmmoPatching=1`, `iEnableWeaponPatching=1`, `iEnableArmorPatching=1`, `iEnableObjectModificationPatching=1`, `iEnableNPCPatching=1`, `iEnableAimModelPatching=1`), and **[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502)** v2.0.0."
+      - "**Plugins:** Enable all 9 `NHWR_Core_Perks_*.esp` ESL plugins (only `_DLCFactions.esp` requires `DLCCoast.esm` & `DLCNukaWorld.esm`; all others require `Fallout4.esm` only) plus optional plugins (`NHWR_Opt_GMST_Experience.esp`, `NHWR_Opt_Vehicles.esp`) as desired."
+      - text: "**Installing or Updating Mid-Save:**"
+        subitems:
+          - "Replace the mod folder cleanly when updating from v1.x so removed ESPs and INIs (`NHWR_Core_Explosives.esp`, `NHWR_Opt_Perk_Rooted.esp`, `NHWR_Opt_GMST_DamageFormula.esp`, `melee.ini`, `explosives.ini`) are cleared."
+          - "RobCo Patcher applies `NHWR_ExplosiveDamageScale` automatically on new saves and to all NPCs; on an **existing save**, add it to the Player once via console: `player.addperk <FE_xx_800>` (replace `<FE_xx>` with `NHWR_Core_Perks_ExplosiveScaling.esp`'s ESL load-order index)."
+      - "**Difficulty Note:** Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or symmetric multipliers configured via a difficulty mod)."
+
+incompatibilities:
+  - type: bullets
+    items:
+      - "**True Damage (and its Perk Module):** Disable completely so caliber scaling and perk overhauls do not conflict."
+      - "**DirectHit Armor x2/x3/x4 RobCo Submods:** If using optional **DirectHit** with NHWR's included {{ directhit.armor_mult }}x `DirectHit.ini`, disable any separate DirectHit Armor multiplier RobCo submod to avoid double-scaling."
+      - "**Other Perk Overhauls:** Mods modifying the same vanilla perks (`Gunslinger`, `Rifleman`, `Commando`, `Heavy Gunner`, `Iron Fist`, `Big Leagues`, `Ninja`, `Mister Sandman`, `Demolition Expert`, `Bloody Mess`, `Black Widow/Lady Killer`, `Nerd Rage!`, `Toughness`, `Refractor`, `Rooted`, or DLC faction perks) will conflict with the corresponding `NHWR_Core_Perks_*.esp` module."
+
+recommendations:
+  - type: bullets
+    items:
+      - "**[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502) (v2.0.0 — Required):** Provides the 120-{{ balance.human_health_max }} HP pools, vanilla-curve creature DR/ER tiers, and 2.5x headshot / 0.75x limb multipliers NHWR is calibrated around."
+      - "**[Neketek Hardcore Weapon Rebalance Patches](https://www.nexusmods.com/fallout4/mods/112508) (v2.0.0 — Recommended for Modded Load Orders):** Pure RobCo Patcher companion pack for Munitions and DegenerateDak custom shotguns & armored outfits."
+      - text: "**Armor Formula Options:**"
+        subitems:
+          - "**Default — Vanilla Damage Curve (Summed Armor):** Balanced directly for Fallout 4's vanilla damage curve (`0.15 / 0.365`) and summed global armor — no extra F4SE armor plugin required."
+          - "**Optional — DirectHit ({{ directhit.armor_mult }}x):** Currently the best available option for locational armor and destructible Power Armor health negation. Load NHWR below DirectHit to use the included `DirectHit.ini` (`fArmorMultiplier={{ directhit.armor_mult }}`, `fArmorTypedMultiplier={{ directhit.armor_typed_mult }}`, `iPowerArmorNegation={{ directhit.pa_negation }}`) matching summed vanilla armor."
+          - "**Future / Unreleased — Neketek Damage Threshold Rebalance (NDTR):** An unreleased Damage Threshold + locational armor addon that may serve as a future replacement; until then, DirectHit (with the included config) is the recommended locational armor option."
+
+technical_details:
+  - title: "Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)"
+    blocks:
+      - type: bullets
+        items:
+          - "**Firearm Caliber Damage:** `Ammo = round({{ ammo_formula.ke_mult }} * KE_Joules^{{ ammo_formula.ke_exp }} * damage_mult) + damage_offset` (defaults: `damage_mult = {{ ammo_formula.damage_mult }}`, `damage_offset = {{ ammo_formula.damage_offset }}`, overridable per caliber for large-caliber bonuses and shotgun pellet-vs-DR multipliers: `.45-70` x1.15, `.308` x1.2, `12ga` x1.5, `Railway` x1.3, `Harpoon` x2, `2mm EC` x3, `.50 BMG` x3.4, `Cannonball` x3.5)."
+          - "**Ballistic Weapon Base:** Pistols = `+{{ weapon.base.pistol }}` | Rifles / Assault Rifles / Shotguns = `+{{ weapon.base.rifle }}` | Minigun = `0` | Gauss Rifle = `+{{ weapon.gauss_base }}`."
+          - "**Ballistic Receivers (Natural Small-Base Scaling):** Vanilla and modded ballistic receivers stay unpatched so OMOD `MUL+ADD` applies subtly to the +{{ weapon.base.pistol }}/+{{ weapon.base.rifle }} base without 2x damage swings. Caliber-conversion OMODs (`Ammo` property) are zeroed so caliber swaps never double-dip."
+          - "**Energy Weapons (Hardware-Scaled Capacitors & Barrels):** Capacitors and barrels stay vanilla so Overcharged / Sniper / Auto mods scale naturally. Standard Laser = {{ weapon.tier.laser_pistol }}E (Pistol/Base) / {{ weapon.tier.laser_rifle }}E (Rifle), Gatling Laser = {{ weapon.tier.rapid_laser }}E, Alien Blaster = {{ weapon.tier.laser_pistol }}E, Standard Plasma = {{ weapon.tier.plasma_pistol }}P + {{ weapon.tier.plasma_pistol }}E ({{ weapon.total.plasma_pistol }}) Pistol / {{ weapon.tier.plasma_rifle }}P + {{ weapon.tier.plasma_rifle }}E ({{ weapon.total.plasma_rifle }}) Rifle."
+          - "**Playable Melee:** Left at vanilla base values (scaled via `Big Leagues` / `Iron Fist` {{ esp.melee.dmg_range }} and NPC melee perks `+100-150%`) for broad compatibility with third-party melee weapon mods."
+          - "**Global Explosive Scaling:** Vanilla `EXPL` records stay untouched for compatibility with third-party explosive mods. Instead, `NHWR_Core_Perks_ExplosiveScaling.esp` + `npc_explosive_perks.ini` weakens resistance against explosives across every actor (Player, NPCs, creatures, robots, turrets & Vertibirds) via a {{ esp.explosive_scaling.mult }} incoming explosion damage perk (effective Frag -> {{ esp.explosive_scaling.frag_scaled }}, stacking with Demolition Expert R4 up to {{ esp.explosive_scaling.max_stack_mult }} -> {{ esp.explosive_scaling.frag_demo_max }}; Explosive legendary guns are cancelled back to 1.0x, and Padded/Dense/Explosive Shielding armor mods still mitigate multiplicatively)."
+          - "**Destructible Vehicles (`NHWR_Opt_Vehicles.esp`):** Raises vehicle durability ({{ esp.vehicles.car_hp }} HP Cars, {{ esp.vehicles.truck_hp }} HP Vans/Trucks, {{ esp.vehicles.phys_res }}% Physical / {{ esp.vehicles.ener_res }}% Energy resistance) so cars provide viable cover under v2.0.0 weapon damage without exploding from a few stray hits."
+          - "**Shotgun Spread:** Vanilla 12 deg Aim Models tightened to {{ spread.min }} / {{ spread.max }} deg with 0.75x ADS ({{ spread.ads }} deg)."
+          - "**Power Armor Durability (`power_armor_health.ini`):** Slot-specific piece health across vanilla, DLC, and modded Power Armor (`ArmorTypePower`): Helmet {{ pa.helmet }}, Torso {{ pa.torso }}, Arms {{ pa.arms }}, Legs {{ pa.legs }} (brings T-45/T-51/T-60/X-01 helmets to 0.75x Torso HP and limbs to 0.50x Torso HP, ~0.67x effective durability with 0.75x limb damage)."
+
+  - title: "What's Included (Core Vanilla + DLC Only)"
+    spoiler: "Full File & Plugin Manifest (11 INIs + 11 ESL Plugins)"
+    blocks:
+      - type: bullets
+        ordered: true
+        items:
+          - "`F4SE\\Plugins\\RobCo_Patcher\\ammo\\NHWR\\ammo.ini` — Kinetic-energy caliber damage for all Vanilla + DLC ballistic/physical ammos (with per-caliber `damage_mult` and +{{ ammo_formula.damage_offset }} default offset)."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\weapons.ini` — Ballistic weapon base (+{{ weapon.base.pistol }} Pistols, +{{ weapon.base.rifle }} Rifles/ARs/Shotguns), out-of-range dropoff, shotgun 0.75x ADS tightening, and Vanilla Laser & Plasma balance."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\weapons_exotics.ini` — Minigun (0 base -> pure {{ weapon.ammo['5mm'] }} from 5mm), Gauss Rifle (+{{ weapon.gauss_base }} base on {{ weapon.ammo['2mm_ec'] }} 2mm EC -> {{ weapon.gauss_total }}), Flamer ({{ weapon.flamer }}E/tick), Cryolator ({{ weapon.cryolator }}E/tick), Junk Jet ({{ weapon.junk_jet }}), Acid Soaker ({{ weapon.acid_soaker }} Poison)."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\weapons_turret_robot_ranged.ini` — Normalizes turret, Vertibird, and robot ranged weapons (synced robot/turret laser tiers: 25 / 32 / 38 / 44 / 50 / 54E; fire-rate-balanced robot flamers: Mr. Handy & Codsworth 3E/tick, Protectron 5E/tick, Sentry Bot heavy burst flamer 35E; plus Nuka-World `CompanionAmmo10mm` robot bug fixes)."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\bash.ini` — Unified ranged bash tiers across Ballistic, Laser, Plasma, and Heavy guns (5 / 8 / 12)."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWR\\creature_melee_attack.ini` + `npc\\NHWR\\npc_creature_unarmed_attack.ini` — Rebalances all Vanilla + DLC creature & robot melee weapons and scales level-based NPC `UnarmedDamage` (`000002DF`) cleanly around {{ balance.human_health_max }} HP and endgame armor."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\aimModel\\NHWR\\shotgun_spread.ini` — Tightens Vanilla `CombatShotgun_AM` & `DoubleBarrelShotgun_AM` from 12/12 deg to {{ spread.min }}/{{ spread.max }} deg."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\objectModification\\NHWR\\receivers.ini` — Zeroes `attackDamage` on caliber-conversion (`Ammo`) OMODs while leaving vanilla & modded ballistic receivers and energy capacitors/barrels intact."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWR\\power_armor_health.ini` — Slot-specific base piece health multipliers on all vanilla, DLC & modded Power Armor (Helmet {{ pa.helmet }}, Torso {{ pa.torso }}, Arms {{ pa.arms }}, Legs {{ pa.legs }})."
+          - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWR\\armored_outfits.ini` — Tags {{ armored_outfit_count }} playable vanilla + DLC full-body armored outfits with `ObjectTypeArmor` (`000F4AE9`) so Toughness & Refractor halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats & glasses remain unarmored."
+          - "`F4SE\\Plugins\\DirectHit.ini` — Optional pre-configured {{ directhit.armor_mult }}x DirectHit config (`fArmorMultiplier={{ directhit.armor_mult }}`, `fArmorTypedMultiplier={{ directhit.armor_typed_mult }}`, `iPowerArmorNegation={{ directhit.pa_negation }}`); harmless if DirectHit is not installed."
+          - text: "**Core Perk Overhaul ESLs (9 modular ESL-flagged plugins, zero scripts):**"
+            subitems:
+              - "`NHWR_Core_Perks_Ranged.esp` — Gunslinger, Rifleman, Commando, Heavy Gunner (Lv {{ esp.ranged.levels }})."
+              - "`NHWR_Core_Perks_Melee.esp` — Big Leagues, Iron Fist (Lv {{ esp.melee.levels }})."
+              - "`NHWR_Core_Perks_Stealth.esp` — Ninja, Mister Sandman (Lv {{ esp.stealth.levels }})."
+              - "`NHWR_Core_Perks_Explosives.esp` — Demolition Expert (Lv {{ esp.explosives.levels }})."
+              - "`NHWR_Core_Perks_ExplosiveScaling.esp` + `npc\\NHWR\\npc_explosive_perks.ini` — Weakens explosive resistance across Player + all NPCs, creatures, robots & turrets ({{ esp.explosive_scaling.mult }} incoming explosion damage; Explosive legendary bullets cancelled back to 1.0x)."
+              - "`NHWR_Core_Perks_Combat.esp` — Bloody Mess (Lv {{ esp.combat.bm_levels }}), Black Widow / Lady Killer & Nerd Rage! (Lv {{ esp.combat.bw_levels }})."
+              - "`NHWR_Core_Perks_DLCFactions.esp` — Ace Operator, Pack Alpha, Crusader / Inquisitor of Atom."
+              - "`NHWR_Core_Perks_Unarmored.esp` — Toughness & Refractor (+{{ esp.unarmored.full }} unarmored / +{{ esp.unarmored.half }} armored, Lv {{ esp.unarmored.levels }}); Rooted ({{ esp.unarmored.rooted }} DR & ER standing still, Lv {{ esp.unarmored.rooted_levels }})."
+              - "`NHWR_Core_Perks_NPCMelee.esp` + `npc\\NHWR\\npc_melee_perks.ini` — Humans {{ esp.npc_melee.human_dmg }} / {{ esp.npc_melee.human_ap }} AP, Synths {{ esp.npc_melee.synth_dmg }} / {{ esp.npc_melee.synth_ap }} AP, Super Mutants {{ esp.npc_melee.sm_dmg }} / {{ esp.npc_melee.sm_ap }} AP."
+          - text: "**Optional ESLs (2 ESL-flagged plugins, zero scripts):**"
+            subitems:
+              - "`NHWR_Opt_GMST_Experience.esp` — `fXPModBase = {{ esp.xp.base }}` ({{ esp.xp.base_int }}x base XP), `fXPModMult = {{ esp.xp.mult }}` ({{ esp.xp.mult_pct }}% per Intelligence instead of 3%)."
+              - "`NHWR_Opt_Vehicles.esp` — {{ esp.vehicles.car_hp }} HP Cars, {{ esp.vehicles.truck_hp }} HP Vans/Trucks, {{ esp.vehicles.phys_res }}% Physical / {{ esp.vehicles.ener_res }}% Energy resistance."
+
+  - title: "Vanilla & DLC Caliber Table"
+    spoiler: "Ballistic Calibers (Kinetic Energy -> Ammo Damage)"
+    blocks:
+      - type: table
+        table_ref: nhwr_calibers
+        note: "Formula: Ammo = round({{ ammo_formula.ke_mult }} * KE^{{ ammo_formula.ke_exp }} * damage_mult) + {{ ammo_formula.damage_offset }}. Ballistic weapons add +{{ weapon.base.pistol }} Pistol / +{{ weapon.base.rifle }} Rifle & Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +{{ weapon.gauss_base }} -> {{ weapon.gauss_total }} total; .50 BMG Rifle = {{ weapon['50bmg_total'] }} total)."
+
+  - title: "Laser, Plasma & Exotic Base Damage"
+    spoiler: "Energy & Exotic Weapon Values"
+    blocks:
+      - type: paragraph
+        italic: true
+        text: "Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally."
+      - type: bullets
+        items:
+          - "**Standard Laser (Pistol / Base):** {{ weapon.tier.laser_pistol }} Energy"
+          - "**Standard Laser (Rifle):** {{ weapon.tier.laser_rifle }} Energy"
+          - "**Gatling Laser (Fusion Core):** {{ weapon.tier.rapid_laser }} Energy"
+          - "**Alien Blaster:** {{ weapon.tier.laser_pistol }} Energy"
+          - "**Standard Plasma (Pistol / Base):** {{ weapon.tier.plasma_pistol }} Physical + {{ weapon.tier.plasma_pistol }} Energy ({{ weapon.total.plasma_pistol }} total)"
+          - "**Standard Plasma (Rifle):** {{ weapon.tier.plasma_rifle }} Physical + {{ weapon.tier.plasma_rifle }} Energy ({{ weapon.total.plasma_rifle }} total)"
+          - "**Flamer:** {{ weapon.flamer }} Energy / tick"
+          - "**Cryolator:** {{ weapon.cryolator }} Energy / tick (+ freeze)"
+          - "**Junk Jet:** {{ weapon.junk_jet }} Physical"
+          - "**Acid Soaker (Nuka-World):** {{ weapon.acid_soaker }} Poison (+ acid DoT)"
+
+  - title: "Creature & Robot Melee Summary"
+    spoiler: "Creature & Robot Melee Damage Tiers"
+    blocks:
+      - type: paragraph
+        italic: true
+        text: "Unarmed creatures/robots scale from dmg_min (WEAP) to dmg_max (+ UnarmedDamage AV) via creature_melee_attack.ini and npc_creature_unarmed_attack.ini; dedicated boss and robot melee weapons use fixed values."
+      - type: bullets
+        items:
+          - "**Tiny Pests** (Radroach, Rad-Ant, Swarm, Rad-Rat, Bloodworm, Mole Rat, Bloodbug, Stingwing): 10-25"
+          - "**Small** (Dogs/Wolves, Cave Cricket, Brahmin, Radstag, Feral Ghoul, Glowing One): 15-45"
+          - "**Medium & Heavy** (Mutant Hound, Brahmiluff, Mirelurks, Radscorpion, Gulper, Angler, Gorillas, Yao Guai): 40-95"
+          - "**Apex & Bosses:** Deathclaw/Gatorclaw/Fog Crawler 105-125, Hermit Crab/Behemoth Unarmed 115-145, Mirelurk Queen 145-165, Swan's Anchor 150, Behemoth Hydrant 165"
+          - "**Humanoid / PA Unarmed:** Human 5, PA Hydraulic 20, Synth 30, Super Mutant 45"
+          - "**Robots:** Pinchers 30, Protectron 40-55, Robobrain 45-55, Buzzsaws 55, Gutsy Saws 65, Assaultron Claws 55-70, Assaultron Blades 95, Sentry Bot Bash 95-115, Automatron Arms 45-90"
+
+  - title: "Perk Overhaul Reference"
+    spoiler: "All 9 Core Perk ESL Modules"
+    blocks:
+      - type: bullets
+        title: "Ranged Proficiency (`NHWR_Core_Perks_Ranged.esp` — Lv {{ esp.ranged.levels }})"
+        items:
+          - "**Gunslinger (5 ranks):** {{ esp.ranged.acc }} better accuracy, -{{ esp.ranged.ap }} VATS AP cost, +{{ esp.ranged.gs_range }} range, {{ esp.ranged.reload }} faster reload speed."
+          - "**Rifleman / Commando / Heavy Gunner (5 ranks each):** {{ esp.ranged.acc }} better accuracy, -{{ esp.ranged.ap }} VATS AP cost, +{{ esp.ranged.range }} range, {{ esp.ranged.reload }} faster reload speed."
+      - type: bullets
+        title: "Melee & Unarmed (`NHWR_Core_Perks_Melee.esp` — Lv {{ esp.melee.levels }})"
+        items:
+          - "**Iron Fist (5 ranks):** {{ esp.melee.dmg }} unarmed damage, {{ esp.melee.ap }} armor penetration, -{{ esp.melee.vats_ap }} VATS AP cost, -{{ esp.melee.unarmed_inc }} incoming damage while unarmed, 5/10% disarm chance at R4-5 (no paralyze)."
+          - "**Big Leagues (5 ranks):** {{ esp.melee.dmg }} melee damage, {{ esp.melee.ap }} armor penetration, -{{ esp.melee.vats_ap }} VATS AP cost, -{{ esp.melee.melee_inc }} incoming damage while wielding melee, 5/10% disarm chance at R4-5, sweep attack at R4 (no goofy launch/fly)."
+      - type: bullets
+        title: "Stealth (`NHWR_Core_Perks_Stealth.esp` — Lv {{ esp.stealth.levels }})"
+        items:
+          - "**Ninja (3 ranks):** Ranged sneak {{ esp.stealth.ninja_ranged }}; melee sneak {{ esp.stealth.ninja_melee }} (fixes vanilla 2H melee bug)."
+          - "**Mister Sandman (3 ranks):** Instant sleep kills, {{ esp.stealth.sandman_acc }} better silenced accuracy, +{{ esp.stealth.sandman_crit }} silenced crit damage."
+      - type: bullets
+        title: "Explosives (`NHWR_Core_Perks_Explosives.esp` & `NHWR_Core_Perks_ExplosiveScaling.esp`)"
+        items:
+          - "**Demolition Expert (4 ranks, Lv {{ esp.explosives.levels }}):** R1 unlocks explosive crafting (no damage boost); R2-R4 grant +{{ esp.explosives.dmg }} explosive damage + vanilla throwing arc, +25% blast radius, and 2x VATS mine/grenade detonation."
+          - "**Global Explosive Scaling (hidden, Player + all NPCs/creatures/robots/turrets via `npc_explosive_perks.ini`):** Weakens resistance against explosives across every actor ({{ esp.explosive_scaling.mult }} incoming explosion damage), keeping vanilla and modded grenades, mines, traps, and car blasts deadly without editing `EXPL` records; cancels Explosive legendary bullets back to 1.0x."
+      - type: bullets
+        title: "General Combat (`NHWR_Core_Perks_Combat.esp`)"
+        items:
+          - "**Bloody Mess (4 ranks, Lv {{ esp.combat.bm_levels }}):** +{{ esp.combat.bm_limb }} limb crippling damage + vanilla gore and R4 chain explosion."
+          - "**Black Widow / Lady Killer (3 ranks, Lv {{ esp.combat.bw_levels }}):** +{{ esp.combat.bw_vats }} VATS hit chance, +{{ esp.combat.bw_crit }} crit damage vs opposite sex, plus vanilla persuasion and intimidation."
+          - "**Nerd Rage! (3 ranks, Lv {{ esp.combat.nr_levels }}, below 20% HP):** Vanilla slow-time and R3 heal-on-kill, +{{ esp.combat.nr_resist }} DR and ER, -{{ esp.combat.nr_inc }} incoming damage, and -{{ esp.combat.nr_ap }} VATS AP cost."
+      - type: bullets
+        title: "DLC Factions (`NHWR_Core_Perks_DLCFactions.esp`)"
+        items:
+          - "**Ace Operator (Nuka-World):** 10% harder to detect in shadows, 10% better silenced accuracy, -10% silenced VATS AP cost."
+          - "**Pack Alpha (Nuka-World):** -10% incoming damage, +10% melee and unarmed damage."
+          - "**Crusader / Inquisitor of Atom (Far Harbor):** Up to +10% weapon damage at 900+ Rads."
+      - type: bullets
+        title: "Unarmored, Rooted & NPC Melee (`NHWR_Core_Perks_Unarmored.esp` & `NHWR_Core_Perks_NPCMelee.esp`)"
+        items:
+          - "**Toughness & Refractor (5 ranks, Lv {{ esp.unarmored.levels }}):** +{{ esp.unarmored.full }} DR/ER while unarmored, or half (+{{ esp.unarmored.half }}) while wearing armor, armored outfits, Ballistic Weave, or Power Armor."
+          - "**Rooted (2 ranks, Lv {{ esp.unarmored.rooted_levels }}):** {{ esp.unarmored.rooted }} DR and ER while standing still (preserving vanilla +25% / +50% melee and unarmed damage, with accurate DR+ER Perk Chart descriptions)."
+          - "**NPC Melee Perks (`npc_melee_perks.ini`):** Non-player melee fighters receive tailored 1H/2H melee damage bonuses and melee/unarmed armor penetration (Humans {{ esp.npc_melee.human_dmg }} / {{ esp.npc_melee.human_ap }} AP, Synths {{ esp.npc_melee.synth_dmg }} / {{ esp.npc_melee.synth_ap }} AP, Super Mutants {{ esp.npc_melee.sm_dmg }} / {{ esp.npc_melee.sm_ap }} AP — no disarm, no player effect)."
+
+  - title: "Defensive Builds"
+    blocks:
+      - type: bullets
+        ordered: true
+        items:
+          - "**Armored Build:** Heavy armor or Power Armor paired with **Toughness** and **Refractor**. You get strong summed armor protection (up to ~140-170+ total DR/ER on full Heavy Combat / Heavy Metal / Assault Marine sets, or localized {{ directhit.armor_mult }}x protection / PA health negation with optional DirectHit), plus half of Toughness/Refractor ({{ esp.unarmored.half_range }} DR/ER) on top."
+          - "**Unarmored Build:** Plain clothing (no armor pieces, armored coats, Ballistic Weave, or Power Armor) relying on **Toughness** and **Refractor** for their full {{ esp.unarmored.full_range }} DR/ER bonus — matching sturdy combat armor without armor weight or wearing a helmet."
+          - "**Shared Survivability Perks:** Both builds benefit heavily from **Life Giver** (+20/+40/+60 HP via Health Rebalance), **Lone Wanderer** (+10/+20/+30/+40 HP and +50/+100/+150/+200 carry weight while solo via Health Rebalance), **Rooted** ({{ esp.unarmored.rooted }} DR/ER standing still), **Medic**, and vanilla **Cannibal**."
+
+credits:
+  - "**Better Locational Damage & RobCo Patcher (Zzyxzz)** — Runtime patching framework and ammo/weapon patching patterns."
+  - "**True Damage (Scrivener07 / DankRafft & community)** — Caliber-based weapon damage inspiration."

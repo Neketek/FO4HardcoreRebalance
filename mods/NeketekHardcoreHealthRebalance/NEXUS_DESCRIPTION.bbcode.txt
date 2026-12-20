@@ -1,21 +1,88 @@
+This is a simple mod I felt the need to make because no other mod had the exact parameters I wanted. I tried a lot of different health normalization mods, but some were not very reliable and others had extra features I didn't need — so the only way forward to enjoy the game was to make my own.
+
+In practical terms, this mod provides runtime health and resistance normalization across Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World) using RobCo Patcher, disabling HP level scaling so player health relies strictly on Endurance and perks.
+
+As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) around humans with HP pools in the 120-160 range (matching a max Life Giver player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage curve and summed global armor (with optional [b]DirectHit[/b] locational armor support).
+
+[size=4][b]Author's Note[/b][/size]
 I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
 
 That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
 
+[size=4][b]Installation & Requirements[/b][/size]
+[list]
+[*][b]Hard Requirements:[/b] Fallout 4 + Automatron ([code]DLCRobot.esm[/code]), Far Harbor ([code]DLCCoast.esm[/code]), Nuka-World ([code]DLCNukaWorld.esm[/code]), F4SE, Address Library, and RobCo Patcher ([code]iEnableNPCPatching=1[/code] and [code]iEnableRacePatching=1[/code]).
+[*][b]Plugin Load Order:[/b] All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep [code]Core[/code] plugins enabled for intended balance ([code]Opt[/code] plugins can be toggled freely). Place [code]NHHR_Core_GMST.esp[/code] near the bottom of your load order so nothing overwrites the 4 health GMSTs.
+[*][b]Installing or Updating Mid-Save:[/b]
+[list]
+[*]Replace the mod folder cleanly when updating from v1.x so removed plugins (e.g. [code]NHHR_Opt_Perk_Cannibal.esp[/code]) are not left behind.
+[*]To refresh the Player's max HP on an existing save, open the console and toggle Endurance ([code]player.setav endurance <different_number>[/code] then [code]player.setav endurance <your_original_endurance>[/code]).
+[*]Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn.
+[*]To refresh an already-loaded Dogmeat mid-save for [code]NHHR_Core_Companions.esp[/code], select Dogmeat in console and run [code]setlevel 1[/code] (unpause briefly), then [code]setlevel 50[/code].
+[/list]
+[*][b]Difficulty Note:[/b] Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or symmetric multipliers configured via a difficulty mod). Vanilla Very Hard (0.5x outgoing) or unmodified Survival (0.75x / 4.0x) will skew intended lethality.
+[/list]
+
+[size=4][b]Incompatibilities[/b][/size]
+[color=#ff9933][b]Potential Incompatibility — Game Configuration Menu (GCM):[/b][/color]
+Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or disable its [i]"Apply settings on load"[/i] option), or set [code]iEnableReCalculateStatsWithSaveLoad=0[/code] in [code]F4SE\Plugins\RobCo_Patcher.ini[/code]. Also ensure GCM does not overwrite [code]NHHR_Core_GMST.esp[/code]'s 4 health Game Settings.
+
+[list]
+[*][b]Other Health / Race Normalization Mods:[/b] Do not combine with SCOURGE, Hardcore Health Overhaul, or other mods that patch NPC/Race Health, DR, or ER.
+[/list]
+
+[size=4][b]Recommendations & Companion Mods[/b][/size]
+[list]
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] (v2.0.0 — Strongly Recommended):[/b] Kinetic-energy caliber, energy, creature/robot, explosive scaling, Power Armor durability, and perk overhaul designed specifically for this 120-160 HP & 2.5x headshot pool.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url] (v2.0.0 — Optional):[/b] Pure RobCo Patcher support for Munitions and DegenerateDak custom shotguns & armored outfits.
+[*][b]DirectHit (Optional):[/b] Locational armor and destructible Power Armor health negation. If using DirectHit, install NHWR's included 3.0x [code]DirectHit.ini[/code] so locational armor matches summed vanilla armor.
+[/list]
+
 [line]
-This is a simple mod I felt the need to make because no other mod had the exact parameters I wanted. I tried a lot of different health normalization mods, but some were not very reliable and others had extra features I didn't need — so the only way forward to enjoy the game was to make my own.
+[size=5][b]Technical Details[/b][/size]
 
-In practical terms, this mod rebalances player, NPC, and creature HP, DR, and ER. It also disables HP level scaling so player health relies only on Endurance and perks.
+[size=4][b]What's Included[/b][/size]
+[i]All plugins are ESL-flagged with zero NPC edits and zero Papyrus scripts. Plugins prefixed with [code]Core[/code] should stay enabled for intended balance; plugins prefixed with [code]Opt[/code] can be toggled freely.[/i]
 
-As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) around humans with HP pools in the 120–160 range (matching a max Life Giver player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage curve and summed global armor (0 = unarmored flesh, 15–20 = tough hides & skin-only HP tanks, 25–40 = light metal/synths/thin chitin, 40–70 = medium carapaces, standard robots & huge bosses, 65–115 = heavy military bots & apex predators, 120–160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0–15 ER, while Assaultrons & Sentry Bots carry 45–65 ER).
-
-The mod is designed to be used with its companion mod [url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url] on Fallout 4's vanilla damage curve (with optional [b]DirectHit[/b] locational armor support via NHWR's included 3.0x [code]DirectHit.ini[/code]).
+[list=1]
+[*][code]F4SE\Plugins\RobCo_Patcher\race\NHHR\races.ini[/code]
+[list]
+[*]Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla + DLC races (including [code]PowerArmorRace[/code] and mod-added humanoid races via keywords). Equipped armor and Power Armor stats are unaffected.
+[*][code]LibertyPrimeRace[/code] and [code]DLC03VRDataRetrieverRace[/code] are intentionally untouched for quest safety.
+[/list]
+[*][code]F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini[/code]
+[list]
+[*]Strips [code]PCLevelMult[/code] (sets fixed level 50) and disables [code]AutoCalcStats[/code] globally (excluding the Player).
+[*]Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including [code]CompanionX6-88[/code]), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
+[*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER).
+[*]Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
+[/list]
+[*][code]NHHR_Core_GMST.esp[/code] (Core ESL, zero NPC edits)
+[list]
+[*]Sets 4 Game Settings so leveling up never adds bullet-sponge health: [code]fNPCHealthLevelBonus = 0.0[/code] (vanilla 5.0), [code]fAVDHealthStartEndMult = 5.0[/code] (+5 HP/END), [code]fHealthEnduranceMult = 0.0[/code] (vanilla 0.5), [code]fHealthEnduranceOffset = 0.0[/code] (vanilla 2.5).
+[*]Player Health Formula: [code]50 + (END * 5) + Perks[/code] -> 55 HP at 1 END, 100 HP at 10 END, 160 HP with Life Giver Rank 3.
+[/list]
+[*][code]NHHR_Core_Companions.esp[/code] (Core ESL, zero NPC edits)
+[list]
+[*]Downscales Dogmeat's vanilla level-scaling health bonus ([code]abDogmeatHealthBonus[/code], [code]00215CD3[/code]): +5 / +10 / +15 / +20 / +25 HP across levels 10 / 20 / 30 / 40 / 50 -> 90 HP cap (vanilla: +25..+125 -> 190 HP).
+[*]Vanilla [code]abCompanionResistAdjust[/code] on Codsworth & Nick Valentine is left untouched because its +40 DR/ER fits Fallout 4's vanilla damage curve.
+[/list]
+[*][code]NHHR_Opt_Limbs.esp[/code] (Optional ESL, zero NPC edits)
+[list]
+[*]Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:
+[*]Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = 2.5x (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = 2.0x; Body / Torso = 1.0x (buffs armored 0.33x-0.5x torsos up to 1.0x); Arms / Legs / Feet / Claws / Wings / Tails = 0.75x.
+[*]Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x, Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved; unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted. Fully compatible with DirectHit and Bastion.
+[/list]
+[*][code]NHHR_Core_Perk_LoneWanderer.esp[/code] (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes).
+[*][code]NHHR_Opt_Perk_LifeGiver.esp[/code] (Optional ESL, zero scripts) — Keeps vanilla +20 / +40 / +60 Max HP with reduced 0.1%/s Rank 3 regen (see Perk Changes).
+[*][code]NHHR_Opt_Perk_Medic.esp[/code] (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes).
+[/list]
 
 [size=4][b]HP, DR & ER Reference[/b][/size]
 [spoiler="All Races, Player & Bosses (HP / DR / ER)"]
 [b]Player[/b]
 [list]
-[*][b]Formula:[/b] 50 + (END × 5) + Perks (0 HP per level-up)
+[*][b]Formula:[/b] 50 + (END * 5) + Perks (0 HP per level-up)
 [*][b]Base Range:[/b] 55 HP (1 END) to 100 HP (10 END)
 [*][b]With Life Giver (Opt ESL):[/b] +20 / +40 / +60 HP (up to 160 HP at 10 END)
 [*][b]With Lone Wanderer (Core ESL):[/b] +10 / +20 / +30 / +40 HP while solo
@@ -23,122 +90,181 @@ The mod is designed to be used with its companion mod [url=https://www.nexusmods
 
 [b]Humanoids & Super Mutants[/b]
 [list]
-[*][b]Humans & Non-Feral Ghouls:[/b] 120–160 HP | 0 DR | 0 ER
-[*][b]Children (Human & Ghoul):[/b] 40–50 HP | 0 DR | 0 ER
-[*][b]Feral Ghouls:[/b] 170–225 HP | 0 DR | 15 ER
-[*][b]Feral Ghoul Glowing Ones:[/b] 230–305 HP | 15 DR | 25–30 ER
-[*][b]Super Mutants:[/b] 300–400 HP | 15–20 DR | 15–20 ER [i](stacks with worn Super Mutant armor)[/i]
-[*][b]Mutant Hounds (FEV Hounds):[/b] 205–275 HP | 15–20 DR | 15–20 ER
-[*][b]Super Mutant Behemoths:[/b] 2055–2740 HP | 15–20 DR | 15–20 ER
+[*][b]Humans & Non-Feral Ghouls:[/b] 120-160 HP | 0 DR | 0 ER
+[*][b]Children (Human & Ghoul):[/b] 40-50 HP | 0 DR | 0 ER
+[*][b]Feral Ghouls:[/b] 170-225 HP | 0 DR | 15 ER
+[*][b]Feral Ghoul Glowing Ones:[/b] 230-305 HP | 15 DR | 25-30 ER
+[*][b]Super Mutants:[/b] 300-400 HP | 15-20 DR | 15-20 ER [i](stacks with worn Super Mutant armor)[/i]
+[*][b]Mutant Hounds (FEV Hounds):[/b] 205-275 HP | 15-20 DR | 15-20 ER
+[*][b]Super Mutant Behemoths:[/b] 2055-2740 HP | 15-20 DR | 15-20 ER
 [/list]
 
 [b]Wasteland Animals & Apex Creatures[/b]
 [list]
-[*][b]Deathclaws:[/b] 1200–1600 HP | 65–85 DR | 55–70 ER
-[*][b]Yao Guai:[/b] 650–865 HP | 15–20 DR | 15–20 ER
-[*][b]Radstags:[/b] 160–210 HP | 0 DR | 10 ER
-[*][b]Brahmin:[/b] 135–180 HP | 0 DR | 0 ER
-[*][b]Mole Rats:[/b] 75–100 HP | 0 DR | 0 ER
-[*][b]Raider / Guard Dogs:[/b] 85–115 HP | 0 DR | 0 ER
-[*][b]Vicious Dogs / Mongrels:[/b] 110–145 HP | 0 DR | 10 ER
+[*][b]Deathclaws:[/b] 1200-1600 HP | 65-85 DR | 55-70 ER
+[*][b]Yao Guai:[/b] 650-865 HP | 15-20 DR | 15-20 ER
+[*][b]Radstags:[/b] 160-210 HP | 0 DR | 10 ER
+[*][b]Brahmin:[/b] 135-180 HP | 0 DR | 0 ER
+[*][b]Mole Rats:[/b] 75-100 HP | 0 DR | 0 ER
+[*][b]Raider / Guard Dogs:[/b] 85-115 HP | 0 DR | 0 ER
+[*][b]Vicious Dogs / Mongrels:[/b] 110-145 HP | 0 DR | 10 ER
 [*][b]Dogmeat:[/b] 65 HP (+25 HP at Lv 50 via NHHR_Core_Companions.esp = 90 HP) | 0 DR | 0 ER
-[*][b]Synth Gorillas:[/b] 360–480 HP | 30–40 DR | 15 ER
+[*][b]Synth Gorillas:[/b] 360-480 HP | 30-40 DR | 15 ER
 [*][b]Cats:[/b] 20 HP | 0 DR | 0 ER
 [*][b]Alien (Zetan):[/b] 50 HP | 0 DR | 0 ER
 [/list]
 
 [b]Insects, Arachnids & Mirelurks[/b]
 [list]
-[*][b]Radroaches:[/b] 25–35 HP | 0 DR | 0 ER
-[*][b]Bloatflies:[/b] 40–50 HP | 0 DR | 0 ER
-[*][b]Bloodbugs:[/b] 50–65 HP | 0 DR | 0 ER
-[*][b]Stingwings:[/b] 75–100 HP | 15 DR | 15 ER
-[*][b]Radscorpions:[/b] 410–545 HP | 40–50 DR | 40–50 ER
-[*][b]Mirelurks (Standard):[/b] 290–385 HP | 40–50 DR | 40–50 ER
-[*][b]Mirelurk Hunters:[/b] 350–465 HP | 40–50 DR | 40–50 ER
-[*][b]Mirelurk Kings:[/b] 410–545 HP | 15–20 DR | 15–20 ER
-[*][b]Mirelurk Queens:[/b] 2400–3200 HP | 45–60 DR | 45–60 ER
+[*][b]Radroaches:[/b] 25-35 HP | 0 DR | 0 ER
+[*][b]Bloatflies:[/b] 40-50 HP | 0 DR | 0 ER
+[*][b]Bloodbugs:[/b] 50-65 HP | 0 DR | 0 ER
+[*][b]Stingwings:[/b] 75-100 HP | 15 DR | 15 ER
+[*][b]Radscorpions:[/b] 410-545 HP | 40-50 DR | 40-50 ER
+[*][b]Mirelurks (Standard):[/b] 290-385 HP | 40-50 DR | 40-50 ER
+[*][b]Mirelurk Hunters:[/b] 350-465 HP | 40-50 DR | 40-50 ER
+[*][b]Mirelurk Kings:[/b] 410-545 HP | 15-20 DR | 15-20 ER
+[*][b]Mirelurk Queens:[/b] 2400-3200 HP | 45-60 DR | 45-60 ER
 [/list]
 
 [b]Synths, Robots, Turrets & Vertibirds[/b]
 [list]
-[*][b]Synth Gen 1:[/b] 110–145 HP | 25–30 DR | 0 ER [i](stacks with worn Synth armor)[/i]
-[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 110–145 HP | 30–40 DR | 0 ER [i](stacks with worn Synth armor)[/i]
+[*][b]Synth Gen 1:[/b] 110-145 HP | 25-30 DR | 0 ER [i](stacks with worn Synth armor)[/i]
+[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 110-145 HP | 30-40 DR | 0 ER [i](stacks with worn Synth armor)[/i]
 [*][b]Eyebots:[/b] 100 HP | 30 DR | 0 ER
-[*][b]Protectrons:[/b] 170–225 HP | 50–65 DR | 15 ER
-[*][b]Mr. Handys & Mr. Gutsies:[/b] 205–275 HP | 50–65 DR | 15 ER
-[*][b]Assaultrons:[/b] 255–340 HP | 65–85 DR | 45–60 ER
-[*][b]Sentry Bots:[/b] 685–915 HP | 90–115 DR | 50–65 ER
-[*][b]Turrets (Tripod / Mounted):[/b] 110–145 HP | 45–55 DR | 0 ER
-[*][b]Turrets (Bubble / Ceiling):[/b] 50–65 HP | 25–30 DR | 0 ER
-[*][b]Turrets (Workshop):[/b] 110–145 HP | 30–40 DR | 0 ER
-[*][b]Vertibirds:[/b] 1035–1380 HP | 120–160 DR | 20–25 ER
+[*][b]Protectrons:[/b] 170-225 HP | 50-65 DR | 15 ER
+[*][b]Mr. Handys & Mr. Gutsies:[/b] 205-275 HP | 50-65 DR | 15 ER
+[*][b]Assaultrons:[/b] 255-340 HP | 65-85 DR | 45-60 ER
+[*][b]Sentry Bots:[/b] 685-915 HP | 90-115 DR | 50-65 ER
+[*][b]Turrets (Tripod / Mounted):[/b] 110-145 HP | 45-55 DR | 0 ER
+[*][b]Turrets (Bubble / Ceiling):[/b] 50-65 HP | 25-30 DR | 0 ER
+[*][b]Turrets (Workshop):[/b] 110-145 HP | 30-40 DR | 0 ER
+[*][b]Vertibirds:[/b] 1035-1380 HP | 120-160 DR | 20-25 ER
 [/list]
 
 [b]DLC — Automatron[/b]
 [list]
-[*][b]Robobrains (Automatron & Far Harbor):[/b] 205–275 HP | 50–65 DR | 15 ER
-[*][b]Create-a-Bot Handys:[/b] 160–210 HP | 50–65 DR | 15 ER
+[*][b]Robobrains (Automatron & Far Harbor):[/b] 205-275 HP | 50-65 DR | 15 ER
+[*][b]Create-a-Bot Handys:[/b] 160-210 HP | 50-65 DR | 15 ER
 [/list]
 
 [b]DLC — Far Harbor[/b]
 [list]
-[*][b]Anglers:[/b] 520–690 HP | 15 DR | 30–35 ER
-[*][b]Fog Crawlers:[/b] 1200–1600 HP | 75–95 DR | 60–80 ER
-[*][b]Hermit Crabs:[/b] 1720–2290 HP | 50–65 DR | 50–65 ER
-[*][b]Gulpers (Small / Young):[/b] 290–385 HP | 15–20 DR | 15–20 ER
-[*][b]Gulpers (Adult / Devourer):[/b] 600–800 HP | 15–20 DR | 15–20 ER
-[*][b]Mutated Wolves:[/b] 110–145 HP | 0 DR | 10 ER
-[*][b]Rad Chickens & Rad Rabbits:[/b] 15–20 HP | 0 DR | 0 ER
+[*][b]Anglers:[/b] 520-690 HP | 15 DR | 30-35 ER
+[*][b]Fog Crawlers:[/b] 1200-1600 HP | 75-95 DR | 60-80 ER
+[*][b]Hermit Crabs:[/b] 1720-2290 HP | 50-65 DR | 50-65 ER
+[*][b]Gulpers (Small / Young):[/b] 290-385 HP | 15-20 DR | 15-20 ER
+[*][b]Gulpers (Adult / Devourer):[/b] 600-800 HP | 15-20 DR | 15-20 ER
+[*][b]Mutated Wolves:[/b] 110-145 HP | 0 DR | 10 ER
+[*][b]Rad Chickens & Rad Rabbits:[/b] 15-20 HP | 0 DR | 0 ER
 [/list]
 
 [b]DLC — Nuka-World[/b]
 [list]
-[*][b]Bloodworms:[/b] 50–65 HP | 0 DR | 0 ER
-[*][b]Cave Crickets:[/b] 255–340 HP | 30–35 DR | 30–35 ER
+[*][b]Bloodworms:[/b] 50-65 HP | 0 DR | 0 ER
+[*][b]Cave Crickets:[/b] 255-340 HP | 30-35 DR | 30-35 ER
 [*][b]Flying Ant Swarms:[/b] 35 HP | 0 DR | 0 ER
-[*][b]Rad-Rats:[/b] 75–100 HP | 0 DR | 0 ER
-[*][b]Rad-Ants:[/b] 85–115 HP | 15 DR | 15 ER
+[*][b]Rad-Rats:[/b] 75-100 HP | 0 DR | 0 ER
+[*][b]Rad-Ants:[/b] 85-115 HP | 15 DR | 15 ER
 [*][b]Quantum Deathclaw:[/b] 1600 HP | 85 DR | 100 ER
-[*][b]Gatorclaws:[/b] 1035–1380 HP | 55–70 DR | 45–60 ER
+[*][b]Gatorclaws:[/b] 1035-1380 HP | 55-70 DR | 45-60 ER
 [*][b]Brahmiluffs:[/b] 275 HP | 0 DR | 0 ER
-[*][b]Ghoulrillas:[/b] 470–625 HP | 15–20 DR | 15–20 ER
-[*][b]Animatronic Aliens:[/b] 110–145 HP | 25–30 DR | 0 ER
+[*][b]Ghoulrillas:[/b] 470-625 HP | 15-20 DR | 15-20 ER
+[*][b]Animatronic Aliens:[/b] 110-145 HP | 25-30 DR | 0 ER
 [/list]
 
 [b]Special NPCs & Bosses[/b]
 [list]
-[*][b]Synth Coursers (incl. CompanionX6-88):[/b] 135–180 HP | 30–40 DR | 25–30 ER [i](stacks with Courser Uniform)[/i]
+[*][b]Synth Coursers:[/b] 135-180 HP | 30-40 DR | 25-30 ER [i](incl. CompanionX6-88; stacks with Courser Uniform)[/i]
 [*][b]Lorenzo Cabot:[/b] 160 HP | 20 DR | 50 ER
 [*][b]Shipbreaker (Far Harbor):[/b] 1825 HP | 105 DR | 85 ER
 [*][b]The Red Death (Far Harbor):[/b] 20 HP | 5 DR | 5 ER
 [/list]
 [/spoiler]
 
-[size=4][b]Plugins & Perk Changes[/b][/size]
-[i]All plugins are ESL-flagged with zero NPC edits and zero scripts. Plugins prefixed with Core should stay enabled for intended balance; plugins prefixed with Opt can be toggled freely.[/i]
+[size=4][b]Perk Changes[/b][/size]
 [list]
-[*][b]Player Health GMSTs (NHHR_Core_GMST.esp):[/b] Disables NPC & Player HP per level-up while keeping [code]50 + (END × 5) + Perks[/code].
-[*][b]Companion Scaling (NHHR_Core_Companions.esp):[/b] Downscales Dogmeat's vanilla level-scaling health bonus ([code]abDogmeatHealthBonus[/code]) to +5/+10/+15/+20/+25 HP across levels 10/20/30/40/50 (90 HP cap instead of 190 HP; vanilla [code]abCompanionResistAdjust[/code] on Codsworth & Nick is left untouched as +40 DR/ER fits the vanilla curve).
-[*][b]Locational Multipliers (NHHR_Opt_Limbs.esp):[/b] Updates 50 vanilla + DLC Body Part Data records to 2.5x head/weakspots, 2.0x Mr. Handy eyes & Radscorpion stinger, 1.0x torso, and 0.75x limbs while preserving stronger vanilla weakpoints (e.g. Sentry Bot Fusion Cores 5.0x) and armored shells.
-[*][b]Lone Wanderer (NHHR_Core_Perk_LoneWanderer.esp, CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them with:
+[*][b]Lone Wanderer ([code]NHHR_Core_Perk_LoneWanderer.esp[/code], CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires [code]Fallout4.esm[/code] + [code]DLCCoast.esm[/code]). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via [code]AbPerkLoneWandererCarryWeight[/code] ([code]00248901[/code]) with:
 [list]
 [*]Rank 1 (Lv 1): +10 Max HP, +50 Carry Weight
 [*]Rank 2 (Lv 10): +20 Max HP, +100 Carry Weight
 [*]Rank 3 (Lv 20): +30 Max HP, +150 Carry Weight
 [*]Rank 4 (Lv 30): +40 Max HP, +200 Carry Weight
 [/list]
-[*][b]Life Giver (NHHR_Opt_Perk_LifeGiver.esp, END 3, levels 1 / 8 / 20):[/b] Keeps vanilla's +20 / +40 / +60 Max HP bonus (aligned to the 160 HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to 0.1% Max HP/s so it slowly tops off chip damage without trivializing healing items.
-[*][b]Medic (NHHR_Opt_Perk_Medic.esp, INT 2, levels 1 / 6 / 12 / 18):[/b] Rebalances base Stimpak and RadAway healing/rad-removal effects (20% HP / 200 Rads over 4 seconds) alongside the Medic perk so progression makes sense, capping total healing at 50% without turning Stimpaks into an instant full-heal burst or invalidating food and Cannibal. Also converts the Medicine Bobblehead to a clean +10% Stimpak multiplier at all ranks:
+[*][b]Life Giver ([code]NHHR_Opt_Perk_LifeGiver.esp[/code], END 3, levels 1 / 8 / 20):[/b] Keeps vanilla's +20 / +40 / +60 Max HP bonus (aligned to the 160 HP cap) while lowering Rank 3 out-of-combat health regeneration from 0.5% to 0.1% Max HP/s so it slowly tops off chip damage without trivializing healing items.
+[*][b]Medic ([code]NHHR_Opt_Perk_Medic.esp[/code], INT 2, levels 1 / 6 / 12 / 18):[/b] Rebalances base Stimpak and RadAway healing/rad-removal effects (20% HP / 200 Rads over 4s, preserving limb healing and Survival debuffs) alongside Medic so healing caps at 50% (2 Stimpaks = full heal) with a 2x speed capstone without invalidating food or Cannibal. Also converts the Medicine Bobblehead ([code]PerkBobbleheadMedicine[/code]) from vanilla's hardcoded per-rank bonuses to a clean +10% (x1.10) Stimpak multiplier at all ranks:
 [list]
-[*]Base (no perk): Stimpaks restore 20% HP and RadAway removes 200 Rads over 4 seconds
-[*]Rank 1 (Lv 1): Stimpaks restore 30% HP and RadAway removes 300 Rads over 6 seconds
-[*]Rank 2 (Lv 6): Stimpaks restore 40% HP and RadAway removes 400 Rads over 8 seconds
-[*]Rank 3 (Lv 12): Stimpaks restore 50% HP and RadAway removes 500 Rads over 10 seconds
-[*]Rank 4 (Lv 18): Stimpaks and RadAway heal and remove radiation twice as fast (50% HP / 500 Rads over 5 seconds)
+[*]Base (no perk): 20% HP / 200 Rads over 4s (5.00%/s)
+[*]Rank 1 (Lv 1): 30% HP / 300 Rads over 6s (5.00%/s)
+[*]Rank 2 (Lv 6): 40% HP / 400 Rads over 8s (5.00%/s)
+[*]Rank 3 (Lv 12): 50% HP / 500 Rads over 10s (5.00%/s)
+[*]Rank 4 (Lv 18): 50% HP / 500 Rads over 5s (10.00%/s, twice as fast)
 [/list]
 [/list]
 
-[size=4][b]Incompatibilities[/b][/size]
-[color=#ff9933][b]Potential Incompatibility — Game Configuration Menu (GCM):[/b][/color]
-Using GCM with RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or turn off its [i]"Apply settings on load"[/i]), or set [code]iEnableReCalculateStatsWithSaveLoad=0[/code] in [code]F4SE\Plugins\RobCo_Patcher.ini[/code].
+[size=4][b]Locational Damage Modifiers Comparison (Vanilla -> Modified)[/b][/size]
+[spoiler="50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"]
+[i]Only changed values are listed below ('-' means unchanged from vanilla Fallout 4). Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin.[/i]
+[code]
+| Body Part Data       | Head (Vanilla -> Mod) | Body (Vanilla -> Mod) | Limbs (Vanilla -> Mod) | Special Parts (Vanilla -> Mod)                          |
+|----------------------|-----------------------|-----------------------|------------------------|---------------------------------------------------------|
+| Alien                | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Assaultron           | 0.33x -> 2.5x         | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
+| Bloatfly             | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Bloodbug             | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Brahmin              | 0.5x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
+| Cat                  | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Deathclaw            | 1x -> 2.5x            | 0.33x -> 1x           | 0.5x-1x -> 0.75x       | -                                                       |
+| DLC03_Angler         | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
+| DLC03_FogCrawler     | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
+| DLC03_Gulper         | 1.5x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
+| DLC03_HermitCrab     | 1.5x -> 2.5x          | -                     | 0.5x-1x -> 0.75x       | -                                                       |
+| DLC03_MutatedWolf    | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| DLC03_RadChicken     | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| DLC03_RadRabbit      | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| DLC03_TurretDefender | -                     | 0.5x -> 1x            | -                      | Combat Inhibitor: 0.1x -> 2.5x                          |
+| DLC03RoboBrain       | 0.8x -> 2.5x          | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
+| DLC04_Bloodworm      | 2x -> 2.5x            | -                     | -                      | -                                                       |
+| DLC04_CaveCricket    | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| DLC04_RadAnt         | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| DLC04_RadRat         | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Dogmeat              | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| FeralGhoul           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| FeralGhoulGlowingOne | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| FEVHound             | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
+| Gorilla              | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Human                | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Mirelurk             | 2x -> 2.5x            | -                     | 0.5x-1x -> 0.75x       | -                                                       |
+| MirelurkHunter       | 1.5x -> 2.5x          | -                     | 0.33x-1x -> 0.75x      | -                                                       |
+| MirelurkKing         | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| MirelurkQueen        | 1x -> 2.5x            | 0.5x -> 1x            | 0.5x-1x -> 0.75x       | Spouts: 1x -> 2.5x                                      |
+| Molerat              | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| MrHandy              | -                     | -                     | 1x -> 0.75x            | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x |
+| PowerArmor           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Protectron           | 0.33x -> 2.5x         | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
+| RadRoach             | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Radscorpion          | 2x -> 2.5x            | -                     | 0.5x-1x -> 0.75x       | Stinger: 1x -> 2x                                       |
+| RadStag              | 1.25x-2x -> 2.5x      | -                     | 1x -> 0.75x            | -                                                       |
+| RaiderDog            | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| RoboBrain            | 0.8x -> 2.5x          | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
+| SentryBot            | 0.8x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
+| Stingwing            | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| SuperMutant          | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| SupermutantBehemoth  | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| Synth (Gen 1)        | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| SynthGen2            | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| TurretBubble         | -                     | 0.5x -> 1x            | -                      | Combat Inhibitor: 0.1x -> 2.5x                          |
+| TurretTripod         | -                     | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
+| TurretWorkshop       | -                     | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
+| ViciousDog           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
+| YaoGuai              | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
+[/code]
+[/spoiler]
+
+[line]
+[size=4][b]Credits & Inspiration[/b][/size]
+[list]
+[*][b]Hardcore Health Overhaul (ItsYaBoyBrandyBoy)[/b] — Core health, resistance, and player scaling philosophy.
+[*][b]Better Locational Damage & RobCo Patcher (Zzyxzz)[/b] — Runtime patching framework and RobCo NPC/Race patching patterns.
+[*][b]SCOURGE (GELUXRUM)[/b] — Vanilla-scale race/boss categorization and modular health-normalization inspiration.
+[/list]
