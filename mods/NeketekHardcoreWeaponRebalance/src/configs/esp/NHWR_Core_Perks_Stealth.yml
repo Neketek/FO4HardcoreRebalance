@@ -12,14 +12,14 @@ mister_sandman:
     - { edid: MisterSandman03, level: 16, accuracy: 0.65, crit: 0.30,
         desc: "Silenced weapons have 35% better accuracy and deal +30% critical damage." }
 
-# Ninja: sneak attack damage multiplier additions for ranged (not melee/unarmed) and melee attacks
-# (fixes the vanilla two-handed melee bug).
+# Ninja: sneak attack damage multiplier additions for ranged (not melee/unarmed) and melee/unarmed attacks
+# (fixes the vanilla two-handed melee and unarmed bugs).
 ninja:
   name: Ninja
   ranks:
     - { edid: Ninja01, level: 0, ranged: 0.15, melee: 1.0,
-        desc: "Ranged sneak attacks deal 2.15x normal damage and melee sneak attacks deal 4x normal damage." }
+        desc: "Ranged sneak attacks deal 2.15x normal damage and melee/unarmed sneak attacks deal 4x normal damage." }
     - { edid: Ninja02, level: 8, ranged: 0.30, melee: 3.0,
-        desc: "Ranged sneak attacks deal 2.3x normal damage and melee sneak attacks deal 6x normal damage." }
+        desc: "Ranged sneak attacks deal 2.3x normal damage and melee/unarmed sneak attacks deal 6x normal damage." }
     - { edid: Ninja03, level: 16, ranged: 0.50, melee: 5.0,
-        desc: "Ranged sneak attacks deal 2.5x normal damage and melee sneak attacks deal 8x normal damage." }
+        desc: "Ranged sneak attacks deal 2.5x normal damage and melee/unarmed sneak attacks deal 8x normal damage." }

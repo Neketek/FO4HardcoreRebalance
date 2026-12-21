@@ -77,6 +77,7 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     stealth_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Stealth.yml")
     explosives_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Explosives.yml")
     combat_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Combat.yml")
+    npc_balance_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_NPCBalance.yml")
 
     xp_map = {g["edid"]: float(g["value"]) for g in xp_cfg["gmsts"]}
     exp_mult = float(exp_scale_cfg["perk"]["explosive_mult"])
@@ -172,6 +173,38 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "rooted_levels": [max(1, int(p["level"])) for p in unarmored_cfg["rooted"]["perks"]],
             "rooted": [int(x) for x in unarmored_cfg["rooted"]["dr_er"]],
         },
+        "npc_balance": {
+            "perk_count": len(npc_balance_cfg["perks"]),
+        },
+    }
+
+
+def _count_manifest(mod: ModInfo) -> dict[str, int]:
+    """Compute shipped INI and ESL counts from active configs so manifest headers never drift."""
+    robco_inis = 0
+    for renderer in mod.renderers_dir.rglob("*.py"):
+        if renderer.name.startswith("_"):
+            continue
+        cfg_path = mod.configs_dir / renderer.relative_to(mod.renderers_dir).with_suffix(".yml")
+        if cfg_path.is_file() and not load_config(cfg_path).get("enabled", True):
+            continue
+        robco_inis += 1
+    static_inis = 1 if (mod.root / "F4SE" / "Plugins" / "DirectHit.ini").is_file() else 0
+
+    core_esps = 0
+    opt_esps = 0
+    for yml in mod.esp_configs_dir.glob("*.yml"):
+        if not load_config(yml).get("enabled", True):
+            continue
+        if "_Core_" in yml.stem:
+            core_esps += 1
+        elif "_Opt_" in yml.stem:
+            opt_esps += 1
+    return {
+        "ini_count": robco_inis + static_inis,
+        "core_esp_count": core_esps,
+        "opt_esp_count": opt_esps,
+        "esp_count": core_esps + opt_esps,
     }
 
 
@@ -215,6 +248,7 @@ def build_context(mod: ModInfo, _shared: dict[str, dict[str, Any]]) -> dict[str,
             "ads": round(spread_min * 0.75, 1),
         },
         "armored_outfit_count": sum(len(g["armors"]) for g in outfits_cfg["groups"]),
+        "manifest": _count_manifest(mod),
         "esp": _load_esp_context(mod),
         "groups": {},
         "tables": {

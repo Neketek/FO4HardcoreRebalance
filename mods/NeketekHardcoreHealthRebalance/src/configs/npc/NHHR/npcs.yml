@@ -554,6 +554,7 @@ sections:
           - Fallout4.esm|0010C4FA  # RR301InstituteCourser
           - Fallout4.esm|0017CA16  # Inst307CourserTeleport
           - Fallout4.esm|000BBEE6  # CompanionX6-88
+          - DLCCoast.esm|0000463A  # DLC03Chase (Chase)
         level_range: [15, 50]
         hp: [135, 180]
         dr: [30, 40]

@@ -1,0 +1,19 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance Patches - DegenerateDak Special Weapon Overrides
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// Author: DegenerateDak (Commonwealth Weaponry)
+// =============================================================================
+// Placed in weapon/z_NHWRP/ so it loads alphabetically AFTER weapon/NHWR/weapons.ini.
+// Fixes special weapons whose ammo/keyword combinations conflict with NHWR's standard rules.
+// Safe to keep installed if any listed mod is not loaded (RobCo skips unloaded plugins).
+// =============================================================================
+{% for section in rendered_sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.title }}
+// -----------------------------------------------------------------------------
+{% for entry in section.entries %}
+// {{ entry.name }}
+{{ entry.line }}
+{% endfor %}
+{% endfor %}

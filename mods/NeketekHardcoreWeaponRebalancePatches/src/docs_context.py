@@ -64,7 +64,7 @@ def build_context(mod: ModInfo, _shared: dict[str, dict[str, Any]]) -> dict[str,
     mun_ammo_cfg = load_config(mod.configs_dir / "ammo" / "NHWRP" / "munitions_ammo.yml")
     mun_formula = resolve_ammo_formula(mun_ammo_cfg)
     mun_ammo = transform_ammo_config(mun_ammo_cfg)
-    mun_energy_cfg = load_config(mod.configs_dir / "weapon" / "NHWRP" / "munitions_energy.yml")
+    mun_energy_cfg = load_config(mod.configs_dir / "weapon" / "z_NHWRP" / "munitions_energy.yml")
     mun_ctx = load_weapon_context(extra_tiers=mun_energy_cfg.get("energy_tiers"))
     spread_cfg = load_config(mod.configs_dir / "aimModel" / "NHWRP" / "degenerate_dak_shotgun_spread.yml")
     outfits_cfg = load_config(mod.configs_dir / "armor" / "NHWRP" / "degenerate_dak_armored_outfits.yml")

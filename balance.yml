@@ -1,9 +1,9 @@
 # Shared Fallout 4 combat balance basis used across all compute scripts.
 human_health_min: 120
 human_health_max: 160
-max_dr: 55  # Assault Marine / Heavy Metal chest 55 x 1.0 DirectHit (no Toughness/Refractor)
-damage_factor: 0.344
-scaling_exp: 0.65
+max_dr: 165  # Assault Marine / Heavy Metal chest 55 x 3.0 DirectHit or summed vanilla armor (no Toughness/Refractor)
+damage_factor: 0.15
+scaling_exp: 0.365
 max_coeff: 0.99
 round_step: 5
 frag_hp_rel: 0.95  # Vanilla Frag Grenade = 150 (~0.95x human_health_max)

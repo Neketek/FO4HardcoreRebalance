@@ -75,7 +75,7 @@ technical_details:
           - text: "`F4SE\\Plugins\\RobCo_Patcher\\npc\\NHHR\\npcs.ini`"
             subitems:
               - "Strips `PCLevelMult` (sets fixed level 50) and disables `AutoCalcStats` globally (excluding the Player)."
-              - "Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants, creatures, robots, turrets, vertibirds, Synth Coursers (including `CompanionX6-88`), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} HP human anchor."
+              - "Normalizes Health, DR, and ER across all {{ race_count }} vanilla + DLC races (humans, ghouls, super mutants, creatures, robots, turrets, vertibirds), Synth Coursers (including `CompanionX6-88` & Chase), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} HP human anchor."
               - "Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER)."
               - "Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching."
           - text: "`NHHR_Core_GMST.esp` (Core ESL, zero NPC edits)"
@@ -88,7 +88,7 @@ technical_details:
               - "Vanilla `abCompanionResistAdjust` on Codsworth & Nick Valentine is left untouched because its +40 DR/ER fits Fallout 4's vanilla damage curve."
           - text: "`NHHR_Opt_Limbs.esp` (Optional ESL, zero NPC edits)"
             subitems:
-              - "Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage multipliers improve combat:"
+              - "Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla limb health, dismemberment, and gore), modifying only the 52 BPTD records where damage multipliers improve combat:"
               - "Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = {{ esp.limbs.head | mult(1) }} (never reduced below vanilla); Mr. Handy Eyes / Radscorpion Stinger = {{ esp.limbs.eye | mult(1) }}; Body / Torso = {{ esp.limbs.body | mult(1) }} (buffs armored 0.33x-0.5x torsos up to {{ esp.limbs.body | mult(1) }}); Arms / Legs / Feet / Claws / Wings / Tails = {{ esp.limbs.limb | mult }}."
               - "Vanilla weakpoints already higher or equal (Sentry Bot Fusion Cores 5.0x, Deathclaw Belly 2.0x, Mr. Handy Thruster 2.0x, Eyebot Back Panel 3.0x) and armored shells (0.1x-0.25x) are preserved; unchanged records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted. Fully compatible with DirectHit and Bastion."
           - text: "`NHHR_Core_Perk_LoneWanderer.esp` (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes)."
@@ -121,7 +121,7 @@ technical_details:
               - "Rank 4 (Lv {{ esp.medic_ranks[3].level }}): {{ esp.medic_ranks[3].heal_pct }}% HP / {{ esp.medic_ranks[3].rads }} Rads over {{ esp.medic_ranks[3].duration }}s ({{ esp.medic_ranks[3].rate | fixed(2) }}%/s, twice as fast)"
 
   - title: "Locational Damage Modifiers Comparison (Vanilla -> Modified)"
-    spoiler: "50 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"
+    spoiler: "52 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"
     blocks:
       - type: table
         note: "Only changed values are listed below. Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin."
@@ -136,6 +136,7 @@ technical_details:
           - ["Brahmin", "0.5x -> 2.5x", "-", "1x -> 0.75x", "-"]
           - ["Cat", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]
           - ["Deathclaw", "1x -> 2.5x", "0.33x -> 1x", "0.5x-1x -> 0.75x", "-"]
+          - ["DLC01_TurretBubble", "-", "0.5x -> 1x", "-", "-"]
           - ["DLC03_Angler", "1.25x -> 2.5x", "-", "1x -> 0.75x", "-"]
           - ["DLC03_FogCrawler", "1.25x -> 2.5x", "-", "1x -> 0.75x", "-"]
           - ["DLC03_Gulper", "1.5x -> 2.5x", "-", "1x -> 0.75x", "-"]
@@ -161,6 +162,7 @@ technical_details:
           - ["MirelurkQueen", "1x -> 2.5x", "0.5x -> 1x", "0.5x-1x -> 0.75x", "Spouts: 1x -> 2.5x"]
           - ["Molerat", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
           - ["MrHandy", "-", "-", "1x -> 0.75x", "Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x"]
+          - ["MrHandyCreateABot", "1x -> 2.5x", "-", "1x -> 0.75x", "Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x"]
           - ["PowerArmor", "2x -> 2.5x", "-", "1x -> 0.75x", "-"]
           - ["Protectron", "0.33x -> 2.5x", "-", "1x -> 0.75x", "Combat Inhibitor: 1x -> 2.5x"]
           - ["RadRoach", "1x -> 2.5x", "-", "1x -> 0.75x", "-"]

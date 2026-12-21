@@ -1,0 +1,24 @@
+# Late weapon overrides (weapon/z_NHWRP/) loaded after weapon/NHWR/weapons.ini.
+# Fixes third-party weapons whose non-standard ammo/keyword combinations are broken by NHWR's
+# standard ballistic/energy weapon rules.
+
+damage_types:
+  energy: Fallout4.esm|00060A81  # dtEnergy
+
+sections:
+  - title: "Vintage Riot Shotgun - Browning Auto 5 and Gamma Shotgun (CWAuto5.esp)"
+    entries:
+      - name: "Gamma Shotgun & Unique (restore 42 physical base on top of 16 rad; AmmoGammaCell = 0 ammo dmg)"
+        weapons:
+          - CWAuto5.esp|00000072  # 00CWAuto5Gamma (Gamma Shotgun)
+          - CWAuto5.esp|00000075  # 00CWAuto5GammaUnique (Gamma Shotgun Unique)
+        attack_damage: 42
+
+  - title: "The .22 PDW - Calico M100 (CWCalico.esp)"
+    entries:
+      - name: "Lone Star Unique (restore 4 base dtEnergy; fires AmmoFusionCore with +9 legendary & 3x/5x receivers -> 13/21/29E)"
+        weapons:
+          - CWCalico.esp|00000E3C  # 00CWCalicoUnique (Lone Star)
+        attack_damage: 0
+        typed_damage:
+          energy: 4

@@ -12,12 +12,10 @@ description: >-
 Run all commands from the monorepo root (`NeketekHardcoreFalloutOverhaul/`), or pass `uv --directory NeketekHardcoreFalloutOverhaul ...` from the parent workspace.
 
 ## 1. Recompute Balance Tables (when `balance.yml` or `*.compute.config.yml` changed)
-Run the relevant compute scripts to inspect tables and verify numbers before updating RobCo YAML configs:
+Run the active compute scripts to inspect tables and verify numbers before updating RobCo YAML configs:
 - `NHHR` health table: `uv run python mods/NeketekHardcoreHealthRebalance/src/compute/health_table.py`
 - `NHWR` creature melee: `uv run python mods/NeketekHardcoreWeaponRebalance/src/compute/creature_melee.py`
-- `NHWR` melee weapons: `uv run python mods/NeketekHardcoreWeaponRebalance/src/compute/melee_weapons.py`
-- `NHWR` explosives: `uv run python mods/NeketekHardcoreWeaponRebalance/src/compute/explosives.py`
-- `NHWRP` explosives: `uv run python mods/NeketekHardcoreWeaponRebalancePatches/src/compute/explosives.py`
+- *(Legacy disabled v1.x compute scripts kept archived: `NHWR/src/compute/{melee_weapons,explosives}.py`, `NHWRP/src/compute/explosives.py`.)*
 
 ## 2. Render RobCo Patches & Mod Docs & Verify Clean Sync
 ```powershell
@@ -61,7 +59,7 @@ uv run analysis/validate/verify_vanilla_forms.py
 ```
 
 ## 6. Deploy to Local MO2 Folders (Debug / Playtest)
-`scripts/deploy_local.py` renders INIs, builds ESPs, packages into `dist/`, clears each target folder under `../mods/` (preserving `meta.ini` per `deploy.yml`), and extracts the clean package (`--no-render` / `--no-esp` skip steps):
+`scripts/deploy_local.py` renders INIs, builds ESPs, renders mod docs, packages into `dist/`, clears each target folder under `../mods/` (preserving `meta.ini` per `deploy.yml`), and extracts the clean package (`--no-render` / `--no-esp` / `--no-docs` skip steps; `--dry-run` performs read-only `--check` passes without modifying workspace or MO2 files):
 ```powershell
 uv run scripts/deploy_local.py --dry-run
 uv run scripts/deploy_local.py

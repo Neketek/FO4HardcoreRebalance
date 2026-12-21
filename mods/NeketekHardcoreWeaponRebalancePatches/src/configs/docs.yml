@@ -7,7 +7,7 @@ short_description:
   - type: paragraph
     text: >-
       Modular RobCo Patcher compatibility patch collection extending **[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504)**
-      to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits.
+      to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, special weapons, and armored outfits.
       All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply
       skips records for any plugin not present in your load order. Even if you only use one of the supported
       mods, you can safely install this entire patch pack.
@@ -23,7 +23,7 @@ installation:
   - type: bullets
     items:
       - "**Hard Requirements:** **[Neketek Hardcore Weapon Rebalance](https://www.nexusmods.com/fallout4/mods/112504)** (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher (`iEnableAmmoPatching=1`, `iEnableWeaponPatching=1`, `iEnableArmorPatching=1`, `iEnableAimModelPatching=1`)."
-      - "**Install Order:** Pure RobCo Patcher INI files with zero `.esp` plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared)."
+      - "**Install Order:** Pure RobCo Patcher INI files with zero `.esp` plugins. Install cleanly (replacing the mod folder when updating from older versions so removed or moved INIs are cleared)."
       - "**Other Weapon Mods:** Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or standard keywords are already handled automatically by core NHWR + the Munitions patch."
 
 incompatibilities:
@@ -48,6 +48,13 @@ technical_details:
           - "**[The Marine Shotgun - Prototype SW Burst Shotgun](https://www.nexusmods.com/fallout4/mods/97161)** (`CWBurstShotgun.esp`)"
           - "**[Commonwealth Weaponry Shotgun Revolver](https://www.nexusmods.com/fallout4/mods/94268)** (`CWShotgunRevolver.esp`)"
       - type: bullets
+        title: "DegenerateDak (Commonwealth Weaponry) — Late Special Weapon Overrides (2 mods)"
+        note: "Placed under weapon/z_NHWRP/ so these late patches load alphabetically after NHWR/weapons.ini, fixing special weapons whose non-standard ammo/keyword combinations are broken by NHWR's standard rules."
+        items:
+          - "**[Vintage Riot Shotgun - Browning Auto 5 and Gamma Shotgun](https://www.nexusmods.com/fallout4/mods/94763)** (`CWAuto5.esp`) — Restores Gamma Shotgun & Unique physical base damage (42) after `NHWR/weapons.ini` (fires `AmmoGammaCell` with 0 ammo damage while carrying `WeaponTypeBallistic` + `WeaponTypeShotgun`)"
+          - "**[The .22 PDW (Calico M100)](https://www.nexusmods.com/fallout4/mods/93054)** (`CWCalico.esp`) — Restores *Lone Star* unique (`00CWCalicoUnique`) base energy damage to 4 after `NHWR/weapons.ini` (fires `AmmoFusionCore` with +9 flat legendary energy and 3x/5x receiver multipliers, preventing Gatling-Laser-tier 53/141/229E scaling -> balanced 13/21/29E)"
+
+      - type: bullets
         title: "DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch ({{ outfits.mod_count }} mods)"
         note: "Tags {{ outfits.item_count }} armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor halve consistently when wearing them."
         items:
@@ -64,11 +71,12 @@ technical_details:
           - text: "**Munitions (Codeblackcrash & DegenerateDak):**"
             subitems:
               - "`F4SE\\Plugins\\RobCo_Patcher\\ammo\\NHWRP\\munitions_ammo.ini`"
-              - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\NHWRP\\munitions_energy.ini`"
+              - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\z_NHWRP\\munitions_energy.ini` *(late patch — runs after `weapon\\NHWR\\`)*"
           - text: "**DegenerateDak (Commonwealth Weaponry):**"
             subitems:
               - "`F4SE\\Plugins\\RobCo_Patcher\\aimModel\\NHWRP\\degenerate_dak_shotgun_spread.ini`"
               - "`F4SE\\Plugins\\RobCo_Patcher\\armor\\NHWRP\\degenerate_dak_armored_outfits.ini`"
+              - "`F4SE\\Plugins\\RobCo_Patcher\\weapon\\z_NHWRP\\degenerate_dak_weapons.ini` *(late patch — runs after `weapon\\NHWR\\` to fix special weapons broken by standard rules)*"
 
   - title: "Munitions Caliber Table"
     spoiler: "All {{ munitions.ammo_count }} Munitions Calibers (ammo/NHWRP/munitions_ammo.ini)"

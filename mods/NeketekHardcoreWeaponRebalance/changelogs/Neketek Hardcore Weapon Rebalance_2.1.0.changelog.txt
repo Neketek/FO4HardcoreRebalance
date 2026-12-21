@@ -1,0 +1,18 @@
+Post-v2.0.0 bug-hunt and audit release (fixing issues missed prior to the initial v2.0.0 release).
+
+Update Instructions:
+- Safe to update mid-save over v2.0.0.
+- Replace the mod folder cleanly so the retired objectModification/NHWR/receivers.ini is removed.
+- Enable the new NHWR_Core_Perks_NPCBalance.esp ESL plugin (requires Fallout4.esm + DLCNukaWorld.esm).
+
+Major Changes:
+- New Core ESL (NHWR_Core_Perks_NPCBalance.esp): neutralizes 22 hidden vanilla/DLC NPC damage-scaling perks (crDamage*, crRangedDmgPerk, Courser Gunslinger/Commando, LegendaryAccuracyPerk, Kellogg, Nuka-World boss multipliers) while keeping non-damage utility effects (range, zero-spread accuracy); added flat 15 damage fallback for Bloatfly spit.
+- Retired receivers.ini: removed global ballistic receiver/barrel patching so receivers scale naturally on small +6/+7 bases without breaking special barrel conversions (Harpoon Flechette/Barbed, Striker, modded conversions).
+- Magnum Buff: .44 Round increased 41 -> 59 (x1.5).
+
+Bug Fixes:
+- Weapon Bash (bash.ini): fixed wrong Heavy Gun keyword (WeaponTypeAutomatic -> WeaponTypeHeavyGun) so all 9 Heavy Guns get tier 12 bash; added Alien Blaster, Flare Gun, and Pipe Syringer to pistol bash (5).
+- Turrets & Quest Weapons (weapons_turret_robot_ranged.ini): stripped leftover +18 DAMA dtPhysical on Mounted Shotgun Turret; restored DiMA Memory Puzzle VR beam (0 dmg) and Liberty Prime Eye Laser (50P + 25E, 0.80 range); fixed Nuka-World Galactron cluster launchers (CompanionAmmo10mm -> Missile) and Galactic Zone animatronic turrets.
+- Unarmed & Melee: fixed Gen 1/2 Synth unarmed damage (added +25 UnarmedDamage AV -> 30 total); excluded Oswald the Outrageous from NPC melee perks (preventing 5.0x stacking); added X6-88 and Chase to Synth melee perks.
+- Perks & Armor: added WeaponTypeUnarmed to Ninja melee sneak bonuses; added missing ActorTypeNPC check on Black Widow/Lady Killer crit damage; added missing weapon exclusions on Iron Fist DR; moved Ranged reload-speed abilities to Rank 1 only and fixed Rifleman05's vanilla 10-rank typo; cleaned trailing OR condition flags; tagged 22 missed DLC armored helmets with ObjectTypeArmor (51 total); added shotgun dropoff/ADS rules for Cait's & Hancock's double-barrels.
+- Docs: clarified Rooted (Ranks 1-2, vanilla Rank 3 disarm untouched) and updated manifest counts (13 INIs + 12 ESLs).

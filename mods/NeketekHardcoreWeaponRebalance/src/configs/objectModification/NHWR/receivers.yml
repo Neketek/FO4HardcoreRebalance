@@ -1,6 +1,13 @@
+# Retired in v2.0.2: on v2.0's +6/+7 weapon bases, caliber-conversion receivers (MUL+ADD -0.25..+1.0)
+# only shift base damage by -2..+7 (matching normal unpatched receivers), while zeroing Ammo-property OMODs
+# broke non-explosive launcher barrels like Far Harbor's The Striker and Attachment Pack's Harpoon Fat Man.
+enabled: false
+
 rules:
-  - note: "Zero attackDamage on caliber-conversion OMODs (Ammo property) so caliber swaps do not double-dip"
+  - note: "Zero attackDamage on caliber-conversion OMODs (Ammo property) so caliber swaps do not double-dip (excludes The Striker bowling ball barrel)"
     properties_and:
       - Ammo
+    excluded_omods:
+      - DLCCoast.esm|0002740C  # DLC03_mod_Fatman_Barrel_BowlingBall (The Striker)
     float_properties:
       attackDamage: 0

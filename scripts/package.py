@@ -6,6 +6,7 @@ clean, MO2/Vortex/Nexus-ready zip archives under dist/.
 
 Usage:
   uv run scripts/package.py
+  uv run scripts/package.py --clean --version 2.1.0
   uv run scripts/package.py --mod NHHR --version 1.4.0
   uv run scripts/package.py --mod NHWR -o custom/path.zip
 """
@@ -16,7 +17,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from src.common.packaging import copy_release_sidecars, package_mod
+from src.common.packaging import clean_dist, copy_release_sidecars, package_mod
 from src.common.paths import resolve_mods
 
 
@@ -40,6 +41,11 @@ def main() -> None:
         default=None,
         help="Optional custom output zip path (only valid when packaging a single mod).",
     )
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="Clean all existing files from dist/ before packaging.",
+    )
     args = parser.parse_args()
 
     try:
@@ -51,6 +57,10 @@ def main() -> None:
     if args.out is not None and len(mods) != 1:
         print("Error: --out can only be used when packaging a single mod (--mod <name>).", file=sys.stderr)
         sys.exit(1)
+
+    if args.clean:
+        removed = clean_dist()
+        print(f"Cleaned {len(removed)} item(s) from dist/.\n")
 
     for mod in mods:
         print(f"=== {mod.mod_name} ({mod.slug}) ===")

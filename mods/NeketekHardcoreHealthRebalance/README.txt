@@ -95,9 +95,10 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
 2. F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini
   * Strips PCLevelMult (sets fixed level 50) and disables AutoCalcStats globally (excluding the
     Player).
-  * Normalizes Health, DR, and ER across all 61 vanilla + DLC humans, ghouls, super mutants,
-    creatures, robots, turrets, vertibirds, Synth Coursers (including CompanionX6-88), named bosses
-    (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
+  * Normalizes Health, DR, and ER across all 63 vanilla + DLC races (humans, ghouls, super mutants,
+    creatures, robots, turrets, vertibirds), Synth Coursers (including CompanionX6-88 & Chase),
+    named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human
+    anchor.
   * Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 =
     soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin
     chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots &
@@ -119,7 +120,7 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
     DR/ER fits Fallout 4's vanilla damage curve.
 5. NHHR_Opt_Limbs.esp (Optional ESL, zero NPC edits)
   * Built directly from vanilla Fallout 4 + DLC Body Part Data (BPTD) records (preserving vanilla
-    limb health, dismemberment, and gore), modifying only the 50 BPTD records where damage
+    limb health, dismemberment, and gore), modifying only the 52 BPTD records where damage
     multipliers improve combat:
   * Head / Face / Combat Inhibitors / Mirelurk Queen Spouts = 2.5x (never reduced below vanilla);
     Mr. Handy Eyes / Radscorpion Stinger = 2.0x; Body / Torso = 1.0x (buffs armored 0.33x-0.5x
@@ -215,8 +216,8 @@ DLC — Nuka-World
 - Animatronic Aliens: 110-145 HP | 25-30 DR | 0 ER
 
 Special NPCs & Bosses
-- Synth Coursers: 135-180 HP | 30-40 DR | 25-30 ER (incl. CompanionX6-88; stacks with Courser
-  Uniform)
+- Synth Coursers: 135-180 HP | 30-40 DR | 25-30 ER (incl. CompanionX6-88 & Chase; stacks with
+  Courser Uniform)
 - Lorenzo Cabot: 160 HP | 20 DR | 50 ER
 - Shipbreaker (Far Harbor): 1825 HP | 105 DR | 85 ER
 - The Red Death (Far Harbor): 20 HP | 5 DR | 5 ER
@@ -262,6 +263,7 @@ Prime, Animatronic Alien) are omitted from the plugin.
 | Brahmin              | 0.5x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
 | Cat                  | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
 | Deathclaw            | 1x -> 2.5x            | 0.33x -> 1x           | 0.5x-1x -> 0.75x       | -                                                       |
+| DLC01_TurretBubble   | -                     | 0.5x -> 1x            | -                      | -                                                       |
 | DLC03_Angler         | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
 | DLC03_FogCrawler     | 1.25x -> 2.5x         | -                     | 1x -> 0.75x            | -                                                       |
 | DLC03_Gulper         | 1.5x -> 2.5x          | -                     | 1x -> 0.75x            | -                                                       |
@@ -287,6 +289,7 @@ Prime, Animatronic Alien) are omitted from the plugin.
 | MirelurkQueen        | 1x -> 2.5x            | 0.5x -> 1x            | 0.5x-1x -> 0.75x       | Spouts: 1x -> 2.5x                                      |
 | Molerat              | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
 | MrHandy              | -                     | -                     | 1x -> 0.75x            | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x |
+| MrHandyCreateABot    | 1x -> 2.5x            | -                     | 1x -> 0.75x            | Eyes (L/M/R): 1.25x -> 2x; Combat Inhibitor: 2x -> 2.5x |
 | PowerArmor           | 2x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |
 | Protectron           | 0.33x -> 2.5x         | -                     | 1x -> 0.75x            | Combat Inhibitor: 1x -> 2.5x                            |
 | RadRoach             | 1x -> 2.5x            | -                     | 1x -> 0.75x            | -                                                       |

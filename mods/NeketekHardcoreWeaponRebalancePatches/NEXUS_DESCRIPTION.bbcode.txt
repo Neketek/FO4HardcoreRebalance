@@ -1,4 +1,4 @@
-Modular RobCo Patcher compatibility patch collection extending [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply skips records for any plugin not present in your load order. Even if you only use one of the supported mods, you can safely install this entire patch pack.
+Modular RobCo Patcher compatibility patch collection extending [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] to third-party mods that add ammo, energy calibers, custom-AimModel shotguns, special weapons, and armored outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply skips records for any plugin not present in your load order. Even if you only use one of the supported mods, you can safely install this entire patch pack.
 
 [i]Note (v2.0.0): Because NHWR v2.0.0 runs on a vanilla-aligned 1x scale (with melee scaled via perks and explosives scaled globally via [font=Courier New]NHWR_Core_Perks_ExplosiveScaling.esp[/font]), third-party melee weapon mods (e.g. DegenerateDak melee packs) and explosive mods (e.g. Dak's Explosive Pack, Munitions explosives) work out of the box and no longer require override patches here.[/i]
 
@@ -7,7 +7,7 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
 [*][b]Hard Requirements:[/b] [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] (the only mod hard requirement), plus F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableAmmoPatching=1[/font], [font=Courier New]iEnableWeaponPatching=1[/font], [font=Courier New]iEnableArmorPatching=1[/font], [font=Courier New]iEnableAimModelPatching=1[/font]).
-[*][b]Install Order:[/b] Pure RobCo Patcher INI files with zero [font=Courier New].esp[/font] plugins. Install cleanly (replacing the mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
+[*][b]Install Order:[/b] Pure RobCo Patcher INI files with zero [font=Courier New].esp[/font] plugins. Install cleanly (replacing the mod folder when updating from older versions so removed or moved INIs are cleared).
 [*][b]Other Weapon Mods:[/b] Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim Models or standard keywords are already handled automatically by core NHWR + the Munitions patch.
 [/list]
 
@@ -35,6 +35,13 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [*][b][url=https://www.nexusmods.com/fallout4/mods/94268]Commonwealth Weaponry Shotgun Revolver[/url][/b] ([font=Courier New]CWShotgunRevolver.esp[/font])
 [/list]
 
+[b]DegenerateDak (Commonwealth Weaponry) — Late Special Weapon Overrides (2 mods)[/b]
+[i]Placed under weapon/z_NHWRP/ so these late patches load alphabetically after NHWR/weapons.ini, fixing special weapons whose non-standard ammo/keyword combinations are broken by NHWR's standard rules.[/i]
+[list]
+[*][b][url=https://www.nexusmods.com/fallout4/mods/94763]Vintage Riot Shotgun - Browning Auto 5 and Gamma Shotgun[/url][/b] ([font=Courier New]CWAuto5.esp[/font]) — Restores Gamma Shotgun & Unique physical base damage (42) after [font=Courier New]NHWR/weapons.ini[/font] (fires [font=Courier New]AmmoGammaCell[/font] with 0 ammo damage while carrying [font=Courier New]WeaponTypeBallistic[/font] + [font=Courier New]WeaponTypeShotgun[/font])
+[*][b][url=https://www.nexusmods.com/fallout4/mods/93054]The .22 PDW (Calico M100)[/url][/b] ([font=Courier New]CWCalico.esp[/font]) — Restores [i]Lone Star[/i] unique ([font=Courier New]00CWCalicoUnique[/font]) base energy damage to 4 after [font=Courier New]NHWR/weapons.ini[/font] (fires [font=Courier New]AmmoFusionCore[/font] with +9 flat legendary energy and 3x/5x receiver multipliers, preventing Gatling-Laser-tier 53/141/229E scaling -> balanced 13/21/29E)
+[/list]
+
 [b]DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods)[/b]
 [i]Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor halve consistently when wearing them.[/i]
 [list]
@@ -49,12 +56,13 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [*][b]Munitions (Codeblackcrash & DegenerateDak):[/b]
 [list]
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\ammo\NHWRP\munitions_ammo.ini[/font]
-[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\NHWRP\munitions_energy.ini[/font]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\z_NHWRP\munitions_energy.ini[/font] [i](late patch — runs after [font=Courier New]weapon\NHWR\[/font])[/i]
 [/list]
 [*][b]DegenerateDak (Commonwealth Weaponry):[/b]
 [list]
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\aimModel\NHWRP\degenerate_dak_shotgun_spread.ini[/font]
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\armor\NHWRP\degenerate_dak_armored_outfits.ini[/font]
+[*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\z_NHWRP\degenerate_dak_weapons.ini[/font] [i](late patch — runs after [font=Courier New]weapon\NHWR\[/font] to fix special weapons broken by standard rules)[/i]
 [/list]
 [/list]
 
@@ -65,28 +73,28 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [*][b].25 ACP:[/b] 90 J -> [b]14[/b] dmg
 [*][b].22 LR [ANCHOR]:[/b] 160 J -> [b]18[/b] dmg
 [*][b].32 ACP:[/b] 180 J -> [b]18[/b] dmg
-[*][b].455 Webley:[/b] 340 J -> [b]23[/b] dmg
 [*][b]5.7x28mm:[/b] 350 J -> [b]24[/b] dmg
+[*][b].455 Webley (x1.2):[/b] 340 J -> [b]27[/b] dmg
 [*][b]9x19mm Parabellum:[/b] 480 J -> [b]27[/b] dmg
 [*][b]7.62x25mm Tokarev:[/b] 540 J -> [b]28[/b] dmg
 [*][b].40 S&W:[/b] 540 J -> [b]28[/b] dmg
 [*][b]Gyrojet Round:[/b] 650 J -> [b]30[/b] dmg
 [*][b]9x39mm Subsonic:[/b] 690 J -> [b]31[/b] dmg
-[*][b].357 Magnum:[/b] 740 J -> [b]32[/b] dmg
-[*][b].44-40 WCF:[/b] 850 J -> [b]34[/b] dmg
 [*][b].30 Carbine:[/b] 1,310 J -> [b]41[/b] dmg
+[*][b].357 Magnum (x1.35):[/b] 740 J -> [b]42[/b] dmg
 [*][b]5.45x39mm:[/b] 1,350 J -> [b]42[/b] dmg
+[*][b].44-40 WCF (x1.3):[/b] 850 J -> [b]43[/b] dmg
 [*][b]4.7mm Caseless:[/b] 1,430 J -> [b]43[/b] dmg
 [*][b].223 Remington:[/b] 1,690 J -> [b]46[/b] dmg
 [*][b].50 Caliber Black Powder Ball:[/b] 1,720 J -> [b]46[/b] dmg
-[*][b]12.7mm / .50 AE:[/b] 1,960 J -> [b]49[/b] dmg
 [*][b].410 Gauge Shell (x1.5):[/b] 1,100 J -> [b]55[/b] dmg
 [*][b].30-30 Winchester (x1.1):[/b] 2,580 J -> [b]61[/b] dmg
 [*][b].280 British (x1.1):[/b] 2,700 J -> [b]62[/b] dmg
+[*][b]12.7mm / .50 AE (x1.3):[/b] 1,960 J -> [b]63[/b] dmg
 [*][b]6.5mm Creedmoor (x1.15):[/b] 3,070 J -> [b]69[/b] dmg
 [*][b].303 British (x1.15):[/b] 3,110 J -> [b]69[/b] dmg
-[*][b]14mm Heavy Pistol (x1.15):[/b] 3,200 J -> [b]70[/b] dmg
 [*][b]20 Gauge Shell (x1.5):[/b] 2,200 J -> [b]75[/b] dmg
+[*][b]14mm Heavy Pistol (x1.25):[/b] 3,200 J -> [b]76[/b] dmg
 [*][b]7.62x54mmR Rimmed (x1.2):[/b] 3,580 J -> [b]77[/b] dmg
 [*][b]7.92x57mm / 8mm Mauser (x1.2):[/b] 3,720 J -> [b]78[/b] dmg
 [*][b].30-06 Springfield (x1.2):[/b] 3,800 J -> [b]79[/b] dmg

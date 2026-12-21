@@ -19,7 +19,7 @@ Note: This script never pushes to the remote; push manually with:
 
 Usage:
   uv run scripts/release.py 2.0.0 --dry-run
-  uv run scripts/release.py 2.0.0
+  uv run scripts/release.py 2.0.0 --clean
   uv run scripts/release.py 2.0.0 --message "Release v2.0.0: 1x DR/ER rebalance"
 """
 
@@ -32,7 +32,7 @@ import subprocess
 import sys
 import zipfile
 
-from src.common.packaging import copy_release_sidecars, package_mod
+from src.common.packaging import clean_dist, copy_release_sidecars, package_mod
 from src.common.paths import REPO_ROOT, resolve_mods
 
 SEMVER_RE = re.compile(r"^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$")
@@ -100,6 +100,11 @@ def main() -> None:
         action="store_true",
         help="Skip render/ESP/Ruff/validator verification gates.",
     )
+    parser.add_argument(
+        "--clean",
+        action="store_true",
+        help="Clean all existing files from dist/ before packaging release artifacts.",
+    )
     args = parser.parse_args()
 
     ver = args.version.lstrip("v")
@@ -164,6 +169,9 @@ def main() -> None:
             print("  [DRY-RUN] Working tree is clean; would tag current HEAD")
         print(f"  [DRY-RUN] Would create annotated tag {tag}")
         print("\n=== Step 4: Package Release Artifacts (DRY-RUN) ===")
+        if args.clean:
+            removed = clean_dist(dry_run=True)
+            print(f"  [DRY-RUN] Would clean {len(removed)} item(s) from dist/")
         for mod in mods:
             print(f"  [DRY-RUN] Would package {mod.mod_name}-{tag}.zip + changelog + description -> dist/")
         print("\nDry run passed cleanly.")
@@ -185,6 +193,9 @@ def main() -> None:
     print(f"  [OK] Created tag {tag}")
 
     print("\n=== Step 4: Package Release Artifacts ===")
+    if args.clean:
+        removed = clean_dist()
+        print(f"  Cleaned {len(removed)} item(s) from dist/")
     artifacts: list[Path] = []
     for mod in mods:
         print(f"--- {mod.mod_name} ({mod.slug}) ---")

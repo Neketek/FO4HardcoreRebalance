@@ -2,10 +2,10 @@ Neketek Hardcore Weapon Rebalance Patches (RobCo Patcher Edition)
 =================================================================
 
 Modular RobCo Patcher compatibility patch collection extending Neketek Hardcore Weapon Rebalance to
-third-party mods that add ammo, energy calibers, custom-AimModel shotguns, and armored outfits. All
-patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so RobCo Patcher simply
-skips records for any plugin not present in your load order. Even if you only use one of the
-supported mods, you can safely install this entire patch pack.
+third-party mods that add ammo, energy calibers, custom-AimModel shotguns, special weapons, and
+armored outfits. All patches are pure RobCo Patcher INI files — zero ESPs, zero hard masters — so
+RobCo Patcher simply skips records for any plugin not present in your load order. Even if you only
+use one of the supported mods, you can safely install this entire patch pack.
 
 Note (v2.0.0): Because NHWR v2.0.0 runs on a vanilla-aligned 1x scale (with melee scaled via perks
 and explosives scaled globally via NHWR_Core_Perks_ExplosiveScaling.esp), third-party melee weapon
@@ -20,7 +20,7 @@ Installation & Requirements
   Address Library, and RobCo Patcher (iEnableAmmoPatching=1, iEnableWeaponPatching=1,
   iEnableArmorPatching=1, iEnableAimModelPatching=1).
 - Install Order: Pure RobCo Patcher INI files with zero .esp plugins. Install cleanly (replacing the
-  mod folder when updating from v1.x so removed melee/explosive INIs are cleared).
+  mod folder when updating from older versions so removed or moved INIs are cleared).
 - Other Weapon Mods: Ballistic, energy, melee, explosive, and shotgun mods reusing vanilla Aim
   Models or standard keywords are already handled automatically by core NHWR + the Munitions patch.
 
@@ -50,6 +50,18 @@ Tightens non-vanilla shotgun Aim Models to match NHWR's close-quarters spread.
 - The Marine Shotgun - Prototype SW Burst Shotgun (CWBurstShotgun.esp)
 - Commonwealth Weaponry Shotgun Revolver (CWShotgunRevolver.esp)
 
+DegenerateDak (Commonwealth Weaponry) — Late Special Weapon Overrides (2 mods)
+Placed under weapon/z_NHWRP/ so these late patches load alphabetically after NHWR/weapons.ini,
+fixing special weapons whose non-standard ammo/keyword combinations are broken by NHWR's standard
+rules.
+- Vintage Riot Shotgun - Browning Auto 5 and Gamma Shotgun (CWAuto5.esp) — Restores Gamma Shotgun &
+  Unique physical base damage (42) after NHWR/weapons.ini (fires AmmoGammaCell with 0 ammo damage
+  while carrying WeaponTypeBallistic + WeaponTypeShotgun)
+- The .22 PDW (Calico M100) (CWCalico.esp) — Restores Lone Star unique (00CWCalicoUnique) base
+  energy damage to 4 after NHWR/weapons.ini (fires AmmoFusionCore with +9 flat legendary energy and
+  3x/5x receiver multipliers, preventing Gatling-Laser-tier 53/141/229E scaling -> balanced
+  13/21/29E)
+
 DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods)
 Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor
 halve consistently when wearing them.
@@ -66,10 +78,13 @@ What's Included
 ---------------
 1. Munitions (Codeblackcrash & DegenerateDak):
   * F4SE\Plugins\RobCo_Patcher\ammo\NHWRP\munitions_ammo.ini
-  * F4SE\Plugins\RobCo_Patcher\weapon\NHWRP\munitions_energy.ini
+  * F4SE\Plugins\RobCo_Patcher\weapon\z_NHWRP\munitions_energy.ini (late patch — runs after
+    weapon\NHWR\)
 2. DegenerateDak (Commonwealth Weaponry):
   * F4SE\Plugins\RobCo_Patcher\aimModel\NHWRP\degenerate_dak_shotgun_spread.ini
   * F4SE\Plugins\RobCo_Patcher\armor\NHWRP\degenerate_dak_armored_outfits.ini
+  * F4SE\Plugins\RobCo_Patcher\weapon\z_NHWRP\degenerate_dak_weapons.ini (late patch — runs after
+    weapon\NHWR\ to fix special weapons broken by standard rules)
 
 Munitions Caliber Table
 -----------------------
@@ -80,28 +95,28 @@ Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5
 | .25 ACP                        |     90 |          14 |
 | .22 LR [ANCHOR]                |    160 |          18 |
 | .32 ACP                        |    180 |          18 |
-| .455 Webley                    |    340 |          23 |
 | 5.7x28mm                       |    350 |          24 |
+| .455 Webley (x1.2)             |    340 |          27 |
 | 9x19mm Parabellum              |    480 |          27 |
 | 7.62x25mm Tokarev              |    540 |          28 |
 | .40 S&W                        |    540 |          28 |
 | Gyrojet Round                  |    650 |          30 |
 | 9x39mm Subsonic                |    690 |          31 |
-| .357 Magnum                    |    740 |          32 |
-| .44-40 WCF                     |    850 |          34 |
 | .30 Carbine                    |  1,310 |          41 |
+| .357 Magnum (x1.35)            |    740 |          42 |
 | 5.45x39mm                      |  1,350 |          42 |
+| .44-40 WCF (x1.3)              |    850 |          43 |
 | 4.7mm Caseless                 |  1,430 |          43 |
 | .223 Remington                 |  1,690 |          46 |
 | .50 Caliber Black Powder Ball  |  1,720 |          46 |
-| 12.7mm / .50 AE                |  1,960 |          49 |
 | .410 Gauge Shell (x1.5)        |  1,100 |          55 |
 | .30-30 Winchester (x1.1)       |  2,580 |          61 |
 | .280 British (x1.1)            |  2,700 |          62 |
+| 12.7mm / .50 AE (x1.3)         |  1,960 |          63 |
 | 6.5mm Creedmoor (x1.15)        |  3,070 |          69 |
 | .303 British (x1.15)           |  3,110 |          69 |
-| 14mm Heavy Pistol (x1.15)      |  3,200 |          70 |
 | 20 Gauge Shell (x1.5)          |  2,200 |          75 |
+| 14mm Heavy Pistol (x1.25)      |  3,200 |          76 |
 | 7.62x54mmR Rimmed (x1.2)       |  3,580 |          77 |
 | 7.92x57mm / 8mm Mauser (x1.2)  |  3,720 |          78 |
 | .30-06 Springfield (x1.2)      |  3,800 |          79 |

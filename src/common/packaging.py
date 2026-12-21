@@ -147,6 +147,30 @@ def _handle_remove_readonly(func: Any, path: str, _exc: BaseException) -> None:
     func(path)
 
 
+def clean_dist(dist_dir: Path = DIST_DIR, *, dry_run: bool = False) -> list[str]:
+    """Remove all files and subdirectories inside dist/ (keeping dist/ itself). Returns removed names."""
+    resolved = dist_dir.resolve()
+    repo_resolved = REPO_ROOT.resolve()
+    if resolved == repo_resolved or repo_resolved not in resolved.parents:
+        raise ValueError(f"Refusing to clean path outside monorepo: {resolved}")
+    if not resolved.is_dir():
+        return []
+
+    removed: list[str] = []
+    for child in sorted(resolved.iterdir(), key=lambda p: p.name.lower()):
+        removed.append(child.name)
+        if not dry_run:
+            if child.is_dir() and not child.is_symlink():
+                shutil.rmtree(child, onexc=_handle_remove_readonly)
+            else:
+                try:
+                    child.unlink()
+                except PermissionError:
+                    os.chmod(child, stat.S_IWRITE)
+                    child.unlink()
+    return removed
+
+
 def clear_and_unzip(
     zip_path: Path,
     target_dir: Path,

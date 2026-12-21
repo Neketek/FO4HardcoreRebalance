@@ -11,15 +11,23 @@ from __future__ import annotations
 import re
 import sys
 
-from src.common.paths import resolve_mods
+from src.common.paths import REPO_ROOT, resolve_mods
 
 MOD_DIR = resolve_mods(["NHWRP"])[0].root
 PLUGIN_RE = re.compile(r"([A-Za-z0-9 _\-\(\)]+\.(?:esm|esp|esl))\|([0-9A-Fa-f]{8})")
 ROBCO_ROOT = MOD_DIR / "F4SE" / "Plugins" / "RobCo_Patcher"
+DLL_PATH = REPO_ROOT.parent / "mods" / "RobCo Patcher" / "F4SE" / "Plugins" / "RobCo_Patcher.dll"
+
+
+def load_dll_strings() -> set[str] | None:
+    if not DLL_PATH.exists():
+        return None
+    return {m.group(0).decode("ascii") for m in re.finditer(rb"[A-Za-z_][A-Za-z0-9_]{3,50}", DLL_PATH.read_bytes())}
 
 
 def main() -> int:
     errors: list[str] = []
+    dll_strings = load_dll_strings()
     ini_files = sorted((MOD_DIR / "F4SE").rglob("*.ini"))
 
     print(f"=== {MOD_DIR.name} ({len(ini_files)} INI files) ===")
@@ -36,7 +44,13 @@ def main() -> int:
                 continue
             rules += 1
             if ROBCO_ROOT in fp.parents:
-                pos_f = [p.split("=")[0] for p in s.split(":") if p.startswith("filterBy") and "Excluded" not in p]
+                parts = s.split(":")
+                if dll_strings is not None:
+                    for part in parts:
+                        key = part.split("=", 1)[0]
+                        if key not in dll_strings:
+                            errors.append(f"{rel}:{idx} RobCo key '{key}' NOT FOUND in RobCo_Patcher.dll!")
+                pos_f = [p.split("=")[0] for p in parts if p.startswith("filterBy") and "Excluded" not in p]
                 if len(pos_f) > 1:
                     errors.append(f"{rel}:{idx} multi positive filters (RobCo evaluates as OR!): {pos_f}")
             for m in PLUGIN_RE.finditer(s):

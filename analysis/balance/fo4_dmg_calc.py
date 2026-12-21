@@ -2,10 +2,10 @@
 """
 Purpose: Calculate Fallout 4 / DirectHit damage, blocked %, and hits-to-kill for any resistance type
          (DR/ER/elemental), armor mult, natural resist, BPM, AP, pellets, and GMST curve.
-Prereqs: None (CLI & importable module; defaults match the NHWR damage-formula GMST plugin Factor=0.344,
-         Exp=0.65; pass --factor 0.15 --exp 0.365 for vanilla).
+Prereqs: None (CLI & importable module; defaults load from root balance.yml: Factor=0.15, Exp=0.365,
+         HP=[120, 160]; pass --factor / --exp / --hp to override).
 Outputs: Formatted damage/HTK table to stdout.
-Usage:   uv run analysis/balance/fo4_dmg_calc.py -d 126 -r 42 -m 3 -n 0 --bpm 1.0
+Usage:   uv run analysis/balance/fo4_dmg_calc.py -d 126 -r 55 -m 3 -n 0 --bpm 1.0
 
 Formula (Fallout 4 & DirectHitRD.dll CombatUtilities::CalculateDamageFactor):
   EffectiveResist = ((ArmorResist * ArmorMult) + NaturalResist) * (1 - ArmorPen)
@@ -16,9 +16,17 @@ Formula (Fallout 4 & DirectHitRD.dll CombatUtilities::CalculateDamageFactor):
 import argparse
 import math
 
-F_DAMAGE_FACTOR = 0.344
-F_SCALING_EXP = 0.65
-F_MAX_COEFF = 0.99
+from src.common.balance import (
+    DEFAULT_DAMAGE_FACTOR,
+    DEFAULT_HUMAN_HEALTH_MAX,
+    DEFAULT_HUMAN_HEALTH_MIN,
+    DEFAULT_MAX_COEFF,
+    DEFAULT_SCALING_EXP,
+)
+
+F_DAMAGE_FACTOR = DEFAULT_DAMAGE_FACTOR
+F_SCALING_EXP = DEFAULT_SCALING_EXP
+F_MAX_COEFF = DEFAULT_MAX_COEFF
 
 
 def calc_damage_coeff(
@@ -140,17 +148,26 @@ def main():
     p.add_argument("--ap", type=float, default=0.0, help="Armor penetration fraction (e.g. 0.30 for 30%% ignore)")
     p.add_argument("--proj", type=int, default=1, help="Projectile count (e.g. 8 for shotguns)")
     p.add_argument(
-        "--factor", type=float, default=F_DAMAGE_FACTOR, help="Damage factor GMST (NHWR: 0.344, vanilla: 0.15)"
+        "--factor",
+        type=float,
+        default=F_DAMAGE_FACTOR,
+        help=f"Damage factor GMST (default from balance.yml: {F_DAMAGE_FACTOR})",
     )
     p.add_argument(
-        "--exp", type=float, default=F_SCALING_EXP, help="Armor reduction exponent GMST (NHWR: 0.65, vanilla: 0.365)"
+        "--exp",
+        type=float,
+        default=F_SCALING_EXP,
+        help=f"Armor reduction exponent GMST (default from balance.yml: {F_SCALING_EXP})",
     )
     p.add_argument(
         "--hp",
         type=float,
         nargs="+",
-        default=[200.0, 250.0, 350.0],
-        help="HP pools for hits-to-kill (default: 200 250 350)",
+        default=[DEFAULT_HUMAN_HEALTH_MIN, DEFAULT_HUMAN_HEALTH_MAX],
+        help=(
+            f"HP pools for hits-to-kill (default from balance.yml: "
+            f"{int(DEFAULT_HUMAN_HEALTH_MIN)} {int(DEFAULT_HUMAN_HEALTH_MAX)})"
+        ),
     )
     p.add_argument("--labels", type=str, nargs="*", default=None, help="Optional labels matching --resist entries")
     args = p.parse_args()

@@ -65,17 +65,17 @@ Installation & Requirements
 ---------------------------
 - Hard Requirements (Runtime): Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm),
   Nuka-World (DLCNukaWorld.esm), F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1,
-  iEnableWeaponPatching=1, iEnableArmorPatching=1, iEnableObjectModificationPatching=1,
-  iEnableNPCPatching=1, iEnableAimModelPatching=1). No other mods are hard-required.
+  iEnableWeaponPatching=1, iEnableArmorPatching=1, iEnableNPCPatching=1, iEnableAimModelPatching=1).
+  No other mods are hard-required.
 - Soft Requirement: Neketek Hardcore Health Rebalance — companion mod that rebalances health &
   resistances around these damage values.
-- Plugins: Enable all 9 NHWR_Core_Perks_*.esp ESL plugins (only _DLCFactions.esp requires
-  DLCCoast.esm & DLCNukaWorld.esm; all others require Fallout4.esm only) plus optional plugins
-  (NHWR_Opt_GMST_Experience.esp, NHWR_Opt_Vehicles.esp) as desired.
+- Plugins: Enable all 10 NHWR_Core_Perks_*.esp ESL plugins (_DLCFactions.esp requires DLCCoast.esm &
+  DLCNukaWorld.esm; _NPCBalance.esp requires DLCNukaWorld.esm; all others require Fallout4.esm only)
+  plus optional plugins (NHWR_Opt_GMST_Experience.esp, NHWR_Opt_Vehicles.esp) as desired.
 - Installing or Updating Mid-Save:
-  * Replace the mod folder cleanly when updating from v1.x so removed ESPs and INIs
+  * Replace the mod folder cleanly when updating from older versions so removed ESPs and INIs
     (NHWR_Core_Explosives.esp, NHWR_Opt_Perk_Rooted.esp, NHWR_Opt_GMST_DamageFormula.esp, melee.ini,
-    explosives.ini) are cleared.
+    explosives.ini, receivers.ini) are cleared.
   * RobCo Patcher applies NHWR_ExplosiveDamageScale automatically on new saves and to all NPCs; on
     an existing save, add it to the Player once via console: player.addperk <FE_xx_800> (replace
     <FE_xx> with NHWR_Core_Perks_ExplosiveScaling.esp's ESL load-order index).
@@ -117,14 +117,14 @@ TECHNICAL DETAILS
 Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)
 -----------------------------------------------------
 - Firearm Caliber Damage: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + damage_offset (defaults:
-  damage_mult = 1.0, damage_offset = 5, overridable per caliber for large-caliber bonuses and
-  shotgun pellet-vs-DR multipliers: .45-70 x1.15, .308 x1.2, 12ga x1.5, Railway x1.3, Harpoon x2,
-  2mm EC x3, .50 BMG x3.4, Cannonball x3.5).
+  damage_mult = 1.0, damage_offset = 5, overridable per caliber for magnum/large-caliber bonuses and
+  shotgun pellet-vs-DR multipliers: .44 x1.5, .45-70 x1.15, .308 x1.2, 12ga x1.5, Railway x1.3,
+  Harpoon x2, 2mm EC x3, .50 BMG x3.4, Cannonball x3.5).
 - Ballistic Weapon Base: Pistols = +6 | Rifles / Assault Rifles / Shotguns = +7 | Minigun = 0 |
   Gauss Rifle = +35.
-- Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers stay
-  unpatched so OMOD MUL+ADD applies subtly to the +6/+7 base without 2x damage swings.
-  Caliber-conversion OMODs (Ammo property) are zeroed so caliber swaps never double-dip.
+- Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers
+  (including caliber conversions) stay unpatched so OMOD MUL+ADD applies subtly to the +6/+7 base
+  without 2x damage swings or breaking special launcher barrel conversions.
 - Energy Weapons (Hardware-Scaled Capacitors & Barrels): Capacitors and barrels stay vanilla so
   Overcharged / Sniper / Auto mods scale naturally. Standard Laser = 50E (Pistol/Base) / 54E
   (Rifle), Gatling Laser = 44E, Alien Blaster = 50E, Standard Plasma = 50P + 50E (100) Pistol / 54P
@@ -157,9 +157,10 @@ What's Included (Core Vanilla + DLC Only)
    5mm), Gauss Rifle (+35 base on 372 2mm EC -> 407), Flamer (17E/tick), Cryolator (18E/tick), Junk
    Jet (50), Acid Soaker (15 Poison).
 4. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_turret_robot_ranged.ini — Normalizes turret,
-   Vertibird, and robot ranged weapons (synced robot/turret laser tiers: 25 / 32 / 38 / 44 / 50 /
-   54E; fire-rate-balanced robot flamers: Mr. Handy & Codsworth 3E/tick, Protectron 5E/tick, Sentry
-   Bot heavy burst flamer 35E; plus Nuka-World CompanionAmmo10mm robot bug fixes).
+   Vertibird, Bloatfly, and robot ranged weapons (synced robot/turret laser tiers: 25 / 32 / 38 / 44
+   / 50 / 54E; fire-rate-balanced robot flamers: Mr. Handy & Codsworth 3E/tick, Protectron 5E/tick,
+   Sentry Bot heavy burst flamer 35E; Nuka-World CompanionAmmo10mm robot fixes; plus Liberty Prime &
+   DiMA VR beam restorations).
 5. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\bash.ini — Unified ranged bash tiers across Ballistic,
    Laser, Plasma, and Heavy guns (5 / 8 / 12).
 6. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\creature_melee_attack.ini +
@@ -168,20 +169,17 @@ What's Included (Core Vanilla + DLC Only)
    armor.
 7. F4SE\Plugins\RobCo_Patcher\aimModel\NHWR\shotgun_spread.ini — Tightens Vanilla CombatShotgun_AM &
    DoubleBarrelShotgun_AM from 12/12 deg to 4.5/6.0 deg.
-8. F4SE\Plugins\RobCo_Patcher\objectModification\NHWR\receivers.ini — Zeroes attackDamage on
-   caliber-conversion (Ammo) OMODs while leaving vanilla & modded ballistic receivers and energy
-   capacitors/barrels intact.
-9. F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini — Slot-specific base piece health
+8. F4SE\Plugins\RobCo_Patcher\armor\NHWR\power_armor_health.ini — Slot-specific base piece health
    multipliers on all vanilla, DLC & modded Power Armor (Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs
    2.0x).
-10. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini — Tags 29 playable vanilla + DLC
-    full-body armored outfits with ObjectTypeArmor (000F4AE9) so Toughness & Refractor halve
-    consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats
-    & glasses remain unarmored.
-11. F4SE\Plugins\DirectHit.ini — Optional pre-configured 3.0x DirectHit config
+9. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini — Tags 51 playable vanilla + DLC
+   armored outfits and DLC armored helmets with ObjectTypeArmor (000F4AE9) so Toughness & Refractor
+   halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit,
+   hats & glasses remain unarmored.
+10. F4SE\Plugins\DirectHit.ini — Optional pre-configured 3.0x DirectHit config
     (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0, iPowerArmorNegation=1); harmless if DirectHit
     is not installed.
-12. Core Perk Overhaul ESLs (9 modular ESL-flagged plugins, zero scripts):
+11. Core Perk Overhaul ESLs (10 modular ESL-flagged plugins, zero scripts):
   * NHWR_Core_Perks_Ranged.esp — Gunslinger, Rifleman, Commando, Heavy Gunner (Lv 1 / 5 / 10 / 15 /
     20).
   * NHWR_Core_Perks_Melee.esp — Big Leagues, Iron Fist (Lv 1 / 5 / 10 / 15 / 20).
@@ -198,7 +196,11 @@ What's Included (Core Vanilla + DLC Only)
     1 / 10).
   * NHWR_Core_Perks_NPCMelee.esp + npc\NHWR\npc_melee_perks.ini — Humans +100% / 30% AP, Synths
     +125% / 40% AP, Super Mutants +150% / 50% AP.
-13. Optional ESLs (2 ESL-flagged plugins, zero scripts):
+  * NHWR_Core_Perks_NPCBalance.esp — Neutralizes 22 hidden vanilla/DLC NPC damage-scaling perks
+    (crMirelurkSpawnDamage50, crDamage075-25, crRangedDmgPerk, Courser damage multipliers while
+    keeping range, LegendaryAccuracyPerk 1.5x damage while keeping zero-spread accuracy, Kellogg &
+    Nuka-World boss multipliers).
+12. Optional ESLs (2 ESL-flagged plugins, zero scripts):
   * NHWR_Opt_GMST_Experience.esp — fXPModBase = 2.0 (2x base XP), fXPModMult = 0.05 (5% per
     Intelligence instead of 3%).
   * NHWR_Opt_Vehicles.esp — 1,200 HP Cars, 2,000 HP Vans/Trucks, 30% Physical / 25% Energy
@@ -216,9 +218,9 @@ total).
 | Vanilla  | .45 Round              |    500 |          27 |
 | Vanilla  | 10mm Round             |    750 |          32 |
 | Vanilla  | 5mm Round              |  1,100 |          38 |
-| Vanilla  | .44 Round              |  1,320 |          41 |
 | Vanilla  | 5.56mm Round           |  1,740 |          47 |
 | DLC (NW) | 7.62mm Round           |  2,120 |          51 |
+| Vanilla  | .44 Round (x1.5)       |  1,320 |          59 |
 | DLC (FH) | .45-70 Round (x1.15)   |  3,190 |          70 |
 | Vanilla  | .308 Round (x1.2)      |  3,590 |          77 |
 | Vanilla  | 12 Gauge (x1.5)        |  3,200 |          90 |
@@ -255,7 +257,7 @@ weapons use fixed values.
   Guai): 40-95
 - Apex & Bosses: Deathclaw/Gatorclaw/Fog Crawler 105-125, Hermit Crab/Behemoth Unarmed 115-145,
   Mirelurk Queen 145-165, Swan's Anchor 150, Behemoth Hydrant 165
-- Humanoid / PA Unarmed: Human 5, PA Hydraulic 20, Synth 30, Super Mutant 45
+- Humanoid / PA Unarmed: Human 5 (Player) / 13 (NPC), PA Hydraulic 20, Synth 30, Super Mutant 45
 - Robots: Pinchers 30, Protectron 40-55, Robobrain 45-55, Buzzsaws 55, Gutsy Saws 65, Assaultron
   Claws 55-70, Assaultron Blades 95, Sentry Bot Bash 95-115, Automatron Arms 45-90
 
@@ -276,8 +278,8 @@ Melee & Unarmed (NHWR_Core_Perks_Melee.esp — Lv 1 / 5 / 10 / 15 / 20)
   chance at R4-5, sweep attack at R4 (no goofy launch/fly).
 
 Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1 / 8 / 16)
-- Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; melee sneak 4x / 6x / 8x (fixes vanilla 2H
-  melee bug).
+- Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; melee/unarmed sneak 4x / 6x / 8x (fixes vanilla
+  2H melee and unarmed bugs).
 - Mister Sandman (3 ranks): Instant sleep kills, 15/25/35% better silenced accuracy, +0/15/30%
   silenced crit damage.
 
@@ -294,7 +296,7 @@ General Combat (NHWR_Core_Perks_Combat.esp)
 - Bloody Mess (4 ranks, Lv 1 / 6 / 12 / 18): +15/30/45/60% limb crippling damage + vanilla gore and
   R4 chain explosion.
 - Black Widow / Lady Killer (3 ranks, Lv 1 / 8 / 16): +5/10/15% VATS hit chance, +10/20/30% crit
-  damage vs opposite sex, plus vanilla persuasion and intimidation.
+  damage vs opposite-sex humanoids, plus vanilla persuasion and intimidation.
 - Nerd Rage! (3 ranks, Lv 1 / 8 / 16, below 20% HP): Vanilla slow-time and R3 heal-on-kill,
   +10/20/30 DR and ER, -5/15/25% incoming damage, and -5/15/25% VATS AP cost.
 
@@ -304,14 +306,20 @@ DLC Factions (NHWR_Core_Perks_DLCFactions.esp)
 - Pack Alpha (Nuka-World): -10% incoming damage, +10% melee and unarmed damage.
 - Crusader / Inquisitor of Atom (Far Harbor): Up to +10% weapon damage at 900+ Rads.
 
-Unarmored, Rooted & NPC Melee (NHWR_Core_Perks_Unarmored.esp & NHWR_Core_Perks_NPCMelee.esp)
+Unarmored, Rooted & NPC Perks (NHWR_Core_Perks_Unarmored.esp, NHWR_Core_Perks_NPCMelee.esp, NHWR_Core_Perks_NPCBalance.esp)
 - Toughness & Refractor (5 ranks, Lv 1 / 5 / 10 / 15 / 20): +20/40/60/80/100 DR/ER while unarmored,
   or half (+10/20/30/40/50) while wearing armor, armored outfits, Ballistic Weave, or Power Armor.
-- Rooted (2 ranks, Lv 1 / 10): +25 / +50 DR and ER while standing still (preserving vanilla +25% /
-  +50% melee and unarmed damage, with accurate DR+ER Perk Chart descriptions).
+- Rooted (Ranks 1-2, Lv 1 / 10; vanilla Rank 3 disarm untouched): +25 / +50 DR and ER while standing
+  still (preserving vanilla +25% / +50% melee and unarmed damage, with accurate DR+ER Perk Chart
+  descriptions).
 - NPC Melee Perks (npc_melee_perks.ini): Non-player melee fighters receive tailored 1H/2H melee
   damage bonuses and melee/unarmed armor penetration (Humans +100% / 30% AP, Synths +125% / 40% AP,
   Super Mutants +150% / 50% AP — no disarm, no player effect).
+- NPC Damage Normalization (NHWR_Core_Perks_NPCBalance.esp): Neutralizes 22 hidden vanilla/DLC NPC
+  damage-scaling perks (crMirelurkSpawnDamage50, crDamage075/125/15/20/25, crRangedDmgPerk,
+  CourserGunslinger/CourserCommando damage multipliers, LegendaryAccuracyPerk 1.5x damage while
+  preserving zero-spread aim, crDamageKellogg, and Nuka-World boss multipliers) so every enemy tier
+  deals consistent NHWR-balanced caliber and creature damage.
 
 Defensive Builds
 ----------------

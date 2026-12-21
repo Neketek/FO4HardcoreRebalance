@@ -41,6 +41,8 @@ from src.common.esp_constants import (
     FORMID_MASTER_MASK,
     FORMID_MASTER_SHIFT,
     KW_HAS_SILENCER,
+    KW_WEAPON_ALIEN_BLASTER,
+    KW_WEAPON_ASSAULT_RIFLE,
     KW_WEAPON_AUTOMATIC,
     KW_WEAPON_BALLISTIC,
     KW_WEAPON_HEAVY,
@@ -50,6 +52,7 @@ from src.common.esp_constants import (
     KW_WEAPON_PISTOL,
     KW_WEAPON_PLASMA,
     KW_WEAPON_RIFLE,
+    KW_WEAPON_SHOTGUN,
     KW_WEAPON_UNARMED,
     OP_EQ,
     OP_EQ_OR,
@@ -58,25 +61,24 @@ from src.common.esp_constants import (
     PRKE_ENTRY_POINT,
     RECORD_VERSION_CURRENT,
 )
-from src.common.vanilla import vanilla_records
+from src.common.vanilla import ESMS, vanilla_records
 
 # --------------------------------------------------------------------------------------
 # Masters / FormID remapping
 # --------------------------------------------------------------------------------------
 FALLOUT4_MASTERS = ("Fallout4.esm",)
 DLC_FACTION_MASTERS = ("Fallout4.esm", "DLCCoast.esm", "DLCNukaWorld.esm")
-# vanilla_records esm_idx (0=Fallout4, 1=DLCRobot, 2=DLCCoast, 3=DLCNukaWorld) -> index in DLC_FACTION_MASTERS
-DLC_MASTER_INDEX = {0: 0, 2: 1, 3: 2}
 
 PERK_RECORD_VERSION = RECORD_VERSION_CURRENT
 FN_GET_PERK_RANK = FN_HAS_PERK
 
 
-def remap_fid(fid: int, esm_idx: int) -> int:
-    """Map a vanilla-resolved FormID (plugin-index space of ``vanilla_records``) to DLC_FACTION_MASTERS indexes."""
+def remap_fid(fid: int, esm_idx: int, masters: tuple[str, ...] = DLC_FACTION_MASTERS) -> int:
+    """Map a vanilla-resolved FormID (plugin-index space of ``vanilla_records``) to ``masters`` indexes."""
     if esm_idx == 0 or (fid >> FORMID_MASTER_SHIFT) & FORMID_MASTER_MASK == 0:
         return fid & FORMID_LOCAL_MASK
-    return (DLC_MASTER_INDEX[esm_idx] << FORMID_MASTER_SHIFT) | (fid & FORMID_LOCAL_MASK)
+    master_idx = masters.index(ESMS[esm_idx])
+    return (master_idx << FORMID_MASTER_SHIFT) | (fid & FORMID_LOCAL_MASK)
 
 
 # --------------------------------------------------------------------------------------
@@ -137,12 +139,12 @@ WEAPON_TAB_CONDS: dict[str, list[bytes]] = {
     "unarmed": [cond_has_keyword(KW_WEAPON_UNARMED)],
     "melee": [
         cond_has_keyword(KW_WEAPON_MELEE_1H, is_or=True),
-        cond_has_keyword(KW_WEAPON_MELEE_2H, is_or=True),
+        cond_has_keyword(KW_WEAPON_MELEE_2H),
     ],
     "unarmed_or_melee": [
         cond_has_keyword(KW_WEAPON_UNARMED, is_or=True),
         cond_has_keyword(KW_WEAPON_MELEE_1H, is_or=True),
-        cond_has_keyword(KW_WEAPON_MELEE_2H, is_or=True),
+        cond_has_keyword(KW_WEAPON_MELEE_2H),
     ],
     "ranged_not_melee": [
         cond_has_keyword(KW_WEAPON_MELEE_1H, 0.0),
@@ -162,9 +164,12 @@ WORN_EQUIPPED_CONDS: dict[str, list[bytes]] = {
             KW_WEAPON_BALLISTIC,
             KW_WEAPON_LASER,
             KW_WEAPON_PLASMA,
+            KW_WEAPON_ALIEN_BLASTER,
             KW_WEAPON_HEAVY,
             KW_WEAPON_PISTOL,
             KW_WEAPON_RIFLE,
+            KW_WEAPON_ASSAULT_RIFLE,
+            KW_WEAPON_SHOTGUN,
             KW_WEAPON_MELEE_1H,
             KW_WEAPON_MELEE_2H,
         )
@@ -252,7 +257,7 @@ class PerkBuilder(EspBuilder):
         super().__init__(*args, **kwargs)
         self.perk_records: list[bytes] = []
         self.spel_records: list[bytes] = []
-        self.perk_texts: dict[int, tuple[str, str]] = {}  # fid -> (FULL, DESC)
+        self.perk_texts: dict[int, tuple[str | None, str]] = {}  # fid -> (FULL or None, DESC)
         self.perk_levels: dict[int, int] = {}  # fid -> minLevel (DATA[1])
         self.spel_fids: list[int] = []
 
@@ -261,9 +266,13 @@ class PerkBuilder(EspBuilder):
     def vanilla_perk(edid: str) -> dict[str, Any]:
         return next(p for p in vanilla_records("PERK") if p["edid"] == edid)
 
+    @property
+    def active_masters(self) -> tuple[str, ...]:
+        return tuple(self.cfg.get("masters", self.masters))
+
     def perk_fid(self, edid: str) -> int:
         p = self.vanilla_perk(edid)
-        return remap_fid(p["fid"], p["esm_idx"])
+        return remap_fid(p["fid"], p["esm_idx"], self.active_masters)
 
     def rank_fids(self, edids: list[str]) -> list[int]:
         return [self.perk_fid(e) for e in edids]
@@ -272,28 +281,36 @@ class PerkBuilder(EspBuilder):
     def perk(
         self,
         edid: str,
-        full: str,
+        full: str | None,
         desc: str,
         effects: list[bytes],
         *,
         level: int | None = None,
+        num_ranks: int | None = None,
         keep_non_ep: bool = False,
         keep_eps: Iterable[int] = (),
     ) -> None:
-        """Rebuild vanilla perk ``edid`` with new FULL/DESC and ``effects`` appended after kept vanilla blocks."""
+        """Rebuild vanilla perk ``edid`` with new FULL/DESC and ``effects`` appended after kept vanilla blocks.
+
+        Pass ``full=None`` for hidden NPC perks without a display name (omits any localized FULL subrecord).
+        """
         p = self.vanilla_perk(edid)
         esm_idx, keep = p["esm_idx"], set(keep_eps)
         header, blocks = split_prke_blocks(p["subs"])
         subs: list[bytes] = []
         for tag, data in header:
             if tag == "FULL":
+                if full is None:
+                    continue
                 data = zstr(full)
             elif tag == "DESC":
                 data = zstr(desc)
-            elif tag == "DATA" and level is not None and len(data) >= 2:
-                data = data[:1] + bytes([level]) + data[2:]
+            elif tag == "DATA" and len(data) >= 3:
+                lvl_byte = bytes([level]) if level is not None else data[1:2]
+                ranks_byte = bytes([num_ranks]) if num_ranks is not None else data[2:3]
+                data = data[:1] + lvl_byte + ranks_byte + data[3:]
             elif tag == "NNAM" and len(data) == 4:
-                data = struct.pack("<I", remap_fid(struct.unpack("<I", data)[0], esm_idx))
+                data = struct.pack("<I", remap_fid(struct.unpack("<I", data)[0], esm_idx, self.active_masters))
             subs.append(pack_sub(tag, data))
         if keep_non_ep:  # quest-stage (0) and ability (1) blocks, with ability spell FormIDs remapped
             for block in blocks:
@@ -301,12 +318,12 @@ class PerkBuilder(EspBuilder):
                     continue
                 for tag, data in block:
                     if tag == "DATA" and block[0][1][0] == 1 and len(data) == 4:
-                        data = struct.pack("<I", remap_fid(struct.unpack("<I", data)[0], esm_idx))
+                        data = struct.pack("<I", remap_fid(struct.unpack("<I", data)[0], esm_idx, self.active_masters))
                     subs.append(pack_sub(tag, data))
         for block in blocks:
             if block_entry_point(block) in keep:
                 subs.extend(pack_sub(tag, data) for tag, data in block)
-        fid = remap_fid(p["fid"], esm_idx)
+        fid = remap_fid(p["fid"], esm_idx, self.active_masters)
         self.perk_records.append(pack_rec("PERK", p["flags"], fid, p["ver"], b"".join(subs + effects)))
         self.perk_texts[fid] = (full, desc)
         if level is not None:
@@ -358,7 +375,10 @@ class PerkBuilder(EspBuilder):
         assert len(esp.records("SPEL")) == len(self.spel_records), "SPEL count mismatch"
         for fid, (full, desc) in self.perk_texts.items():
             rec = perks[fid]
-            assert rec.first("FULL") == zstr(full), rec.edid
+            if full is not None:
+                assert rec.first("FULL") == zstr(full), rec.edid
+            else:
+                assert rec.first("FULL") is None, rec.edid
             assert rec.first("DESC") == zstr(desc), rec.edid
             if fid in self.perk_levels:
                 assert rec.first("DATA")[1] == self.perk_levels[fid], rec.edid

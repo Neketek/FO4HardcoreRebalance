@@ -1,4 +1,4 @@
-"""Renderer for F4SE/Plugins/RobCo_Patcher/weapon/NHWRP/munitions_energy.ini."""
+"""Renderer for F4SE/Plugins/RobCo_Patcher/weapon/z_NHWRP/munitions_energy.ini."""
 
 from __future__ import annotations
 

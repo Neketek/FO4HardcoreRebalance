@@ -1,0 +1,9 @@
+Post-v2.0.0 bug-hunt and audit release (fixing issues missed prior to the initial v2.0.0 release).
+
+Update Instructions:
+- Safe to update mid-save over v2.0.0. Replace the mod folder cleanly.
+
+Changes:
+- Added Far Harbor Synth Courser Chase (DLC03Chase) to the Synth Coursers group in npc/NHHR/npcs.ini (135-180 HP, 30-40 DR / 25-30 ER).
+- Included 2 missed Automatron Body Part Data records in NHHR_Opt_Limbs.esp (50 -> 52 BPTDs): Create-a-Bot Handys (2.5x head/inhibitor, 2.0x eyes, 0.75x arms) and Mechanist's Lair bubble turrets (1.0x body).
+- Fixed stale header comment in npcs.ini and synced dynamic race count (63) in docs.

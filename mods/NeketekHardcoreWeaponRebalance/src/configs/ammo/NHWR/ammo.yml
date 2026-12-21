@@ -29,6 +29,7 @@ sections:
       - id: "44"
         name: ".44 Round"
         ke_joules: 1320
+        damage_mult: 1.5
         category: pistol
         ammos:
           - Fallout4.esm|0009221C  # Ammo44

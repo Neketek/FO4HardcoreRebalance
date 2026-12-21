@@ -54,12 +54,19 @@ class Builder(PerkBuilder):
             for i, r in enumerate(ranks):
                 conds = {PRKC_OWNER: next_rank_conds(fids, i), PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS[weapons]}
                 effects = (
-                    prke_ability(spel["formid"])
+                    (prke_ability(spel["formid"]) if i == 0 else [])
                     + ep_float(EP_WEAPON_SPREAD, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 - r["accuracy"] / 100.0, conds)
                     + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 - r["ap"] / 100.0, conds)
                     + ep_float(EP_WEAPON_RANGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 + r["range"] / 100.0, conds)
                 )
-                self.perk(r["edid"], fam["name"], fam["desc"].format_map(r), effects, level=r.get("level"))
+                self.perk(
+                    r["edid"],
+                    fam["name"],
+                    fam["desc"].format_map(r),
+                    effects,
+                    level=r.get("level"),
+                    num_ranks=len(ranks),
+                )
         return self.perk_groups()
 
 

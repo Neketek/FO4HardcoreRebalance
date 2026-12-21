@@ -22,6 +22,7 @@ sections:
           - Munitions - An Ammo Expansion.esl|00000FB0  # Munitions_Ammo32Caliber (.32 Round)
       - name: ".455 Webley"
         ke_joules: 340
+        damage_mult: 1.2
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000716  # Munitions_Ammo455Caliber (.455 Round)
@@ -47,22 +48,25 @@ sections:
           - Munitions - An Ammo Expansion.esl|000006EE  # Munitions_Ammo40Caliber (.40 Round)
       - name: ".357 Magnum"
         ke_joules: 740
+        damage_mult: 1.35
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FB2  # Munitions_Ammo357Caliber (.357 Round)
       - name: ".44-40 WCF"
         ke_joules: 850
+        damage_mult: 1.3
         category: rifle
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FCA  # Munitions_Ammo4440Caliber (.44-40 Round)
       - name: "12.7mm / .50 AE"
         ke_joules: 1960
+        damage_mult: 1.3
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FAE  # Munitions_Ammo127mm (12.7mm Round)
       - name: "14mm Heavy Pistol"
         ke_joules: 3200
-        damage_mult: 1.15
+        damage_mult: 1.25
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|000007EF  # Munitions_Ammo14mm (14mm Round)

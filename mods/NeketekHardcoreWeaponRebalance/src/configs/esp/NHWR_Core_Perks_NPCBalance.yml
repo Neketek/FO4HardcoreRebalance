@@ -1,0 +1,54 @@
+description: "Core hidden NPC damage-scaling perk normalization (removes vanilla crDamage*, crMirelurkSpawnDamage50, crRangedDmgPerk, Courser/boss multipliers; ESL-flagged, zero NPC edits, zero scripts)."
+
+masters:
+  - Fallout4.esm
+  - DLCNukaWorld.esm
+
+# Each entry overrides a vanilla/DLC hidden NPC PERK record, stripping its flat outgoing/incoming damage
+# multiplier entry points while optionally keeping non-damage flavor entry points (e.g. zero spread, range).
+perks:
+  # --- Mirelurk / Hermit Crab / Nukalurk Hatchling 5.0x bug ---
+  - edid: crMirelurkSpawnDamage50  # Fallout4.esm|0016962E (vanilla 5.0x on RadRoachRace -> 50-75 dmg/bite)
+
+  # --- Vanilla humanoid / creature / robot tier damage multipliers ---
+  - edid: crDamage075  # Fallout4.esm|001B40C1 (vanilla 0.75x on Lv1 Raiders)
+  - edid: crDamage125  # Fallout4.esm|001C346F (vanilla 1.25x)
+  - edid: crDamage15   # Fallout4.esm|000E1A4B (vanilla 1.50x)
+  - edid: crDamage20   # Fallout4.esm|000E1A4C (vanilla 2.00x)
+  - edid: crDamage25   # Fallout4.esm|000E1A4D (vanilla 2.50x)
+
+  # --- Flat ranged AV bonus (paired with WeapBloatfly = 15 in weapons_turret_robot_ranged.yml) ---
+  - edid: crRangedDmgPerk  # Fallout4.esm|001504FC (vanilla +crRangedDmg on turrets, Vertibirds, Mirelurk Kings, Bloatflies)
+
+  # --- Synth Coursers (keep zero-spread accuracy and pistol range; remove 1.2x-3.0x damage, disarm, instant cripple) ---
+  - edid: LegendaryAccuracyPerk  # Fallout4.esm|001FE6B8 (keep EP 134 zero spread; strip EP 35 1.5x damage)
+    name: "Legendary Accuracy Perk"
+    keep_eps: [weapon_spread]
+  - edid: CourserGunslinger01  # Fallout4.esm|0020AEE9
+    name: "Courser Gunslinger"
+  - edid: CourserGunslinger02  # Fallout4.esm|0020AEEA
+    name: "Courser Gunslinger"
+    keep_eps: [weapon_range]
+  - edid: CourserGunslinger03  # Fallout4.esm|0020AEEB
+    name: "Courser Gunslinger"
+    keep_eps: [weapon_range]
+  - edid: CourserGunslinger04  # Fallout4.esm|0020AEEC
+    name: "Courser Gunslinger"
+  - edid: CourserGunslinger05  # Fallout4.esm|0020AEED
+    name: "Courser Gunslinger"
+  - edid: CourserCommando01  # Fallout4.esm|0020AEEE
+    name: "Courser Commando"
+  - edid: CourserCommando02  # Fallout4.esm|0020AEEF
+    name: "Courser Commando"
+  - edid: CourserCommando03  # Fallout4.esm|0020AEF0
+    name: "Courser Commando"
+  - edid: CourserCommando04  # Fallout4.esm|0020AEF1
+    name: "Courser Commando"
+  - edid: CourserCommando05  # Fallout4.esm|0020AEF2
+    name: "Courser Commando"
+
+  # --- Named boss hidden damage / half-damage perks ---
+  - edid: crDamageKellogg  # Fallout4.esm|002499B0 (vanilla 1.2x/1.4x on Kellogg)
+  - edid: DLC04_crDamage20_PConly  # DLCNukaWorld.esm|00051C59 (vanilla 2.0x vs Player on NW gang bosses)
+  - edid: DLC04_HalfDamagePerk  # DLCNukaWorld.esm|0004E9CD (vanilla 0.5x incoming on NW lieutenants)
+  - edid: DLC04_HalfDamagePerk_PConly  # DLCNukaWorld.esm|00051C5A (vanilla 0.5x incoming from Player on NW gang bosses)

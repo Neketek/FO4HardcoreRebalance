@@ -25,7 +25,7 @@ _ENTRY_SUFFIXES = {
     "Super Mutants": " *(stacks with worn Super Mutant armor)*",
     "Synth Gen 1": " *(stacks with worn Synth armor)*",
     "Synth Gen 2 (includes Nick Valentine & DiMA)": " *(stacks with worn Synth armor)*",
-    "Synth Coursers (augmented Gen-3 humans)": " *(incl. CompanionX6-88; stacks with Courser Uniform)*",
+    "Synth Coursers (augmented Gen-3 humans)": " *(incl. CompanionX6-88 & Chase; stacks with Courser Uniform)*",
 }
 
 _ENTRY_LABELS = {
@@ -103,7 +103,7 @@ def _build_race_groups(
 
 
 def build_context(mod: ModInfo, shared: dict[str, dict[str, Any]]) -> dict[str, Any]:
-    """Load live NHHR ESP values and 61-race HP/DR/ER reference groups."""
+    """Load live NHHR ESP values and race HP/DR/ER reference groups."""
     nhhr_shared = shared["nhhr"]
     npcs_cfg = load_config(mod.configs_dir / "npc" / "NHHR" / "npcs.yml")
     gmst_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_GMST.yml")
@@ -150,7 +150,16 @@ def build_context(mod: ModInfo, shared: dict[str, dict[str, Any]]) -> dict[str, 
         for idx, r in enumerate(medic_cfg["ranks"], start=1)
     ]
 
+    unique_races = {
+        race
+        for sec in npcs_cfg["sections"]
+        for entry in sec["entries"]
+        if entry.get("enabled", True)
+        for race in entry.get("races", ())
+    }
+
     return {
+        "race_count": len(unique_races),
         "esp": {
             "gmst": gmst_map,
             "player_base": player_base,

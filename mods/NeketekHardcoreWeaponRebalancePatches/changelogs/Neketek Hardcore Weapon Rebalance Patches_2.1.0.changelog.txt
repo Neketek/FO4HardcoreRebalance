@@ -1,0 +1,17 @@
+Post-v2.0.0 bug-hunt and audit release (fixing issues missed prior to the initial v2.0.0 release).
+
+Update Instructions:
+- Safe to update mid-save over v2.0.0 (pure RobCo INIs, zero ESPs).
+- Replace the mod folder cleanly so the old weapon/NHWRP/munitions_energy.ini is removed in favor of weapon/z_NHWRP/.
+
+Changes:
+- Late-Loader Override Folder (weapon/z_NHWRP/): moved Munitions energy overrides (munitions_energy.ini) and special weapon fixes (degenerate_dak_weapons.ini) under weapon/z_NHWRP/ so they always load after weapon/NHWR/weapons.ini.
+- DegenerateDak Special Weapon Fixes (weapon/z_NHWRP/degenerate_dak_weapons.ini):
+  * Vintage Riot Shotgun (CWAuto5.esp): restores 42 physical base on Gamma Shotgun & Unique (zero-damage AmmoGammaCell + ballistic keywords).
+  * The .22 PDW (CWCalico.esp): restores 4 base dtEnergy on Lone Star unique (AmmoFusionCore + +9 legendary + 3x/5x receivers -> 13/21/29E instead of 53/141/229E).
+- Revolver & Magnum Munitions Buffs (ammo/NHWRP/munitions_ammo.ini):
+  * .455 Webley: 23 -> 27 (x1.2)
+  * .357 Magnum: 32 -> 42 (x1.35)
+  * .44-40 WCF: 34 -> 43 (x1.3)
+  * 12.7mm / .50 AE: 49 -> 63 (x1.3)
+  * 14mm Heavy Pistol: 70 -> 76 (x1.15 -> x1.25)

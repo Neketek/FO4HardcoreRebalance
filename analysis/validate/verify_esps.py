@@ -28,12 +28,17 @@ EXPECTED_PERK_PLUGINS: dict[str, tuple[int, int, int]] = {
     "NHWR_Core_Perks_Melee.esp": (1, 10, 0),
     "NHWR_Core_Perks_Stealth.esp": (1, 6, 0),
     "NHWR_Core_Perks_Explosives.esp": (1, 4, 0),
+    "NHWR_Core_Perks_ExplosiveScaling.esp": (1, 1, 0),
     "NHWR_Core_Perks_Combat.esp": (1, 13, 1),
     "NHWR_Core_Perks_DLCFactions.esp": (3, 4, 0),
+    "NHWR_Core_Perks_Unarmored.esp": (1, 12, 3),
+    "NHWR_Core_Perks_NPCMelee.esp": (1, 3, 0),
+    "NHWR_Core_Perks_NPCBalance.esp": (2, 22, 0),
 }
+HIDDEN_PERK_PLUGINS = {"NHWR_Core_Perks_NPCBalance.esp"}
 RELOAD_SPEL_PREFIX = "NHWR_AbReload_"
 RELOAD_SPEL_EFFECTS = 5
-OTHER_SPEL_EFFECTS = 7
+COMBAT_SPEL_EFFECTS = 7
 
 
 def check_ascii(fname: str, rec: Record, tag: str, data: bytes) -> None:
@@ -74,9 +79,11 @@ def check_record(fname: str, esp: ParsedEsp, rec: Record, *, perk_plugin: bool) 
     assert not in_perk_entry, f"{fname} {rec.edid}: unclosed PRKE"
 
     if perk_plugin:
-        assert rec.first("FULL") and rec.first("DESC") is not None, f"{fname} {rec.edid}: missing FULL or DESC"
-        if rec.sig == "SPEL":
-            want = RELOAD_SPEL_EFFECTS if rec.edid.startswith(RELOAD_SPEL_PREFIX) else OTHER_SPEL_EFFECTS
+        if fname not in HIDDEN_PERK_PLUGINS:
+            assert rec.first("FULL"), f"{fname} {rec.edid}: missing FULL"
+        assert rec.first("DESC") is not None, f"{fname} {rec.edid}: missing DESC"
+        if rec.sig == "SPEL" and fname in ("NHWR_Core_Perks_Ranged.esp", "NHWR_Core_Perks_Combat.esp"):
+            want = RELOAD_SPEL_EFFECTS if rec.edid.startswith(RELOAD_SPEL_PREFIX) else COMBAT_SPEL_EFFECTS
             assert effects == want, f"{fname} {rec.edid}: expected {want} effects on SPEL, got {effects}"
 
 
@@ -117,10 +124,10 @@ def main() -> int:
 
     failures: list[str] = []
     total = 0
+    seen: dict[tuple[str, int], str] = {}
     for mod in mods:
         esps = sorted(mod.root.glob("*.esp"))
         print(f"=== {mod.alias} ({mod.slug}): {len(esps)} ESP ===")
-        seen: dict[tuple[str, int], str] = {}
         for esp_path in esps:
             total += 1
             try:
