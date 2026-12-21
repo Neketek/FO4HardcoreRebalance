@@ -51,7 +51,8 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [*][b][url=https://www.nexusmods.com/fallout4/mods/104770]The Wratchet - A Makeshift Tomahawk[/url][/b] ([font=Courier New]CWWratchet.esp[/font]) — Armored Letterman's Jacket (12/22)
 [/list]
 
-[size=4][b]What's Included[/b][/size]
+[size=4][b]What's Included[/b][/size] — [i]All 5 RobCo Patcher INIs[/i]
+[spoiler]
 [list=1]
 [*][b]Munitions (Codeblackcrash & DegenerateDak):[/b]
 [list]
@@ -65,9 +66,10 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\z_NHWRP\degenerate_dak_weapons.ini[/font] [i](late patch — runs after [font=Courier New]weapon\NHWR\[/font] to fix special weapons broken by standard rules)[/i]
 [/list]
 [/list]
+[/spoiler]
 
-[size=4][b]Munitions Caliber Table[/b][/size]
-[spoiler="All 39 Munitions Calibers (ammo/NHWRP/munitions_ammo.ini)"]
+[size=4][b]Munitions Caliber Table[/b][/size] — [i]All 39 Munitions Calibers (ammo/NHWRP/munitions_ammo.ini)[/i]
+[spoiler]
 [i]Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5).[/i]
 [list]
 [*][b].25 ACP:[/b] 90 J -> [b]14[/b] dmg
@@ -112,15 +114,17 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [/list]
 [/spoiler]
 
-[size=4][b]Munitions Energy Weapons[/b][/size]
+[size=4][b]Munitions Energy Weapons[/b][/size] — [i]SEC, Electron Charge Pack & Heavy Plasma (weapon/z_NHWRP/munitions_energy.ini)[/i]
+[spoiler]
 [list]
 [*][b]Small Energy Cell Lasers[/b] (excludes [font=Courier New]WeaponTypePlasma[/font]): 38 Energy (matches 10mm pistol total)
 [*][b]Electron Charge Pack[/b] (Laser RCW / rapid laser): 44 Energy (matches Gatling Laser)
 [*][b]Heavy / Rapid Plasma[/b] (Plasma Core & Plasma Fuse): 44 Ballistic + 44 Energy = 88 Total (matches rapid laser per split, synced with NHWR v2.0.0 Plasma)
 [/list]
+[/spoiler]
 
-[size=4][b]DegenerateDak Custom Shotgun Spread Table[/b][/size]
-[spoiler="Custom Shotgun Aim Models (aimModel/NHWRP/degenerate_dak_shotgun_spread.ini)"]
+[size=4][b]DegenerateDak Custom Shotgun Spread Table[/b][/size] — [i]Custom Shotgun Aim Models (aimModel/NHWRP/degenerate_dak_shotgun_spread.ini)[/i]
+[spoiler]
 [list]
 [*][b]The Assault Shotgun (Prototype AA12)[/b] ([font=Courier New]00DakAA12_AM (DakProtoAA12.esp)[/font]): 12/12 deg -> 5.0/6.5 deg (ADS: 3.8 deg)
 [*][b]Lever Action Shotgun (Winchester 1887 Terminator Shotgun)[/b] ([font=Courier New]00Dak1887Shotgun_AM (Dak1887.esp)[/font]): 12/12 deg -> 4.5/6.0 deg (ADS: 3.4 deg)
@@ -129,7 +133,8 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [/list]
 [/spoiler]
 
-[size=4][b]DegenerateDak Armored Outfits (+ObjectTypeArmor)[/b][/size]
+[size=4][b]DegenerateDak Armored Outfits (+ObjectTypeArmor)[/b][/size] — [i]13 Tagged Outfits & Headgear Across 4 Mods[/i]
+[spoiler]
 [i]Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across 4 mods so Toughness & Refractor halve consistently:[/i]
 [list]
 [*][b]The Minutemen Outfit Pack (Militia)[/b] ([font=Courier New]DakMinmenOutfits.esp[/font]): 8 full-body armored outfits (DR 6-16 / ER 8-14): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
@@ -137,6 +142,7 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [*][b]The Light Machine Gun (FNV LMG)[/b] ([font=Courier New]CW-NVLMG.esp[/font]): Gnasher's Armor (34/15) & Gnasher's Welding Mask (12/0)
 [*][b]The Wratchet (Makeshift Tomahawk)[/b] ([font=Courier New]CWWratchet.esp[/font]): Armored Letterman's Jacket (12/22)
 [/list]
+[/spoiler]
 
 [line]
 [size=4][b]Credits & Inspiration[/b][/size]

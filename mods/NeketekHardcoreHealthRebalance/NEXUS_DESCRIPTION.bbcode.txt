@@ -46,7 +46,8 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [line]
 [size=5][b]Technical Details[/b][/size]
 
-[size=4][b]What's Included[/b][/size]
+[size=4][b]What's Included[/b][/size] — [i]2 RobCo INIs + 6 ESL Plugins (Full Manifest)[/i]
+[spoiler]
 [i]All plugins are ESL-flagged with zero NPC edits and zero Papyrus scripts. Plugins prefixed with [font=Courier New]Core[/font] should stay enabled for intended balance; plugins prefixed with [font=Courier New]Opt[/font] can be toggled freely.[/i]
 
 [list=1]
@@ -82,9 +83,10 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [*][font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font] (Optional ESL, zero scripts) — Keeps vanilla +20 / +40 / +60 Max HP with reduced 0.1%/s Rank 3 regen (see Perk Changes).
 [*][font=Courier New]NHHR_Opt_Perk_Medic.esp[/font] (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes).
 [/list]
+[/spoiler]
 
-[size=4][b]HP, DR & ER Reference[/b][/size]
-[spoiler="All Races, Player & Bosses (HP / DR / ER)"]
+[size=4][b]HP, DR & ER Reference[/b][/size] — [i]All Races, Player & Bosses (HP / DR / ER)[/i]
+[spoiler]
 [b]Player[/b]
 [list]
 [*][b]Formula:[/b] 50 + (END * 5) + Perks (0 HP per level-up)
@@ -187,7 +189,8 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [/list]
 [/spoiler]
 
-[size=4][b]Perk Changes[/b][/size]
+[size=4][b]Perk Changes[/b][/size] — [i]Lone Wanderer, Life Giver & Medic[/i]
+[spoiler]
 [list]
 [*][b]Lone Wanderer ([font=Courier New]NHHR_Core_Perk_LoneWanderer.esp[/font], CHA 3, levels 1 / 10 / 20 / 30):[/b] Complete 4-rank remake while adventuring without a companion (Dogmeat still counts as solo; requires [font=Courier New]Fallout4.esm[/font] + [font=Courier New]DLCCoast.esm[/font]). Core plugin because vanilla Lone Wanderer adds +25% flat weapon/explosive damage and -30% incoming damage reduction; replaces them via [font=Courier New]AbPerkLoneWandererCarryWeight[/font] ([font=Courier New]00248901[/font]) with:
 [list]
@@ -206,9 +209,10 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [*]Rank 4 (Lv 18): 50% HP / 500 Rads over 5s (10.00%/s, twice as fast)
 [/list]
 [/list]
+[/spoiler]
 
-[size=4][b]Locational Damage Modifiers Comparison (Vanilla -> Modified)[/b][/size]
-[spoiler="52 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)"]
+[size=4][b]Locational Damage Modifiers Comparison (Vanilla -> Modified)[/b][/size] — [i]52 Modified Body Part Data Records (NHHR_Opt_Limbs.esp)[/i]
+[spoiler]
 [i]Only changed values are listed below. Unchanged BPTD records (Vertibird, EyeBot, Swarm, Liberty Prime, Animatronic Alien) are omitted from the plugin.[/i]
 [list]
 [*][b]Alien:[/b] Head 2x -> 2.5x | Limbs 1x -> 0.75x

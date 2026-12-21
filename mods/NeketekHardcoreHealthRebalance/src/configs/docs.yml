@@ -61,6 +61,7 @@ recommendations:
 
 technical_details:
   - title: "What's Included"
+    spoiler: "2 RobCo INIs + 6 ESL Plugins (Full Manifest)"
     blocks:
       - type: paragraph
         italic: true
@@ -102,6 +103,7 @@ technical_details:
         groups_ref: nhhr_races
 
   - title: "Perk Changes"
+    spoiler: "Lone Wanderer, Life Giver & Medic"
     blocks:
       - type: bullets
         items:

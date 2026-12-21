@@ -59,6 +59,7 @@ recommendations:
 
 technical_details:
   - title: "Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)"
+    spoiler: "Caliber, Energy, Melee, Explosives, Vehicles, Spread & Power Armor Formulas"
     blocks:
       - type: bullets
         items:
@@ -191,6 +192,7 @@ technical_details:
           - "**NPC Damage Normalization (`NHWR_Core_Perks_NPCBalance.esp`):** Neutralizes {{ esp.npc_balance.perk_count }} hidden vanilla/DLC NPC damage-scaling perks (`crMirelurkSpawnDamage50`, `crDamage075`/`125`/`15`/`20`/`25`, `crRangedDmgPerk`, `CourserGunslinger`/`CourserCommando` damage multipliers, `LegendaryAccuracyPerk` 1.5x damage while preserving zero-spread aim, `crDamageKellogg`, and Nuka-World boss multipliers) so every enemy tier deals consistent NHWR-balanced caliber and creature damage."
 
   - title: "Defensive Builds"
+    spoiler: "Armored, Unarmored & Shared Survivability Guide"
     blocks:
       - type: bullets
         ordered: true

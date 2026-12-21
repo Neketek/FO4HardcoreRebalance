@@ -55,7 +55,8 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [line]
 [size=5][b]Technical Details[/b][/size]
 
-[size=4][b]Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)[/b][/size]
+[size=4][b]Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)[/b][/size] — [i]Caliber, Energy, Melee, Explosives, Vehicles, Spread & Power Armor Formulas[/i]
+[spoiler]
 [list]
 [*][b]Firearm Caliber Damage:[/b] [font=Courier New]Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + damage_offset[/font] (defaults: [font=Courier New]damage_mult = 1.0[/font], [font=Courier New]damage_offset = 5[/font], overridable per caliber for magnum/large-caliber bonuses and shotgun pellet-vs-DR multipliers: [font=Courier New].44[/font] x1.5, [font=Courier New].45-70[/font] x1.15, [font=Courier New].308[/font] x1.2, [font=Courier New]12ga[/font] x1.5, [font=Courier New]Railway[/font] x1.3, [font=Courier New]Harpoon[/font] x2, [font=Courier New]2mm EC[/font] x3, [font=Courier New].50 BMG[/font] x3.4, [font=Courier New]Cannonball[/font] x3.5).
 [*][b]Ballistic Weapon Base:[/b] Pistols = [font=Courier New]+6[/font] | Rifles / Assault Rifles / Shotguns = [font=Courier New]+7[/font] | Minigun = [font=Courier New]0[/font] | Gauss Rifle = [font=Courier New]+35[/font].
@@ -67,9 +68,10 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [*][b]Shotgun Spread:[/b] Vanilla 12 deg Aim Models tightened to 4.5 / 6.0 deg with 0.75x ADS (3.4 deg).
 [*][b]Power Armor Durability ([font=Courier New]power_armor_health.ini[/font]):[/b] Slot-specific piece health across vanilla, DLC, and modded Power Armor ([font=Courier New]ArmorTypePower[/font]): Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs 2.0x (brings T-45/T-51/T-60/X-01 helmets to 0.75x Torso HP and limbs to 0.50x Torso HP, ~0.67x effective durability with 0.75x limb damage).
 [/list]
+[/spoiler]
 
-[size=4][b]What's Included (Core Vanilla + DLC Only)[/b][/size]
-[spoiler="Full File & Plugin Manifest (13 INIs + 12 ESL Plugins)"]
+[size=4][b]What's Included (Core Vanilla + DLC Only)[/b][/size] — [i]Full File & Plugin Manifest (13 INIs + 12 ESL Plugins)[/i]
+[spoiler]
 [list=1]
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\ammo\NHWR\ammo.ini[/font] — Kinetic-energy caliber damage for all Vanilla + DLC ballistic/physical ammos (with per-caliber [font=Courier New]damage_mult[/font] and +5 default offset).
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons.ini[/font] — Ballistic weapon base (+6 Pistols, +7 Rifles/ARs/Shotguns), out-of-range dropoff, shotgun 0.75x ADS tightening, and Vanilla Laser & Plasma balance.
@@ -102,8 +104,8 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [/list]
 [/spoiler]
 
-[size=4][b]Vanilla & DLC Caliber Table[/b][/size]
-[spoiler="Ballistic Calibers (Kinetic Energy -> Ammo Damage)"]
+[size=4][b]Vanilla & DLC Caliber Table[/b][/size] — [i]Ballistic Calibers (Kinetic Energy -> Ammo Damage)[/i]
+[spoiler]
 [i]Formula: Ammo = round(1.0 * KE^0.5 * damage_mult) + 5. Ballistic weapons add +6 Pistol / +7 Rifle & Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +35 -> 407 total; .50 BMG Rifle = 453 total).[/i]
 [list]
 [*][b].38 Round[/b] (Vanilla): 340 J -> [b]23[/b] dmg
@@ -124,8 +126,8 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [/list]
 [/spoiler]
 
-[size=4][b]Laser, Plasma & Exotic Base Damage[/b][/size]
-[spoiler="Energy & Exotic Weapon Values"]
+[size=4][b]Laser, Plasma & Exotic Base Damage[/b][/size] — [i]Energy & Exotic Weapon Values[/i]
+[spoiler]
 [i]Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.[/i]
 
 [list]
@@ -142,8 +144,8 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [/list]
 [/spoiler]
 
-[size=4][b]Creature & Robot Melee Summary[/b][/size]
-[spoiler="Creature & Robot Melee Damage Tiers"]
+[size=4][b]Creature & Robot Melee Summary[/b][/size] — [i]Creature & Robot Melee Damage Tiers[/i]
+[spoiler]
 [i]Unarmed creatures/robots scale from dmg_min (WEAP) to dmg_max (+ UnarmedDamage AV) via creature_melee_attack.ini and npc_creature_unarmed_attack.ini; dedicated boss and robot melee weapons use fixed values.[/i]
 
 [list]
@@ -156,8 +158,8 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [/list]
 [/spoiler]
 
-[size=4][b]Perk Overhaul Reference[/b][/size]
-[spoiler="All 10 Core Perk ESL Modules"]
+[size=4][b]Perk Overhaul Reference[/b][/size] — [i]All 10 Core Perk ESL Modules[/i]
+[spoiler]
 [b]Ranged Proficiency ([font=Courier New]NHWR_Core_Perks_Ranged.esp[/font] — Lv 1 / 5 / 10 / 15 / 20)[/b]
 [list]
 [*][b]Gunslinger (5 ranks):[/b] 10/20/30/40/50% better accuracy, -10/20/30/40/50% VATS AP cost, +20/40/60/80/100% range, 10/20/30/40/50% faster reload speed.
@@ -205,12 +207,14 @@ That's all folks — I still take bug reports and balance suggestions, though I'
 [/list]
 [/spoiler]
 
-[size=4][b]Defensive Builds[/b][/size]
+[size=4][b]Defensive Builds[/b][/size] — [i]Armored, Unarmored & Shared Survivability Guide[/i]
+[spoiler]
 [list=1]
 [*][b]Armored Build:[/b] Heavy armor or Power Armor paired with [b]Toughness[/b] and [b]Refractor[/b]. You get strong summed armor protection (up to ~140-170+ total DR/ER on full Heavy Combat / Heavy Metal / Assault Marine sets, or localized 3.0x protection / PA health negation with optional DirectHit), plus half of Toughness/Refractor (+10 to +50 DR/ER) on top.
 [*][b]Unarmored Build:[/b] Plain clothing (no armor pieces, armored coats, Ballistic Weave, or Power Armor) relying on [b]Toughness[/b] and [b]Refractor[/b] for their full +20 to +100 DR/ER bonus — matching sturdy combat armor without armor weight or wearing a helmet.
 [*][b]Shared Survivability Perks:[/b] Both builds benefit heavily from [b]Life Giver[/b] (+20/+40/+60 HP via Health Rebalance), [b]Lone Wanderer[/b] (+10/+20/+30/+40 HP and +50/+100/+150/+200 carry weight while solo via Health Rebalance), [b]Rooted[/b] (+25 / +50 DR/ER standing still), [b]Medic[/b], and vanilla [b]Cannibal[/b].
 [/list]
+[/spoiler]
 
 [line]
 [size=4][b]Credits & Inspiration[/b][/size]

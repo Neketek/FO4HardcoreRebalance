@@ -117,8 +117,9 @@
 
 {% for sec in doc.technical_details -%}
 {% if sec.spoiler is defined and sec.spoiler -%}
-[size=4][b]{{ sec.title | bbcode }}[/b][/size]
-[spoiler="{{ sec.spoiler | plain }}"]
+[size=4][b]{{ sec.title | bbcode }}[/b][/size]{% if sec.spoiler is string %} — [i]{{ sec.spoiler | bbcode }}[/i]{% endif %}
+
+[spoiler]
 {{ render_blocks(sec.blocks).rstrip() }}
 [/spoiler]
 {% else -%}

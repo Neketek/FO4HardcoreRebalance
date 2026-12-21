@@ -64,6 +64,7 @@ technical_details:
           - "**[The Wratchet - A Makeshift Tomahawk](https://www.nexusmods.com/fallout4/mods/104770)** (`CWWratchet.esp`) — Armored Letterman's Jacket (12/22)"
 
   - title: "What's Included"
+    spoiler: "All 5 RobCo Patcher INIs"
     blocks:
       - type: bullets
         ordered: true
@@ -87,6 +88,7 @@ technical_details:
         note: "Formula: Ammo = round({{ balance.ammo_formula.ke_mult }} * KE_Joules^{{ balance.ammo_formula.ke_exp }} * damage_mult) + {{ balance.ammo_formula.damage_offset }} (defaults: x{{ balance.ammo_formula.damage_mult }}, +{{ balance.ammo_formula.damage_offset }})."
 
   - title: "Munitions Energy Weapons"
+    spoiler: "SEC, Electron Charge Pack & Heavy Plasma (weapon/z_NHWRP/munitions_energy.ini)"
     blocks:
       - type: bullets
         items:
@@ -102,6 +104,7 @@ technical_details:
         bbcode_row: "**{0}** (`{1}`): {2} (ADS: {3})"
 
   - title: "DegenerateDak Armored Outfits (+ObjectTypeArmor)"
+    spoiler: "{{ outfits.item_count }} Tagged Outfits & Headgear Across {{ outfits.mod_count }} Mods"
     blocks:
       - type: bullets
         note: "Tags {{ outfits.item_count }} armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across {{ outfits.mod_count }} mods so Toughness & Refractor halve consistently:"
