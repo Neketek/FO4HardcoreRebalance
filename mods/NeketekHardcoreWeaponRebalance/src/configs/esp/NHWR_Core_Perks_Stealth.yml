@@ -1,4 +1,4 @@
-﻿description: "Core stealth perks (Ninja, Mister Sandman; ESL-flagged, zero scripts)."
+description: "Core stealth perks (Ninja, Mister Sandman; ESL-flagged, zero scripts)."
 
 # Mister Sandman (silenced weapons): accuracy = Mod Weapon Spread multiplier, crit = added critical damage multiplier
 # (omitted = no entry). `keep_eps` = vanilla entry points preserved (14/29/35 = sleeping-kill entries on rank 1).

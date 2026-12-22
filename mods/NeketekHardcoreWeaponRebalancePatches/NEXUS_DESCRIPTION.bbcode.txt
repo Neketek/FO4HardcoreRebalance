@@ -43,7 +43,7 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 [/list]
 
 [b]DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods)[/b]
-[i]Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor halve consistently when wearing them.[/i]
+[i]Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness halves consistently when wearing them.[/i]
 [list]
 [*][b][url=https://www.nexusmods.com/fallout4/mods/97011]The Minutemen Outfit Pack (Militia)[/url][/b] ([font=Courier New]DakMinmenOutfits.esp[/font]) — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues; tiny DR 1-4 masks/caps stay unarmored)
 [*][b][url=https://www.nexusmods.com/fallout4/mods/95859]Vintage Revolver - Smith and Wesson Schofield Model 3[/url][/b] ([font=Courier New]CWSchofeild.esp[/font]) — Gunslinger Duster (35/35) & Gunslinger Hat (10/10)
@@ -135,7 +135,7 @@ Modular RobCo Patcher compatibility patch collection extending [b][url=https://w
 
 [size=4][b]DegenerateDak Armored Outfits (+ObjectTypeArmor)[/b][/size] — [i]13 Tagged Outfits & Headgear Across 4 Mods[/i]
 [spoiler]
-[i]Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across 4 mods so Toughness & Refractor halve consistently:[/i]
+[i]Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across 4 mods so Toughness halves consistently:[/i]
 [list]
 [*][b]The Minutemen Outfit Pack (Militia)[/b] ([font=Courier New]DakMinmenOutfits.esp[/font]): 8 full-body armored outfits (DR 6-16 / ER 8-14): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
 [*][b]Vintage Revolver (S&W Schofield Model 3)[/b] ([font=Courier New]CWSchofeild.esp[/font]): Gunslinger Duster (35/35) & Gunslinger Hat (10/10)

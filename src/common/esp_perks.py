@@ -41,6 +41,7 @@ from src.common.esp_constants import (
     FORMID_MASTER_MASK,
     FORMID_MASTER_SHIFT,
     KW_HAS_SILENCER,
+    KW_QUICKKEY_GUN,
     KW_WEAPON_ALIEN_BLASTER,
     KW_WEAPON_ASSAULT_RIFLE,
     KW_WEAPON_AUTOMATIC,
@@ -157,6 +158,8 @@ WORN_WEAPON_CONDS: dict[str, list[bytes]] = {
     name: [cond_worn_keyword(kw, want) for kw, want in kws] for name, kws in _WEAPON_CLASS_KEYWORDS.items()
 }
 # Equipped-weapon gates for "while unarmed / while wielding melee" damage reduction.
+# Unarmed negates weapon-class keywords instead of `ObjectTypeWeapon == 0 OR WeaponTypeUnarmed == 1` because
+# grenades/mines carry ObjectTypeWeapon in the throwable slot and would disable DR for bare-fisted players.
 WORN_EQUIPPED_CONDS: dict[str, list[bytes]] = {
     "unarmed": [
         cond_worn_keyword(kw, 0.0)
@@ -172,6 +175,7 @@ WORN_EQUIPPED_CONDS: dict[str, list[bytes]] = {
             KW_WEAPON_SHOTGUN,
             KW_WEAPON_MELEE_1H,
             KW_WEAPON_MELEE_2H,
+            KW_QUICKKEY_GUN,
         )
     ],
     "melee": [cond_worn_keyword(KW_WEAPON_MELEE_1H, is_or=True), cond_worn_keyword(KW_WEAPON_MELEE_2H)],
@@ -181,9 +185,9 @@ WORN_EQUIPPED_CONDS: dict[str, list[bytes]] = {
 # --------------------------------------------------------------------------------------
 # Entry-point blocks
 # --------------------------------------------------------------------------------------
-def _ep_header(ep: int, fn: int, tabs: int, prio: int, conds: dict[int, list[bytes]]) -> list[bytes]:
+def _ep_header(ep: int, fn: int, tabs: int, prio: int, conds: dict[int, list[bytes]], *, rank: int = 0) -> list[bytes]:
     out = [
-        pack_sub("PRKE", struct.pack("<BBB", PRKE_ENTRY_POINT, 0, prio)),
+        pack_sub("PRKE", struct.pack("<BBB", PRKE_ENTRY_POINT, rank, prio)),
         pack_sub("DATA", struct.pack("<BBB", ep, fn, tabs)),
     ]
     for tab in sorted(conds):
@@ -193,10 +197,19 @@ def _ep_header(ep: int, fn: int, tabs: int, prio: int, conds: dict[int, list[byt
     return out
 
 
-def ep_float(ep: int, fn: int, tabs: int, value: float, conds: dict[int, list[bytes]], prio: int = 0) -> list[bytes]:
+def ep_float(
+    ep: int,
+    fn: int,
+    tabs: int,
+    value: float,
+    conds: dict[int, list[bytes]],
+    prio: int = 0,
+    *,
+    rank: int = 0,
+) -> list[bytes]:
     """Entry point with a float EPFD (EP_FN_MULTIPLY / EP_FN_ADD...). ``conds`` maps PRKC tab -> CTDAs."""
     return [
-        *_ep_header(ep, fn, tabs, prio, conds),
+        *_ep_header(ep, fn, tabs, prio, conds, rank=rank),
         pack_sub("EPFT", struct.pack("<B", EPFT_FLOAT)),
         pack_sub("EPFD", struct.pack("<f", value)),
         pack_sub("PRKF", b""),
@@ -250,6 +263,18 @@ def block_entry_point(block: list[tuple[str, bytes]]) -> int | None:
     return next((d[0] for t, d in block if t == "DATA" and len(d) == 3), None)
 
 
+def clean_trailing_or(subs: list[tuple[str, bytes]]) -> list[tuple[str, bytes]]:
+    """Clear Bethesda's stray trailing OR flag on any CTDA not immediately followed by another CTDA."""
+    out: list[tuple[str, bytes]] = []
+    for idx, (tag, data) in enumerate(subs):
+        if tag == "CTDA" and (data[0] & 1):
+            next_is_ctda = idx + 1 < len(subs) and subs[idx + 1][0] == "CTDA"
+            if not next_is_ctda:
+                data = bytes([data[0] & ~1]) + data[1:]
+        out.append((tag, data))
+    return out
+
+
 class PerkBuilder(EspBuilder):
     """Base for PERK(+SPEL) plugins rebuilt from vanilla perks. Subclasses call ``self.perk(...)`` in ``groups()``."""
 
@@ -257,14 +282,16 @@ class PerkBuilder(EspBuilder):
         super().__init__(*args, **kwargs)
         self.perk_records: list[bytes] = []
         self.spel_records: list[bytes] = []
+        self.mesg_records: list[bytes] = []
         self.perk_texts: dict[int, tuple[str | None, str]] = {}  # fid -> (FULL or None, DESC)
+        self.mesg_texts: dict[int, tuple[str | None, str]] = {}  # fid -> (FULL or None, DESC)
         self.perk_levels: dict[int, int] = {}  # fid -> minLevel (DATA[1])
         self.spel_fids: list[int] = []
 
     # -- vanilla access -------------------------------------------------------------
-    @staticmethod
-    def vanilla_perk(edid: str) -> dict[str, Any]:
-        return next(p for p in vanilla_records("PERK") if p["edid"] == edid)
+    def vanilla_perk(self, edid: str) -> dict[str, Any]:
+        matches = [p for p in vanilla_records("PERK") if p["edid"] == edid and p["esm"] in self.active_masters]
+        return matches[-1]
 
     @property
     def active_masters(self) -> tuple[str, ...]:
@@ -322,7 +349,7 @@ class PerkBuilder(EspBuilder):
                     subs.append(pack_sub(tag, data))
         for block in blocks:
             if block_entry_point(block) in keep:
-                subs.extend(pack_sub(tag, data) for tag, data in block)
+                subs.extend(pack_sub(tag, data) for tag, data in clean_trailing_or(block))
         fid = remap_fid(p["fid"], esm_idx, self.active_masters)
         self.perk_records.append(pack_rec("PERK", p["flags"], fid, p["ver"], b"".join(subs + effects)))
         self.perk_texts[fid] = (full, desc)
@@ -356,6 +383,21 @@ class PerkBuilder(EspBuilder):
         self.spel_records.append(pack_rec("SPEL", 0, fid, PERK_RECORD_VERSION, payload))
         self.spel_fids.append(fid)
 
+    def mesg(self, edid: str, desc: str, *, full: str | None = None) -> None:
+        """Rebuild vanilla MESG ``edid`` with ASCII DESC (and optional ASCII FULL)."""
+        matches = [m for m in vanilla_records("MESG") if m["edid"] == edid and m["esm"] in self.active_masters]
+        van = matches[-1]
+        subs: list[bytes] = []
+        for tag, data in van["subs"]:
+            if tag == "DESC":
+                data = zstr(desc)
+            elif tag == "FULL" and full is not None:
+                data = zstr(full)
+            subs.append(pack_sub(tag, data))
+        fid = remap_fid(van["fid"], van["esm_idx"], self.active_masters)
+        self.mesg_records.append(pack_rec("MESG", van["flags"], fid, van["ver"], b"".join(subs)))
+        self.mesg_texts[fid] = (full, desc)
+
     def ranked_spel_conds(self, rank_fids: list[int], idx: int, extra: list[bytes]) -> list[bytes]:
         """Conditions for rank ``idx`` of a ranked ability: has this rank, lacks the next, plus ``extra``."""
         return [cond_has_perk(rank_fids[idx]), *next_rank_conds(rank_fids, idx), *extra]
@@ -367,12 +409,16 @@ class PerkBuilder(EspBuilder):
             groups.append(("SPEL", self.spel_records))
         if self.perk_records:
             groups.append(("PERK", self.perk_records))
+        if self.mesg_records:
+            groups.append(("MESG", self.mesg_records))
         return groups
 
     def verify(self, esp: ParsedEsp) -> None:
         perks = esp.by_fid("PERK")
         assert len(perks) == len(self.perk_records) == len(self.perk_texts), "PERK count mismatch"
         assert len(esp.records("SPEL")) == len(self.spel_records), "SPEL count mismatch"
+        mesgs = esp.by_fid("MESG")
+        assert len(mesgs) == len(self.mesg_records) == len(self.mesg_texts), "MESG count mismatch"
         for fid, (full, desc) in self.perk_texts.items():
             rec = perks[fid]
             if full is not None:
@@ -382,5 +428,10 @@ class PerkBuilder(EspBuilder):
             assert rec.first("DESC") == zstr(desc), rec.edid
             if fid in self.perk_levels:
                 assert rec.first("DATA")[1] == self.perk_levels[fid], rec.edid
+        for fid, (full, desc) in self.mesg_texts.items():
+            rec = mesgs[fid]
+            if full is not None:
+                assert rec.first("FULL") == zstr(full), rec.edid
+            assert rec.first("DESC") == zstr(desc), rec.edid
         for fid in self.spel_fids:
             assert fid in esp.by_fid("SPEL"), hex(fid)

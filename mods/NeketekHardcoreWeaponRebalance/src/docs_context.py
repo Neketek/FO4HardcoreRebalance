@@ -69,6 +69,7 @@ def _build_caliber_table(ammo_transformed: dict[str, Any], ammo_formula: dict[st
 def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     vehicles_cfg = load_config(mod.esp_configs_dir / "NHWR_Opt_Vehicles.yml")
     xp_cfg = load_config(mod.esp_configs_dir / "NHWR_Opt_GMST_Experience.yml")
+    vats_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_GMST_VATS.yml")
     exp_scale_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_ExplosiveScaling.yml")
     melee_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Melee.yml")
     npc_melee_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_NPCMelee.yml")
@@ -77,9 +78,14 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     stealth_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Stealth.yml")
     explosives_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Explosives.yml")
     combat_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_Combat.yml")
+    dlc_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_DLCFactions.yml")
     npc_balance_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_NPCBalance.yml")
+    action_boy_cfg = load_config(mod.esp_configs_dir / "NHWR_Opt_Perk_ActionBoy.yml")
 
     xp_map = {g["edid"]: float(g["value"]) for g in xp_cfg["gmsts"]}
+    vats_map = {g["edid"]: float(g["value"]) for g in vats_cfg["gmsts"]}
+    vats_mult = vats_map["fVATSPlayerDamageMult"]
+    vats_time = vats_map["fVATSTimeMultTargetSelect"]
     exp_mult = float(exp_scale_cfg["perk"]["explosive_mult"])
     frag_scaled = int(round(150 * exp_mult))
     demo_ranks = explosives_cfg["demolition_expert"]["ranks"]
@@ -91,7 +97,7 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
         int(round((npc_melee_map[edid]["dmg_mult"] - 1) * 100))
         for edid in ("NHWR_NPCMelee_Human", "NHWR_NPCMelee_Synth", "NHWR_NPCMelee_SuperMutant")
     ]
-    unarmored_arm = [int(x) for x in unarmored_cfg["unarmored_magnitudes"]]
+    unarmored_arm = [int(x) for x in unarmored_cfg["toughness"]["magnitudes"]]
 
     gs_ranks = ranged_cfg["families"][0]["ranks"]
     rf_ranks = ranged_cfg["families"][1]["ranks"]
@@ -100,6 +106,16 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     bm_ranks = combat_cfg["bloody_mess"]["ranks"]
     bw_ranks = combat_cfg["seducers"][0]["ranks"]
     nr_ranks = combat_cfg["nerd_rage"]["ranks"]
+    bc_ranks = combat_cfg["better_criticals"]["ranks"]
+    cf_ranks = combat_cfg["concentrated_fire"]["ranks"]
+    gf_ranks = combat_cfg["gun_fu"]["ranks"]
+    adr_cfg = combat_cfg["adrenaline"]
+    comp_cfg = combat_cfg["companions"]
+    mag_cfg = combat_cfg["magazines"]
+    sa_ranks = dlc_cfg["steady_aim"]["ranks"]
+    prot_cfg = dlc_cfg["protector_acadia"]
+    dest_cfg = dlc_cfg["destroyer_acadia"]
+    ab_ranks = action_boy_cfg["ranks"]
 
     return {
         "vehicles": {
@@ -113,6 +129,13 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "mult": xp_map["fXPModMult"],
             "mult_pct": int(round(xp_map["fXPModMult"] * 100)),
         },
+        "vats": {
+            "dmg_mult": vats_mult,
+            "dmg_pct": int(round(vats_mult * 100)),
+            "red_pct": int(round((1 - vats_mult) * 100)),
+            "time_mult": vats_time,
+            "time_pct": vats_time * 100,
+        },
         "explosive_scaling": {
             "mult": exp_mult,
             "frag_scaled": frag_scaled,
@@ -122,6 +145,7 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
         "ranged": {
             "levels": [max(1, int(r["level"])) for r in rf_ranks],
             "acc": [int(r["accuracy"]) for r in rf_ranks],
+            "vats": [int(r["vats"]) for r in rf_ranks],
             "ap": [int(r["ap"]) for r in rf_ranks],
             "range": [int(r["range"]) for r in rf_ranks],
             "gs_range": [int(r["range"]) for r in gs_ranks],
@@ -165,16 +189,46 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "nr_resist": [int(r["resist"]) for r in nr_ranks],
             "nr_inc": [round((1 - float(r["incoming"])) * 100) for r in nr_ranks],
             "nr_ap": [round((1 - float(r["ap"])) * 100) for r in nr_ranks],
+            "bc_levels": [max(1, int(r["level"])) for r in bc_ranks],
+            "bc_crit": [round(float(r["crit"]) * 100) for r in bc_ranks],
+            "cf_levels": [max(1, int(r["level"])) for r in cf_ranks],
+            "cf_acc": [int(round(float(r["accuracy"]))) for r in cf_ranks],
+            "gf_levels": [max(1, int(r["level"])) for r in gf_ranks],
+            "gf_ap": [int(r["ap"]) for r in gf_ranks],
+            "gf_targets": [int(r["crit_target"]) for r in gf_ranks],
+            "adr_step": int(adr_cfg["reduction_per_rank"]),
+            "adr_max": int(adr_cfg["reduction_per_rank"]) * int(adr_cfg["ranks"]),
+            "danse_inc": round((1 - float(comp_cfg["danse"]["incoming"])) * 100),
+            "preston_inc": round((1 - float(comp_cfg["preston"]["incoming"])) * 100),
+            "deacon_det": round((1 - float(comp_cfg["deacon"]["detection"])) * 100),
+            "mag_pct": round((float(mag_cfg["damage_mult"]) - 1) * 100),
+            "mag_count": len(mag_cfg["entries"]),
+        },
+        "dlc": {
+            "prot_resist": int(round(float(prot_cfg["resist"]))),
+            "dest_ap": round((1 - float(dest_cfg["armor_pen"])) * 100),
+            "dest_limb": round((float(dest_cfg["limb"]) - 1) * 100),
+            "dest_inc": round((1 - float(dest_cfg["incoming"])) * 100),
+            "aw_vats": round((float(dlc_cfg["awareness"]["vats"]) - 1) * 100),
+            "sa_levels": [max(1, int(r["level"])) for r in sa_ranks],
+            "sa_acc": [round((1 - float(r["spread"])) * 100) for r in sa_ranks],
         },
         "unarmored": {
-            "levels": [max(1, int(p["level"])) for p in unarmored_cfg["families"][0]["perks"]],
+            "levels": [max(1, int(p["level"])) for p in unarmored_cfg["toughness"]["perks"]],
             "full": [2 * x for x in unarmored_arm],
             "half": unarmored_arm,
+            "refractor_levels": [max(1, int(p["level"])) for p in unarmored_cfg["refractor"]["perks"]],
+            "refractor": [int(p["energy_reduction"]) for p in unarmored_cfg["refractor"]["perks"]],
             "rooted_levels": [max(1, int(p["level"])) for p in unarmored_cfg["rooted"]["perks"]],
             "rooted": [int(x) for x in unarmored_cfg["rooted"]["dr_er"]],
         },
         "npc_balance": {
             "perk_count": len(npc_balance_cfg["perks"]),
+        },
+        "action_boy": {
+            "levels": [max(1, int(r["level"])) for r in ab_ranks],
+            "ap": [int(r["max_ap"]) for r in ab_ranks],
+            "regen": [int(r["regen_pct"]) for r in ab_ranks],
         },
     }
 
@@ -192,17 +246,21 @@ def _count_manifest(mod: ModInfo) -> dict[str, int]:
     static_inis = 1 if (mod.root / "F4SE" / "Plugins" / "DirectHit.ini").is_file() else 0
 
     core_esps = 0
+    core_perk_esps = 0
     opt_esps = 0
     for yml in mod.esp_configs_dir.glob("*.yml"):
         if not load_config(yml).get("enabled", True):
             continue
         if "_Core_" in yml.stem:
             core_esps += 1
+            if "_Core_Perks_" in yml.stem:
+                core_perk_esps += 1
         elif "_Opt_" in yml.stem:
             opt_esps += 1
     return {
         "ini_count": robco_inis + static_inis,
         "core_esp_count": core_esps,
+        "core_perk_esp_count": core_perk_esps,
         "opt_esp_count": opt_esps,
         "esp_count": core_esps + opt_esps,
     }

@@ -1,30 +1,31 @@
-﻿description: "Neketek Hardcore Weapon Rebalance - Toughness & Refractor (+{totals} unarmored, half when armored) and Rooted (+{rooted_totals} DR/ER standing still; ESL-flagged, zero scripts)."
+description: "Neketek Hardcore Weapon Rebalance - Toughness (+{totals} DR & ER unarmored, half when armored), Refractor (-{refractor_totals}% incoming Energy damage), and Rooted (+{rooted_totals} DR/ER standing still; ESL-flagged, zero scripts)."
 
-# Per-rank bonus. Armored total = this value, unarmored total = 2x this value (base bank + unarmored bank).
-unarmored_magnitudes: [10, 20, 30, 40, 50]
-
+# Toughness: per-rank bonus applied to both DR and ER. Armored total = m, unarmored total = 2x m.
 # Perks are listed rank 1..5 (min character level in `level`); `next` perk chain wraps to the first rank.
-families:
-  - name: Toughness
-    ability: 0x0004A0AD  # AbPerkToughness (Toughness)
-    ability_edid: AbPerkToughness
-    effect: 0x0004A0AC  # AbFortifyResistDamage
-    perks:
-      - { form_id: 0x0004A0AB, edid: Toughness01, level: 0, desc: "If nothing else, you can take a beating! Gain +20 Damage Resistance while unarmored, or half when armored." }  # Toughness01 (Toughness)
-      - { form_id: 0x0004A0AE, edid: Toughness02, level: 5, grants_ability: false, desc: "Gain +40 Damage Resistance while unarmored, or half when armored." }  # Toughness02 (Toughness)
-      - { form_id: 0x0004A0AF, edid: Toughness03, level: 10, grants_ability: false, desc: "Gain +60 Damage Resistance while unarmored, or half when armored." }  # Toughness03 (Toughness)
-      - { form_id: 0x00065E5D, edid: Toughness04, level: 15, grants_ability: false, desc: "Gain +80 Damage Resistance while unarmored, or half when armored." }  # Toughness04 (Toughness)
-      - { form_id: 0x00065E5E, edid: Toughness05, level: 20, grants_ability: false, desc: "Gain +100 Damage Resistance while unarmored, or half when armored." }  # Toughness05 (Toughness)
-  - name: Refractor
-    ability: 0x000CA9A0  # AbPerkRefractor (Refractor)
-    ability_edid: AbPerkRefractor
-    effect: 0x000559A4  # AbFortifyResistEnergy
-    perks:
-      - { form_id: 0x000CA99D, edid: Refractor01, level: 0, desc: "You must be part mirror! Gain +20 Energy Resistance while unarmored, or half when armored." }  # Refractor01 (Refractor)
-      - { form_id: 0x000CA99E, edid: Refractor02, level: 5, grants_ability: false, desc: "Gain +40 Energy Resistance while unarmored, or half when armored." }  # Refractor02 (Refractor)
-      - { form_id: 0x000CA99F, edid: Refractor03, level: 10, grants_ability: false, desc: "Gain +60 Energy Resistance while unarmored, or half when armored." }  # Refractor03 (Refractor)
-      - { form_id: 0x00065E4B, edid: Refractor04, level: 15, grants_ability: false, desc: "Gain +80 Energy Resistance while unarmored, or half when armored." }  # Refractor04 (Refractor)
-      - { form_id: 0x00065E4C, edid: Refractor05, level: 20, grants_ability: false, desc: "Gain +100 Energy Resistance while unarmored, or half when armored." }  # Refractor05 (Refractor)
+toughness:
+  name: Toughness
+  ability: 0x0004A0AD  # AbPerkToughness (Toughness)
+  ability_edid: AbPerkToughness
+  magnitudes: [10, 20, 30, 40, 50]
+  perks:
+    - { form_id: 0x0004A0AB, edid: Toughness01, level: 0, desc: "If nothing else, you can take a beating! Gain +20 Damage and Energy Resistance while unarmored, or half when armored." }  # Toughness01 (Toughness)
+    - { form_id: 0x0004A0AE, edid: Toughness02, level: 5, grants_ability: false, desc: "Gain +40 Damage and Energy Resistance while unarmored, or half when armored." }  # Toughness02 (Toughness)
+    - { form_id: 0x0004A0AF, edid: Toughness03, level: 10, grants_ability: false, desc: "Gain +60 Damage and Energy Resistance while unarmored, or half when armored." }  # Toughness03 (Toughness)
+    - { form_id: 0x00065E5D, edid: Toughness04, level: 15, grants_ability: false, desc: "Gain +80 Damage and Energy Resistance while unarmored, or half when armored." }  # Toughness04 (Toughness)
+    - { form_id: 0x00065E5E, edid: Toughness05, level: 20, grants_ability: false, desc: "Gain +100 Damage and Energy Resistance while unarmored, or half when armored." }  # Toughness05 (Toughness)
+
+# Refractor: pure multiplicative incoming Energy damage reduction (dtEnergy weapon + spell/hazard entry points).
+# AbPerkRefractor is kept neutralized (zero effects) so existing saves do not retain leftover vanilla ER.
+refractor:
+  name: Refractor
+  ability: 0x000CA9A0  # AbPerkRefractor (Refractor)
+  ability_edid: AbPerkRefractor
+  perks:
+    - { form_id: 0x000CA99D, edid: Refractor01, level: 0, energy_reduction: 5, desc: "You must be part mirror! Take 5% less Energy damage." }  # Refractor01 (Refractor)
+    - { form_id: 0x000CA99E, edid: Refractor02, level: 5, energy_reduction: 10, desc: "You now take 10% less Energy damage." }  # Refractor02 (Refractor)
+    - { form_id: 0x000CA99F, edid: Refractor03, level: 10, energy_reduction: 15, desc: "You now take 15% less Energy damage." }  # Refractor03 (Refractor)
+    - { form_id: 0x00065E4B, edid: Refractor04, level: 15, energy_reduction: 20, desc: "You now take 20% less Energy damage." }  # Refractor04 (Refractor)
+    - { form_id: 0x00065E4C, edid: Refractor05, level: 20, energy_reduction: 25, desc: "You now take 25% less Energy damage." }  # Refractor05 (Refractor)
 
 # Rooted: scales AbPerkRooted DR & ER while standing still; preserves vanilla melee/unarmed damage multipliers.
 rooted:

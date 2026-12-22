@@ -63,8 +63,8 @@ rules.
   13/21/29E)
 
 DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods)
-Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor
-halve consistently when wearing them.
+Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness halves
+consistently when wearing them.
 - The Minutemen Outfit Pack (Militia) (DakMinmenOutfits.esp) — 8 armored Militia outfits (Trench
   Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues; tiny DR 1-4 masks/caps stay
   unarmored)
@@ -150,8 +150,8 @@ DegenerateDak Custom Shotgun Spread Table
 
 DegenerateDak Armored Outfits (+ObjectTypeArmor)
 ------------------------------------------------
-Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across 4 mods so Toughness &
-Refractor halve consistently:
+Tags 13 armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across 4 mods so Toughness
+halves consistently:
 - The Minutemen Outfit Pack (Militia) (DakMinmenOutfits.esp): 8 full-body armored outfits (DR 6-16 /
   ER 8-14): Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues
 - Vintage Revolver (S&W Schofield Model 3) (CWSchofeild.esp): Gunslinger Duster (35/35) & Gunslinger

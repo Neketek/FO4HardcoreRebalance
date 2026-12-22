@@ -13,6 +13,7 @@ description: >-
 - **Active mods only:** Audit `NHHR`, `NHWR`, and `NHWRP`; exclude archived mods (`archived: true` in `package.yml`, e.g., `NDTR`) unless explicitly requested.
 - **Zero false positives:** Never flag a suspected bug from comments, filenames, or assumptions alone. Verify every candidate directly against installed vanilla/DLC ESMs (`FO4_DATA_DIR`), built `.esp` binaries, installed MO2 plugins (`../mods/`), or strings in the installed `RobCo_Patcher.dll`.
 - **Audit before editing:** During a bug sweep, present a severity-ranked report of verified issues and wait for user confirmation before modifying files or committing.
+- **Self-inflicted bug focus:** Prioritize bugs introduced or exposed by our plugins/INIs/configs over unrelated vanilla game bugs; report mid-save ability-spell caveats honestly so the user can decide between a workaround or requiring a new save.
 - **Prefer simple fixes:** Favor clean, self-contained fixes (e.g., neutralizing a hidden vanilla perk in an ESL, or adding a targeted override in `weapon/z_NHWRP/`) over brittle global patches.
 - **Avoid PowerShell quoting traps:** Put multi-line audit scripts in the conversation scratch directory and run via `uv run python <script.py>` from the monorepo root instead of complex inline `python -c "..."` strings.
 
@@ -47,9 +48,13 @@ description: >-
 - Verify ESL flag (`0x0200`), HEDR `0.95`, zero `NPC_` edits, zero Papyrus scripts, valid master remapping (`active_masters` for non-standard master sets), and zero unresolved `{placeholder}` strings.
 - Audit `PERK` records: `DATA[1]` level gates, `NNAM` rank chains (note if vanilla higher ranks remain untouched, e.g., `Rooted03`), `CTDA` `OR` flags (never leave trailing `is_or=True` on the final CTDA of a `PRKC` tab), and `PERK.DESC` text vs binary `EPFD` / `SPEL.EFIT` magnitudes.
 - Audit `BPTD` plugins (`NHHR_Opt_Limbs.esp`) against vanilla ESMs to ensure every included record has real changes and matches docs 1-to-1.
+- Verify **all** localized string subrecords on overridden `.esm` records — including `MGEF.DNAM` (must be 1-byte `b"\x00"` or printable ASCII, never a 4-byte localized string ID like `0x00000000`; gated by `verify_esps.py`).
+- Cross-check perk entry-point IDs, tab counts, and rank mechanics: `EP 123` (`TABS_OWNER_ONLY = 1`) for overall V.A.T.S. hit chance (not headshot-only `EP 122`), `EP 94 + EP 113` paired for typed incoming damage mitigation, `PRKE` `rank` bytes on single-record multi-rank perks, DLC-extended `NNAM` loops (`ActionBoy`, `SteadyAim`, `Awareness`), and `PRKE_ABILITY` mid-save spell attachment/leak behavior.
+- Validate `WornHasKeyword` weapon exclusion lists (e.g., `Iron Fist` unarmed DR) against every playable `WEAP` in ESMs + MO2 plugins and confirm throwables (`ObjectTypeWeapon` grenades/mines) cannot disable bare-handed effects.
 
 ## 5. Balance Basis, Tooling & Docs Drift Audit
 - **Shared balance anchors:** Verify root `balance.yml` (`human_health_min/max`, `max_dr`, `damage_factor`, `scaling_exp`) and `analysis/balance/*.py` (e.g., `fo4_dmg_calc.py`) match the active in-game formula (`0.15 / 0.365`, `max_dr: 165`) — stale pre-v2.0 values (`0.344 / 0.65`, `max_dr: 55`) silently corrupt calculations.
 - **Tooling safety:** Verify `--dry-run` modes (e.g., `scripts/deploy_local.py --dry-run`) run read-only `--check` passes and never mutate workspace files.
 - **Docs accuracy:** Verify `README.txt` and `NEXUS_DESCRIPTION.bbcode.txt` match `docs.yml` + `docs_context.py` via `render_docs.py --check`, have no stale hardcoded counts or perk rank descriptions, and follow Nexus BBCode hygiene (inline `[font=Courier New]` instead of block `[code]`, bullet lists instead of wide ASCII tables).
+- **Cross-mod template/INI comment drift:** Whenever a perk's mechanics or keyword dependencies change (e.g., Refractor moving off `ObjectTypeArmor`), grep all `.j2` templates, `.yml` configs, and `docs.yml` across **all active mods (`NHHR`, `NHWR`, `NHWRP`)** for stale references.
 - **Run all gates:** `render_all.py --check`, `render_docs.py --check`, `build_esps.py --check`, `ruff check`, `ruff format --check`, `format_cpp.py --check`, and all 5 scripts in `analysis/validate/`.

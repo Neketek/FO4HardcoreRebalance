@@ -21,9 +21,9 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
    - **What to override:** Ship an `NDTR` ESL overriding `SPEL` `0x00225F7C` (`abCompanionResistAdjust`) back down to `+1.25`/tier (`+5` DR/ER at Lv50).
    - **Reference snapshot:** Git commit `fa3960e` (`mods/NeketekHardcoreHealthRebalance/src/configs/esp/NHHR_Core_Companions.yml`).
 
-3. **`NHWR` Unarmored & Defensive Perks Override (`NHWR_Core_Perks_Unarmored.esp` — missing)**
-   - **Why needed:** Base `NHWR_Core_Perks_Unarmored.esp` now uses vanilla summed-armor magnitudes (`Toughness` / `Refractor`: `+20/+40/+60/+80/+100` unarmored, `+10..+50` armored; `Rooted`: `+25/+50` DR/ER). Under 1:1 DT, `+50` to `+100` flat DT makes the player nearly untouchable by small/medium arms.
-   - **What to override:** Ship an `NDTR` ESL overriding `Toughness`, `Refractor`, and `Rooted` back to DT-calibrated values (`+6/+12/+18/+24/+30` unarmored / `+3..+15` armored; `Rooted` `+10/+20`).
+3. **`NHWR` Unarmored & Defensive Perks Override (`NHWR_Core_Perks_Unarmored.esp` & `NHWR_Core_Perks_DLCFactions.esp` — missing)**
+   - **Why needed:** Base `NHWR_Core_Perks_Unarmored.esp` uses vanilla summed-armor magnitudes (`Toughness`: `+20/+40/+60/+80/+100` DR & ER unarmored, `+10..+50` armored; `Rooted`: `+25/+50` DR/ER; `Refractor` is `-5%..-25%` incoming Energy damage and needs no DT override), and `NHWR_Core_Perks_DLCFactions.esp` sets `Protector of Acadia` (`DLC03_ArcadiaProtector`) to `+100` DR & ER for 30s. Under 1:1 DT, `+50` to `+100` flat DT makes the player nearly untouchable by small/medium arms.
+   - **What to override:** Ship an `NDTR` ESL overriding `Toughness`, `Rooted`, and `DLC03_ArcadiaProtector` back to DT-calibrated values (`Toughness` `+6/+12/+18/+24/+30` DR & ER unarmored / `+3..+15` armored; `Rooted` `+10/+20`; `Protector of Acadia` `+30` DR & ER).
    - **Reference snapshot:** Git commit `fa3960e` (`mods/NeketekHardcoreWeaponRebalance/src/configs/esp/NHWR_Core_Perks_Unarmored.yml`).
 
 4. **`NHWR` Power Armor Limb Durability Override (`power_armor_health.ini` — missing / needs review)**

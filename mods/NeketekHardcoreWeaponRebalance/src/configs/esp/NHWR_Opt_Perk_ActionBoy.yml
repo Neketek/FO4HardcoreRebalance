@@ -1,0 +1,33 @@
+description: "Optional Action Boy / Action Girl perk overhaul ({ap_list} Max AP, {regen_list} AP regen; Lv {levels}, ESL-flagged, zero scripts)."
+
+masters:
+  - Fallout4.esm
+  - DLCCoast.esm
+
+# Vanilla base ActionPointsRate AV is 6.0%/s, so EFIT magnitude = 6.0 * (regen_pct / 100).
+base_ap_regen_rate: 6.0
+
+ability_spell:
+  formid: 0x0004D871  # AbPerkActionBoyGirl (Action Boy)
+  edid: AbPerkActionBoyGirl
+  name: Action Boy
+
+ranks:
+  - level: 0
+    max_ap: 25
+    regen_pct: 50
+    boy_edid: ActionBoy01
+    girl_edid: ActionGirl01
+    desc: "There's no time to waste! Gain +{max_ap} maximum Action Points and {regen_pct}% faster AP regeneration."
+  - level: 8
+    max_ap: 50
+    regen_pct: 75
+    boy_edid: ActionBoy02
+    girl_edid: ActionGirl02
+    desc: "Gain +{max_ap} maximum Action Points and {regen_pct}% faster AP regeneration."
+  - level: 16
+    max_ap: 75
+    regen_pct: 100
+    boy_edid: DLC03_ActionBoy03
+    girl_edid: DLC03_ActionGirl03
+    desc: "Gain +{max_ap} maximum Action Points and {regen_pct}% faster AP regeneration."

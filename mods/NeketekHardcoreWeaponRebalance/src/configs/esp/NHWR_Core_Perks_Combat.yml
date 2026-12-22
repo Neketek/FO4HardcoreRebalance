@@ -1,4 +1,4 @@
-﻿description: "Core general combat perks (Bloody Mess, Black Widow/Lady Killer, Nerd Rage!; ESL-flagged, zero scripts)."
+description: "Core combat, Survival, companion & magazine perks (Bloody Mess, Black Widow/Lady Killer, Nerd Rage!, Better Criticals, Concentrated Fire, Gun-Fu, Robotics Expert R2 fix, Adrenaline, Companions, Astoundingly Awesome Tales; ESL-flagged, zero scripts)."
 
 # Bloody Mess: limb = Mod Limb Damage multiplier. keep_non_ep keeps the vanilla gore ability block;
 # keep_eps keeps vanilla entry points (136 = chain explosion on rank 4).
@@ -12,7 +12,7 @@ bloody_mess:
     - { edid: BloodyMessPerk04, level: 18, limb: 1.60, keep_eps: [136],
         desc: "You now deal +60% limb crippling damage, and when an enemy explodes, nearby enemies may suffer the same fate." }
 
-# Black Widow / Lady Killer: vats = added V.A.T.S. hit chance, crit = added critical damage taken by the target sex,
+# Black Widow / Lady Killer: vats = V.A.T.S. hit chance bonus, crit = added critical damage taken by the target sex,
 # persuasion = persuasion chance bonus. sex: 0 = male targets, 1 = female targets. {target} is filled into desc.
 seducers:
   - name: Black Widow
@@ -49,3 +49,86 @@ nerd_rage:
         desc: "When your Health drops below 20%, time slows longer, you gain +20 DR and ER, take 15% less incoming damage, and V.A.T.S. attacks cost 15% less AP." }
     - { edid: NerdRage03, level: 16, incoming: 0.75, ap: 0.75, resist: 30.0,
         desc: "When your Health drops below 20%, you gain +30 DR and ER, take 25% less incoming damage, V.A.T.S. attacks cost 25% less AP, and kills restore some lost Health." }
+
+# Better Criticals: crit = added critical damage multiplier (stacks additively on base 1.0 -> 2.15x / 2.3x / 2.5x).
+better_criticals:
+  name: Better Criticals
+  ranks:
+    - { edid: BetterCriticals01, level: 0, crit: 0.15,
+        desc: "Advanced training for enhanced combat effectiveness! Criticals deal +15% damage." }
+    - { edid: BetterCriticals02, level: 8, crit: 0.30,
+        desc: "Criticals now deal +30% damage." }
+    - { edid: BetterCriticals03, level: 16, crit: 0.50,
+        desc: "Criticals now deal +50% damage." }
+
+# Concentrated Fire: accuracy = per-shot V.A.T.S. hit chance bonus on the same body part (removes the +20% R3 damage
+# bonus and fixes the vanilla R2 bug that applied +15% damage instead of +15% accuracy).
+concentrated_fire:
+  name: Concentrated Fire
+  ranks:
+    - { edid: ConcentratedFire01, level: 0, accuracy: 10.0,
+        desc: "Stay focused! In V.A.T.S. every attack on the same body part gains +10% accuracy." }
+    - { edid: ConcentratedFire02, level: 8, accuracy: 15.0,
+        desc: "In V.A.T.S. every attack on the same body part gains +15% accuracy." }
+    - { edid: ConcentratedFire03, level: 16, accuracy: 20.0,
+        desc: "In V.A.T.S. every attack on the same body part gains +20% accuracy." }
+
+# Gun-Fu: removes flat V.A.T.S. 2nd/3rd target damage multipliers; focuses on multi-target auto-crits + V.A.T.S. AP cost.
+gun_fu:
+  name: Gun-Fu
+  ranks:
+    - { edid: GunFu01, level: 0, crit_target: 5, ap: 10,
+        desc: "You've learned to apply ancient martial arts to gunplay! V.A.T.S. attacks cost 10% less AP, and you instantly do a Critical Hit against your fifth target and beyond." }
+    - { edid: GunFu02, level: 8, crit_target: 4, ap: 15,
+        desc: "V.A.T.S. attacks now cost 15% less AP, and you instantly do a Critical Hit against your fourth target and beyond." }
+    - { edid: GunFu03, level: 16, crit_target: 3, ap: 20,
+        desc: "V.A.T.S. attacks now cost 20% less AP, and you instantly do a Critical Hit against your third target and beyond." }
+
+# Robotics Expert R2: removes the undocumented vanilla +40% outgoing damage bug vs Robots & Synths.
+robotics_expert_fix:
+  edid: RoboticsExpert02
+  name: Robotics Expert
+  desc: "When you successfully hack a robot, you can incite it to attack."
+
+# Survival Mode Adrenaline: converts +5%..+50% outgoing damage into -5%..-50% incoming damage across ranks 1..10,
+# and updates HC_AdrenalineDescriptionEffect_05..50 Pip-Boy status labels to match.
+adrenaline:
+  edid: HC_AdrenalinePerk
+  name: Adrenaline
+  desc: "Take 5% less incoming damage per Adrenaline rank. You gain ranks by killing enemies but lose ranks while sleeping."
+  reduction_per_rank: 5
+  ranks: 10
+  status_label: "DMG TAKEN -{pct}%"
+  tutorial_msg_edid: HC_TutorialAdrenaline
+  tutorial_msg_desc: "Adrenaline is reducing the damage you take. Stay awake and get more kills to increase the bonus. Sleeping will reduce it."
+
+# Companion affinity perks: converted from outgoing damage multipliers into protective / stealth bonuses.
+companions:
+  danse:
+    edid: CompDansePerk
+    name: Know Your Enemy
+    incoming: 0.80
+    desc: "Thanks to your relationship with Danse, you take 20% less damage from Feral Ghouls, Super Mutants and Synths."
+  preston:
+    edid: CompPrestonPerk
+    name: United We Stand
+    incoming: 0.80
+    min_enemies: 3
+    desc: "Thanks to your relationship with Preston, you take 20% less damage and gain +20 Damage and Energy Resistance when facing three or more opponents."
+  deacon:
+    edid: CompDeaconPerk
+    name: Cloak & Dagger
+    detection: 0.80
+    desc: "Thanks to your relationship with Deacon, you receive +40% Stealth Boy duration and are 20% harder to detect while sneaking."
+
+# Astoundingly Awesome Tales damage issues: trimmed from +5% to +1% damage (vanilla targeting conditions preserved).
+magazines:
+  damage_mult: 1.01
+  entries:
+    - { edid: PerkMagAwesomeTales01, name: "Astoundingly Awesome 6", desc: "Do +1% damage against Mirelurks." }
+    - { edid: PerkMagAwesomeTales02, name: "Astoundingly Awesome 14", desc: "Do +1% damage against Super Mutants." }
+    - { edid: PerkMagAwesomeTales03, name: "Astoundingly Awesome 7", desc: "Do +1% damage at night." }
+    - { edid: PerkMagAwesomeTales04, name: "Astoundingly Awesome 4", desc: "Do +1% damage with the Alien Blaster." }
+    - { edid: PerkMagAwesomeTales05, name: "Astoundingly Awesome 9", desc: "Do +1% damage with the Cryolator." }
+    - { edid: PerkMagAwesomeTales11, name: "Astoundingly Awesome 2", desc: "Do +1% damage with scoped weapons." }
+    - { edid: PerkMagAwesomeTales12, name: "Astoundingly Awesome 13", desc: "Do +1% damage against Ghouls." }

@@ -1,4 +1,4 @@
-﻿description: "Neketek Hardcore Weapon Rebalance - Hidden NPC Melee Damage & Armor Penetration Perks (ESL-flagged, zero scripts)."
+description: "Neketek Hardcore Weapon Rebalance - Hidden NPC Melee Damage & Armor Penetration Perks (ESL-flagged, zero scripts)."
 
 # dmg_mult: Attack Damage multiplier (1H/2H melee only); dr_mult: Target DR multiplier (1H/2H melee + unarmed).
 # Unarmed base damage is controlled in creature_melee_attack.ini; these perks only grant armor penetration to unarmed.

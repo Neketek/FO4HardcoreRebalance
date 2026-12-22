@@ -79,8 +79,8 @@ def ctda(
     return struct.pack("<B3sfH2sIIIIi", op, b"\x00\x00\x00", comp, func, b"\x00\x00", p1, p2, run_on, ref, p3)
 
 
-def ctda_has_perk(perk_fid: int, want: float = 1.0) -> bytes:
-    return ctda(OP_EQ, want, FN_HAS_PERK, perk_fid)
+def ctda_has_perk(perk_fid: int, want: float = 1.0, *, is_or: bool = False) -> bytes:
+    return ctda(OP_EQ_OR if is_or else OP_EQ, want, FN_HAS_PERK, perk_fid)
 
 
 def ctda_has_keyword(kw_fid: int, want: float = 1.0, *, is_or: bool = False) -> bytes:

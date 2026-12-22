@@ -1,0 +1,7 @@
+description: "Neketek Hardcore Weapon Rebalance - V.A.T.S. Game Settings (fVATSPlayerDamageMult = {fVATSPlayerDamageMult}, fVATSTimeMultTargetSelect = {fVATSTimeMultTargetSelect})."
+
+# Player takes 50% incoming damage during V.A.T.S. (50% reduction vs vanilla 90% / 0.1)
+# and target selection runs at 15% real-time speed (~6.7x slower vs vanilla 4% / 0.04).
+gmsts:
+  - { formid: 0x000142F8, edid: fVATSPlayerDamageMult, value: 0.5 }  # fVATSPlayerDamageMult (vanilla 0.1, 50% damage reduction)
+  - { formid: 0x00036574, edid: fVATSTimeMultTargetSelect, value: 0.15 }  # fVATSTimeMultTargetSelect (vanilla 0.04, 15% world speed)

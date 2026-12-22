@@ -1,4 +1,4 @@
-﻿enabled: false
+enabled: false
 description: "Neketek Hardcore Weapon Rebalance - Optional Rooted description fix (mentions both DR and ER; ESL-flagged, zero scripts)."
 
 # Vanilla effects are preserved; only text and the melee/unarmed damage multiplier (EPFD) are configurable.

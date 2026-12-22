@@ -1,4 +1,4 @@
-﻿description: "Core melee & unarmed proficiency perks (Big Leagues, Iron Fist; ESL-flagged, zero scripts)."
+description: "Core melee & unarmed proficiency perks (Big Leagues, Iron Fist; ESL-flagged, zero scripts)."
 
 # Per rank (percent values): damage = outgoing damage bonus, armor_pen = armor ignored, incoming = incoming damage
 # reduction while the matching weapon class is equipped, ap = V.A.T.S. AP cost reduction, disarm = disarm chance

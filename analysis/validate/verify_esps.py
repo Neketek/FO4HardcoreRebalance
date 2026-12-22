@@ -29,11 +29,12 @@ EXPECTED_PERK_PLUGINS: dict[str, tuple[int, int, int]] = {
     "NHWR_Core_Perks_Stealth.esp": (1, 6, 0),
     "NHWR_Core_Perks_Explosives.esp": (1, 4, 0),
     "NHWR_Core_Perks_ExplosiveScaling.esp": (1, 1, 0),
-    "NHWR_Core_Perks_Combat.esp": (1, 13, 1),
-    "NHWR_Core_Perks_DLCFactions.esp": (3, 4, 0),
+    "NHWR_Core_Perks_Combat.esp": (1, 34, 1),
+    "NHWR_Core_Perks_DLCFactions.esp": (3, 11, 1),
     "NHWR_Core_Perks_Unarmored.esp": (1, 12, 3),
     "NHWR_Core_Perks_NPCMelee.esp": (1, 3, 0),
-    "NHWR_Core_Perks_NPCBalance.esp": (2, 22, 0),
+    "NHWR_Core_Perks_NPCBalance.esp": (2, 25, 0),
+    "NHWR_Opt_Perk_ActionBoy.esp": (2, 6, 1),
 }
 HIDDEN_PERK_PLUGINS = {"NHWR_Core_Perks_NPCBalance.esp"}
 RELOAD_SPEL_PREFIX = "NHWR_AbReload_"
@@ -59,10 +60,15 @@ def check_record(fname: str, esp: ParsedEsp, rec: Record, *, perk_plugin: bool) 
             if tag == "DESC" and len(data) == 1:
                 continue
             check_ascii(fname, rec, tag, data)
+    if rec.sig == "MGEF":
+        for data in rec.all("DNAM"):
+            if len(data) == 1 and data == b"\0":
+                continue
+            check_ascii(fname, rec, "DNAM", data)
 
     in_perk_entry = False
     effects = 0
-    for tag, data in rec.subs:
+    for idx, (tag, data) in enumerate(rec.subs):
         if tag == "PRKE":
             assert not in_perk_entry, f"{fname} {rec.edid}: nested PRKE"
             in_perk_entry = True
@@ -71,6 +77,9 @@ def check_record(fname: str, esp: ParsedEsp, rec: Record, *, perk_plugin: bool) 
             in_perk_entry = False
         elif tag == "CTDA":
             assert len(data) == 32, f"{fname} {rec.edid}: bad CTDA length {len(data)}"
+            if data[0] & 1:
+                next_is_ctda = idx + 1 < len(rec.subs) and rec.subs[idx + 1][0] == "CTDA"
+                assert next_is_ctda, f"{fname} {rec.edid}: trailing OR flag on final CTDA"
         elif tag == "NNAM" and rec.sig == "PERK":
             nxt = struct.unpack("<I", data)[0]
             assert (nxt >> 24) < n_masters or nxt == 0, f"{fname} {rec.edid}: bad NNAM master index {nxt:08X}"
@@ -79,9 +88,10 @@ def check_record(fname: str, esp: ParsedEsp, rec: Record, *, perk_plugin: bool) 
     assert not in_perk_entry, f"{fname} {rec.edid}: unclosed PRKE"
 
     if perk_plugin:
-        if fname not in HIDDEN_PERK_PLUGINS:
+        if fname not in HIDDEN_PERK_PLUGINS and rec.sig != "MESG":
             assert rec.first("FULL"), f"{fname} {rec.edid}: missing FULL"
-        assert rec.first("DESC") is not None, f"{fname} {rec.edid}: missing DESC"
+        if rec.sig in ("PERK", "SPEL", "MESG"):
+            assert rec.first("DESC") is not None, f"{fname} {rec.edid}: missing DESC"
         if rec.sig == "SPEL" and fname in ("NHWR_Core_Perks_Ranged.esp", "NHWR_Core_Perks_Combat.esp"):
             want = RELOAD_SPEL_EFFECTS if rec.edid.startswith(RELOAD_SPEL_PREFIX) else COMBAT_SPEL_EFFECTS
             assert effects == want, f"{fname} {rec.edid}: expected {want} effects on SPEL, got {effects}"

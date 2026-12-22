@@ -1,4 +1,4 @@
-﻿description: "Core DLC faction perks (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom; ESL-flagged, zero scripts)."
+description: "Core DLC faction & DLC SPECIAL perks (Ace Operator, Pack Alpha, Crusader/Inquisitor of Atom, Protector/Destroyer of Acadia, Awareness R2, Steady Aim; ESL-flagged, zero scripts)."
 
 # Nuka-World raider perks: every bonus is capped at 10%. Values are multipliers applied by each entry point.
 ace_operator:
@@ -31,3 +31,40 @@ atom_perks:
     - { lo: 500, hi: 700, mult: 1.06, prio: 3 }
     - { lo: 300, hi: 500, mult: 1.04, prio: 2 }
     - { lo: 100, hi: 300, mult: 1.02, prio: 1 }
+
+# Far Harbor Acadia ending perks (30s buff triggered below 20% HP via vanilla DLC03_PerkArcadia_Script).
+protector_acadia:
+  perk_edid: DLC03_ProtectorAcadiaPerk
+  spell_edid: DLC03_ArcadiaProtector
+  name: Protector of Acadia
+  resist: 100.0
+  desc: "When your health falls below 20%, gain +100 Damage and Energy Resistance for 30 seconds."
+
+destroyer_acadia:
+  perk_edid: DLC03_DestroyerAcadiaPerk
+  bonus_edid: DLC03_AcadiaDestroyerBonusDamage
+  name: Destroyer of Acadia
+  armor_pen: 0.50  # target DR multiplier (ignores 50% armor)
+  limb: 1.50  # +50% limb crippling damage
+  incoming: 0.75  # take 25% less incoming damage
+  desc: "When your health falls below 20%, your attacks ignore 50% of target armor, deal +50% limb damage, and you take 25% less damage for 30 seconds."
+  msg_edid: DLC03MQ05_DestroyerofAcadiaMsg
+  msg_title: 'Gained "Destroyer of Acadia" Perk'
+  msg_desc: 'You''ve received the "Destroyer of Acadia" perk! When severely damaged, your attacks ignore half of target armor, deal extra limb damage, and you take 25% less damage for 30 seconds!'
+
+# Nuka-World DLC SPECIAL perks: remove gun damage bonuses from Awareness R2 and Steady Aim R3.
+awareness:
+  edid: DLC04_Awareness02
+  name: Awareness
+  vats: 1.05
+  desc: "Knowing their weaknesses lets you attack more efficiently. +5% chance to hit V.A.T.S. targets."
+
+steady_aim:
+  name: Steady Aim
+  ranks:
+    - { edid: SteadyAim01, level: 0, spread: 0.80,
+        desc: "Stay on target! Hip-fire accuracy is improved by 20% when firing any gun." }
+    - { edid: SteadyAim02, level: 8, spread: 0.65,
+        desc: "Hip-fire accuracy is improved by 35% when firing any gun." }
+    - { edid: DLC04_SteadyAim03, level: 16, spread: 0.50,
+        desc: "Hip-fire accuracy is improved by 50% when firing any gun." }

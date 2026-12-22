@@ -56,7 +56,7 @@ technical_details:
 
       - type: bullets
         title: "DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch ({{ outfits.mod_count }} mods)"
-        note: "Tags {{ outfits.item_count }} armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness and Refractor halve consistently when wearing them."
+        note: "Tags {{ outfits.item_count }} armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness halves consistently when wearing them."
         items:
           - "**[The Minutemen Outfit Pack (Militia)](https://www.nexusmods.com/fallout4/mods/97011)** (`DakMinmenOutfits.esp`) — 8 armored Militia outfits (Trench Coat, Recon, Officer, Grunt, Provisioner, Diplomat, Scout, Fatigues; tiny DR 1-4 masks/caps stay unarmored)"
           - "**[Vintage Revolver - Smith and Wesson Schofield Model 3](https://www.nexusmods.com/fallout4/mods/95859)** (`CWSchofeild.esp`) — Gunslinger Duster (35/35) & Gunslinger Hat (10/10)"
@@ -107,7 +107,7 @@ technical_details:
     spoiler: "{{ outfits.item_count }} Tagged Outfits & Headgear Across {{ outfits.mod_count }} Mods"
     blocks:
       - type: bullets
-        note: "Tags {{ outfits.item_count }} armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across {{ outfits.mod_count }} mods so Toughness & Refractor halve consistently:"
+        note: "Tags {{ outfits.item_count }} armored outfits/headgear missing ObjectTypeArmor (000F4AE9) across {{ outfits.mod_count }} mods so Toughness halves consistently:"
         items_ref: outfits.items
 
 credits:

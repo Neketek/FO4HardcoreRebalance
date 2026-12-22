@@ -10,11 +10,13 @@ from src.common.esp_constants import (
     DEFAULT_NEXT_OBJECT_ID,
     EP_FN_MULTIPLY,
     EP_VATS_AP_COST,
+    EP_VATS_HIT_CHANCE,
     EP_WEAPON_RANGE,
     EP_WEAPON_SPREAD,
     MGEF_RELOAD_SPEED_MULT,
     PRKC_OWNER,
     PRKC_WEAPON_OR_SPELL,
+    TABS_OWNER_ONLY,
     TABS_OWNER_WEAPON,
     TABS_OWNER_WEAPON_TARGET,
 )
@@ -52,10 +54,13 @@ class Builder(PerkBuilder):
                 ],
             )
             for i, r in enumerate(ranks):
-                conds = {PRKC_OWNER: next_rank_conds(fids, i), PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS[weapons]}
+                rank_conds = next_rank_conds(fids, i)
+                conds = {PRKC_OWNER: rank_conds, PRKC_WEAPON_OR_SPELL: WEAPON_TAB_CONDS[weapons]}
+                vats_conds = {PRKC_OWNER: rank_conds + WORN_WEAPON_CONDS[weapons]}
                 effects = (
                     (prke_ability(spel["formid"]) if i == 0 else [])
                     + ep_float(EP_WEAPON_SPREAD, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 - r["accuracy"] / 100.0, conds)
+                    + ep_float(EP_VATS_HIT_CHANCE, EP_FN_MULTIPLY, TABS_OWNER_ONLY, 1.0 + r["vats"] / 100.0, vats_conds)
                     + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 - r["ap"] / 100.0, conds)
                     + ep_float(EP_WEAPON_RANGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON, 1.0 + r["range"] / 100.0, conds)
                 )

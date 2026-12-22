@@ -137,12 +137,14 @@ FN_GET_SEX = 70
 FN_GET_GLOBAL_VALUE = 74
 FN_GET_RANDOM_PERCENT = 77
 FN_GET_BASE_ACTOR_VALUE = 277
+FN_GET_COMBAT_TARGETS = 416
 FN_GET_HEALTH_PERCENTAGE = 430
 FN_HAS_PERK = 448
 FN_HAS_KEYWORD = 560
 FN_WORN_HAS_KEYWORD = 682
 FN_HAS_MAGIC_EFFECT_KEYWORD = 693
 FN_LAST_HIT_DAMAGE_TYPE = 736
+FN_IS_IN_IRON_SIGHTS = 773
 
 # GetSex values
 SEX_MALE = 0
@@ -167,10 +169,12 @@ EPFT_FORMID = 5
 PRKC_OWNER = 0
 PRKC_WEAPON_OR_SPELL = 1
 PRKC_TARGET = 2
+PRKC_DAMAGE_TYPE = 3
 TABS_OWNER_ONLY = 1
 TABS_OWNER_WEAPON = 2
 TABS_OWNER_WEAPON_TARGET = 3
 TABS_SPELL = 3
+TABS_TYPED_DAMAGE = 4
 
 # PERK entry-point IDs
 EP_CRITICAL_DAMAGE = 2  # Mod Critical Damage
@@ -180,14 +184,20 @@ EP_MOD_SPELL_DUR = 30  # Mod Spell Duration (0x1E)
 EP_OUTGOING_DAMAGE = 35  # Mod Attack Damage
 EP_INCOMING_DAMAGE = 36  # Mod Incoming Damage
 EP_ARMOR_PENETRATION = 37  # Mod Target Damage Resistance
-EP_INCOMING_TYPED_DAMAGE = 41  # Mod Incoming Damage (by damage type)
-EP_STEALTH_DETECTION = 47  # Mod Detection
+EP_INCOMING_SPELL_MAGNITUDE = 41  # Mod Incoming Spell Magnitude (0x29)
+EP_STEALTH_DETECTION = 47  # Mod Detection Light (0x2F)
+EP_STEALTH_MOVEMENT = 48  # Mod Detection Movement (0x30)
 EP_ADD_SPELL_ON_HIT = 51  # Apply Combat Hit Spell
 EP_VATS_AP_COST = 79  # Mod Action Point Cost (V.A.T.S.)
+EP_INCOMING_TYPED_DAMAGE = 94  # Mod Typed Incoming Damage (0x5E, 4 tabs)
 EP_PERSUASION_CHANCE = 95  # Mod Speech Challenge Success
 EP_EXPLOSIVE_DAMAGE = 99  # Mod Explosive Damage
+EP_VATS_CONCENTRATED_FIRE_BONUS = 109  # Mod V.A.T.S. Concentrated Fire Bonus (0x6D)
+EP_INCOMING_TYPED_SPELL_MAG = 113  # Mod Typed Incoming Spell Magnitude (0x71, 4 tabs)
+EP_VATS_GUN_FU_CRIT_TARGETS = 114  # Set V.A.T.S. Gun Fu Num Targets For Crits (0x72)
 EP_LIMB_DAMAGE = 115  # Mod Limb Damage
-EP_VATS_HIT_CHANCE = 122  # Mod V.A.T.S. Hit Chance
+EP_VATS_HEADSHOT_CHANCE = 122  # Mod V.A.T.S. Headshot Chance (0x7A, 2 tabs)
+EP_VATS_HIT_CHANCE = 123  # Mod V.A.T.S. Hit Chance (0x7B, 1 tab)
 EP_INCOMING_EXPLOSION_DAMAGE = 124  # Mod Incoming Explosion Damage (0x7C)
 EP_WEAPON_SPREAD = 134  # Mod Weapon Spread (accuracy)
 EP_WEAPON_RANGE = 141  # Mod Weapon Range
@@ -199,11 +209,17 @@ EP_WEAPON_RANGE = 141  # Mod Weapon Range
 # Equip types
 ETYP_EITHER_HAND = VanillaForm(0x00013F44, "EitherHand", "EQUP")
 
-# Actor values (AVIF)
+# Actor values (AVIF) & damage types (DMGT)
 AV_RADS = VanillaForm(0x000002E1, "Rads", "AVIF")
+DMGT_ENERGY = VanillaForm(0x00060A81, "dtEnergy", "DMGT")
 
 # Keywords (KYWD) — actors & weapons
 KW_ACTOR_TYPE_NPC = VanillaForm(0x00013794, "ActorTypeNPC", "KYWD")
+KW_ACTOR_TYPE_FERAL_GHOUL = VanillaForm(0x0006B4F2, "ActorTypeFeralGhoul", "KYWD")
+KW_ACTOR_TYPE_GLOWING_ONE = VanillaForm(0x00179C60, "ActorTypeFeralGhoulGlowingOne", "KYWD")
+KW_ACTOR_TYPE_SUPER_MUTANT = VanillaForm(0x0006D7B6, "ActorTypeSuperMutant", "KYWD")
+KW_ACTOR_TYPE_BEHEMOTH = VanillaForm(0x0014F6A5, "ActorTypeSuperMutantBehemoth", "KYWD")
+KW_ACTOR_TYPE_SYNTH = VanillaForm(0x0010C3CE, "ActorTypeSynth", "KYWD")
 KW_WEAPON_PISTOL = VanillaForm(0x0004A0A0, "WeaponTypePistol", "KYWD")
 KW_WEAPON_RIFLE = VanillaForm(0x0004A0A1, "WeaponTypeRifle", "KYWD")
 KW_WEAPON_AUTOMATIC = VanillaForm(0x0004A0A2, "WeaponTypeAutomatic", "KYWD")
@@ -217,6 +233,7 @@ KW_WEAPON_PLASMA = VanillaForm(0x00092A85, "WeaponTypePlasma", "KYWD")
 KW_WEAPON_ALIEN_BLASTER = VanillaForm(0x0016968B, "WeaponTypeAlienBlaster", "KYWD")
 KW_WEAPON_SHOTGUN = VanillaForm(0x00226454, "WeaponTypeShotgun", "KYWD")
 KW_WEAPON_ASSAULT_RIFLE = VanillaForm(0x00226455, "WeaponTypeAssaultRifle", "KYWD")
+KW_QUICKKEY_GUN = VanillaForm(0x0010C485, "QuickkeyGun", "KYWD")
 KW_HAS_SILENCER = VanillaForm(0x001E05D6, "HasSilencer", "KYWD")
 KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS = VanillaForm(0x001E73BC, "HasLegendary_Weapon_ExplosiveBullets", "KYWD")
 
@@ -229,6 +246,8 @@ KW_CHEM_RADAWAY = VanillaForm(0x0006FA1B, "ChemTypeRadaway", "KYWD")
 
 # Magic effects (MGEF)
 MGEF_FORTIFY_HEALTH = VanillaForm(0x0004A0D2, "AbFortifyHealth", "MGEF")
+MGEF_FORTIFY_ACTION_POINTS = VanillaForm(0x0004D870, "AbFortifyActionPoints", "MGEF")
+MGEF_FORTIFY_ACTION_POINT_RATE = VanillaForm(0x0004D899, "AbFortifyActionPointRate", "MGEF")
 MGEF_RELOAD_SPEED_MULT = VanillaForm(0x00127560, "AbFortifyReloadSpeedMult", "MGEF")
 MGEF_RESIST_DAMAGE = VanillaForm(0x0004A0AC, "AbFortifyResistDamage", "MGEF")
 MGEF_RESIST_ENERGY = VanillaForm(0x000559A4, "AbFortifyResistEnergy", "MGEF")

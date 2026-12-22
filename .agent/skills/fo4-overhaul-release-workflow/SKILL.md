@@ -70,11 +70,11 @@ uv run scripts/deploy_local.py --mod NHWR
 ## 7. Package Release Zips, Changelogs & Nexus Descriptions
 All three mods (`NHHR`, `NHWR`, `NHWRP`) share a single release version `<ver>`, while keeping separate per-mod changelogs and Nexus descriptions.
 1. Update `authors_note.yml` / each mod's `mods/<ModSlug>/src/configs/docs.yml` as needed and run `uv run scripts/render_docs.py` to regenerate `README.txt` and `NEXUS_DESCRIPTION.bbcode.txt` 1-to-1.
-2. Create each mod's `mods/<ModSlug>/changelogs/<ModName>_<ver>.changelog.txt` (plain text, Nexus-ready) and show them to the user in plain-text code blocks.
-3. Run the unified release script (validates all INIs/ESPs/Ruff/validators, commits, creates annotated tag `v<ver>`, packages all 3 mods + sidecars into `dist/`, and verifies every packaged `.esp` is a real `TES4` binary):
+2. Create each mod's `mods/<ModSlug>/changelogs/<ModName>_<ver>.changelog.txt` (plain text, Nexus-ready, concise and human-readable with **Update Instructions** at the top — avoid raw FormID/entry-point walls) and show them to the user in plain-text code blocks.
+3. Run the unified release script (cleans `dist/` with `--clean`, validates all INIs/ESPs/Ruff/validators, commits, creates annotated tag `v<ver>`, packages all 3 mods + sidecars into `dist/`, and verifies every packaged `.esp` is a real `TES4` binary):
    ```powershell
-   uv run scripts/release.py <ver> --dry-run
-   uv run scripts/release.py <ver>
+   uv run scripts/release.py <ver> --clean --dry-run
+   uv run scripts/release.py <ver> --clean
    ```
    This writes `<ModName>-v<ver>.zip`, `<ModName>-v<ver>.changelog.txt`, and `<ModName>-v<ver>.description.bbcode.txt` side-by-side in `dist/` for all three mods.
 4. Push when ready: `git push` and `git push --tags`.

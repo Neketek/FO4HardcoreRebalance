@@ -23,9 +23,10 @@ DirectHit 3.0x locational armor support).
   across every actor (2.0x incoming explosion damage; Explosive legendary guns cancelled back to
   1.0x).
 - Tuned Combat Feel: Tight close-quarters shotgun spread (4.5/6.0 deg, 3.4 deg ADS), slot-balanced
-  Power Armor durability (Helmet 3.0x, Torso 1.0x, Arms & Legs 2.0x), proficiency-focused ranged
-  perks, optional durable vehicles (NHWR_Opt_Vehicles.esp), and optional XP boost
-  (NHWR_Opt_GMST_Experience.esp).
+  Power Armor durability (Helmet 3.0x, Torso 1.0x, Arms & Legs 2.0x), tighter V.A.T.S. rules (50%
+  damage reduction vs vanilla 90%, 15% target-select speed vs vanilla 4%), proficiency-focused
+  ranged perks, optional Action Boy/Girl (NHWR_Opt_Perk_ActionBoy.esp), optional durable vehicles
+  (NHWR_Opt_Vehicles.esp), and optional XP boost (NHWR_Opt_GMST_Experience.esp).
 
 Author's Note
 -------------
@@ -69,9 +70,10 @@ Installation & Requirements
   No other mods are hard-required.
 - Soft Requirement: Neketek Hardcore Health Rebalance — companion mod that rebalances health &
   resistances around these damage values.
-- Plugins: Enable all 10 NHWR_Core_Perks_*.esp ESL plugins (_DLCFactions.esp requires DLCCoast.esm &
+- Plugins: Enable all 11 NHWR_Core_*.esp ESL plugins (_DLCFactions.esp requires DLCCoast.esm &
   DLCNukaWorld.esm; _NPCBalance.esp requires DLCNukaWorld.esm; all others require Fallout4.esm only)
-  plus optional plugins (NHWR_Opt_GMST_Experience.esp, NHWR_Opt_Vehicles.esp) as desired.
+  plus optional plugins (NHWR_Opt_GMST_Experience.esp, NHWR_Opt_Perk_ActionBoy.esp [requires
+  DLCCoast.esm], NHWR_Opt_Vehicles.esp) as desired.
 - Installing or Updating Mid-Save:
   * Replace the mod folder cleanly when updating from older versions so removed ESPs and INIs
     (NHWR_Core_Explosives.esp, NHWR_Opt_Perk_Rooted.esp, NHWR_Opt_GMST_DamageFormula.esp, melee.ini,
@@ -89,10 +91,13 @@ Incompatibilities
 - DirectHit Armor x2/x3/x4 RobCo Submods: If using optional DirectHit with NHWR's included 3.0x
   DirectHit.ini, disable any separate DirectHit Armor multiplier RobCo submod to avoid
   double-scaling.
-- Other Perk Overhauls: Mods modifying the same vanilla perks (Gunslinger, Rifleman, Commando, Heavy
-  Gunner, Iron Fist, Big Leagues, Ninja, Mister Sandman, Demolition Expert, Bloody Mess, Black
-  Widow/Lady Killer, Nerd Rage!, Toughness, Refractor, Rooted, or DLC faction perks) will conflict
-  with the corresponding NHWR_Core_Perks_*.esp module.
+- Other Perk & V.A.T.S. Overhauls: Mods modifying the same vanilla perks (Gunslinger, Rifleman,
+  Commando, Heavy Gunner, Iron Fist, Big Leagues, Ninja, Mister Sandman, Demolition Expert, Bloody
+  Mess, Black Widow/Lady Killer, Nerd Rage!, Better Criticals, Concentrated Fire, Gun-Fu, Robotics
+  Expert, Adrenaline, Awareness, Steady Aim, Toughness, Refractor, Rooted, Action Boy/Girl,
+  Companion affinity perks, Astoundingly Awesome Tales, or DLC faction perks) or
+  fVATSPlayerDamageMult / fVATSTimeMultTargetSelect will conflict with the corresponding NHWR_*.esp
+  module.
 
 Recommendations & Companion Mods
 --------------------------------
@@ -146,6 +151,33 @@ Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)
   T-45/T-51/T-60/X-01 helmets to 0.75x Torso HP and limbs to 0.50x Torso HP, ~0.67x effective
   durability with 0.75x limb damage).
 
+V.A.T.S. Rebalance
+------------------
+Vanilla Fallout 4 makes V.A.T.S. a near-paused god-mode shield (90% incoming damage reduction at 4%
+world speed) while locking pure V.A.T.S. builds behind flat damage multipliers and tight AP pools.
+NHWR rebalances V.A.T.S. to be sharper and more rewarding for dedicated builds while keeping it
+lethal if triggered out in the open:
+
+- V.A.T.S. Incoming Damage (NHWR_Core_GMST_VATS.esp, Core): Raises fVATSPlayerDamageMult from
+  vanilla 0.10 (90% damage reduction) to 0.50 (50% damage reduction / 50% incoming damage), removing
+  panic-button immunity during V.A.T.S. attacks.
+- V.A.T.S. Target-Selection Speed (NHWR_Core_GMST_VATS.esp, Core): Raises fVATSTimeMultTargetSelect
+  from vanilla 0.04 (4% speed) to 0.15 (15% real-time speed) so rushing enemies and crossfire
+  pressure your targeting.
+- Weapon Proficiency V.A.T.S. Bonuses (NHWR_Core_Perks_Ranged.esp & NHWR_Core_Perks_Melee.esp):
+  Gunslinger, Rifleman, Commando, and Heavy Gunner grant +5/10/15/20/25% V.A.T.S. hit chance and
+  -10/20/30/40/50% V.A.T.S. AP cost across 5 ranks; Iron Fist and Big Leagues grant -10/20/30/40/50%
+  V.A.T.S. AP cost.
+- Accuracy, Crits & Multi-Target Perks (NHWR_Core_Perks_Combat.esp &
+  NHWR_Core_Perks_DLCFactions.esp): Better Criticals trimmed to +15/30/50% crit damage; Concentrated
+  Fire gives +10/15/20% consecutive V.A.T.S. accuracy (fixing Bethesda's broken R2 damage bug and
+  removing R3 damage); Gun-Fu shifts to -10/15/20% V.A.T.S. AP cost and guaranteed crits starting on
+  your 5th / 4th / 3rd target; Black Widow / Lady Killer V.A.T.S. accuracy fixed to apply to all
+  body parts (+5/10/15%); Awareness R2 keeps +5% V.A.T.S. hit chance only.
+- Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp, Optional — requires DLCCoast.esm): 3 ranks
+  (Lv 1 / 8 / 16) granting +25/+50/+75 Max AP and +50/75/100% AP regeneration to support pure
+  V.A.T.S. builds.
+
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
 1. F4SE\Plugins\RobCo_Patcher\ammo\NHWR\ammo.ini — Kinetic-energy caliber damage for all Vanilla +
@@ -173,13 +205,15 @@ What's Included (Core Vanilla + DLC Only)
    multipliers on all vanilla, DLC & modded Power Armor (Helmet 3.0x, Torso 1.0x, Arms 2.0x, Legs
    2.0x).
 9. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini — Tags 51 playable vanilla + DLC
-   armored outfits and DLC armored helmets with ObjectTypeArmor (000F4AE9) so Toughness & Refractor
-   halve consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit,
-   hats & glasses remain unarmored.
+   armored outfits and DLC armored helmets with ObjectTypeArmor (000F4AE9) so Toughness halves
+   consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats
+   & glasses remain unarmored.
 10. F4SE\Plugins\DirectHit.ini — Optional pre-configured 3.0x DirectHit config
     (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0, iPowerArmorNegation=1); harmless if DirectHit
     is not installed.
-11. Core Perk Overhaul ESLs (10 modular ESL-flagged plugins, zero scripts):
+11. Core ESLs (11 modular ESL-flagged plugins, zero scripts):
+  * NHWR_Core_GMST_VATS.esp — fVATSPlayerDamageMult = 0.50 (50% V.A.T.S. damage reduction vs vanilla
+    90%), fVATSTimeMultTargetSelect = 0.15 (15% target-select world speed vs vanilla 4%).
   * NHWR_Core_Perks_Ranged.esp — Gunslinger, Rifleman, Commando, Heavy Gunner (Lv 1 / 5 / 10 / 15 /
     20).
   * NHWR_Core_Perks_Melee.esp — Big Leagues, Iron Fist (Lv 1 / 5 / 10 / 15 / 20).
@@ -188,21 +222,26 @@ What's Included (Core Vanilla + DLC Only)
   * NHWR_Core_Perks_ExplosiveScaling.esp + npc\NHWR\npc_explosive_perks.ini — Weakens explosive
     resistance across Player + all NPCs, creatures, robots & turrets (2.0x incoming explosion
     damage; Explosive legendary bullets cancelled back to 1.0x).
-  * NHWR_Core_Perks_Combat.esp — Bloody Mess (Lv 1 / 6 / 12 / 18), Black Widow / Lady Killer & Nerd
-    Rage! (Lv 1 / 8 / 16).
-  * NHWR_Core_Perks_DLCFactions.esp — Ace Operator, Pack Alpha, Crusader / Inquisitor of Atom.
-  * NHWR_Core_Perks_Unarmored.esp — Toughness & Refractor (+20/40/60/80/100 unarmored /
-    +10/20/30/40/50 armored, Lv 1 / 5 / 10 / 15 / 20); Rooted (+25 / +50 DR & ER standing still, Lv
-    1 / 10).
+  * NHWR_Core_Perks_Combat.esp — Bloody Mess (Lv 1 / 6 / 12 / 18), Black Widow / Lady Killer, Nerd
+    Rage!, Better Criticals, Concentrated Fire & Gun-Fu (Lv 1 / 8 / 16), Robotics Expert R2 bugfix,
+    Survival Adrenaline, Companion affinity perks (Danse, Preston, Deacon), and Astoundingly Awesome
+    Tales damage issues.
+  * NHWR_Core_Perks_DLCFactions.esp — Ace Operator, Pack Alpha, Crusader / Inquisitor of Atom,
+    Protector & Destroyer of Acadia, Awareness R2, and Steady Aim (Lv 1 / 8 / 16).
+  * NHWR_Core_Perks_Unarmored.esp — Toughness (+20/40/60/80/100 DR & ER unarmored / +10/20/30/40/50
+    armored, Lv 1 / 5 / 10 / 15 / 20); Refractor (-5/10/15/20/25% incoming Energy damage, Lv 1 / 5 /
+    10 / 15 / 20); Rooted (+25 / +50 DR & ER standing still, Lv 1 / 10).
   * NHWR_Core_Perks_NPCMelee.esp + npc\NHWR\npc_melee_perks.ini — Humans +100% / 30% AP, Synths
     +125% / 40% AP, Super Mutants +150% / 50% AP.
-  * NHWR_Core_Perks_NPCBalance.esp — Neutralizes 22 hidden vanilla/DLC NPC damage-scaling perks
+  * NHWR_Core_Perks_NPCBalance.esp — Neutralizes 25 hidden vanilla/DLC NPC damage-scaling perks
     (crMirelurkSpawnDamage50, crDamage075-25, crRangedDmgPerk, Courser damage multipliers while
-    keeping range, LegendaryAccuracyPerk 1.5x damage while keeping zero-spread accuracy, Kellogg &
-    Nuka-World boss multipliers).
-12. Optional ESLs (2 ESL-flagged plugins, zero scripts):
+    keeping range, LegendaryAccuracyPerk 1.5x damage while keeping zero-spread accuracy, Kellogg,
+    Nuka-World boss, and radiant Minutemen/Militia multipliers).
+12. Optional ESLs (3 ESL-flagged plugins, zero scripts):
   * NHWR_Opt_GMST_Experience.esp — fXPModBase = 2.0 (2x base XP), fXPModMult = 0.05 (5% per
     Intelligence instead of 3%).
+  * NHWR_Opt_Perk_ActionBoy.esp — Action Boy / Action Girl (3 ranks, Lv 1 / 8 / 16): +25/+50/+75 Max
+    AP and +50/75/100% faster AP regeneration (requires DLCCoast.esm).
   * NHWR_Opt_Vehicles.esp — 1,200 HP Cars, 2,000 HP Vans/Trucks, 30% Physical / 25% Energy
     resistance.
 
@@ -264,10 +303,11 @@ weapons use fixed values.
 Perk Overhaul Reference
 -----------------------
 Ranged Proficiency (NHWR_Core_Perks_Ranged.esp — Lv 1 / 5 / 10 / 15 / 20)
-- Gunslinger (5 ranks): 10/20/30/40/50% better accuracy, -10/20/30/40/50% VATS AP cost,
-  +20/40/60/80/100% range, 10/20/30/40/50% faster reload speed.
+- Gunslinger (5 ranks): 10/20/30/40/50% better accuracy, +5/10/15/20/25% VATS hit chance,
+  -10/20/30/40/50% VATS AP cost, +20/40/60/80/100% range, 10/20/30/40/50% faster reload speed.
 - Rifleman / Commando / Heavy Gunner (5 ranks each): 10/20/30/40/50% better accuracy,
-  -10/20/30/40/50% VATS AP cost, +10/20/30/40/50% range, 10/20/30/40/50% faster reload speed.
+  +5/10/15/20/25% VATS hit chance, -10/20/30/40/50% VATS AP cost, +10/20/30/40/50% range,
+  10/20/30/40/50% faster reload speed.
 
 Melee & Unarmed (NHWR_Core_Perks_Melee.esp — Lv 1 / 5 / 10 / 15 / 20)
 - Iron Fist (5 ranks): +100/+125/+150/+175/+200% unarmed damage, 10/20/30/40/50% armor penetration,
@@ -299,40 +339,79 @@ General Combat (NHWR_Core_Perks_Combat.esp)
   damage vs opposite-sex humanoids, plus vanilla persuasion and intimidation.
 - Nerd Rage! (3 ranks, Lv 1 / 8 / 16, below 20% HP): Vanilla slow-time and R3 heal-on-kill,
   +10/20/30 DR and ER, -5/15/25% incoming damage, and -5/15/25% VATS AP cost.
+- Better Criticals (3 ranks, Lv 1 / 8 / 16): +15/30/50% critical damage.
+- Concentrated Fire (3 ranks, Lv 1 / 8 / 16): +10/15/20% consecutive VATS accuracy on the same body
+  part (removes the vanilla +20% R3 damage bonus and fixes the vanilla R2 bug that gave +15% damage
+  instead of +15% accuracy).
+- Gun-Fu (3 ranks, Lv 1 / 8 / 16): -10/15/20% VATS AP cost and guaranteed Critical Hits starting on
+  your 5th / 4th / 3rd VATS target (removes flat 2nd/3rd-target gun damage multipliers).
+- Robotics Expert (Rank 2 bugfix): Removes Bethesda's undocumented +40% outgoing damage bug vs
+  Robots & Synths while preserving hacking/incite.
+- Survival Adrenaline (10 ranks): Converted from +5-50% outgoing damage to -5% incoming damage per
+  rank (up to -50% at rank 10, with updated Pip-Boy status labels).
+- Companion Affinity Perks: Danse (Know Your Enemy) -20% incoming damage from Feral Ghouls, Super
+  Mutants & Synths; Preston (United We Stand) -20% incoming damage + +20 DR/ER against 3+ opponents;
+  Deacon (Cloak & Dagger) +40% Stealth Boy duration and 20% harder to detect while sneaking.
+- Astoundingly Awesome Tales (7 damage issues): Trimmed from +5% to +1% damage each.
 
-DLC Factions (NHWR_Core_Perks_DLCFactions.esp)
+DLC Factions & DLC SPECIAL Perks (NHWR_Core_Perks_DLCFactions.esp)
 - Ace Operator (Nuka-World): 10% harder to detect in shadows, 10% better silenced accuracy, -10%
   silenced VATS AP cost.
 - Pack Alpha (Nuka-World): -10% incoming damage, +10% melee and unarmed damage.
 - Crusader / Inquisitor of Atom (Far Harbor): Up to +10% weapon damage at 900+ Rads.
+- Protector of Acadia (Far Harbor): Below 20% HP, +100 DR and ER for 30 seconds (down from +1,000).
+- Destroyer of Acadia (Far Harbor): Below 20% HP, attacks ignore 50% of target armor, deal +50% limb
+  damage, and you take 25% less incoming damage for 30 seconds (replaces 4x damage).
+- Awareness Rank 2 (Nuka-World): +5% VATS hit chance (removes +5% VATS damage).
+- Steady Aim (3 ranks, Nuka-World, Lv 1 / 8 / 16): 20/35/50% better hip-fire accuracy (removes +5%
+  hip-fire damage on R3).
 
 Unarmored, Rooted & NPC Perks (NHWR_Core_Perks_Unarmored.esp, NHWR_Core_Perks_NPCMelee.esp, NHWR_Core_Perks_NPCBalance.esp)
-- Toughness & Refractor (5 ranks, Lv 1 / 5 / 10 / 15 / 20): +20/40/60/80/100 DR/ER while unarmored,
-  or half (+10/20/30/40/50) while wearing armor, armored outfits, Ballistic Weave, or Power Armor.
+- Toughness (5 ranks, Lv 1 / 5 / 10 / 15 / 20): +20/40/60/80/100 DR and ER while unarmored, or half
+  (+10/20/30/40/50) while wearing armor, armored outfits, Ballistic Weave, or Power Armor. Grants
+  both resistances in a single perk because spending 10 perk points just to match medium armor felt
+  like too much — 5 points is enough.
+- Refractor (5 ranks, Lv 1 / 5 / 10 / 15 / 20): -5/10/15/20/25% incoming Energy damage (applies
+  multiplicatively to both Energy weapons and Energy hazards/spells).
 - Rooted (Ranks 1-2, Lv 1 / 10; vanilla Rank 3 disarm untouched): +25 / +50 DR and ER while standing
   still (preserving vanilla +25% / +50% melee and unarmed damage, with accurate DR+ER Perk Chart
   descriptions).
 - NPC Melee Perks (npc_melee_perks.ini): Non-player melee fighters receive tailored 1H/2H melee
   damage bonuses and melee/unarmed armor penetration (Humans +100% / 30% AP, Synths +125% / 40% AP,
   Super Mutants +150% / 50% AP — no disarm, no player effect).
-- NPC Damage Normalization (NHWR_Core_Perks_NPCBalance.esp): Neutralizes 22 hidden vanilla/DLC NPC
+- NPC Damage Normalization (NHWR_Core_Perks_NPCBalance.esp): Neutralizes 25 hidden vanilla/DLC NPC
   damage-scaling perks (crMirelurkSpawnDamage50, crDamage075/125/15/20/25, crRangedDmgPerk,
   CourserGunslinger/CourserCommando damage multipliers, LegendaryAccuracyPerk 1.5x damage while
-  preserving zero-spread aim, crDamageKellogg, and Nuka-World boss multipliers) so every enemy tier
-  deals consistent NHWR-balanced caliber and creature damage.
+  preserving zero-spread aim, crDamageKellogg, Nuka-World boss multipliers, and radiant
+  Minutemen/Militia health & damage multipliers) so every enemy tier deals consistent NHWR-balanced
+  caliber and creature damage.
 
-Defensive Builds
-----------------
-1. Armored Build: Heavy armor or Power Armor paired with Toughness and Refractor. You get strong
-   summed armor protection (up to ~140-170+ total DR/ER on full Heavy Combat / Heavy Metal / Assault
-   Marine sets, or localized 3.0x protection / PA health negation with optional DirectHit), plus
-   half of Toughness/Refractor (+10 to +50 DR/ER) on top.
+Optional Perks (NHWR_Opt_Perk_ActionBoy.esp)
+- Action Boy / Action Girl (3 ranks, Lv 1 / 8 / 16, requires DLCCoast.esm): +25/+50/+75 Max AP and
+  +50/75/100% faster AP regeneration.
+
+Build Recommendations
+---------------------
+1. Armored Build: Heavy armor or Power Armor paired with Toughness. You get strong summed armor
+   protection (up to ~140-170+ total DR/ER on full Heavy Combat / Heavy Metal / Assault Marine sets,
+   or localized 3.0x protection / PA health negation with optional DirectHit), plus half of
+   Toughness (+10 to +50 DR/ER) on top.
 2. Unarmored Build: Plain clothing (no armor pieces, armored coats, Ballistic Weave, or Power Armor)
-   relying on Toughness and Refractor for their full +20 to +100 DR/ER bonus — matching sturdy
-   combat armor without armor weight or wearing a helmet.
-3. Shared Survivability Perks: Both builds benefit heavily from Life Giver (+20/+40/+60 HP via
-   Health Rebalance), Lone Wanderer (+10/+20/+30/+40 HP and +50/+100/+150/+200 carry weight while
-   solo via Health Rebalance), Rooted (+25 / +50 DR/ER standing still), Medic, and vanilla Cannibal.
+   relying on Toughness alone for its full +20 to +100 DR and ER bonus — matching medium/sturdy
+   armor for just 5 perk points (spending 10 points across two perks for medium armor was too steep)
+   without armor weight or wearing a helmet.
+3. Pure V.A.T.S. Build (Single-Shot Weapons & Pistols): Single-shot weapons and especially pistols
+   work really well in pure V.A.T.S. builds — pairing Gunslinger or Rifleman (+5/10/15/20/25% VATS
+   hit chance, -10/20/30/40/50% VATS AP cost) with Concentrated Fire, Gun-Fu (-10/15/20% VATS AP
+   cost and multi-target auto-crits), Better Criticals, and optional Action Boy / Action Girl
+   (NHWR_Opt_Perk_ActionBoy.esp, +25/+50/+75 Max AP and +50/75/100% AP regen) lets you chain
+   accurate shots and frequent criticals. Because NHWR_Core_GMST_VATS.esp lowers V.A.T.S. damage
+   reduction from 90% to 50% and speeds up target selection from 4% to 15%, positioning and firing
+   from cover still matter.
+4. Shared Survivability Perks: All builds benefit heavily from Refractor (-5/10/15/20/25% incoming
+   Energy damage), Life Giver (+20/+40/+60 HP via Health Rebalance), Lone Wanderer (+10/+20/+30/+40
+   HP and +50/+100/+150/+200 carry weight while solo via Health Rebalance), Rooted (+25 / +50 DR/ER
+   standing still), Medic, and vanilla Cannibal.
 
 Credits & Inspiration
 ---------------------

@@ -52,3 +52,8 @@ perks:
   - edid: DLC04_crDamage20_PConly  # DLCNukaWorld.esm|00051C59 (vanilla 2.0x vs Player on NW gang bosses)
   - edid: DLC04_HalfDamagePerk  # DLCNukaWorld.esm|0004E9CD (vanilla 0.5x incoming on NW lieutenants)
   - edid: DLC04_HalfDamagePerk_PConly  # DLCNukaWorld.esm|00051C5A (vanilla 0.5x incoming from Player on NW gang bosses)
+
+  # --- Radiant Minutemen & Militia hidden health/damage multipliers ---
+  - edid: MinutemenHealthBonus  # Fallout4.esm|00240331 (vanilla 0.8x incoming on regular & radiant Minutemen)
+  - edid: RECheckpointDamageResistBoost  # Fallout4.esm|0022BAC2 (vanilla 0.5x incoming on post-game checkpoint Minutemen)
+  - edid: DLC04_MilitiaDamageMultPerk  # DLCNukaWorld.esm|00036F71 (vanilla 0.5x incoming / 1.25x outgoing on NW radiant Minutemen & Militia)

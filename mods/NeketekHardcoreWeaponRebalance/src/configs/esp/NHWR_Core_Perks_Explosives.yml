@@ -1,4 +1,4 @@
-﻿description: "Core explosives perk (Demolition Expert: R1 crafting unlock, R2-R4 +25/50/75% dmg; ESL-flagged, zero scripts)."
+description: "Core explosives perk (Demolition Expert: R1 crafting unlock, R2-R4 +25/50/75% dmg; ESL-flagged, zero scripts)."
 
 # damage = Mod Explosive Damage multiplier (omitted = no entry). `keep_eps` = vanilla utility entry points preserved
 # (133 = grenade arc, 100 = explosion radius, 144 = V.A.T.S. mine/grenade double damage).
