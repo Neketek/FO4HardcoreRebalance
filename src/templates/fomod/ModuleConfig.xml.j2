@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="http://qconsulting.ca/fo3/ModConfig5.0.xsd">
+  <moduleName>{{ module_name }}</moduleName>
+
+  <requiredInstallFiles>
+    <folder source="{{ core_dir }}" destination="" priority="0" />
+  </requiredInstallFiles>
+
+  <installSteps order="Explicit">
+{% for step in steps %}
+    <installStep name="{{ step.name }}">
+      <optionalFileGroups order="Explicit">
+{% for group in step.groups %}
+        <group name="{{ group.name }}" type="{{ group.type }}">
+          <plugins order="Explicit">
+{% for plugin in group.plugins %}
+            <plugin name="{{ plugin.name }}">
+              <description>{{ plugin.description }}</description>
+{% if plugin.mapped_files %}
+              <files>
+{% for mf in plugin.mapped_files %}
+                <file source="{{ mf.win_source }}" destination="{{ mf.win_dest }}" priority="0" />
+{% endfor %}
+              </files>
+{% else %}
+              <files />
+{% endif %}
+              <typeDescriptor>
+                <type name="{{ plugin.type | default('Optional') }}" />
+              </typeDescriptor>
+            </plugin>
+{% endfor %}
+          </plugins>
+        </group>
+{% endfor %}
+      </optionalFileGroups>
+    </installStep>
+{% endfor %}
+  </installSteps>
+</config>

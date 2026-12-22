@@ -81,6 +81,7 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     dlc_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_DLCFactions.yml")
     npc_balance_cfg = load_config(mod.esp_configs_dir / "NHWR_Core_Perks_NPCBalance.yml")
     action_boy_cfg = load_config(mod.esp_configs_dir / "NHWR_Opt_Perk_ActionBoy.yml")
+    chems_cfg = load_config(mod.esp_configs_dir / "NHWR_Opt_Chems.yml")
 
     xp_map = {g["edid"]: float(g["value"]) for g in xp_cfg["gmsts"]}
     vats_map = {g["edid"]: float(g["value"]) for g in vats_cfg["gmsts"]}
@@ -116,6 +117,8 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     prot_cfg = dlc_cfg["protector_acadia"]
     dest_cfg = dlc_cfg["destroyer_acadia"]
     ab_ranks = action_boy_cfg["ranks"]
+    chems_by_edid = {c["edid"]: c for c in chems_cfg["chems"]}
+    chem_perks = chems_cfg["perks"]
 
     return {
         "vehicles": {
@@ -229,6 +232,30 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "levels": [max(1, int(r["level"])) for r in ab_ranks],
             "ap": [int(r["max_ap"]) for r in ab_ranks],
             "regen": [int(r["regen_pct"]) for r in ab_ranks],
+        },
+        "chems": {
+            "medx_res": int(round(chems_by_edid["MedX"]["effects"]["FortifyDamageResistMedX"]["mag"])),
+            "psycho_res": int(round(chems_by_edid["Psycho"]["effects"]["FortifyDamageResistPsycho"]["mag"])),
+            "psycho_jet_res": int(round(chems_by_edid["PsychoJet"]["effects"]["FortifyDamageResistPsycho"]["mag"])),
+            "psychotats_res": int(round(chems_by_edid["Psychotats"]["effects"]["FortifyDamageResistPsycho"]["mag"])),
+            "psycho_melee": int(round((float(chem_perks["psycho"]["melee_mult"]) - 1) * 100)),
+            "psycho_limb": int(round((float(chem_perks["psycho"]["limb_mult"]) - 1) * 100)),
+            "buffout_stat": int(round(chems_by_edid["Buffout"]["effects"]["FortifyStrengthBuff"]["mag"])),
+            "buffout_hp": int(round(chems_by_edid["Buffout"]["effects"]["FortifyHealthBuff"]["mag"])),
+            "bufftats_stat": int(round(chems_by_edid["Bufftats"]["effects"]["FortifyStrengthBuff"]["mag"])),
+            "bufftats_hp": int(round(chems_by_edid["Bufftats"]["effects"]["FortifyHealthBuff"]["mag"])),
+            "calmex_det": int(round((1 - float(chem_perks["calmex"]["detection"])) * 100)),
+            "calmex_crit": int(round(float(chem_perks["calmex"]["crit"]) * 100)),
+            "fury_melee": int(round((float(chem_perks["fury"]["melee_mult"]) - 1) * 100)),
+            "jetfuel_ap": int(round(chems_by_edid["JetFuel"]["effects"]["FortifyActionPointsJet"]["mag"])),
+            "jetfuel_regen_pct": int(
+                round(chems_by_edid["JetFuel"]["effects"]["FortifyActionPointRateJet"]["mag"] / 6.0 * 100)
+            ),
+            "jetfuel_min": int(chems_by_edid["JetFuel"]["effects"]["FortifyActionPointsJet"]["dur"] // 60),
+            "agile_pcts": [
+                int(round(v / 6.0 * 100))
+                for v in chems_by_edid["DLC03_Sludgepak_Agile"]["effect_series"]["DLC03_FortifyActionPointRateFood"]
+            ],
         },
     }
 

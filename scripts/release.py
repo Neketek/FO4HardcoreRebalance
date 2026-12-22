@@ -30,8 +30,10 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import xml.etree.ElementTree as ET
 import zipfile
 
+from src.common.fomod import has_fomod
 from src.common.packaging import clean_dist, copy_release_sidecars, package_mod
 from src.common.paths import REPO_ROOT, resolve_mods
 
@@ -49,6 +51,7 @@ VERIFICATION_COMMANDS: list[tuple[str, list[str]]] = [
     ("Validate NHWRP", [sys.executable, "analysis/validate/validate_patches.py"]),
     ("Verify ESPs", [sys.executable, "analysis/validate/verify_esps.py"]),
     ("Verify vanilla FormIDs", [sys.executable, "analysis/validate/verify_vanilla_forms.py"]),
+    ("Validate FOMODs", [sys.executable, "analysis/validate/validate_fomod.py"]),
 ]
 
 
@@ -79,6 +82,25 @@ def _verify_zip_esps(zip_path: Path) -> int:
                         f"{zip_path.name}: {info.filename} is not a valid TES4 binary (header={magic!r})"
                     )
     return esp_count
+
+
+def _verify_zip_fomod(zip_path: Path) -> None:
+    """Confirm a FOMOD zip contains valid fomod/info.xml + ModuleConfig.xml referencing real zip entries."""
+    with zipfile.ZipFile(zip_path, "r") as zf:
+        names = set(zf.namelist())
+        for req in ("fomod/info.xml", "fomod/ModuleConfig.xml"):
+            if req not in names:
+                raise RuntimeError(f"{zip_path.name}: missing {req}")
+            ET.fromstring(zf.read(req).decode("utf-8"))
+        root = ET.fromstring(zf.read("fomod/ModuleConfig.xml").decode("utf-8"))
+        for folder_el in root.findall(".//folder"):
+            src = folder_el.attrib["source"].replace("\\", "/").rstrip("/")
+            if not any(n.startswith(f"{src}/") for n in names):
+                raise RuntimeError(f"{zip_path.name}: FOMOD folder {src!r} has no files in archive")
+        for file_el in root.findall(".//file"):
+            src = file_el.attrib["source"].replace("\\", "/")
+            if src not in names:
+                raise RuntimeError(f"{zip_path.name}: FOMOD file {src!r} missing from archive")
 
 
 def main() -> None:
@@ -201,7 +223,10 @@ def main() -> None:
         print(f"--- {mod.mod_name} ({mod.slug}) ---")
         out_zip, count = package_mod(mod, version=ver, verbose=False)
         esp_count = _verify_zip_esps(out_zip)
-        print(f"  + {out_zip.name} ({count} files, {esp_count} TES4 ESPs, {out_zip.stat().st_size:,} bytes)")
+        if has_fomod(mod):
+            _verify_zip_fomod(out_zip)
+        fomod_tag = ", FOMOD" if has_fomod(mod) else ""
+        print(f"  + {out_zip.name} ({count} files, {esp_count} TES4 ESPs{fomod_tag}, {out_zip.stat().st_size:,} bytes)")
         artifacts.append(out_zip)
 
         copied, missing = copy_release_sidecars(mod, version=ver, out_dir=out_zip.parent)

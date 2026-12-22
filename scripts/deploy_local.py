@@ -121,7 +121,7 @@ def main() -> None:
             )
             continue
 
-        out_zip, count = package_mod(mod, verbose=False)
+        out_zip, count = package_mod(mod, verbose=False, fomod=False)
         removed, extracted = clear_and_unzip(
             out_zip,
             target_dir,

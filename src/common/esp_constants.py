@@ -211,6 +211,7 @@ ETYP_EITHER_HAND = VanillaForm(0x00013F44, "EitherHand", "EQUP")
 
 # Actor values (AVIF) & damage types (DMGT)
 AV_RADS = VanillaForm(0x000002E1, "Rads", "AVIF")
+AV_ENERGY_RESIST = VanillaForm(0x000002EB, "EnergyResist", "AVIF")
 DMGT_ENERGY = VanillaForm(0x00060A81, "dtEnergy", "DMGT")
 
 # Keywords (KYWD) — actors & weapons
@@ -241,6 +242,7 @@ KW_HAS_LEGENDARY_EXPLOSIVE_BULLETS = VanillaForm(0x001E73BC, "HasLegendary_Weapo
 KW_OBJECT_TYPE_ARMOR = VanillaForm(0x000F4AE9, "ObjectTypeArmor", "KYWD")
 KW_ARMOR_TYPE_POWER = VanillaForm(0x0004D8A1, "ArmorTypePower", "KYWD")
 KW_RAILROAD_CLOTHING_ARMOR = VanillaForm(0x0020DE45, "dn_HasMod_Railroad_ClothingArmor", "KYWD")
+KW_CHEM_EFFECT = VanillaForm(0x0004D897, "ChemEffect", "KYWD")
 KW_CHEM_STIMPAK = VanillaForm(0x0004C948, "ChemTypeStimpack", "KYWD")
 KW_CHEM_RADAWAY = VanillaForm(0x0006FA1B, "ChemTypeRadaway", "KYWD")
 

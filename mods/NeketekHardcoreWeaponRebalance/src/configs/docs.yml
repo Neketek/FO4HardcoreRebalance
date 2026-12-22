@@ -19,7 +19,7 @@ short_description:
       - "**Caliber-Driven Ballistics:** Firearm damage comes from ammunition kinetic energy with per-caliber multipliers for shotguns and heavy rounds, paired with small weapon bases (+{{ weapon.base.pistol }} Pistols, +{{ weapon.base.rifle }} Rifles/Shotguns, 0 Minigun, +{{ weapon.gauss_base }} Gauss Rifle) so receivers stay meaningful without 2x damage swings."
       - "**Hardware-Driven Energy & Plasma:** Standard Laser weapons match 5.56mm ({{ weapon.tier.laser_pistol }}E Pistol / {{ weapon.tier.laser_rifle }}E Rifle; Gatling Laser {{ weapon.tier.rapid_laser }}E), while Plasma deals Laser-tier damage on **each** split ({{ weapon.tier.plasma_pistol }}P + {{ weapon.tier.plasma_pistol }}E Pistol / {{ weapon.tier.plasma_rifle }}P + {{ weapon.tier.plasma_rifle }}E Rifle) so split damage stays competitive against armor."
       - "**Mod-Friendly Melee & Explosives:** Playable melee weapons and `EXPL` records stay untouched for broad third-party mod compatibility — melee scales via buffed player/NPC perks (`{{ esp.melee.dmg | span('+', '-', '%') }}` player, `{{ esp.npc_melee.dmgs | span('+', '-', '%') }}` humanoid NPCs), while `NHWR_Core_Perks_ExplosiveScaling.esp` weakens explosive resistance across every actor ({{ esp.explosive_scaling.mult | mult(1) }} incoming explosion damage; Explosive legendary guns cancelled back to 1.0x)."
-      - "**Tuned Combat Feel:** Tight close-quarters shotgun spread ({{ spread.min | fixed(1) }}/{{ spread.max | fixed(1) }} deg, {{ spread.ads | fixed(1) }} deg ADS), slot-balanced Power Armor durability (Helmet {{ pa.helmet | mult(1) }}, Torso {{ pa.torso | mult(1) }}, Arms & Legs {{ pa.arms | mult(1) }}), tighter V.A.T.S. rules ({{ esp.vats.red_pct }}% damage reduction vs vanilla 90%, {{ esp.vats.time_pct | num }}% target-select speed vs vanilla 4%), proficiency-focused ranged perks, optional Action Boy/Girl (`NHWR_Opt_Perk_ActionBoy.esp`), optional durable vehicles (`NHWR_Opt_Vehicles.esp`), and optional XP boost (`NHWR_Opt_GMST_Experience.esp`)."
+      - "**Tuned Combat Feel:** Tight close-quarters shotgun spread ({{ spread.min | fixed(1) }}/{{ spread.max | fixed(1) }} deg, {{ spread.ads | fixed(1) }} deg ADS), slot-balanced Power Armor durability (Helmet {{ pa.helmet | mult(1) }}, Torso {{ pa.torso | mult(1) }}, Arms & Legs {{ pa.arms | mult(1) }}), tighter V.A.T.S. rules ({{ esp.vats.red_pct }}% damage reduction vs vanilla 90%, {{ esp.vats.time_pct | num }}% target-select speed vs vanilla 4%), proficiency-focused ranged perks, optional Action Boy/Girl (`NHWR_Opt_Perk_ActionBoy.esp`), optional chem rebalance (`NHWR_Opt_Chems.esp`), optional durable vehicles (`NHWR_Opt_Vehicles.esp`), and optional XP boost (`NHWR_Opt_GMST_Experience.esp`)."
 
 authors_note_sections:
   - shared_intro
@@ -32,7 +32,7 @@ installation:
     items:
       - "**Hard Requirements (Runtime):** Fallout 4 + Automatron (`DLCRobot.esm`), Far Harbor (`DLCCoast.esm`), Nuka-World (`DLCNukaWorld.esm`), F4SE, Address Library, and RobCo Patcher (`iEnableAmmoPatching=1`, `iEnableWeaponPatching=1`, `iEnableArmorPatching=1`, `iEnableNPCPatching=1`, `iEnableAimModelPatching=1`). **No other mods are hard-required.**"
       - "**Soft Requirement:** **[Neketek Hardcore Health Rebalance](https://www.nexusmods.com/fallout4/mods/112502)** — companion mod that rebalances health & resistances around these damage values."
-      - "**Plugins:** Enable all {{ manifest.core_esp_count }} `NHWR_Core_*.esp` ESL plugins (`_DLCFactions.esp` requires `DLCCoast.esm` & `DLCNukaWorld.esm`; `_NPCBalance.esp` requires `DLCNukaWorld.esm`; all others require `Fallout4.esm` only) plus optional plugins (`NHWR_Opt_GMST_Experience.esp`, `NHWR_Opt_Perk_ActionBoy.esp` [requires `DLCCoast.esm`], `NHWR_Opt_Vehicles.esp`) as desired."
+      - "**Plugins & FOMOD Installer:** Includes a built-in FOMOD installer (MO2 / Vortex) — all Core RobCo INIs and all {{ manifest.core_esp_count }} `NHWR_Core_*.esp` ESL plugins (`_DLCFactions.esp` requires `DLCCoast.esm` & `DLCNukaWorld.esm`; `_NPCBalance.esp` requires `DLCNukaWorld.esm`; all others require `Fallout4.esm` only) are always installed, while optional ESLs (`NHWR_Opt_Vehicles.esp`, `NHWR_Opt_Perk_ActionBoy.esp` [requires `DLCCoast.esm`], `NHWR_Opt_Chems.esp` [requires `DLCCoast.esm` & `DLCNukaWorld.esm`], `NHWR_Opt_GMST_Experience.esp`) and the optional `DirectHit.ini` config can be selected during install."
       - text: "**Installing or Updating Mid-Save:**"
         subitems:
           - "Replace the mod folder cleanly when updating from older versions so removed ESPs and INIs (`NHWR_Core_Explosives.esp`, `NHWR_Opt_Perk_Rooted.esp`, `NHWR_Opt_GMST_DamageFormula.esp`, `melee.ini`, `explosives.ini`, `receivers.ini`) are cleared."
@@ -44,7 +44,7 @@ incompatibilities:
     items:
       - "**True Damage (and its Perk Module):** Disable completely so caliber scaling and perk overhauls do not conflict."
       - "**DirectHit Armor x2/x3/x4 RobCo Submods:** If using optional **DirectHit** with NHWR's included {{ directhit.armor_mult | mult(1) }} `DirectHit.ini`, disable any separate DirectHit Armor multiplier RobCo submod to avoid double-scaling."
-      - "**Other Perk & V.A.T.S. Overhauls:** Mods modifying the same vanilla perks (`Gunslinger`, `Rifleman`, `Commando`, `Heavy Gunner`, `Iron Fist`, `Big Leagues`, `Ninja`, `Mister Sandman`, `Demolition Expert`, `Bloody Mess`, `Black Widow/Lady Killer`, `Nerd Rage!`, `Better Criticals`, `Concentrated Fire`, `Gun-Fu`, `Robotics Expert`, `Adrenaline`, `Awareness`, `Steady Aim`, `Toughness`, `Refractor`, `Rooted`, `Action Boy/Girl`, Companion affinity perks, `Astoundingly Awesome Tales`, or DLC faction perks) or `fVATSPlayerDamageMult` / `fVATSTimeMultTargetSelect` will conflict with the corresponding `NHWR_*.esp` module."
+      - "**Other Perk, Chem & V.A.T.S. Overhauls:** Mods modifying the same vanilla perks (`Gunslinger`, `Rifleman`, `Commando`, `Heavy Gunner`, `Iron Fist`, `Big Leagues`, `Ninja`, `Mister Sandman`, `Demolition Expert`, `Bloody Mess`, `Black Widow/Lady Killer`, `Nerd Rage!`, `Better Criticals`, `Concentrated Fire`, `Gun-Fu`, `Robotics Expert`, `Adrenaline`, `Awareness`, `Steady Aim`, `Toughness`, `Refractor`, `Rooted`, `Action Boy/Girl`, Companion affinity perks, `Astoundingly Awesome Tales`, or DLC faction perks), combat chems (`NHWR_Opt_Chems.esp`), or `fVATSPlayerDamageMult` / `fVATSTimeMultTargetSelect` will conflict with the corresponding `NHWR_*.esp` module."
 
 recommendations:
   - type: bullets
@@ -121,6 +121,7 @@ technical_details:
               - "`NHWR_Core_Perks_NPCBalance.esp` — Neutralizes {{ esp.npc_balance.perk_count }} hidden vanilla/DLC NPC damage-scaling perks (`crMirelurkSpawnDamage50`, `crDamage075`-`25`, `crRangedDmgPerk`, Courser damage multipliers while keeping range, `LegendaryAccuracyPerk` 1.5x damage while keeping zero-spread accuracy, Kellogg, Nuka-World boss, and radiant Minutemen/Militia multipliers)."
           - text: "**Optional ESLs ({{ manifest.opt_esp_count }} ESL-flagged plugins, zero scripts):**"
             subitems:
+              - "`NHWR_Opt_Chems.esp` — Combat chem rebalance: Psycho family melee/limb + DR & ER, Med-X +{{ esp.chems.medx_res }} DR & ER, Overdrive crit-only, Buffout family STR/END shift, Calmex stealth/crit, Jet Fuel & Agile Sludgepak AP regen, and Fury Big Leagues/Unarmed bugfix (requires `DLCCoast.esm` & `DLCNukaWorld.esm`)."
               - "`NHWR_Opt_GMST_Experience.esp` — `fXPModBase = {{ esp.xp.base | fixed(1) }}` ({{ esp.xp.base | num }}x base XP), `fXPModMult = {{ esp.xp.mult | fixed(2) }}` ({{ esp.xp.mult_pct }}% per Intelligence instead of 3%)."
               - "`NHWR_Opt_Perk_ActionBoy.esp` — Action Boy / Action Girl (3 ranks, Lv {{ esp.action_boy.levels | series('', ' / ') }}): {{ esp.action_boy.ap | series('+', '/') }} Max AP and +{{ esp.action_boy.regen | series('', '/', '%') }} faster AP regeneration (requires `DLCCoast.esm`)."
               - "`NHWR_Opt_Vehicles.esp` — {{ esp.vehicles.car_hp | comma }} HP Cars, {{ esp.vehicles.truck_hp | comma }} HP Vans/Trucks, {{ esp.vehicles.phys_res }}% Physical / {{ esp.vehicles.ener_res }}% Energy resistance."
@@ -225,6 +226,22 @@ technical_details:
         title: "Optional Perks (`NHWR_Opt_Perk_ActionBoy.esp`)"
         items:
           - "**Action Boy / Action Girl (3 ranks, Lv {{ esp.action_boy.levels | series('', ' / ') }}, requires `DLCCoast.esm`):** {{ esp.action_boy.ap | series('+', '/') }} Max AP and +{{ esp.action_boy.regen | series('', '/', '%') }} faster AP regeneration."
+
+  - title: "Optional Chem Rebalance (`NHWR_Opt_Chems.esp`)"
+    spoiler: "Psycho, Med-X, Overdrive, Buffout, Calmex, Fury, Jet Fuel & Agile Sludgepak"
+    blocks:
+      - type: paragraph
+        italic: true
+        text: "Optional ESL (requires DLCCoast.esm & DLCNukaWorld.esm). Removes flat firearm damage multipliers from chems, brings defensive chems up to DR + ER parity, aligns AP regen chems with Action Boy, and fixes vanilla's Fury melee bug. Jet, Ultra Jet, Mentats variants, X-Cell, Skeeto Spit, Resilient Sludge Cocktail, Mysterious Serum, and Chemist duration scaling remain vanilla."
+      - type: bullets
+        items:
+          - "**Psycho Family (Psycho / Psycho Jet / Psychotats / Psychobuff):** Replaces +25% all-weapon damage with +{{ esp.chems.psycho_melee }}% melee & unarmed damage and +{{ esp.chems.psycho_limb }}% limb crippling damage (no gun or explosive boost), plus balanced DR & ER (+{{ esp.chems.psycho_res }} Psycho, +{{ esp.chems.psycho_jet_res }} Psycho Jet, +{{ esp.chems.psychotats_res }} Psychotats; Psychobuff uses the Buffout tier below)."
+          - "**Med-X:** Buffed from +25 DR to +{{ esp.chems.medx_res }} DR and +{{ esp.chems.medx_res }} ER (keeps +250 Poison Resistance, 5 min)."
+          - "**Overdrive:** Removes the flat +25% damage bonus while keeping its +25% non-V.A.T.S. critical hit chance (8 min)."
+          - "**Buffout Family:** Shifts +15 flat HP into +3 STR and +3 END while keeping total HP unchanged — Buffout +{{ esp.chems.buffout_stat }} STR / +{{ esp.chems.buffout_stat }} END / +{{ esp.chems.buffout_hp }} flat HP (+60 total); Bufftats, Psychobuff & Buffjet +{{ esp.chems.bufftats_stat }} STR / +{{ esp.chems.bufftats_stat }} END / +{{ esp.chems.bufftats_hp }} flat HP (+80 total)."
+          - "**Calmex & Calmex Silk:** Keeps +3 PER / +3 AGI (+3 LCK on Silk) and replaces +2x sneak damage with {{ esp.chems.calmex_det }}% harder to detect while sneaking and +{{ esp.chems.calmex_crit }}% critical damage (8 min)."
+          - "**Fury (Bugfix):** Keeps +{{ esp.chems.fury_melee }}% melee damage, +25 DR, and -5 PER, while fixing Bethesda's broken `HasPerk(BigLeagues02) == 0` condition (which disabled Fury once you took Big Leagues R2+) and adding Unarmed weapon support."
+          - "**Jet Fuel & Agile Sludgepak:** Jet Fuel tuned to +{{ esp.chems.jetfuel_ap }} Max AP and +{{ esp.chems.jetfuel_regen_pct }}% AP regeneration for {{ esp.chems.jetfuel_min }} minutes (down from +167% regen); Far Harbor's Agile Sludgepak trimmed to +{{ esp.chems.agile_pcts | series('', '/', '%') }} AP regeneration across rad tiers (down from +83-333%)."
 
   - title: "Build Recommendations"
     spoiler: "Armored, Unarmored, Pure V.A.T.S. & Survivability Guide"

@@ -1,0 +1,152 @@
+description: "Optional chem rebalance for Neketek Hardcore Weapon Rebalance (Psycho melee/limb + DR/ER, Med-X +100 DR/ER, Overdrive crit-only, Buffout END shift, Calmex stealth/crit, Jet Fuel & Agile Sludgepak AP regen, Fury bugfix; ESL-flagged, zero scripts)."
+
+masters:
+  - Fallout4.esm
+  - DLCCoast.esm
+  - DLCNukaWorld.esm
+
+# Plugin-owned Dispel Effect keywords (TNAM=18) so Med-X / Psycho ER refreshes cleanly without dispelling DR.
+stack_keywords:
+  - { formid: 0x03000802, edid: NHWR_StackMedXEnergyResist, template: StackMedXDamageResist }
+  - { formid: 0x03000803, edid: NHWR_StackPsychoEnergyResist, template: StackPsychoDamageResist }
+
+# Plugin-owned Energy Resistance MGEFs (cloned from vanilla DR MGEFs with ChemEffect + own Dispel keyword).
+energy_mgefs:
+  - formid: 0x03000800
+    edid: NHWR_FortifyEnergyResistMedX
+    template: FortifyDamageResistMedX
+    stack_keyword: NHWR_StackMedXEnergyResist
+    full: "MedX: Fortify Energy Resistance"
+    dnam: "Energy Resist"
+  - formid: 0x03000801
+    edid: NHWR_FortifyEnergyResistPsycho
+    template: FortifyDamageResistPsycho
+    stack_keyword: NHWR_StackPsychoEnergyResist
+    full: "Psycho: Fortify Energy Resistance"
+    dnam: "Energy Resist"
+
+# Overridden vanilla MGEFs for accurate Pip-Boy Active Effects text.
+# ExtraDamage25Psycho is intentionally left untouched so IAF's VMAD script never conflicts regardless of load order.
+mgef_texts:
+  - { edid: FortifySneakAttackBonusCalmex, full: "Calmex: Stealth & Crits", dnam: "20% Harder to Detect, +25% Crit Damage" }
+  - { edid: FortifyMeleeDamageFury, full: "Melee & Unarmed Damage +50%", dnam: "Increases Melee and Unarmed Damage by 50%" }
+
+# Reworked chem PERKs (referenced by vanilla MGEFs).
+perks:
+  psycho:
+    edid: ChemPsychoDamage
+    desc: "+25% melee and unarmed damage and +25% limb damage."
+    melee_mult: 1.25
+    limb_mult: 1.25
+  calmex:
+    edid: FortifySneakAttackBonus2xChemPerk
+    name: "Calmex: Stealth & Crits"
+    desc: "20% harder to detect while sneaking and +25% critical damage."
+    detection: 0.80
+    crit: 0.25
+  fury:
+    edid: FortifyMeleeDamagePercChemPerk
+    name: "Fortify Melee & Unarmed Damage 50%"
+    desc: "Melee and unarmed weapons do 50% more damage."
+    melee_mult: 1.50
+
+# Rebalanced ALCH records (vanilla/DLC records read from game install; unspecified effects preserved verbatim).
+chems:
+  - edid: MedX
+    name: "Med-X"
+    desc: "+100 Damage and Energy Resist and +250 Poison Resistance for 5 minutes."
+    effects:
+      FortifyDamageResistMedX: { mag: 100.0, dur: 300 }
+    add_effects:
+      - { edid: NHWR_FortifyEnergyResistMedX, mag: 100.0, dur: 300 }
+
+  - edid: Psycho
+    name: "Psycho"
+    desc: "+25% Melee/Unarmed Damage, +25% Limb Damage, and +50 Damage and Energy Resist for 5 minutes."
+    effects:
+      FortifyDamageResistPsycho: { mag: 50.0, dur: 300 }
+    add_effects:
+      - { edid: NHWR_FortifyEnergyResistPsycho, mag: 50.0, dur: 300 }
+
+  - edid: PsychoJet
+    name: "Psycho Jet"
+    desc: "Slow Time, +25% Melee/Unarmed & Limb Damage, +75 Damage and Energy Resist, and +35 Max AP for 15 seconds."
+    effects:
+      FortifyDamageResistPsycho: { mag: 75.0, dur: 15 }
+    add_effects:
+      - { edid: NHWR_FortifyEnergyResistPsycho, mag: 75.0, dur: 15 }
+
+  - edid: Psychotats
+    name: "Psychotats"
+    desc: "+25% Melee/Unarmed & Limb Damage, +35 Damage and Energy Resist, and +3 Perception for 8 minutes."
+    effects:
+      FortifyDamageResistPsycho: { mag: 35.0, dur: 480 }
+    add_effects:
+      - { edid: NHWR_FortifyEnergyResistPsycho, mag: 35.0, dur: 480 }
+
+  - edid: Psychobuff
+    name: "Psychobuff"
+    desc: "+25% Melee/Unarmed & Limb Damage, +6 Strength, +6 Endurance, and +50 Max Health for 8 minutes."
+    effects:
+      FortifyStrengthPsycho: { mag: 6.0, dur: 480 }
+      FortifyEndurancePsycho: { mag: 6.0, dur: 480 }
+      FortifyRadHealthMaxPsycho: { mag: 50.0, dur: 480 }
+      FortifyHealthPsycho: { mag: 50.0, dur: 480 }
+
+  - edid: Buffout
+    name: "Buffout"
+    desc: "+5 Strength, +5 Endurance, and +35 Max Health for 5 minutes."
+    effects:
+      FortifyStrengthBuff: { mag: 5.0, dur: 300 }
+      FortifyEnduranceBuff: { mag: 5.0, dur: 300 }
+      FortifyRadHealthMaxBuff: { mag: 35.0, dur: 300 }
+      FortifyHealthBuff: { mag: 35.0, dur: 300 }
+
+  - edid: Bufftats
+    name: "Bufftats"
+    desc: "+6 Strength, +6 Endurance, +50 Max Health, and +3 Perception for 8 minutes."
+    effects:
+      FortifyStrengthBuff: { mag: 6.0, dur: 480 }
+      FortifyEnduranceBuff: { mag: 6.0, dur: 480 }
+      FortifyRadHealthMaxBuff: { mag: 50.0, dur: 480 }
+      FortifyHealthBuff: { mag: 50.0, dur: 480 }
+
+  - edid: Buffjet
+    name: "Buffjet"
+    desc: "Slow Time, +6 Strength, +6 Endurance, +50 Max Health, and +35 Max AP for 15 seconds."
+    effects:
+      FortifyStrengthBuff: { mag: 6.0, dur: 15 }
+      FortifyEnduranceBuff: { mag: 6.0, dur: 15 }
+      FortifyRadHealthMaxBuff: { mag: 50.0, dur: 15 }
+      FortifyHealthBuff: { mag: 50.0, dur: 15 }
+
+  - edid: Overdrive
+    name: "Overdrive"
+    desc: "+25% Critical Chance for 8 minutes."
+    remove_effects:
+      - ExtraDamage25Overdrive
+
+  - edid: JetFuel
+    name: "Jet Fuel"
+    desc: "+25 Max AP and +50% AP regeneration for 5 minutes."
+    effects:
+      FortifyActionPointsJet: { mag: 25.0, dur: 300 }
+      FortifyActionPointRateJet: { mag: 3.0, dur: 300 }
+
+  - edid: Calmex
+    name: "Calmex"
+    desc: "+3 Perception, +3 Agility, 20% harder to detect while sneaking, and +25% Critical Damage for 8 minutes."
+
+  - edid: DLC04_Calmex
+    name: "Calmex Silk"
+    desc: "+3 Perception, +3 Agility, +3 Luck, 20% harder to detect while sneaking, and +25% Critical Damage for 8 minutes."
+
+  - edid: Fury
+    name: "Fury"
+    desc: "+50% Melee and Unarmed Damage, +25 Damage Resist, and -5 Perception for 8 minutes."
+
+  - edid: DLC03_Sludgepak_Agile
+    name: "Agile Sludgepak"
+    desc: "Action Point regeneration increases with your current radiation level for 12 minutes."
+    effect_series:
+      DLC03_FortifyActionPointRateFood: [1.5, 3.0, 4.5, 6.0]

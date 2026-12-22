@@ -12,6 +12,7 @@ import zipfile
 
 import yaml
 
+from src.common.fomod import build_fomod_bundle, has_fomod
 from src.common.paths import DEPLOY_CONFIG, DIST_DIR, REPO_ROOT, ModInfo
 
 
@@ -68,17 +69,36 @@ def package_mod(
     version: str = "",
     out_zip: Path | None = None,
     verbose: bool = True,
+    fomod: bool | None = None,
 ) -> tuple[Path, int]:
-    """Package files declared in mod.package_config into a release zip archive."""
+    """Package files declared in mod.package_config into a release zip archive.
+
+    When ``fomod`` is ``None`` (default), automatically builds a MO2/Vortex FOMOD zip if
+    ``mods/<ModSlug>/src/configs/fomod.yml`` exists. Pass ``fomod=False`` for flat local MO2 deploys.
+    """
     mod_name, files = load_manifest(mod)
 
     if out_zip is None:
         suffix = f"-v{version.lstrip('v')}" if version else ""
         out_zip = DIST_DIR / f"{mod_name}{suffix}.zip"
 
+    use_fomod = has_fomod(mod) if fomod is None else fomod
     out_zip.parent.mkdir(parents=True, exist_ok=True)
     mod_root = mod.root.resolve()
     with zipfile.ZipFile(out_zip, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as zf:
+        if use_fomod:
+            bundle = build_fomod_bundle(mod, files, version=version)
+            zf.writestr("fomod/info.xml", bundle.info_xml.encode("utf-8"))
+            zf.writestr("fomod/ModuleConfig.xml", bundle.module_config_xml.encode("utf-8"))
+            if verbose:
+                print("  + fomod/info.xml")
+                print("  + fomod/ModuleConfig.xml")
+            for src_path, arcname in bundle.archive_entries:
+                zf.write(src_path, arcname)
+                if verbose:
+                    print(f"  + {arcname}")
+            return out_zip, len(bundle.archive_entries) + 2
+
         for p in files:
             arcname = p.relative_to(mod_root).as_posix()
             zf.write(p, arcname)

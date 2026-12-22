@@ -60,7 +60,7 @@ def check_record(fname: str, esp: ParsedEsp, rec: Record, *, perk_plugin: bool) 
             if tag == "DESC" and len(data) == 1:
                 continue
             check_ascii(fname, rec, tag, data)
-    if rec.sig == "MGEF":
+    if rec.sig in ("MGEF", "ALCH"):
         for data in rec.all("DNAM"):
             if len(data) == 1 and data == b"\0":
                 continue

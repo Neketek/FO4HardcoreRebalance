@@ -1,0 +1,46 @@
+# FOMOD installer config for Neketek Hardcore Health Rebalance (NHHR).
+# Rendered into fomod/info.xml and fomod/ModuleConfig.xml inside the release zip.
+# All package.yml files not assigned to an optional plugin below are automatically installed via 00_Core/.
+
+name: "Neketek Hardcore Health Rebalance"
+module_name: "Neketek Hardcore Health Rebalance"
+author: "Neketek"
+website: "https://www.nexusmods.com/fallout4/mods/112502"
+description: >-
+  Runtime health and resistance normalization for Fallout 4 + DLCs around a {{ balance.human_health_min | num }}-{{ balance.human_health_max | num }} HP
+  human anchor (pure RobCo Patcher + ESL plugins, zero NPC edits, zero scripts).
+
+steps:
+  - name: "Optional Modules"
+    groups:
+      - name: "Optional ESL Modules (Core INIs & Core ESLs are always installed)"
+        type: SelectAny
+        plugins:
+          - name: "Locational Limb Multipliers (NHHR_Opt_Limbs.esp)"
+            folder: "01_Opt_Limbs"
+            type: Recommended
+            description: >-
+              Modifies 52 vanilla + DLC Body Part Data (BPTD) records: {{ esp.limbs.head | mult(1) }} headshots & weakpoints,
+              {{ esp.limbs.body | mult(1) }} torsos, and {{ esp.limbs.limb | mult }} limbs while preserving stronger vanilla weakpoints
+              and armored shells. Compatible with DirectHit and Bastion.
+            files:
+              - NHHR_Opt_Limbs.esp
+
+          - name: "Life Giver Rebalance (NHHR_Opt_Perk_LifeGiver.esp)"
+            folder: "02_Opt_LifeGiver"
+            type: Recommended
+            description: >-
+              Keeps vanilla {{ esp.lg_hp | series('+', ' / ') }} Max HP (aligned to the {{ esp.player_max }} HP cap, Lv {{ esp.lg_levels | series('', ' / ') }})
+              while lowering Rank 3 out-of-combat health regeneration from 0.5%/s to {{ esp.lg_regen | num }}%/s.
+            files:
+              - NHHR_Opt_Perk_LifeGiver.esp
+
+          - name: "Medic, Stimpak & RadAway Overhaul (NHHR_Opt_Perk_Medic.esp)"
+            folder: "03_Opt_Medic"
+            type: Recommended
+            description: >-
+              Self-contained healing progression: base {{ esp.medic_base_pct }}% HP / {{ esp.medic_base_rads }} Rads over {{ esp.medic_base_dur }}s,
+              scaling across Medic Ranks 1-4 (Lv {{ esp.medic_levels | series('', ' / ') }}) up to {{ esp.medic_ranks[-1].heal_pct }}% HP / {{ esp.medic_ranks[-1].rads }} Rads at 2x speed,
+              plus a clean +{{ esp.medic_bobble_pct }}% Medicine Bobblehead multiplier.
+            files:
+              - NHHR_Opt_Perk_Medic.esp

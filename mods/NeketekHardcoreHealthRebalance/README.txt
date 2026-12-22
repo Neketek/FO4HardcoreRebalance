@@ -14,6 +14,29 @@ around humans with HP pools in the 120-160 range (matching a max Life Giver play
 deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage
 curve and summed global armor (with optional DirectHit locational armor support).
 
+*** Important — Unleveled Damage Scaling & Difficulty ***
+Because NHHR removes level-based HP scaling (anchoring humans at 120-160 HP), weapon damage needs to
+be unleveled too (no flat gun-damage perk or level inflation) — otherwise high-level vanilla weapons
+will one-shot everything.
+*********************************************************
+
+- Recommended (Unleveled Damage Normalization): Pair NHHR with any unleveled damage normalization
+  mod — Neketek Hardcore Weapon Rebalance is built directly around this health pool, though any
+  unleveled overhaul (e.g. True Damage + its perk module) works. Play at 1.0x outgoing / 1.0x
+  incoming damage.
+- Playing Without Damage Normalization (Restoring v1.4.1 Scale): If you run NHHR standalone with
+  vanilla weapons and stacked vanilla damage perks (especially at high player levels), set both
+  outgoing and incoming damage multipliers to 0.34x-0.35x (160 / 470 = 0.34x; 0.35x fits standard
+  0.05-step sliders). Because all races share the same human-anchored ratios from v1.4.0+, this
+  restores v1.4.1's effective ~355-470 HP humans and ~285-470 HP player pools across the entire
+  table. Examples of GCM-free mods with manual damage sliders (not personally tested):
+  * Simple Damage Tweaks — lightweight MCM sliders for incoming/outgoing damage (supports Survival
+    Mode).
+  * SKK Dynamic Damage Manager (plus optional MCM Settings Menu) — Holotape or granular 0.1x-10x MCM
+    sliders across all difficulties and game versions.
+  * Create Your Own Difficulty Rebalance — zero-script FOMOD installer if you prefer static presets
+    without MCM.
+
 Author's Note
 -------------
 I spent the better part of a week tailoring values, trying different approaches, and ended up with
@@ -41,11 +64,14 @@ Installation & Requirements
 - Hard Requirements (Runtime): Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm),
   Nuka-World (DLCNukaWorld.esm), F4SE, Address Library, and RobCo Patcher (iEnableNPCPatching=1 and
   iEnableRacePatching=1). No other mods are hard-required.
-- Soft Requirement: Neketek Hardcore Weapon Rebalance — companion mod that rebalances damage around
-  this health pool.
-- Plugin Load Order: All plugins are ESL-flagged with zero NPC edits and zero scripts. Keep Core
-  plugins enabled for intended balance (Opt plugins can be toggled freely). Place NHHR_Core_GMST.esp
-  near the bottom of your load order so nothing overwrites the 4 health GMSTs.
+- Soft Requirement: An unleveled damage normalization mod (e.g. Neketek Hardcore Weapon Rebalance,
+  built directly around this health pool, or another unleveled caliber overhaul) — see
+  Recommendations below if playing with vanilla weapons/perks.
+- Plugin Load Order & FOMOD Installer: Includes a built-in FOMOD installer (MO2 / Vortex) — Core
+  RobCo INIs and Core ESLs are always installed, while optional ESLs (NHHR_Opt_Limbs.esp,
+  NHHR_Opt_Perk_LifeGiver.esp, NHHR_Opt_Perk_Medic.esp) can be selected during install or toggled
+  freely later. All plugins are ESL-flagged with zero NPC edits and zero scripts. Place
+  NHHR_Core_GMST.esp near the bottom of your load order so nothing overwrites the 4 health GMSTs.
 - Installing or Updating Mid-Save:
   * Replace the mod folder cleanly when updating from v1.x so removed plugins (e.g.
     NHHR_Opt_Perk_Cannibal.esp) are not left behind.
@@ -56,8 +82,10 @@ Installation & Requirements
   * To refresh an already-loaded Dogmeat mid-save for NHHR_Core_Companions.esp, select Dogmeat in
     console and run setlevel 1 (unpause briefly), then setlevel 50.
 - Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
-  symmetric multipliers configured via a difficulty mod). Vanilla Very Hard (0.5x outgoing) or
-  unmodified Survival (0.75x / 4.0x) will skew intended lethality.
+  symmetric multipliers configured via a difficulty mod) when paired with an unleveled damage
+  normalization mod. Vanilla Very Hard (0.5x outgoing) or unmodified Survival (0.75x / 4.0x) will
+  skew intended lethality. If playing without damage normalization, see the 0.34x-0.35x multiplier
+  guide and slider mod links in the Important section at the top.
 
 Incompatibilities
 -----------------
@@ -73,8 +101,13 @@ overwrite NHHR_Core_GMST.esp's 4 health Game Settings.
 
 Recommendations & Companion Mods
 --------------------------------
-- Neketek Hardcore Weapon Rebalance — companion mod that rebalances damage around this health pool.
-- Neketek Hardcore Weapon Rebalance Patches — compatibility patches for third-party mods.
+- An Unleveled Damage Normalization Mod (Strongly Recommended) — Neketek Hardcore Weapon Rebalance
+  is built directly around this health pool, though any unleveled damage normalization mod (e.g.
+  True Damage + its perk module) works. Playing standalone with vanilla weapons/perks? Set
+  0.34x-0.35x incoming & outgoing damage using a damage-multiplier mod (e.g. Simple Damage Tweaks,
+  SKK Dynamic Damage Manager, or Create Your Own Difficulty Rebalance — not personally tested).
+- Neketek Hardcore Weapon Rebalance Patches — compatibility patches for third-party mods (when using
+  NHWR).
 - DirectHit (Optional) — locational armor and destructible Power Armor health negation (use NHWR's
   included 3.0x DirectHit.ini).
 

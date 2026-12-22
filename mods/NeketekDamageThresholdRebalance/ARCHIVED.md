@@ -30,6 +30,10 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
    - **Why needed:** Base `NHWR` (`mods/NeketekHardcoreWeaponRebalance/src/configs/armor/NHWR/power_armor_health.yml`) applies `3.0×` HP on PA Helmets (`0.75×` Torso HP) and `2.0×` HP on Arms/Legs (`0.50×` Torso HP) for the vanilla curve. Under `NDTR`'s PA health negation + `fPlayerPADamageMult=2.0`, boosted helmet/limb HP makes PA pieces more durable unless compensated.
    - **What to override:** Either ship an `NDTR` RobCo armor override resetting PA piece `healthMult` (or recalibrate `fPlayerPADamageMult` / `fNPCPADamageMult` in `NeketekDamageThresholdRebalance.ini` to account for `3.0×` Helmet / `2.0×` limb HP).
 
+5. **`NHWR` Optional Chem DR/ER Override (`NHWR_Opt_Chems.esp` — missing)**
+   - **Why needed:** Optional `NHWR_Opt_Chems.esp` sets Med-X to `+100` DR/ER and Psycho / Psycho Jet / Psychotats to `+50 / +75 / +35` DR/ER for Fallout 4's vanilla damage curve. Under 1:1 DT, `+50` to `+100` flat DT from a chem makes the player immune to most firearms.
+   - **What to override:** If `NHWR_Opt_Chems.esp` is used alongside `NDTR`, ship an `NDTR` ESL overriding Med-X / Psycho / Psycho Jet / Psychotats DR & ER magnitudes down to DT-calibrated values (e.g. `+30` Med-X, `+15 / +20 / +10` Psycho family).
+
 ## Other Open Notes Before Re-Enabling
 - **Runtime testing:** `NDTR` has only been tested on **Steam OG (`1.10.163`)**; Next-Gen (`1.10.980/984`) and Anniversary Edition (`1.11.x`) remain untested (see [KNOWN_BUGS.md](KNOWN_BUGS.md)).
 - **Release/deploy exclusion:** `package.yml` is marked `archived: true`, so `scripts/release.py`, `scripts/package.py`, and `scripts/deploy_local.py` automatically skip `NDTR` unless explicitly targeted with `--mod NDTR`. Remove `archived: true` if `NDTR` is ever promoted to an active release.

@@ -1,0 +1,77 @@
+# FOMOD installer config for Neketek Hardcore Weapon Rebalance (NHWR).
+# Rendered into fomod/info.xml and fomod/ModuleConfig.xml inside the release zip.
+# All package.yml files not assigned to an optional plugin below (12 RobCo INIs + 11 Core ESLs) are installed via 00_Core/.
+
+name: "Neketek Hardcore Weapon Rebalance"
+module_name: "Neketek Hardcore Weapon Rebalance"
+author: "Neketek"
+website: "https://www.nexusmods.com/fallout4/mods/112504"
+description: >-
+  Pure Vanilla + DLC kinetic-energy weapon, creature/robot, Power Armor, V.A.T.S., explosive, chem, and perk overhaul
+  for Fallout 4 (RobCo Patcher + ESL plugins, zero scripts).
+
+steps:
+  - name: "Optional Modules"
+    groups:
+      - name: "Optional Gameplay & Balance ESLs (Core INIs & Core ESLs are always installed)"
+        type: SelectAny
+        plugins:
+          - name: "Durable Vehicles (NHWR_Opt_Vehicles.esp)"
+            folder: "01_Opt_Vehicles"
+            type: Recommended
+            description: >-
+              Raises destructible vehicle durability to {{ esp.vehicles.car_hp | comma }} HP (Cars) and {{ esp.vehicles.truck_hp | comma }} HP (Vans/Trucks)
+              with {{ esp.vehicles.phys_res }}% Physical / {{ esp.vehicles.ener_res }}% Energy resistance so cars act as viable cover instead of exploding from a few shots.
+            files:
+              - NHWR_Opt_Vehicles.esp
+
+          - name: "Action Boy / Action Girl Overhaul (NHWR_Opt_Perk_ActionBoy.esp)"
+            folder: "02_Opt_ActionBoy"
+            type: Recommended
+            description: >-
+              Reworks Action Boy / Action Girl across 3 ranks (Lv {{ esp.action_boy.levels | series('', ' / ') }}) to grant
+              {{ esp.action_boy.ap | series('+', '/') }} Max AP and +{{ esp.action_boy.regen | series('', '/', '%') }} AP regeneration for pure V.A.T.S. builds.
+              Requires Far Harbor (DLCCoast.esm).
+            files:
+              - NHWR_Opt_Perk_ActionBoy.esp
+
+          - name: "Combat Chem Rebalance (NHWR_Opt_Chems.esp)"
+            folder: "03_Opt_Chems"
+            type: Recommended
+            description: >-
+              Removes flat gun damage from Psycho & Overdrive; reworks Psycho to +{{ esp.chems.psycho_melee }}% melee/unarmed,
+              +{{ esp.chems.psycho_limb }}% limb damage, and DR+ER (+{{ esp.chems.psycho_res }}/+{{ esp.chems.psycho_jet_res }}/+{{ esp.chems.psychotats_res }});
+              buffs Med-X to +{{ esp.chems.medx_res }} DR+ER; converts Buffout flat HP into STR/END (+{{ esp.chems.buffout_stat }}/+{{ esp.chems.bufftats_stat }});
+              reworks Calmex to {{ esp.chems.calmex_det }}% stealth & +{{ esp.chems.calmex_crit }}% crit damage; trims Jet Fuel & Agile Sludgepak AP regen;
+              and fixes vanilla's Fury Big Leagues R2+ / Unarmed bug. Zero conflict with IAF. Requires Far Harbor & Nuka-World.
+            files:
+              - NHWR_Opt_Chems.esp
+
+          - name: "2x Experience Boost (NHWR_Opt_GMST_Experience.esp)"
+            folder: "04_Opt_Experience"
+            type: Optional
+            description: >-
+              Raises base XP gain to {{ esp.xp.base | num }}x (fXPModBase = {{ esp.xp.base | fixed(1) }}) and Intelligence XP scaling
+              to {{ esp.xp.mult_pct }}% per point (fXPModMult = {{ esp.xp.mult | fixed(2) }}, vanilla 3%).
+            files:
+              - NHWR_Opt_GMST_Experience.esp
+
+      - name: "DirectHit Armor Config (Optional)"
+        type: SelectExactlyOne
+        plugins:
+          - name: "Include DirectHit {{ directhit.armor_mult | mult(1) }} Config (DirectHit.ini)"
+            folder: "05_Opt_DirectHit"
+            type: Recommended
+            description: >-
+              Installs F4SE/Plugins/DirectHit.ini (fArmorMultiplier={{ directhit.armor_mult | fixed(1) }},
+              fArmorTypedMultiplier={{ directhit.armor_typed_mult | fixed(1) }}, iPowerArmorNegation={{ directhit.pa_negation }})
+              calibrated for NHWR + NHHR. Harmless if DirectHit is not installed; load NHWR below DirectHit if using it.
+            files:
+              - F4SE/Plugins/DirectHit.ini
+
+          - name: "Skip DirectHit.ini (Vanilla Summed Armor / Keep Existing DirectHit.ini)"
+            type: Optional
+            description: >-
+              Does not install DirectHit.ini. Choose this if you use Fallout 4's vanilla summed armor without DirectHit
+              or want to keep your own custom DirectHit.ini untouched.
+            files: []
