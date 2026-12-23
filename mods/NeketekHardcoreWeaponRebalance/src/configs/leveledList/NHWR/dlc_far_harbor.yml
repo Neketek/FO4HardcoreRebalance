@@ -1,0 +1,359 @@
+# Optional Far Harbor Commonwealth Leveled List Distribution (RobCo Patcher)
+# Injects Far Harbor (DLCCoast.esm) weapon, melee, ammo, and Trapper Armor sub-lists into
+# Commonwealth NPCs, vendors, ammo boxes, and loot containers.
+#
+# Rules & engine safety:
+# - Never touches LGND_* legendary lists (DLCCoast startup quest already injects them).
+# - Keeps Marine Armor, Vim!, Far Harbor Sludgepaks, and all uniques/quest gear exclusive to Far Harbor.
+# - Target lists lacking AllLevels<=PC (LLI_Raider_Weapons, LLI_Gunner_Auto, LLI_Vendor_Armor_Helmets)
+#   strictly match existing vanilla level tiers so vanilla gear is never eclipsed.
+
+dlc_name: "Far Harbor"
+dlc_plugin: "DLCCoast.esm"
+summary: "Lever-Action Rifle, Radium Rifle, Harpoon Gun, Meat/Pole Hooks, .45-70 & Harpoon ammo, and Trapper Armor"
+
+sections:
+  - name: "1. RANGED WEAPONS — NPC FACTIONS & DUNGEON LOOT"
+    note: "All injected Far Harbor firearms carry their own WEAP.LNAM ammo lists and OMOD templates."
+    rules:
+      - comment: "Raider Weapons ([Each] only — matched strictly to vanilla Lv 14 / 28 tiers)"
+        targets:
+          - Fallout4.esm|0005E8E5  # LLI_Raider_Weapons
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 14
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
+            level: 28
+            count: 1
+            chance_none: 0
+
+      - comment: "Raider Automatic Weapons"
+        targets:
+          - Fallout4.esm|0023D8CA  # LLI_Raider_Auto
+        add:
+          - form: DLCCoast.esm|0004080A  # DLC03_LL_RadiumRifle_Rifle_Auto
+            level: 20
+            count: 1
+            chance_none: 0
+
+      - comment: "Raider Boss Weapons"
+        targets:
+          - Fallout4.esm|0005F42F  # LLI_Raider_Weapons_Boss
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 14
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
+            level: 18
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner Semi-Auto & Boss Rifles"
+        targets:
+          - Fallout4.esm|000FD39E  # LLI_Gunner_SemiAuto
+          - Fallout4.esm|00247551  # LLI_Gunner_SemiAuto_Boss
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 18
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|0004080B  # DLC03_LL_RadiumRifle_Rifle_SemiAuto
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner Automatic Weapons (no All<=PC — matched strictly to vanilla Lv 25 tier)"
+        targets:
+          - Fallout4.esm|000FD39F  # LLI_Gunner_Auto
+        add:
+          - form: DLCCoast.esm|0004080A  # DLC03_LL_RadiumRifle_Rifle_Auto
+            level: 25
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner Snipers"
+        targets:
+          - Fallout4.esm|00232869  # LLI_Gunner_Sniper
+        add:
+          - form: DLCCoast.esm|0004A655  # DLC03_LL_LeverGun_Sniper
+            level: 20
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|0004080E  # DLC03_LL_RadiumRifle_Sniper
+            level: 28
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner High-Tier Weapons"
+        targets:
+          - Fallout4.esm|000FD3A7  # LLI_Gunner_Weapon_High
+        add:
+          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
+            level: 20
+            count: 1
+            chance_none: 0
+
+      - comment: "Commonwealth Children of Atom (Radium Rifles alongside Gamma Guns at Lv 14+)"
+        targets:
+          - Fallout4.esm|00188A73  # LL_GammaGun
+        add:
+          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
+            level: 14
+            count: 1
+            chance_none: 0
+
+      - comment: "General Long Guns & Raider Long Guns (chests, safes, containers)"
+        targets:
+          - Fallout4.esm|000673A1  # LL_Weapons_Guns_Long
+          - Fallout4.esm|0018DFE3  # LL_Weapons_Guns_Raider_Long
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 14
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
+            level: 20
+            count: 1
+            chance_none: 0
+
+      - comment: "Dungeon Boss Trunk Weapons (Harpoon Gun also rolls via LLC_Vendor_Weapon_Heavy)"
+        targets:
+          - Fallout4.esm|000673AF  # LL_Weapon_Any_Boss
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 14
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
+            level: 18
+            count: 1
+            chance_none: 0
+
+  - name: "2. RANGED WEAPONS — COMMONWEALTH VENDORS"
+    note: "General stores pick randomly; Specialty Gun stores use UseAll so chanceNone tunes stock rarity."
+    rules:
+      - comment: "General Store Firearms"
+        targets:
+          - Fallout4.esm|002049DD  # LL_Vendor_Weapon_GunGeneralStore
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 12
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|00040810  # DLC03_LLW_Vendor_RadiumRifle
+            level: 18
+            count: 1
+            chance_none: 0
+
+      - comment: "Specialty Weapon Vendors (UseAll — 60-65% stock chance per restock)"
+        targets:
+          - Fallout4.esm|0008531F  # LL_Vendor_Weapon_GunSpecialty
+        add:
+          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
+            level: 12
+            count: 1
+            chance_none: 35
+          - form: DLCCoast.esm|00040810  # DLC03_LLW_Vendor_RadiumRifle
+            level: 18
+            count: 1
+            chance_none: 40
+
+      - comment: "Heavy Weapon Vendors & Boss Chests (Harpoon Gun alongside Flamer/Minigun)"
+        targets:
+          - Fallout4.esm|00085320  # LLC_Vendor_Weapon_Heavy
+        add:
+          - form: DLCCoast.esm|00020C4C  # DLC03_LL_HarpoonGun
+            level: 18
+            count: 1
+            chance_none: 0
+
+  - name: "3. MELEE WEAPONS — NPCs, LOOT & VENDORS"
+    note: "Meat Hook (Lv 1) and Pole Hook (Lv 15) via Far Harbor's Hooks sub-list."
+    rules:
+      - comment: "Raider Melee, All Melee Loot & Melee Vendors"
+        targets:
+          - Fallout4.esm|00249D84  # LLI_Raider_Melee_Simple
+          - Fallout4.esm|00249D85  # LLI_Raider_Melee_Standard
+          - Fallout4.esm|001CA7E3  # LL_Weapon_Melee_All
+          - Fallout4.esm|00153515  # LL_Vendor_Weapon_Melee
+          - Fallout4.esm|00075791  # LLI_Vendor_Melee_Basic
+        add:
+          - form: DLCCoast.esm|00020C47  # DLC03_LL_Hooks
+            level: 1
+            count: 1
+            chance_none: 0
+
+  - name: "4. FAR HARBOR AMMO (.45-70 & HARPOON) — VENDORS, LOOT & SCROUNGER"
+    note: "Matches vanilla vendor UseAll stack sizes and Scrounger per-round counts."
+    rules:
+      - comment: "General Store Vendor Ammo (UseAll)"
+        targets:
+          - Fallout4.esm|001FE31C  # LLI_Vendor_Ammo_Base
+        add:
+          - form: DLCCoast.esm|00042E73  # DLC03_LL_Ammo_4570
+            level: 12
+            count: 4
+            chance_none: 0
+          - form: DLCCoast.esm|00010B84  # DLC03_LL_Ammo_Harpoon
+            level: 15
+            count: 2
+            chance_none: 0
+
+      - comment: "Weapon Store Vendor Ammo (UseAll)"
+        targets:
+          - Fallout4.esm|001FE31D  # LLI_Vendor_Ammo_WeaponStore
+        add:
+          - form: DLCCoast.esm|00042E73  # DLC03_LL_Ammo_4570
+            level: 12
+            count: 6
+            chance_none: 0
+          - form: DLCCoast.esm|00010B84  # DLC03_LL_Ammo_Harpoon
+            level: 15
+            count: 3
+            chance_none: 0
+
+      - comment: "Basic Vendor Ammo (UseAll)"
+        targets:
+          - Fallout4.esm|0007580A  # LLI_Vendor_Ammo_Basic
+        add:
+          - form: DLCCoast.esm|00042E73  # DLC03_LL_Ammo_4570
+            level: 12
+            count: 4
+            chance_none: 0
+
+      - comment: "High-Level Vendor Ammo Pool"
+        targets:
+          - Fallout4.esm|00225A56  # LLI_Vendor_Ammo_HighLevelAmmo
+        add:
+          - form: DLCCoast.esm|00042E73  # DLC03_LL_Ammo_4570
+            level: 1
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|00010B84  # DLC03_LL_Ammo_Harpoon
+            level: 1
+            count: 1
+            chance_none: 0
+
+      - comment: "Rare Vendor Ammo & Rare Ammo Loot (Harpoons alongside Railway Spikes)"
+        targets:
+          - Fallout4.esm|0007580B  # LLI_Vendor_Ammo_Rare
+          - Fallout4.esm|0018ABE3  # LL_Ammo_RareTypes
+          - Fallout4.esm|0018F659  # LL_Ammo_ShopRareTypes
+        add:
+          - form: DLCCoast.esm|00010B84  # DLC03_LL_Ammo_Harpoon
+            level: 15
+            count: 2
+            chance_none: 0
+
+      - comment: "Commonwealth Ammo Boxes, Containers & Raider Ammo Loot"
+        targets:
+          - Fallout4.esm|0006738B  # LL_Ammo_Any
+          - Fallout4.esm|0006738C  # LL_Ammo_Any_25
+          - Fallout4.esm|0006738D  # LL_Ammo_Any_50
+          - Fallout4.esm|0006738E  # LL_Ammo_Any_75
+          - Fallout4.esm|00087926  # LL_Ammo_Any_Same
+          - Fallout4.esm|0018DFE2  # LL_Ammo_Any_Raider
+          - Fallout4.esm|0018DFE0  # LL_Ammo_Any_Same_Raider
+        add:
+          - form: DLCCoast.esm|00042E73  # DLC03_LL_Ammo_4570
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Scrounger Perk Bonus Ammo (direct AMMO count x6 matching vanilla .308/.44)"
+        targets:
+          - Fallout4.esm|0005859B  # LLE_Perk_Scrounger100
+          - Fallout4.esm|001081B9  # LLE_Perk_ScroungerSmall
+        add:
+          - form: DLCCoast.esm|0002C8B1  # DLC03_Ammo4570
+            level: 12
+            count: 6
+            chance_none: 0
+
+  - name: "5. TRAPPER ARMOR — PIECEMEAL RAIDERS, CHESTS & VENDORS"
+    note: "Medium (Lv 1) and Heavy (Lv 30) Trapper Armor + Coastal/Hunter headgear. Marine Armor stays Far Harbor exclusive."
+    rules:
+      - comment: "Piecemeal Armor — Left Arm"
+        targets:
+          - Fallout4.esm|0007BB10  # LL_Armor_Piecemeal_ArmLeft
+        add:
+          - form: DLCCoast.esm|00010B8F  # DLC03_LL_Armor_Trapper_ArmLeft
+            level: 10
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Right Arm"
+        targets:
+          - Fallout4.esm|0007BB11  # LL_Armor_Piecemeal_ArmRight
+        add:
+          - form: DLCCoast.esm|00010B94  # DLC03_LL_Armor_Trapper_ArmRight
+            level: 10
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Left Leg"
+        targets:
+          - Fallout4.esm|0007BB12  # LL_Armor_Piecemeal_LegLeft
+        add:
+          - form: DLCCoast.esm|00010B99  # DLC03_LL_Armor_Trapper_LegLeft
+            level: 10
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Right Leg"
+        targets:
+          - Fallout4.esm|0007BB13  # LL_Armor_Piecemeal_LegRight
+        add:
+          - form: DLCCoast.esm|00010B9E  # DLC03_LL_Armor_Trapper_LegRight
+            level: 10
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Torso"
+        targets:
+          - Fallout4.esm|0007BB0F  # LL_Armor_Piecemeal_Torso
+        add:
+          - form: DLCCoast.esm|00010BA3  # DLC03_LL_Armor_Trapper_Torso
+            level: 10
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Helmets (All<=PC|Each)"
+        targets:
+          - Fallout4.esm|001A72C9  # LL_Armor_Piecemeal_Helmets
+        add:
+          - form: DLCCoast.esm|0004FA89  # DLC03_Armor_Trapper_Coastal_Helmet
+            level: 10
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|000540FC  # DLC03_Armor_Trapper_Hunter_Hood
+            level: 10
+            count: 1
+            chance_none: 0
+
+      - comment: "Vendor Helmets ([Each] only — matched strictly to vanilla Lv 1 tier)"
+        targets:
+          - Fallout4.esm|0009C2AD  # LLI_Vendor_Armor_Helmets
+        add:
+          - form: DLCCoast.esm|0004FA89  # DLC03_Armor_Trapper_Coastal_Helmet
+            level: 1
+            count: 1
+            chance_none: 0
+          - form: DLCCoast.esm|000540FC  # DLC03_Armor_Trapper_Hunter_Hood
+            level: 1
+            count: 1
+            chance_none: 0
+
+      - comment: "General Armor Loot & Armor Vendors"
+        targets:
+          - Fallout4.esm|0009AC3F  # LL_Armor_Any
+          - Fallout4.esm|00240100  # LL_Vendor_Armor
+          - Fallout4.esm|00240101  # LL_Vendor_Armor_50
+        add:
+          - form: DLCCoast.esm|00010B8D  # DLC03_LL_Armor_Trapper_Any
+            level: 10
+            count: 1
+            chance_none: 0

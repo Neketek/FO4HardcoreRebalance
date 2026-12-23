@@ -1,0 +1,21 @@
+// =============================================================================
+// Neketek Hardcore Weapon Rebalance - Optional {{ dlc_name }} Commonwealth Distribution (RobCo Patcher)
+// Auto-generated from {{ _meta.config }} + {{ _meta.template }}
+// =============================================================================
+// Distributes {{ dlc_name }} ({{ dlc_plugin }}) sub-lists across Commonwealth NPCs,
+// vendors, and loot containers: {{ summary }}
+// ({{ total_rules }} rules, {{ total_injections }} sub-list injections; zero ESP edits, zero uniques).
+// Requires RobCo_Patcher.ini: iEnableLeveledListPatching=1.
+// =============================================================================
+{% for section in sections %}
+
+// -----------------------------------------------------------------------------
+// {{ section.name }}
+// {{ section.note }}
+// -----------------------------------------------------------------------------
+{% for rule in section.rules %}
+
+// {{ rule.comment }}
+filterByLLs={{ rule.targets | comma }}:addToLLs={{ rule.entries | comma }}
+{% endfor %}
+{% endfor %}

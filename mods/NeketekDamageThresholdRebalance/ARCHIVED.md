@@ -12,7 +12,7 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
 ## Missing Override Files (Required Before Re-Enabling `NDTR`)
 
 1. **`NHHR` Creature & NPC DR/ER Override (RobCo INI — missing)**
-   - **Why needed:** Base `NHHR` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` + `health_table.compute.config.yml`) now uses vanilla summed-armor DR/ER tiers (`0 / 15–20 / 25–40 / 40–70 / 65–115 / 120–160`). Under 1:1 DT, those values are far too high (e.g., Protectrons at `65` DT would block `.308`; Vertibirds at `160` DT would block `.50 BMG`).
+   - **Why needed:** Base `NHHR` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` + `health_table.compute.config.yml`) now uses vanilla summed-armor DR/ER tiers (`0 / 15–20 / 25–40 / 40–75 / 65–115 / 120–160`, including fortified turrets at `35–75` DR / `25–50` ER). Under 1:1 DT, those values are far too high (e.g., Protectrons at `65` DT would block `.308`; Vertibirds at `160` DT would block `.50 BMG`).
    - **What to override:** Ship an `NDTR`-owned RobCo NPC INI loading after `NHHR/npcs.ini` restoring DT-calibrated innate DR/ER tiers (`0 / 5 / 15 / 20–30 / 45`).
    - **Reference snapshot:** Git commits `735d212` / `fa3960e` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` & `health_table.compute.config.yml`).
 

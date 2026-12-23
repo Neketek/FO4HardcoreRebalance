@@ -8,7 +8,7 @@ single shared SemVer version (`v<ver>`):
   2. Verify every mod has its release changelog (`changelogs/<ModName>_<ver>.changelog.txt`)
      and Nexus description (`NEXUS_DESCRIPTION.bbcode.txt`).
   3. Run all verification gates (RobCo `--check`, docs `--check`, ESP `--check`, Ruff lint/format,
-     and all 5 validators under `analysis/validate/`).
+     and all 6 validators under `analysis/validate/`).
   4. Commit pending release changes (if any) and create annotated Git tag `v<ver>`.
   5. Package all three mods into `dist/`, placing `<ModName>-v<ver>.zip`,
      `<ModName>-v<ver>.changelog.txt`, and `<ModName>-v<ver>.description.bbcode.txt`

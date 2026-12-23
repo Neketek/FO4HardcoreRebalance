@@ -15,19 +15,17 @@ races:
   - { name: "Bloodbugs", tier: "Small", hp: 0.4, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Bloodworms", tier: "Small", hp: 0.4, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Dogmeat", tier: "Small", hp: 0.4, dr: 0.0, er: 0.0, leveled: false }
-  - { name: "Turrets (Bubble / Ceiling)", tier: "Robot/Tech", hp: 0.4, dr: 30.0, er: 0.0, leveled: true }
   - { name: "Eyebots", tier: "Robot/Tech", hp: 0.6, dr: 30.0, er: 0.0, leveled: false }
   - { name: "Mole Rats", tier: "Small", hp: 0.6, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Rad-Rats", tier: "Small", hp: 0.6, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Stingwings", tier: "Small", hp: 0.6, dr: 15.0, er: 15.0, leveled: true }
   - { name: "Rad-Ants", tier: "Small", hp: 0.7, dr: 15.0, er: 15.0, leveled: true }
   - { name: "Raider / Guard Dogs", tier: "Small", hp: 0.7, dr: 0.0, er: 0.0, leveled: true }
+  - { name: "Turrets (Bubble / Ceiling)", tier: "Robot/Tech", hp: 0.8, dr: 45.0, er: 30.0, leveled: true }
   - { name: "Animatronic Aliens", tier: "Robot/Tech", hp: 0.9, dr: 30.0, er: 0.0, leveled: true }
   - { name: "Mutated Wolves", tier: "Small", hp: 0.9, dr: 0.0, er: 10.0, leveled: true }
   - { name: "Synth Gen 1", tier: "Robot/Tech", hp: 0.9, dr: 30.0, er: 0.0, leveled: true }
   - { name: "Synth Gen 2", tier: "Robot/Tech", hp: 0.9, dr: 40.0, er: 0.0, leveled: true }
-  - { name: "Turrets (Tripod / Mounted)", tier: "Robot/Tech", hp: 0.9, dr: 55.0, er: 0.0, leveled: true }
-  - { name: "Turrets (Workshop / Settlement)", tier: "Robot/Tech", hp: 0.9, dr: 40.0, er: 0.0, leveled: true }
   - { name: "Vicious Dogs / Mongrels", tier: "Small", hp: 0.9, dr: 0.0, er: 10.0, leveled: true }
   - { name: "Humans & Non-Feral Ghouls", tier: "Humanoid", hp: 1.0, dr: 0.0, er: 0.0, leveled: true }
   - { name: "Lorenzo Cabot", tier: "Special", hp: 1.0, dr: 20.0, er: 50.0, leveled: false }
@@ -41,6 +39,8 @@ races:
   - { name: "Mr. Handys & Mr. Gutsies", tier: "Robot/Tech", hp: 1.7, dr: 65.0, er: 15.0, leveled: true }
   - { name: "Mutant Hounds", tier: "Medium", hp: 1.7, dr: 20.0, er: 20.0, leveled: true }
   - { name: "Robobrains", tier: "Robot/Tech", hp: 1.7, dr: 65.0, er: 15.0, leveled: true }
+  - { name: "Turrets (Tripod / Mounted)", tier: "Robot/Tech", hp: 1.8, dr: 75.0, er: 50.0, leveled: true }
+  - { name: "Turrets (Workshop / Settlement)", tier: "Robot/Tech", hp: 1.8, dr: 60.0, er: 40.0, leveled: true }
   - { name: "Feral Ghoul Glowing Ones", tier: "Humanoid", hp: 1.9, dr: 15.0, er: 30.0, leveled: true }
   - { name: "Assaultrons", tier: "Robot/Tech", hp: 2.1, dr: 85.0, er: 60.0, leveled: true }
   - { name: "Cave Crickets", tier: "Medium", hp: 2.1, dr: 35.0, er: 35.0, leveled: true }

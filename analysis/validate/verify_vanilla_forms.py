@@ -42,6 +42,7 @@ VANILLA_SIGS = (
     "GLOB",
     "GMST",
     "KYWD",
+    "LVLI",
     "MGEF",
     "NPC_",
     "OMOD",

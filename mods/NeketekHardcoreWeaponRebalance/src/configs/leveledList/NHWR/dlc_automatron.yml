@@ -1,0 +1,108 @@
+# Optional Automatron Commonwealth Leveled List Distribution (RobCo Patcher)
+# Injects Automatron (DLCRobot.esm) melee weapon and Robot Armor sub-lists into Commonwealth NPCs,
+# vendors, and loot containers.
+#
+# Rules & engine safety:
+# - Keeps quest/unique items (Tesla Rifle, Salvaged Assaultron Head, Mechanist's Armor, Tesla T-60)
+#   exclusive to Automatron quests and Rust Devil encounters.
+# - Target lists lacking AllLevels<=PC (LLI_Vendor_Armor_Helmets) match vanilla Lv 1 tier so vanilla
+#   helmets are never eclipsed (DLC01LL_Armor_Robot_Helm internally gates Robot helmets to Lv 11+).
+
+dlc_name: "Automatron"
+dlc_plugin: "DLCRobot.esm"
+summary: "Assaultron Blade, Mr. Handy Buzz Blade, and Light/Medium/Heavy Robot Armor + Helmets"
+
+sections:
+  - name: "1. MELEE WEAPONS — NPCs, LOOT & VENDORS"
+    note: "Assaultron Blade and Mr. Handy Buzz Blade via Automatron's melee sub-list."
+    rules:
+      - comment: "Standard Raider Melee, Gunner Melee, All Melee Loot & Melee Vendors"
+        targets:
+          - Fallout4.esm|00249D85  # LLI_Raider_Melee_Standard
+          - Fallout4.esm|00110042  # LLI_Gunner_Melee
+          - Fallout4.esm|001CA7E3  # LL_Weapon_Melee_All
+          - Fallout4.esm|00153515  # LL_Vendor_Weapon_Melee
+          - Fallout4.esm|002049DE  # LL_Vendor_Weapon_MeleeSpecialty
+          - Fallout4.esm|0014EAA7  # LLI_Vendor_Melee_Rare
+        add:
+          - form: DLCRobot.esm|0000E6D3  # DLC01LLI_BotRaider_Weapons_Melee
+            level: 15
+            count: 1
+            chance_none: 0
+
+  - name: "2. ROBOT ARMOR — PIECEMEAL RAIDERS, CHESTS & VENDORS"
+    note: "Light (Lv 1), Medium (Lv 24), and Heavy (Lv 39) Robot Armor per-slot and _Any sub-lists."
+    rules:
+      - comment: "Piecemeal Armor — Left Arm"
+        targets:
+          - Fallout4.esm|0007BB10  # LL_Armor_Piecemeal_ArmLeft
+        add:
+          - form: DLCRobot.esm|000102B6  # DLC01LL_Armor_Robot_ArmLeft
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Right Arm"
+        targets:
+          - Fallout4.esm|0007BB11  # LL_Armor_Piecemeal_ArmRight
+        add:
+          - form: DLCRobot.esm|000102BB  # DLC01LL_Armor_Robot_ArmRight
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Left Leg"
+        targets:
+          - Fallout4.esm|0007BB12  # LL_Armor_Piecemeal_LegLeft
+        add:
+          - form: DLCRobot.esm|000102C0  # DLC01LL_Armor_Robot_LegLeft
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Right Leg"
+        targets:
+          - Fallout4.esm|0007BB13  # LL_Armor_Piecemeal_LegRight
+        add:
+          - form: DLCRobot.esm|000102C4  # DLC01LL_Armor_Robot_LegRight
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Torso"
+        targets:
+          - Fallout4.esm|0007BB0F  # LL_Armor_Piecemeal_Torso
+        add:
+          - form: DLCRobot.esm|000102C8  # DLC01LL_Armor_Robot_Torso
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Helmets (All<=PC|Each)"
+        targets:
+          - Fallout4.esm|001A72C9  # LL_Armor_Piecemeal_Helmets
+        add:
+          - form: DLCRobot.esm|000102BC  # DLC01LL_Armor_Robot_Helm
+            level: 12
+            count: 1
+            chance_none: 0
+
+      - comment: "Vendor Helmets ([Each] only — matched to vanilla Lv 1 tier; Robot helmets gate internally at Lv 11)"
+        targets:
+          - Fallout4.esm|0009C2AD  # LLI_Vendor_Armor_Helmets
+        add:
+          - form: DLCRobot.esm|000102BC  # DLC01LL_Armor_Robot_Helm
+            level: 1
+            count: 1
+            chance_none: 0
+
+      - comment: "General Armor Loot & Armor Vendors"
+        targets:
+          - Fallout4.esm|0009AC3F  # LL_Armor_Any
+          - Fallout4.esm|00240100  # LL_Vendor_Armor
+          - Fallout4.esm|00240101  # LL_Vendor_Armor_50
+        add:
+          - form: DLCRobot.esm|000102B7  # DLC01LL_Armor_Robot_Any
+            level: 12
+            count: 1
+            chance_none: 0

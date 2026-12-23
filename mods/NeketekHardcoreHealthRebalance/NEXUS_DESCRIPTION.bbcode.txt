@@ -73,7 +73,7 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [list]
 [*]Strips [font=Courier New]PCLevelMult[/font] (sets fixed level 50) and disables [font=Courier New]AutoCalcStats[/font] globally (excluding the Player).
 [*]Normalizes Health, DR, and ER across all 63 vanilla + DLC races (humans, ghouls, super mutants, creatures, robots, turrets, vertibirds), Synth Coursers (including [font=Courier New]CompanionX6-88[/font] & Chase), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
-[*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER).
+[*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots stay weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and Assaultrons & Sentry Bots carry 45-65 ER).
 [*]Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 [/list]
 [*][font=Courier New]NHHR_Core_GMST.esp[/font] (Core ESL, zero NPC edits)
@@ -156,9 +156,9 @@ Using GCM alongside RobCo Patcher's stat recalculation can break Player Enduranc
 [*][b]Mr. Handys & Mr. Gutsies:[/b] 205-275 HP | 50-65 DR | 15 ER
 [*][b]Assaultrons:[/b] 255-340 HP | 65-85 DR | 45-60 ER
 [*][b]Sentry Bots:[/b] 685-915 HP | 90-115 DR | 50-65 ER
-[*][b]Turrets (Tripod / Mounted):[/b] 110-145 HP | 45-55 DR | 0 ER
-[*][b]Turrets (Bubble / Ceiling):[/b] 50-65 HP | 25-30 DR | 0 ER
-[*][b]Turrets (Workshop):[/b] 110-145 HP | 30-40 DR | 0 ER
+[*][b]Turrets (Tripod / Mounted):[/b] 220-290 HP | 60-75 DR | 40-50 ER
+[*][b]Turrets (Bubble / Ceiling):[/b] 100-130 HP | 35-45 DR | 25-30 ER
+[*][b]Turrets (Workshop):[/b] 220-290 HP | 45-60 DR | 30-40 ER
 [*][b]Vertibirds:[/b] 1035-1380 HP | 120-160 DR | 20-25 ER
 [/list]
 

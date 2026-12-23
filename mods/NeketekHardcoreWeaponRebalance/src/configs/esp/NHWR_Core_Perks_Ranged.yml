@@ -1,4 +1,4 @@
-description: "Core ranged proficiency perks (Gunslinger, Rifleman, Commando, Heavy Gunner; V.A.T.S. hit chance +5..25%, reload speed +10..50%, ESL-flagged, zero scripts)."
+description: "Core ranged proficiency perks (Gunslinger, Rifleman, Commando, Heavy Gunner; V.A.T.S. hit +1..5% / AP -1..5%, reload speed +10..50%, ESL-flagged, zero scripts)."
 
 # Per rank (percent values): accuracy = better accuracy, vats = V.A.T.S. hit chance bonus,
 # ap = V.A.T.S. AP cost reduction, range = range bonus, reload = reload speed bonus (conditional ability spell).
@@ -9,41 +9,41 @@ families:
     desc: "Non-automatic pistols have {accuracy}% better accuracy, +{vats}% V.A.T.S. hit chance, cost {ap}% less AP in V.A.T.S., have +{range}% range, and reload {reload}% faster."
     reload_spell: { formid: 0x01000800, edid: NHWR_AbReload_Gunslinger, full: Gunslinger Reload }  # new SPEL
     ranks:
-      - { edid: Gunslinger01, level: 0, accuracy: 10, vats: 5, ap: 10, range: 20, reload: 10 }
-      - { edid: Gunslinger02, level: 5, accuracy: 20, vats: 10, ap: 20, range: 40, reload: 20 }
-      - { edid: Gunslinger03, level: 10, accuracy: 30, vats: 15, ap: 30, range: 60, reload: 30 }
-      - { edid: Gunslinger04, level: 15, accuracy: 40, vats: 20, ap: 40, range: 80, reload: 40 }
-      - { edid: Gunslinger05, level: 20, accuracy: 50, vats: 25, ap: 50, range: 100, reload: 50 }
+      - { edid: Gunslinger01, level: 0, accuracy: 10, vats: 1, ap: 1, range: 20, reload: 10 }
+      - { edid: Gunslinger02, level: 5, accuracy: 20, vats: 2, ap: 2, range: 40, reload: 20 }
+      - { edid: Gunslinger03, level: 10, accuracy: 30, vats: 3, ap: 3, range: 60, reload: 30 }
+      - { edid: Gunslinger04, level: 15, accuracy: 40, vats: 4, ap: 4, range: 80, reload: 40 }
+      - { edid: Gunslinger05, level: 20, accuracy: 50, vats: 5, ap: 5, range: 100, reload: 50 }
 
   - name: Rifleman
     weapons: rifle_nonauto
     desc: "Non-automatic rifles have {accuracy}% better accuracy, +{vats}% V.A.T.S. hit chance, cost {ap}% less AP in V.A.T.S., have +{range}% range, and reload {reload}% faster."
     reload_spell: { formid: 0x01000801, edid: NHWR_AbReload_Rifleman, full: Rifleman Reload }  # new SPEL
     ranks:
-      - { edid: Rifleman01, level: 0, accuracy: 10, vats: 5, ap: 10, range: 10, reload: 10 }
-      - { edid: Rifleman02, level: 5, accuracy: 20, vats: 10, ap: 20, range: 20, reload: 20 }
-      - { edid: Rifleman03, level: 10, accuracy: 30, vats: 15, ap: 30, range: 30, reload: 30 }
-      - { edid: Rifleman04, level: 15, accuracy: 40, vats: 20, ap: 40, range: 40, reload: 40 }
-      - { edid: Rifleman05, level: 20, accuracy: 50, vats: 25, ap: 50, range: 50, reload: 50 }
+      - { edid: Rifleman01, level: 0, accuracy: 10, vats: 1, ap: 1, range: 10, reload: 10 }
+      - { edid: Rifleman02, level: 5, accuracy: 20, vats: 2, ap: 2, range: 20, reload: 20 }
+      - { edid: Rifleman03, level: 10, accuracy: 30, vats: 3, ap: 3, range: 30, reload: 30 }
+      - { edid: Rifleman04, level: 15, accuracy: 40, vats: 4, ap: 4, range: 40, reload: 40 }
+      - { edid: Rifleman05, level: 20, accuracy: 50, vats: 5, ap: 5, range: 50, reload: 50 }
 
   - name: Commando
     weapons: auto
     desc: "Automatic weapons have {accuracy}% better accuracy, +{vats}% V.A.T.S. hit chance, cost {ap}% less AP in V.A.T.S., have +{range}% range, and reload {reload}% faster."
     reload_spell: { formid: 0x01000802, edid: NHWR_AbReload_Commando, full: Commando Reload }  # new SPEL
     ranks:
-      - { edid: Commando01, level: 0, accuracy: 10, vats: 5, ap: 10, range: 10, reload: 10 }
-      - { edid: Commando02, level: 5, accuracy: 20, vats: 10, ap: 20, range: 20, reload: 20 }
-      - { edid: Commando03, level: 10, accuracy: 30, vats: 15, ap: 30, range: 30, reload: 30 }
-      - { edid: Commando04, level: 15, accuracy: 40, vats: 20, ap: 40, range: 40, reload: 40 }
-      - { edid: Commando05, level: 20, accuracy: 50, vats: 25, ap: 50, range: 50, reload: 50 }
+      - { edid: Commando01, level: 0, accuracy: 10, vats: 1, ap: 1, range: 10, reload: 10 }
+      - { edid: Commando02, level: 5, accuracy: 20, vats: 2, ap: 2, range: 20, reload: 20 }
+      - { edid: Commando03, level: 10, accuracy: 30, vats: 3, ap: 3, range: 30, reload: 30 }
+      - { edid: Commando04, level: 15, accuracy: 40, vats: 4, ap: 4, range: 40, reload: 40 }
+      - { edid: Commando05, level: 20, accuracy: 50, vats: 5, ap: 5, range: 50, reload: 50 }
 
   - name: Heavy Gunner
     weapons: heavy
     desc: "Heavy guns have {accuracy}% better accuracy, +{vats}% V.A.T.S. hit chance, cost {ap}% less AP in V.A.T.S., have +{range}% range, and reload {reload}% faster."
     reload_spell: { formid: 0x01000803, edid: NHWR_AbReload_HeavyGunner, full: Heavy Gunner Reload }  # new SPEL
     ranks:
-      - { edid: HeavyGunner01, level: 0, accuracy: 10, vats: 5, ap: 10, range: 10, reload: 10 }
-      - { edid: HeavyGunner02, level: 5, accuracy: 20, vats: 10, ap: 20, range: 20, reload: 20 }
-      - { edid: HeavyGunner03, level: 10, accuracy: 30, vats: 15, ap: 30, range: 30, reload: 30 }
-      - { edid: HeavyGunner04, level: 15, accuracy: 40, vats: 20, ap: 40, range: 40, reload: 40 }
-      - { edid: HeavyGunner05, level: 20, accuracy: 50, vats: 25, ap: 50, range: 50, reload: 50 }
+      - { edid: HeavyGunner01, level: 0, accuracy: 10, vats: 1, ap: 1, range: 10, reload: 10 }
+      - { edid: HeavyGunner02, level: 5, accuracy: 20, vats: 2, ap: 2, range: 20, reload: 20 }
+      - { edid: HeavyGunner03, level: 10, accuracy: 30, vats: 3, ap: 3, range: 30, reload: 30 }
+      - { edid: HeavyGunner04, level: 15, accuracy: 40, vats: 4, ap: 4, range: 40, reload: 40 }
+      - { edid: HeavyGunner05, level: 20, accuracy: 50, vats: 5, ap: 5, range: 50, reload: 50 }

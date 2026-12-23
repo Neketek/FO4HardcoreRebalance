@@ -13,9 +13,11 @@ from src.common.esp_constants import (
     EP_INCOMING_DAMAGE,
     EP_OUTGOING_DAMAGE,
     EP_VATS_AP_COST,
+    EP_VATS_HIT_CHANCE,
     PRKC_OWNER,
     PRKC_WEAPON_OR_SPELL,
     SPEL_PERK_DISARM,
+    TABS_OWNER_ONLY,
     TABS_OWNER_WEAPON_TARGET,
 )
 from src.common.esp_perks import (
@@ -37,6 +39,13 @@ class Builder(PerkBuilder):
             for i, r in enumerate(fam["ranks"]):
                 c0 = next_rank_conds(fids, i)
                 conds = {PRKC_OWNER: c0, PRKC_WEAPON_OR_SPELL: tab}
+                worn_conds = {PRKC_OWNER: c0 + WORN_EQUIPPED_CONDS[fam["equipped"]]}
+                vats_pct = r.get("vats", 0)
+                vats_ep = (
+                    ep_float(EP_VATS_HIT_CHANCE, EP_FN_MULTIPLY, TABS_OWNER_ONLY, 1.0 + vats_pct / 100.0, worn_conds)
+                    if vats_pct
+                    else []
+                )
                 effects = (
                     ep_float(
                         EP_OUTGOING_DAMAGE, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 + r["damage"] / 100.0, conds
@@ -53,8 +62,9 @@ class Builder(PerkBuilder):
                         EP_FN_MULTIPLY,
                         TABS_OWNER_WEAPON_TARGET,
                         1.0 - r["incoming"] / 100.0,
-                        {PRKC_OWNER: c0 + WORN_EQUIPPED_CONDS[fam["equipped"]]},
+                        worn_conds,
                     )
+                    + vats_ep
                     + ep_float(EP_VATS_AP_COST, EP_FN_MULTIPLY, TABS_OWNER_WEAPON_TARGET, 1.0 - r["ap"] / 100.0, conds)
                 )
                 if r["disarm"]:

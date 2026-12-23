@@ -158,6 +158,7 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "levels": [max(1, int(r["level"])) for r in iron_fist["ranks"]],
             "dmg": [int(r["damage"]) for r in iron_fist["ranks"]],
             "ap": [int(r["armor_pen"]) for r in iron_fist["ranks"]],
+            "vats": [int(r["vats"]) for r in iron_fist["ranks"]],
             "vats_ap": [int(r["ap"]) for r in iron_fist["ranks"]],
             "unarmed_inc": [int(r["incoming"]) for r in iron_fist["ranks"]],
             "melee_inc": [int(r["incoming"]) for r in big_leagues["ranks"]],
@@ -231,6 +232,7 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
         "action_boy": {
             "levels": [max(1, int(r["level"])) for r in ab_ranks],
             "ap": [int(r["max_ap"]) for r in ab_ranks],
+            "ap_nonzero": [int(r["max_ap"]) for r in ab_ranks if int(r["max_ap"]) > 0],
             "regen": [int(r["regen_pct"]) for r in ab_ranks],
         },
         "chems": {

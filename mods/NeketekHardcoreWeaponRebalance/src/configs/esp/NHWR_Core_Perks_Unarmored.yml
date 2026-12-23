@@ -15,7 +15,7 @@ toughness:
     - { form_id: 0x00065E5E, edid: Toughness05, level: 20, grants_ability: false, desc: "Gain +100 Damage and Energy Resistance while unarmored, or half when armored." }  # Toughness05 (Toughness)
 
 # Refractor: pure multiplicative incoming Energy damage reduction (dtEnergy weapon + spell/hazard entry points).
-# AbPerkRefractor is kept neutralized (zero effects) so existing saves do not retain leftover vanilla ER.
+# AbPerkRefractor is kept neutralized (zero effects) so vanilla ER does not apply.
 refractor:
   name: Refractor
   ability: 0x000CA9A0  # AbPerkRefractor (Refractor)

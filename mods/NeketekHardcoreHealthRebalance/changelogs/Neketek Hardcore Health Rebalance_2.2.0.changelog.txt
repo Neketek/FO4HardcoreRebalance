@@ -1,7 +1,11 @@
 Update Instructions:
-- Safe to skip if already on v2.1.0 (no gameplay or plugin changes).
+- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly using the built-in FOMOD installer). Newly spawned turrets get the updated durability immediately; already-loaded turrets update after cell respawn.
 
 Changes:
 - Unified version bump to match NHWR v2.2.0.
+- Buffed turret durability so fortified gun emplacements don't melt in 1-2 shots:
+  * Tripod / Mounted Turrets: 220-290 HP, 60-75 DR, 40-50 ER (was 110-145 HP, 45-55 DR, 0 ER).
+  * Workshop / Settlement Turrets: 220-290 HP, 45-60 DR, 30-40 ER (was 110-145 HP, 30-40 DR, 0 ER).
+  * Bubble / Ceiling Turrets: 100-130 HP, 35-45 DR, 25-30 ER (was 50-65 HP, 25-30 DR, 0 ER).
 - Added a built-in FOMOD installer (MO2 / Vortex) that always installs Core INIs and Core ESLs while letting you pick optional ESL modules (Locational Limbs, Life Giver, Medic) during installation.
 - Updated the Nexus description with collapsible technical sections and an Important note on unleveled damage scaling (including 0.34x-0.35x multiplier guidance when playing standalone without a damage normalization mod).

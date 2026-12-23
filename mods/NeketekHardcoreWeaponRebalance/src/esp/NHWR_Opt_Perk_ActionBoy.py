@@ -50,12 +50,17 @@ class Builder(PerkBuilder):
         base_rate = float(self.cfg["base_ap_regen_rate"])
         spit = vanilla_sub(vanilla_record("SPEL", spell["formid"]), "SPIT")
         effects: list[Effect] = []
+        # Keep AP-rate effects at indices 0..2 matching vanilla DLCCoast.esm AbPerkActionBoyGirl so mid-save
+        # installs/upgrades never bind a saved effect index to the wrong ActorValue MGEF, then append Max AP effects.
         for idx, rank in enumerate(self.cfg["ranks"]):
             conds = self._rank_conditions(rank_pairs, idx)
-            ap_bonus = float(rank["max_ap"])
             rate_bonus = base_rate * (float(rank["regen_pct"]) / 100.0)
-            effects.append(Effect(MGEF_FORTIFY_ACTION_POINTS, ap_bonus, conditions=conds))
             effects.append(Effect(MGEF_FORTIFY_ACTION_POINT_RATE, rate_bonus, conditions=conds))
+        for idx, rank in enumerate(self.cfg["ranks"]):
+            ap_bonus = float(rank["max_ap"])
+            if ap_bonus > 0:
+                conds = self._rank_conditions(rank_pairs, idx)
+                effects.append(Effect(MGEF_FORTIFY_ACTION_POINTS, ap_bonus, conditions=conds))
         return spel_record(spell["formid"], spell["edid"], spell["name"], spit, effects)
 
     def groups(self) -> list[tuple[str, list[bytes]]]:
@@ -93,9 +98,11 @@ class Builder(PerkBuilder):
         (ability,) = esp.records("SPEL")
         efids = [struct.unpack("<I", d)[0] for d in ability.all("EFID")]
         efits = [round(struct.unpack("<fII", d)[0], 4) for d in ability.all("EFIT")]
-        expected_efids = [MGEF_FORTIFY_ACTION_POINTS, MGEF_FORTIFY_ACTION_POINT_RATE] * len(ranks)
-        expected_efits = [
-            round(val, 4) for r in ranks for val in (float(r["max_ap"]), base_rate * float(r["regen_pct"]) / 100.0)
+        expected_efids = [MGEF_FORTIFY_ACTION_POINT_RATE] * len(ranks) + [
+            MGEF_FORTIFY_ACTION_POINTS for r in ranks if float(r["max_ap"]) > 0
+        ]
+        expected_efits = [round(base_rate * float(r["regen_pct"]) / 100.0, 4) for r in ranks] + [
+            round(float(r["max_ap"]), 4) for r in ranks if float(r["max_ap"]) > 0
         ]
         assert efids == expected_efids, f"EFID mismatch: {efids}"
         assert efits == expected_efits, f"EFIT mismatch: {efits}"

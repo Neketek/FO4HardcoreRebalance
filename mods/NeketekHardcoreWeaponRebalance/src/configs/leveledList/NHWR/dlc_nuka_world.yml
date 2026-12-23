@@ -1,0 +1,383 @@
+# Optional Nuka-World Commonwealth Leveled List Distribution (RobCo Patcher)
+# Injects Nuka-World (DLCNukaWorld.esm) weapon, melee, ammo, high-tier raider armor, rare Nuka-Cola,
+# and Calmex Silk sub-lists into Commonwealth NPCs, vendors, ammo boxes, and loot containers.
+#
+# Rules & engine safety:
+# - Never touches LGND_* legendary lists (DLCNukaWorld startup quest already injects them).
+# - Keeps all uniques/quest gear and novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball) exclusive to Nuka-World.
+# - Target lists lacking AllLevels<=PC (LLI_Raider_Weapons, LLI_Gunner_Auto, LLI_Vendor_Armor_Helmets,
+#   LL_Drink_NukaCola_80) strictly match existing vanilla level tiers so vanilla items are never eclipsed.
+
+dlc_name: "Nuka-World"
+dlc_plugin: "DLCNukaWorld.esm"
+summary: "Handmade Rifle, Western Revolver, Disciples Blade, 7.62mm ammo, Disciples/Operators/Pack Raider Armor, Rare Nuka-Colas & Calmex Silk"
+
+sections:
+  - name: "1. RANGED WEAPONS — NPC FACTIONS & DUNGEON LOOT"
+    note: "Handmade Rifle and Western Revolver carry their own WEAP.LNAM ammo lists and OMOD templates."
+    rules:
+      - comment: "Raider Weapons ([Each] only — matched strictly to vanilla Lv 22 / 28 tiers)"
+        targets:
+          - Fallout4.esm|0005E8E5  # LLI_Raider_Weapons
+        add:
+          - form: DLCNukaWorld.esm|0004F4DE  # DLC04_LL_Revolver
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
+            level: 28
+            count: 1
+            chance_none: 0
+
+      - comment: "Raider Automatic Weapons"
+        targets:
+          - Fallout4.esm|0023D8CA  # LLI_Raider_Auto
+        add:
+          - form: DLCNukaWorld.esm|00037893  # DLC04_LL_HandmadeGun_Rifle_Auto
+            level: 25
+            count: 1
+            chance_none: 0
+
+      - comment: "Raider Boss Weapons"
+        targets:
+          - Fallout4.esm|0005F42F  # LLI_Raider_Weapons_Boss
+        add:
+          - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner Semi-Auto & Boss Rifles"
+        targets:
+          - Fallout4.esm|000FD39E  # LLI_Gunner_SemiAuto
+          - Fallout4.esm|00247551  # LLI_Gunner_SemiAuto_Boss
+        add:
+          - form: DLCNukaWorld.esm|00037892  # DLC04_LL_HandmadeGun_Rifle_SemiAuto
+            level: 28
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner Automatic Weapons (no All<=PC — matched strictly to vanilla Lv 34 tier)"
+        targets:
+          - Fallout4.esm|000FD39F  # LLI_Gunner_Auto
+        add:
+          - form: DLCNukaWorld.esm|00037893  # DLC04_LL_HandmadeGun_Rifle_Auto
+            level: 34
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner Snipers"
+        targets:
+          - Fallout4.esm|00232869  # LLI_Gunner_Sniper
+        add:
+          - form: DLCNukaWorld.esm|00037891  # DLC04_LL_HandmadeGun_Rifle_Sniper
+            level: 30
+            count: 1
+            chance_none: 0
+
+      - comment: "Gunner High-Tier Weapons"
+        targets:
+          - Fallout4.esm|000FD3A7  # LLI_Gunner_Weapon_High
+        add:
+          - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
+            level: 28
+            count: 1
+            chance_none: 0
+
+      - comment: "Triggermen Pistols & General Short Guns (alongside .44 at Lv 22)"
+        targets:
+          - Fallout4.esm|0017412E  # LLI_Triggerman_Weapons_Pistol
+          - Fallout4.esm|000673B2  # LL_Weapons_Guns_Short
+        add:
+          - form: DLCNukaWorld.esm|0004F4DE  # DLC04_LL_Revolver
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "General Long Guns & Raider Long Guns (chests, safes, containers)"
+        targets:
+          - Fallout4.esm|000673A1  # LL_Weapons_Guns_Long
+          - Fallout4.esm|0018DFE3  # LL_Weapons_Guns_Raider_Long
+        add:
+          - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
+            level: 26
+            count: 1
+            chance_none: 0
+
+      - comment: "Dungeon Boss Trunk Weapons"
+        targets:
+          - Fallout4.esm|000673AF  # LL_Weapon_Any_Boss
+        add:
+          - form: DLCNukaWorld.esm|0004F4DE  # DLC04_LL_Revolver
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
+            level: 25
+            count: 1
+            chance_none: 0
+
+  - name: "2. RANGED WEAPONS — COMMONWEALTH VENDORS"
+    note: "General stores pick randomly; Specialty Gun stores use UseAll so chanceNone tunes stock rarity."
+    rules:
+      - comment: "General Store Firearms"
+        targets:
+          - Fallout4.esm|002049DD  # LL_Vendor_Weapon_GunGeneralStore
+        add:
+          - form: DLCNukaWorld.esm|0004F4DE  # DLC04_LL_Revolver
+            level: 18
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|0003788E  # DLC04_LLW_Vendor_HandmadeGun
+            level: 24
+            count: 1
+            chance_none: 0
+
+      - comment: "Specialty Weapon Vendors (UseAll — 60% stock chance per restock)"
+        targets:
+          - Fallout4.esm|0008531F  # LL_Vendor_Weapon_GunSpecialty
+        add:
+          - form: DLCNukaWorld.esm|0004F4DE  # DLC04_LL_Revolver
+            level: 18
+            count: 1
+            chance_none: 40
+          - form: DLCNukaWorld.esm|0003788E  # DLC04_LLW_Vendor_HandmadeGun
+            level: 24
+            count: 1
+            chance_none: 40
+
+  - name: "3. MELEE WEAPONS — NPCs, LOOT & VENDORS"
+    note: "Disciples Blade (Hatchets, Serrated, Knives, and Cutlass variants)."
+    rules:
+      - comment: "Standard Raider Melee, Gunner Melee, All Melee Loot & Melee Vendors"
+        targets:
+          - Fallout4.esm|00249D85  # LLI_Raider_Melee_Standard
+          - Fallout4.esm|00110042  # LLI_Gunner_Melee
+          - Fallout4.esm|001CA7E3  # LL_Weapon_Melee_All
+          - Fallout4.esm|00153515  # LL_Vendor_Weapon_Melee
+          - Fallout4.esm|002049DE  # LL_Vendor_Weapon_MeleeSpecialty
+          - Fallout4.esm|0014EAA7  # LLI_Vendor_Melee_Rare
+        add:
+          - form: DLCNukaWorld.esm|0002B0B8  # DLC04_LL_DisciplesBlade_Any
+            level: 15
+            count: 1
+            chance_none: 0
+
+  - name: "4. NUKA-WORLD AMMO (7.62mm) — VENDORS, LOOT & SCROUNGER"
+    note: "Matches vanilla vendor UseAll stack sizes and Scrounger per-round counts."
+    rules:
+      - comment: "General Store & Basic Vendor Ammo (UseAll)"
+        targets:
+          - Fallout4.esm|001FE31C  # LLI_Vendor_Ammo_Base
+          - Fallout4.esm|0007580A  # LLI_Vendor_Ammo_Basic
+        add:
+          - form: DLCNukaWorld.esm|00037895  # DLC04_LL_Ammo_HandmadeRound
+            level: 18
+            count: 8
+            chance_none: 0
+
+      - comment: "Weapon Store Vendor Ammo (UseAll)"
+        targets:
+          - Fallout4.esm|001FE31D  # LLI_Vendor_Ammo_WeaponStore
+        add:
+          - form: DLCNukaWorld.esm|00037895  # DLC04_LL_Ammo_HandmadeRound
+            level: 18
+            count: 14
+            chance_none: 0
+
+      - comment: "High-Level Vendor Ammo Pool"
+        targets:
+          - Fallout4.esm|00225A56  # LLI_Vendor_Ammo_HighLevelAmmo
+        add:
+          - form: DLCNukaWorld.esm|00037895  # DLC04_LL_Ammo_HandmadeRound
+            level: 1
+            count: 4
+            chance_none: 0
+
+      - comment: "Commonwealth Ammo Boxes, Containers & Raider Ammo Loot"
+        targets:
+          - Fallout4.esm|0006738B  # LL_Ammo_Any
+          - Fallout4.esm|0006738C  # LL_Ammo_Any_25
+          - Fallout4.esm|0006738D  # LL_Ammo_Any_50
+          - Fallout4.esm|0006738E  # LL_Ammo_Any_75
+          - Fallout4.esm|00087926  # LL_Ammo_Any_Same
+          - Fallout4.esm|0018DFE2  # LL_Ammo_Any_Raider
+          - Fallout4.esm|0018DFE0  # LL_Ammo_Any_Same_Raider
+        add:
+          - form: DLCNukaWorld.esm|00037895  # DLC04_LL_Ammo_HandmadeRound
+            level: 18
+            count: 1
+            chance_none: 0
+
+      - comment: "Scrounger Perk Bonus Ammo (direct AMMO count x12 matching vanilla .45/.50)"
+        targets:
+          - Fallout4.esm|0005859B  # LLE_Perk_Scrounger100
+          - Fallout4.esm|001081B9  # LLE_Perk_ScroungerSmall
+        add:
+          - form: DLCNukaWorld.esm|00037897  # DLC04_Ammo_HandmadeRound
+            level: 18
+            count: 12
+            chance_none: 0
+
+  - name: "5. NUKA-WORLD RAIDER ARMOR (DISCIPLES, OPERATORS & PACK)"
+    note: "Gated to Lv 22+ on Commonwealth piecemeal slots and armor vendors (no named boss pieces)."
+    rules:
+      - comment: "Piecemeal Armor — Left Arm"
+        targets:
+          - Fallout4.esm|0007BB10  # LL_Armor_Piecemeal_ArmLeft
+        add:
+          - form: DLCNukaWorld.esm|00026B83  # DLC04_LL_Armor_Disciples_ArmLeft
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287AE  # DLC04_LL_Armor_Operators_ArmLeft
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|0002744D  # DLC04_LL_Armor_Pack_ArmLeft
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Right Arm"
+        targets:
+          - Fallout4.esm|0007BB11  # LL_Armor_Piecemeal_ArmRight
+        add:
+          - form: DLCNukaWorld.esm|00026B7D  # DLC04_LL_Armor_Disciples_ArmRight
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287B4  # DLC04_LL_Armor_Operators_ArmRight
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00027453  # DLC04_LL_Armor_Pack_ArmRight
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Left Leg"
+        targets:
+          - Fallout4.esm|0007BB12  # LL_Armor_Piecemeal_LegLeft
+        add:
+          - form: DLCNukaWorld.esm|00026B75  # DLC04_LL_Armor_Disciples_LegLeft
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287BC  # DLC04_LL_Armor_Operators_LegLeft
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|0002745B  # DLC04_LL_Armor_Pack_LegLeft
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Right Leg"
+        targets:
+          - Fallout4.esm|0007BB13  # LL_Armor_Piecemeal_LegRight
+        add:
+          - form: DLCNukaWorld.esm|00026B6F  # DLC04_LL_Armor_Disciples_LegRight
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287C2  # DLC04_LL_Armor_Operators_LegRight
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00027461  # DLC04_LL_Armor_Pack_LegRight
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Armor — Torso"
+        targets:
+          - Fallout4.esm|0007BB0F  # LL_Armor_Piecemeal_Torso
+        add:
+          - form: DLCNukaWorld.esm|00026B69  # DLC04_LL_Armor_Disciples_Torso
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287C8  # DLC04_LL_Armor_Operators_Torso
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00027467  # DLC04_LL_Armor_Pack_Torso
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Piecemeal Helmets (All<=PC|Each)"
+        targets:
+          - Fallout4.esm|001A72C9  # LL_Armor_Piecemeal_Helmets
+        add:
+          - form: DLCNukaWorld.esm|00026B77  # DLC04_LL_Armor_Disciples_Helmet
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287BA  # DLC04_LL_Armor_Operators_Helmet
+            level: 22
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00027459  # DLC04_LL_Armor_Pack_Helmet
+            level: 22
+            count: 1
+            chance_none: 0
+
+      - comment: "Vendor Helmets ([Each] only — matched strictly to vanilla Lv 1 tier)"
+        targets:
+          - Fallout4.esm|0009C2AD  # LLI_Vendor_Armor_Helmets
+        add:
+          - form: DLCNukaWorld.esm|00026B77  # DLC04_LL_Armor_Disciples_Helmet
+            level: 1
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|000287BA  # DLC04_LL_Armor_Operators_Helmet
+            level: 1
+            count: 1
+            chance_none: 0
+          - form: DLCNukaWorld.esm|00027459  # DLC04_LL_Armor_Pack_Helmet
+            level: 1
+            count: 1
+            chance_none: 0
+
+      - comment: "General Armor Loot & Armor Vendors (1 balanced slot picking evenly across all 3 gangs)"
+        targets:
+          - Fallout4.esm|0009AC3F  # LL_Armor_Any
+          - Fallout4.esm|00240100  # LL_Vendor_Armor
+          - Fallout4.esm|00240101  # LL_Vendor_Armor_50
+        add:
+          - form: DLCNukaWorld.esm|00056C73  # DLC04_Nukacade_LL_Armor_Any
+            level: 22
+            count: 1
+            chance_none: 0
+
+  - name: "6. CONSUMABLES — RARE NUKA-COLA FLAVORS & CALMEX SILK"
+    note: "Dark, Grape, Orange, Quartz, Victory, Wild Nuka-Cola flavors + Calmex Silk."
+    rules:
+      - comment: "Commonwealth Nuka-Cola Machines ([Each] only — matched strictly to vanilla Lv 1 tier)"
+        targets:
+          - Fallout4.esm|00048361  # LL_Drink_NukaCola_80
+        add:
+          - form: DLCNukaWorld.esm|00046B5F  # DLC04_Trashcan_Sublist_NukaCola_Rare
+            level: 1
+            count: 1
+            chance_none: 0
+
+      - comment: "Non-Alcoholic Drink Vendors (60% chance for a rare Nuka-Cola flavor)"
+        targets:
+          - Fallout4.esm|000757B8  # LLI_Vendor_Drink_NonAlcohol_Basic
+        add:
+          - form: DLCNukaWorld.esm|00046B5F  # DLC04_Trashcan_Sublist_NukaCola_Rare
+            level: 1
+            count: 1
+            chance_none: 40
+
+      - comment: "Rare Chem Vendors (Calmex Silk alongside vanilla Calmex at Lv 15+)"
+        targets:
+          - Fallout4.esm|0007593E  # LLI_Vendor_Chems_Rare
+        add:
+          - form: DLCNukaWorld.esm|000418D1  # DLC04_Calmex
+            level: 15
+            count: 1
+            chance_none: 0

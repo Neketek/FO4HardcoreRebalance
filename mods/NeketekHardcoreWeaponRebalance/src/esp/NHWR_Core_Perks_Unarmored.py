@@ -82,12 +82,14 @@ class Builder(EspBuilder):
         spit = vanilla_sub(vanilla_record("SPEL", tough["ability"]), "SPIT")
         unarmored_conds = tuple(ctda(OP_EQ, 0.0, FN_WORN_HAS_KEYWORD, kw) for kw in ARMOR_KEYWORDS)
         effects: list[Effect] = []
-        for armored_gate in (False, True):
-            for idx, mag in enumerate(self.half_magnitudes):
-                conds = has_perk_conditions(ranks, idx, adjacent_only=True)
-                if armored_gate:
-                    conds = (*conds, *unarmored_conds)
-                for mgef in TOUGHNESS_EFFECTS:
+        # Keep indices 0..9 as AbFortifyResistDamage (1-to-1 with vanilla 0..4 and v2.1.0 0..9)
+        # and append AbFortifyResistEnergy at 10..19 so mid-save updates never shift DR onto ER.
+        for mgef in TOUGHNESS_EFFECTS:
+            for armored_gate in (False, True):
+                for idx, mag in enumerate(self.half_magnitudes):
+                    conds = has_perk_conditions(ranks, idx, adjacent_only=True)
+                    if armored_gate:
+                        conds = (*conds, *unarmored_conds)
                     effects.append(Effect(mgef, mag, conditions=conds))
         return spel_record(tough["ability"], tough["ability_edid"], tough["name"], spit, effects)
 
@@ -207,8 +209,9 @@ class Builder(EspBuilder):
         tough_rec = spels[tough["ability"]]
         tough_mags = [struct.unpack("<fII", d)[0] for d in tough_rec.all("EFIT")]
         tough_efids = [struct.unpack("<I", d)[0] for d in tough_rec.all("EFID")]
-        assert tough_mags == [m for m in self.half_magnitudes for _ in TOUGHNESS_EFFECTS] * 2
-        assert tough_efids == list(TOUGHNESS_EFFECTS) * (2 * len(self.half_magnitudes))
+        n_dr = 2 * len(self.half_magnitudes)
+        assert tough_mags == self.half_magnitudes * 4
+        assert tough_efids == [MGEF_RESIST_DAMAGE] * n_dr + [MGEF_RESIST_ENERGY] * n_dr
 
         assert spels[ref["ability"]].all("EFIT") == []
 

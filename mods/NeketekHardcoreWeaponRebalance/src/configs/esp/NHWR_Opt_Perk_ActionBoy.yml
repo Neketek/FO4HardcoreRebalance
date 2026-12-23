@@ -14,19 +14,19 @@ ability_spell:
 
 ranks:
   - level: 0
-    max_ap: 25
+    max_ap: 0
     regen_pct: 50
     boy_edid: ActionBoy01
     girl_edid: ActionGirl01
-    desc: "There's no time to waste! Gain +{max_ap} maximum Action Points and {regen_pct}% faster AP regeneration."
+    desc: "There's no time to waste! Your Action Points regenerate {regen_pct}% faster."
   - level: 8
-    max_ap: 50
+    max_ap: 25
     regen_pct: 75
     boy_edid: ActionBoy02
     girl_edid: ActionGirl02
     desc: "Gain +{max_ap} maximum Action Points and {regen_pct}% faster AP regeneration."
   - level: 16
-    max_ap: 75
+    max_ap: 50
     regen_pct: 100
     boy_edid: DLC03_ActionBoy03
     girl_edid: DLC03_ActionGirl03

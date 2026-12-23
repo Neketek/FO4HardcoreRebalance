@@ -66,23 +66,23 @@ better_criticals:
 concentrated_fire:
   name: Concentrated Fire
   ranks:
-    - { edid: ConcentratedFire01, level: 0, accuracy: 10.0,
-        desc: "Stay focused! In V.A.T.S. every attack on the same body part gains +10% accuracy." }
-    - { edid: ConcentratedFire02, level: 8, accuracy: 15.0,
+    - { edid: ConcentratedFire01, level: 0, accuracy: 5.0,
+        desc: "Stay focused! In V.A.T.S. every attack on the same body part gains +5% accuracy." }
+    - { edid: ConcentratedFire02, level: 8, accuracy: 10.0,
+        desc: "In V.A.T.S. every attack on the same body part gains +10% accuracy." }
+    - { edid: ConcentratedFire03, level: 16, accuracy: 15.0,
         desc: "In V.A.T.S. every attack on the same body part gains +15% accuracy." }
-    - { edid: ConcentratedFire03, level: 16, accuracy: 20.0,
-        desc: "In V.A.T.S. every attack on the same body part gains +20% accuracy." }
 
 # Gun-Fu: removes flat V.A.T.S. 2nd/3rd target damage multipliers; focuses on multi-target auto-crits + V.A.T.S. AP cost.
 gun_fu:
   name: Gun-Fu
   ranks:
-    - { edid: GunFu01, level: 0, crit_target: 5, ap: 10,
-        desc: "You've learned to apply ancient martial arts to gunplay! V.A.T.S. attacks cost 10% less AP, and you instantly do a Critical Hit against your fifth target and beyond." }
-    - { edid: GunFu02, level: 8, crit_target: 4, ap: 15,
-        desc: "V.A.T.S. attacks now cost 15% less AP, and you instantly do a Critical Hit against your fourth target and beyond." }
-    - { edid: GunFu03, level: 16, crit_target: 3, ap: 20,
-        desc: "V.A.T.S. attacks now cost 20% less AP, and you instantly do a Critical Hit against your third target and beyond." }
+    - { edid: GunFu01, level: 0, crit_target: 5, ap: 5,
+        desc: "You've learned to apply ancient martial arts to gunplay! V.A.T.S. attacks cost 5% less AP, and you instantly do a Critical Hit against your fifth target and beyond." }
+    - { edid: GunFu02, level: 8, crit_target: 4, ap: 10,
+        desc: "V.A.T.S. attacks now cost 10% less AP, and you instantly do a Critical Hit against your fourth target and beyond." }
+    - { edid: GunFu03, level: 16, crit_target: 3, ap: 15,
+        desc: "V.A.T.S. attacks now cost 15% less AP, and you instantly do a Critical Hit against your third target and beyond." }
 
 # Robotics Expert R2: removes the undocumented vanilla +40% outgoing damage bug vs Robots & Synths.
 robotics_expert_fix:

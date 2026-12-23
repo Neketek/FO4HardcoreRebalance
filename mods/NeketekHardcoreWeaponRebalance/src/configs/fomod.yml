@@ -30,7 +30,7 @@ steps:
             type: Recommended
             description: >-
               Reworks Action Boy / Action Girl across 3 ranks (Lv {{ esp.action_boy.levels | series('', ' / ') }}) to grant
-              {{ esp.action_boy.ap | series('+', '/') }} Max AP and +{{ esp.action_boy.regen | series('', '/', '%') }} AP regeneration for pure V.A.T.S. builds.
+              +{{ esp.action_boy.regen | series('', '/', '%') }} AP regeneration plus {{ esp.action_boy.ap_nonzero | series('+', '/') }} Max AP at Ranks 2-3 for pure V.A.T.S. builds.
               Requires Far Harbor (DLCCoast.esm).
             files:
               - NHWR_Opt_Perk_ActionBoy.esp
@@ -56,11 +56,54 @@ steps:
             files:
               - NHWR_Opt_GMST_Experience.esp
 
+      - name: "Optional DLC Commonwealth Distribution (RobCo Leveled-List INIs — Zero ESPs)"
+        type: SelectAny
+        plugins:
+          - name: "Automatron Distribution (dlc_automatron.ini)"
+            folder: "05_Opt_DLC_Automatron"
+            type: Optional
+            description: >-
+              Pure RobCo Patcher leveled-list patch (zero ESPs, zero Bashed Patch conflicts) distributing Automatron
+              (DLCRobot.esm) Assaultron Blade, Mr. Handy Buzz Blade, and Light/Medium/Heavy Robot Armor + Helmets
+              across Commonwealth Raiders, Gunners, vendors, and loot. Keeps quest/unique items (Tesla Rifle,
+              Salvaged Assaultron Head, Mechanist's Armor, Tesla T-60) exclusive to Automatron. Requires
+              iEnableLeveledListPatching=1 (RobCo default). Leave unchecked if you already use another DLC
+              leveled-list integration mod.
+            files:
+              - F4SE/Plugins/RobCo_Patcher/leveledList/NHWR/dlc_automatron.ini
+
+          - name: "Far Harbor Distribution (dlc_far_harbor.ini)"
+            folder: "06_Opt_DLC_FarHarbor"
+            type: Optional
+            description: >-
+              Pure RobCo Patcher leveled-list patch (zero ESPs, zero Bashed Patch conflicts) distributing Far Harbor
+              (DLCCoast.esm) Lever-Action Rifle, Radium Rifle (including Commonwealth Children of Atom at Lv 14+),
+              Harpoon Gun, Meat/Pole Hooks, .45-70 & Harpoon ammo (vendors, ammo boxes, Scrounger), and Medium/Heavy
+              Trapper Armor + headgear across Commonwealth NPCs, vendors, and loot. Keeps Marine Armor, Vim!,
+              Sludgepaks, and all uniques exclusive to Far Harbor. Requires iEnableLeveledListPatching=1 (RobCo
+              default). Leave unchecked if you already use another DLC leveled-list integration mod.
+            files:
+              - F4SE/Plugins/RobCo_Patcher/leveledList/NHWR/dlc_far_harbor.ini
+
+          - name: "Nuka-World Distribution (dlc_nuka_world.ini)"
+            folder: "07_Opt_DLC_NukaWorld"
+            type: Optional
+            description: >-
+              Pure RobCo Patcher leveled-list patch (zero ESPs, zero Bashed Patch conflicts) distributing Nuka-World
+              (DLCNukaWorld.esm) Handmade Rifle, Western Revolver, Disciples Blade, 7.62mm ammo (vendors, ammo boxes,
+              Scrounger), high-tier Disciples/Operators/Pack Raider Armor (Lv 22+), Rare Nuka-Cola flavors (machines
+              & vendors), and Calmex Silk (rare chem vendors) across Commonwealth NPCs, vendors, and loot. Keeps all
+              uniques and novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball) exclusive to Nuka-World. Requires
+              iEnableLeveledListPatching=1 (RobCo default). Leave unchecked if you already use another DLC
+              leveled-list integration mod.
+            files:
+              - F4SE/Plugins/RobCo_Patcher/leveledList/NHWR/dlc_nuka_world.ini
+
       - name: "DirectHit Armor Config (Optional)"
         type: SelectExactlyOne
         plugins:
           - name: "Include DirectHit {{ directhit.armor_mult | mult(1) }} Config (DirectHit.ini)"
-            folder: "05_Opt_DirectHit"
+            folder: "08_Opt_DirectHit"
             type: Recommended
             description: >-
               Installs F4SE/Plugins/DirectHit.ini (fArmorMultiplier={{ directhit.armor_mult | fixed(1) }},

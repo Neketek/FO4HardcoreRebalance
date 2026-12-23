@@ -195,27 +195,6 @@
       "er": 0
     },
     {
-      "name": "Turrets (Bubble / Ceiling)",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 0.4,
-        "dr": 30.0,
-        "er": 0.0
-      },
-      "leveled": true,
-      "hp_min": 50,
-      "hp_max": 65,
-      "hp": [
-        50,
-        65
-      ],
-      "dr": [
-        25,
-        30
-      ],
-      "er": 0
-    },
-    {
       "name": "Eyebots",
       "tier": "Robot/Tech",
       "relations": {
@@ -321,6 +300,30 @@
       "er": 0
     },
     {
+      "name": "Turrets (Bubble / Ceiling)",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 0.8,
+        "dr": 45.0,
+        "er": 30.0
+      },
+      "leveled": true,
+      "hp_min": 100,
+      "hp_max": 130,
+      "hp": [
+        100,
+        130
+      ],
+      "dr": [
+        35,
+        45
+      ],
+      "er": [
+        25,
+        30
+      ]
+    },
+    {
       "name": "Animatronic Aliens",
       "tier": "Robot/Tech",
       "relations": {
@@ -382,48 +385,6 @@
     },
     {
       "name": "Synth Gen 2",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 0.9,
-        "dr": 40.0,
-        "er": 0.0
-      },
-      "leveled": true,
-      "hp_min": 110,
-      "hp_max": 145,
-      "hp": [
-        110,
-        145
-      ],
-      "dr": [
-        30,
-        40
-      ],
-      "er": 0
-    },
-    {
-      "name": "Turrets (Tripod / Mounted)",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 0.9,
-        "dr": 55.0,
-        "er": 0.0
-      },
-      "leveled": true,
-      "hp_min": 110,
-      "hp_max": 145,
-      "hp": [
-        110,
-        145
-      ],
-      "dr": [
-        45,
-        55
-      ],
-      "er": 0
-    },
-    {
-      "name": "Turrets (Workshop / Settlement)",
       "tier": "Robot/Tech",
       "relations": {
         "hp": 0.9,
@@ -694,6 +655,54 @@
         65
       ],
       "er": 15
+    },
+    {
+      "name": "Turrets (Tripod / Mounted)",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 1.8,
+        "dr": 75.0,
+        "er": 50.0
+      },
+      "leveled": true,
+      "hp_min": 220,
+      "hp_max": 290,
+      "hp": [
+        220,
+        290
+      ],
+      "dr": [
+        60,
+        75
+      ],
+      "er": [
+        40,
+        50
+      ]
+    },
+    {
+      "name": "Turrets (Workshop / Settlement)",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 1.8,
+        "dr": 60.0,
+        "er": 40.0
+      },
+      "leveled": true,
+      "hp_min": 220,
+      "hp_max": 290,
+      "hp": [
+        220,
+        290
+      ],
+      "dr": [
+        45,
+        60
+      ],
+      "er": [
+        30,
+        40
+      ]
     },
     {
       "name": "Feral Ghoul Glowing Ones",

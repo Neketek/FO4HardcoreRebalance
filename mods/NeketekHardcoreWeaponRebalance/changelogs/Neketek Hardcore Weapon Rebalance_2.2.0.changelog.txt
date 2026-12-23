@@ -1,17 +1,58 @@
 Update Instructions:
-- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly).
+- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly using the built-in FOMOD installer).
 - Enable the new core NHWR_Core_GMST_VATS.esp ESL plugin.
-- Optional: enable NHWR_Opt_Perk_ActionBoy.esp if you want the Action Boy / Action Girl overhaul (requires Far Harbor / DLCCoast.esm).
-- Optional: enable NHWR_Opt_Chems.esp if you want the combat chem rebalance (requires Far Harbor & Nuka-World).
+- Optional: select and enable NHWR_Opt_Perk_ActionBoy.esp (requires Far Harbor / DLCCoast.esm), NHWR_Opt_Chems.esp (requires Far Harbor & Nuka-World), and/or any of the 3 per-DLC Commonwealth Distribution INIs (dlc_automatron.ini, dlc_far_harbor.ini, dlc_nuka_world.ini) in the FOMOD installer.
+- Mid-save Action Boy / Action Girl refresh (only if your save already had vanilla Action Boy/Girl before enabling NHWR_Opt_Perk_ActionBoy.esp): open console, paste the Remove line for your rank, close console for 1-2 seconds, then paste the Add line (for Action Girl, swap 0004D869 -> 0004D872, 00065DF5 -> 00065DF6, 03034E7F -> 03034E80; 03 is the standard DLCCoast.esm index with all DLCs, check "help DLC03_ActionBoy03 4" if missing earlier DLCs):
+  * 1 Rank:
+    Remove: player.removeperk 0004D869
+    Add:    player.addperk 0004D869
+  * 2 Ranks:
+    Remove: player.removeperk 00065DF5; player.removeperk 0004D869
+    Add:    player.addperk 0004D869; player.addperk 00065DF5
+  * 3 Ranks:
+    Remove: player.removeperk 03034E7F; player.removeperk 00065DF5; player.removeperk 0004D869
+    Add:    player.addperk 0004D869; player.addperk 00065DF5; player.addperk 03034E7F
+- Mid-save Toughness refresh (only if your save already had Toughness before v2.2.0 and you want the new Energy Resistance bonus immediately): open console, paste the Remove line for your rank, close console for 1-2 seconds, then paste the Add line:
+  * 1 Rank:
+    Remove: player.removeperk 0004A0AB
+    Add:    player.addperk 0004A0AB
+  * 2 Ranks:
+    Remove: player.removeperk 0004A0AE; player.removeperk 0004A0AB
+    Add:    player.addperk 0004A0AB; player.addperk 0004A0AE
+  * 3 Ranks:
+    Remove: player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB
+    Add:    player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF
+  * 4 Ranks:
+    Remove: player.removeperk 00065E5D; player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB
+    Add:    player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF; player.addperk 00065E5D
+  * 5 Ranks:
+    Remove: player.removeperk 00065E5E; player.removeperk 00065E5D; player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB
+    Add:    player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF; player.addperk 00065E5D; player.addperk 00065E5E
+- Mid-save Refractor refresh (only if your save already had Refractor before v2.2.0): BEFORE updating to v2.2.0, open console, paste the Remove line for your rank, save and quit; after updating to v2.2.0, load and paste the Add line:
+  * 1 Rank:
+    Remove: player.removeperk 000CA99D
+    Add:    player.addperk 000CA99D
+  * 2 Ranks:
+    Remove: player.removeperk 000CA99E; player.removeperk 000CA99D
+    Add:    player.addperk 000CA99D; player.addperk 000CA99E
+  * 3 Ranks:
+    Remove: player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D
+    Add:    player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F
+  * 4 Ranks:
+    Remove: player.removeperk 00065E4B; player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D
+    Add:    player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F; player.addperk 00065E4B
+  * 5 Ranks:
+    Remove: player.removeperk 00065E4C; player.removeperk 00065E4B; player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D
+    Add:    player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F; player.addperk 00065E4B; player.addperk 00065E4C
 
 Overview:
-This release covers a second bug-hunting pass, a dedicated V.A.T.S. build rebalance, an optional chem rebalance, and a final cleanup of flat outgoing gun-damage perks. This should be the final round of adjustments — all playstyles I checked play well and there are no glaring issues left.
+This release covers a second bug-hunting pass, a dedicated V.A.T.S. build rebalance, an optional chem rebalance, optional per-DLC Commonwealth distribution modules, a built-in FOMOD installer, and a final cleanup of flat outgoing gun-damage perks. This should be the final round of adjustments — all playstyles I checked play well and there are no glaring issues left.
 
 V.A.T.S. Rebalance:
-- Core V.A.T.S. rules (NHWR_Core_GMST_VATS.esp): lowered V.A.T.S. damage reduction from 90% to 50% and sped up target selection from 4% to 15% real-time speed.
-- Ranged Proficiency (Gunslinger, Rifleman, Commando, Heavy Gunner): added +5% to +25% V.A.T.S. hit chance across ranks 1-5.
-- V.A.T.S. & Crit perks: Better Criticals trimmed to +15%/+30%/+50% crit damage; Concentrated Fire is now pure consecutive accuracy (+10%/+15%/+20%, fixing vanilla R2's damage bug); Gun-Fu shifts to V.A.T.S. AP cost reduction and multi-target auto-crits.
-- Optional Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp): 3 ranks (Lv 1/8/16) granting +25/+50/+75 Max AP and +50%/+75%/+100% AP regeneration.
+- Core V.A.T.S. rules (NHWR_Core_GMST_VATS.esp): lowered V.A.T.S. damage reduction from 90% to 25% (New Vegas style) and set target-selection speed to 10% real-time (vs vanilla 4%).
+- Weapon Proficiency V.A.T.S. bonuses: Gunslinger, Rifleman, Commando, and Heavy Gunner tuned to +1%..+5% V.A.T.S. hit chance and -1%..-5% V.A.T.S. AP cost across ranks 1-5; Iron Fist and Big Leagues tuned to +5%..+25% V.A.T.S. hit chance and -5%..-25% V.A.T.S. AP cost.
+- V.A.T.S. & Crit perks: Better Criticals trimmed to +15%/+30%/+50% crit damage; Concentrated Fire is now pure consecutive accuracy (+5%/+10%/+15%, fixing vanilla R2's damage bug); Gun-Fu shifts to -5%/-10%/-15% V.A.T.S. AP cost and multi-target auto-crits.
+- Optional Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp): 3 ranks (Lv 1/8/16) granting +50%/+75%/+100% AP regeneration plus +25/+50 Max AP at Ranks 2-3.
 
 Optional Chem Rebalance (NHWR_Opt_Chems.esp):
 - Psycho family: replaced +25% gun/all-weapon damage with +25% melee/unarmed damage, +25% limb damage, and DR + ER (+50 Psycho, +75 Psycho Jet, +35 Psychotats).
@@ -31,5 +72,6 @@ Bug Fixes & Polish:
 - Fixed Robotics Expert Rank 2's undocumented vanilla +40% damage bug vs Robots & Synths.
 - Fixed Iron Fist unarmed DR exclusions for Nuka-World novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball).
 - Neutralized hidden incoming/outgoing damage multipliers on regular/radiant Minutemen and Nuka-World radiant Militia.
-- Added a built-in FOMOD installer (MO2 / Vortex) that always installs Core INIs and Core ESLs while letting you pick optional ESLs (Vehicles, Action Boy/Girl, Combat Chems, 2x XP) and whether to include DirectHit.ini.
+- Added a built-in FOMOD installer (MO2 / Vortex) that always installs Core INIs and Core ESLs while letting you pick optional ESLs (Vehicles, Action Boy/Girl, Combat Chems, 2x XP), optional per-DLC Commonwealth Distribution INIs (Automatron, Far Harbor, Nuka-World), and whether to include DirectHit.ini.
+- Added 3 optional pure RobCo Patcher DLC Commonwealth Distribution patches (leveledList/NHWR/dlc_automatron.ini, dlc_far_harbor.ini, dlc_nuka_world.ini) injecting proper Automatron, Far Harbor, and Nuka-World weapon, melee, ammo (.45-70, 7.62mm, Harpoon), armor (Robot, Trapper, high-tier Nuka-World Raider), rare Nuka-Cola, and Calmex Silk sub-lists into Commonwealth NPCs, vendors, and loot while keeping all uniques, Marine Armor, novelty guns, and regional Far Harbor drinks/chems exclusive to their DLCs.
 - Reorganized the Nexus description with collapsible technical sections, a dedicated V.A.T.S. Rebalance section, and an Optional Chem Rebalance section.

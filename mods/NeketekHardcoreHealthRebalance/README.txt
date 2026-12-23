@@ -134,9 +134,10 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
     anchor.
   * Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 =
     soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin
-    chitin, 40-70 = medium carapaces, standard robots & huge bosses, 65-115 = heavy military bots &
-    apex predators, 120-160 = Vertibird gunship hull; standard robots & turrets stay weak to energy
-    at 0-15 ER, while Assaultrons & Sentry Bots carry 45-65 ER).
+    chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 =
+    heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots stay
+    weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and Assaultrons & Sentry Bots
+    carry 45-65 ER).
   * Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks,
     radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 3. NHHR_Core_GMST.esp (Core ESL, zero NPC edits)
@@ -218,9 +219,9 @@ Synths, Robots, Turrets & Vertibirds
 - Mr. Handys & Mr. Gutsies: 205-275 HP | 50-65 DR | 15 ER
 - Assaultrons: 255-340 HP | 65-85 DR | 45-60 ER
 - Sentry Bots: 685-915 HP | 90-115 DR | 50-65 ER
-- Turrets (Tripod / Mounted): 110-145 HP | 45-55 DR | 0 ER
-- Turrets (Bubble / Ceiling): 50-65 HP | 25-30 DR | 0 ER
-- Turrets (Workshop): 110-145 HP | 30-40 DR | 0 ER
+- Turrets (Tripod / Mounted): 220-290 HP | 60-75 DR | 40-50 ER
+- Turrets (Bubble / Ceiling): 100-130 HP | 35-45 DR | 25-30 ER
+- Turrets (Workshop): 220-290 HP | 45-60 DR | 30-40 ER
 - Vertibirds: 1035-1380 HP | 120-160 DR | 20-25 ER
 
 DLC — Automatron
