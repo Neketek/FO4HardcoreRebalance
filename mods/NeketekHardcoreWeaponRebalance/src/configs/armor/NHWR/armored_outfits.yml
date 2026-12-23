@@ -67,3 +67,11 @@ groups:
       - DLCNukaWorld.esm|0002770C  # DLC04_Armor_Pack_Light_Helmet_MaskAndHat_05 (Pack Masked Helm)
       - DLCNukaWorld.esm|00027709  # DLC04_Armor_Pack_Light_Helmet_Mask_02 (Pack Carnival Mask)
       - DLCNukaWorld.esm|0002770A  # DLC04_Armor_Pack_Light_Helmet_Mask_03 (Pack Crow Mask)
+
+remove_groups:
+  - name: "Vanilla Unarmored Bugfixes (Remove Stray ObjectTypeArmor)"
+    note: "Wraparound Goggles (0 DR eyewear) + Gunner Guard Outfit & Athletic Outfit (plain DR 2 underarmors)"
+    armors:
+      - Fallout4.esm|000536C5  # Clothes_Metal_Shades (Wraparound Goggles)
+      - Fallout4.esm|00223CFA  # Armor_GunnerGuard_UnderArmor (Gunner Guard Outfit)
+      - Fallout4.esm|000AF0E4  # Armor_DCGuard_UnderArmor (Athletic Outfit)

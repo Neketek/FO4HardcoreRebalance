@@ -212,8 +212,9 @@ What's Included (Core Vanilla + DLC Only)
    2.0x).
 9. F4SE\Plugins\RobCo_Patcher\armor\NHWR\armored_outfits.ini — Tags 51 playable vanilla + DLC
    armored outfits and DLC armored helmets with ObjectTypeArmor (000F4AE9) so Toughness halves
-   consistently when wearing them. Plain clothes, Vault Suits, Grognak's Costume, Hazmat Suit, hats
-   & glasses remain unarmored.
+   consistently when wearing them, and strips Bethesda's stray ObjectTypeArmor tag from Wraparound
+   Goggles, Gunner Guard Outfit, and Athletic Outfit so plain clothes, underarmors, Vault Suits,
+   Grognak's Costume, Hazmat Suit, hats & glasses stay unarmored.
 10. F4SE\Plugins\RobCo_Patcher\leveledList\NHWR\dlc_automatron.ini, dlc_far_harbor.ini,
     dlc_nuka_world.ini (3 Optional FOMOD modules) — Pure RobCo leveled-list patches distributing
     Automatron, Far Harbor, and Nuka-World weapon, melee, ammo, armor, rare Nuka-Cola, and Calmex

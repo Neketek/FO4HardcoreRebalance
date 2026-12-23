@@ -4,10 +4,15 @@
 // =============================================================================
 // Tags all {{ total_armors }} playable vanilla + DLC armored outfits & helmets with
 // ObjectTypeArmor ({{ keyword_to_add }}) so Toughness treats them
-// as armor rather than plain clothing.
+// as armor rather than plain clothing, and strips stray ObjectTypeArmor
+// from {{ total_removed }} unarmored vanilla items (eyewear / plain underarmors).
 // =============================================================================
 {% for group in groups %}
 
 // {{ group.name }} ({{ group.armors | length }}): {{ group.note }}
 filterByArmors={{ group.armors | comma }}:keywordsToAdd={{ keyword_to_add }}
+{% endfor %}{% for group in remove_groups | default([]) %}
+
+// {{ group.name }} ({{ group.armors | length }}): {{ group.note }}
+filterByArmors={{ group.armors | comma }}:keywordsToRemove={{ keyword_to_add }}
 {% endfor %}

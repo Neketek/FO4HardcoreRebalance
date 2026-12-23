@@ -71,6 +71,7 @@ Bug Fixes & Polish:
 - Fixed Black Widow / Lady Killer V.A.T.S. accuracy so it applies to all body parts instead of headshots only.
 - Fixed Robotics Expert Rank 2's undocumented vanilla +40% damage bug vs Robots & Synths.
 - Fixed Iron Fist unarmed DR exclusions for Nuka-World novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball).
+- Fixed Bethesda's stray ObjectTypeArmor keyword on Wraparound Goggles (0 DR), Gunner Guard Outfit (2 DR), and Athletic Outfit (2 DR) so wearing them no longer halves Unarmored Toughness.
 - Neutralized hidden incoming/outgoing damage multipliers on regular/radiant Minutemen and Nuka-World radiant Militia.
 - Added a built-in FOMOD installer (MO2 / Vortex) that always installs Core INIs and Core ESLs while letting you pick optional ESLs (Vehicles, Action Boy/Girl, Combat Chems, 2x XP), optional per-DLC Commonwealth Distribution INIs (Automatron, Far Harbor, Nuka-World), and whether to include DirectHit.ini.
 - Added 3 optional pure RobCo Patcher DLC Commonwealth Distribution patches (leveledList/NHWR/dlc_automatron.ini, dlc_far_harbor.ini, dlc_nuka_world.ini) injecting proper Automatron, Far Harbor, and Nuka-World weapon, melee, ammo (.45-70, 7.62mm, Harpoon), armor (Robot, Trapper, high-tier Nuka-World Raider), rare Nuka-Cola, and Calmex Silk sub-lists into Commonwealth NPCs, vendors, and loot while keeping all uniques, Marine Armor, novelty guns, and regional Far Harbor drinks/chems exclusive to their DLCs.

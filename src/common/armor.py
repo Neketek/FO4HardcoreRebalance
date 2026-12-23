@@ -6,6 +6,7 @@ from typing import Any
 
 
 def transform_armored_outfits(cfg: dict[str, Any]) -> dict[str, Any]:
-    """Add total_armors count across all armor groups."""
+    """Add total_armors and total_removed counts across armor add/remove groups."""
     total = sum(len(g["armors"]) for g in cfg["groups"])
-    return {**cfg, "total_armors": total}
+    removed = sum(len(g["armors"]) for g in cfg.get("remove_groups", []))
+    return {**cfg, "total_armors": total, "total_removed": removed}
