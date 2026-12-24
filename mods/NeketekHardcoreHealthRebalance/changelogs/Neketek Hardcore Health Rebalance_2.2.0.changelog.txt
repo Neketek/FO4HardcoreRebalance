@@ -1,8 +1,16 @@
-Update Instructions:
-- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly using the built-in FOMOD installer). Existing turrets update after cell respawn.
+=== Update Instructions ===
 
-Changes (for exact values and full breakdowns, please read the mod description):
+- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly using the built-in FOMOD installer).
+- Existing turrets update after cell respawn.
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
 - Unified version bump to match NHWR v2.2.0.
-- Buffed Tripod, Workshop, and Bubble turret HP, DR, and ER so gun emplacements no longer melt in 1-2 shots.
-- Added a built-in FOMOD installer (Core INIs/ESLs + optional Locational Limbs, Life Giver, and Medic modules).
-- Updated the mod description with collapsible technical sections and standalone unleveled damage scaling guidance.
+
+- Turrets: buffed Tripod, Workshop, and Bubble turret HP, DR, and ER so gun emplacements no longer melt in 1-2 shots.
+
+- Installer: added a built-in FOMOD installer (Core INIs/ESLs + optional Locational Limbs, Life Giver, and Medic modules).
+
+- Documentation: updated the mod description with collapsible sections and standalone unleveled damage scaling guidance.

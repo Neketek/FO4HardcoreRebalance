@@ -1,30 +1,55 @@
-Update Instructions:
-- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly using the built-in FOMOD installer).
-- Enable the new core NHWR_Core_GMST_VATS.esp ESL plugin (and any optional modules you select in the FOMOD installer).
-- Mid-save perk refreshes (only if your existing save already had these perks before v2.2.0; each line shows Remove | Add — paste only one side at a time):
-  * Action Boy / Action Girl (if enabling NHWR_Opt_Perk_ActionBoy.esp — paste Remove, close console 1-2s, paste Add; for Action Girl swap 0004D869->0004D872, 00065DF5->00065DF6, 03034E7F->03034E80; 03 is DLCCoast.esm with all DLCs):
-    1 Rank:  player.removeperk 0004D869  |  player.addperk 0004D869
-    2 Ranks: player.removeperk 00065DF5; player.removeperk 0004D869  |  player.addperk 0004D869; player.addperk 00065DF5
-    3 Ranks: player.removeperk 03034E7F; player.removeperk 00065DF5; player.removeperk 0004D869  |  player.addperk 0004D869; player.addperk 00065DF5; player.addperk 03034E7F
-  * Toughness (to receive the new Energy Resistance bonus immediately — paste Remove, close console 1-2s, paste Add):
-    1 Rank:  player.removeperk 0004A0AB  |  player.addperk 0004A0AB
-    2 Ranks: player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE
-    3 Ranks: player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF
-    4 Ranks: player.removeperk 00065E5D; player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF; player.addperk 00065E5D
-    5 Ranks: player.removeperk 00065E5E; player.removeperk 00065E5D; player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF; player.addperk 00065E5D; player.addperk 00065E5E
-  * Refractor (BEFORE updating: paste Remove, save & quit; AFTER updating: load & paste Add):
-    1 Rank:  player.removeperk 000CA99D  |  player.addperk 000CA99D
-    2 Ranks: player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E
-    3 Ranks: player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F
-    4 Ranks: player.removeperk 00065E4B; player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F; player.addperk 00065E4B
-    5 Ranks: player.removeperk 00065E4C; player.removeperk 00065E4B; player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F; player.addperk 00065E4B; player.addperk 00065E4C
+=== Update Instructions ===
 
-Changes (for exact values and full breakdowns, please read the mod description):
-- This should be the final round of adjustments — all playstyles I checked play well and no glaring issues remain.
-- Added a built-in FOMOD installer (Core INIs/ESLs + optional ESLs, per-DLC distribution INIs, and DirectHit.ini).
-- V.A.T.S. rebalance: added core V.A.T.S. gameplay rules (NHWR_Core_GMST_VATS.esp), retuned ranged/melee proficiency V.A.T.S. bonuses, reworked Better Criticals / Concentrated Fire / Gun-Fu, and added optional Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp).
+- Safe to update mid-save over v2.1.0 (replace the mod folder cleanly using the built-in FOMOD installer).
+- Enable the new core NHWR_Core_GMST_VATS.esp ESL plugin, plus any optional modules you select in the FOMOD installer.
+
+
+--- Mid-Save Perk Refreshes (Existing Saves Only) ---
+Only needed if your save already had these perks before v2.2.0.
+Each rank lists Remove | Add — copy and paste only ONE side at a time.
+
+Action Boy / Action Girl (only if enabling NHWR_Opt_Perk_ActionBoy.esp):
+Paste Remove, close console for 1-2 seconds, then paste Add.
+(Action Girl IDs: swap 0004D869->0004D872, 00065DF5->00065DF6, 03034E7F->03034E80; 03 is standard DLCCoast.esm index.)
+
+  1 Rank:  player.removeperk 0004D869  |  player.addperk 0004D869
+  2 Ranks: player.removeperk 00065DF5; player.removeperk 0004D869  |  player.addperk 0004D869; player.addperk 00065DF5
+  3 Ranks: player.removeperk 03034E7F; player.removeperk 00065DF5; player.removeperk 0004D869  |  player.addperk 0004D869; player.addperk 00065DF5; player.addperk 03034E7F
+
+Toughness (to get the new Energy Resistance bonus immediately):
+Paste Remove, close console for 1-2 seconds, then paste Add.
+
+  1 Rank:  player.removeperk 0004A0AB  |  player.addperk 0004A0AB
+  2 Ranks: player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE
+  3 Ranks: player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF
+  4 Ranks: player.removeperk 00065E5D; player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF; player.addperk 00065E5D
+  5 Ranks: player.removeperk 00065E5E; player.removeperk 00065E5D; player.removeperk 0004A0AF; player.removeperk 0004A0AE; player.removeperk 0004A0AB  |  player.addperk 0004A0AB; player.addperk 0004A0AE; player.addperk 0004A0AF; player.addperk 00065E5D; player.addperk 00065E5E
+
+Refractor (remove BEFORE updating):
+BEFORE updating: paste Remove, save, and quit. AFTER updating: load and paste Add.
+
+  1 Rank:  player.removeperk 000CA99D  |  player.addperk 000CA99D
+  2 Ranks: player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E
+  3 Ranks: player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F
+  4 Ranks: player.removeperk 00065E4B; player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F; player.addperk 00065E4B
+  5 Ranks: player.removeperk 00065E4C; player.removeperk 00065E4B; player.removeperk 000CA99F; player.removeperk 000CA99E; player.removeperk 000CA99D  |  player.addperk 000CA99D; player.addperk 000CA99E; player.addperk 000CA99F; player.addperk 00065E4B; player.addperk 00065E4C
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+This should be the final round of adjustments — all playstyles I checked play well and no glaring issues remain.
+
+- Installer: added a built-in FOMOD installer (Core INIs/ESLs + optional ESLs, per-DLC distribution INIs, and DirectHit.ini).
+
+- V.A.T.S. Rebalance: added core V.A.T.S. gameplay rules (NHWR_Core_GMST_VATS.esp), retuned weapon proficiency V.A.T.S. bonuses, reworked Better Criticals / Concentrated Fire / Gun-Fu, and added optional Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp).
+
 - Optional Chem Rebalance (NHWR_Opt_Chems.esp): reworked Psycho, Med-X, Overdrive, Buffout, Calmex, Jet Fuel, and Agile Sludgepak to remove flat gun-damage multipliers, align defensive/AP chems, and fix vanilla's Fury bug.
-- Optional DLC Commonwealth Distribution: added 3 independent RobCo leveled-list INIs (Automatron, Far Harbor, Nuka-World) injecting DLC weapons, ammo, armor, and consumables across Commonwealth NPCs, vendors, and loot while keeping uniques and regional gear exclusive to their DLCs.
-- Perk reworks: Toughness now grants both DR and ER; Refractor converted to percentage Energy damage reduction; Survival Adrenaline, Danse, Preston, Deacon, Destroyer/Protector of Acadia, Awareness R2, Steady Aim R3, and Astoundingly Awesome Tales cleaned up to remove flat gun-damage multipliers.
-- Bug fixes: fixed Black Widow / Lady Killer V.A.T.S. accuracy (all body parts), Robotics Expert R2's vanilla bonus damage bug, Iron Fist exclusions for Nuka-World novelty guns, stray ObjectTypeArmor keywords on Wraparound Goggles / Gunner Guard Outfit / Athletic Outfit, and hidden Minutemen/Militia multipliers.
-- Reorganized the mod description with collapsible technical sections and dedicated V.A.T.S., Chem, and DLC Distribution sections.
+
+- Optional DLC Commonwealth Distribution: added 3 independent RobCo leveled-list INIs (Automatron, Far Harbor, Nuka-World) distributing DLC weapons, ammo, armor, and consumables across Commonwealth NPCs, vendors, and loot while keeping uniques and regional gear DLC-exclusive.
+
+- Perk Reworks: Toughness now grants both DR and ER; Refractor converted to percentage Energy damage reduction; Survival Adrenaline, Danse, Preston, Deacon, Destroyer/Protector of Acadia, Awareness R2, Steady Aim R3, and Astoundingly Awesome Tales cleaned up to remove flat gun-damage multipliers.
+
+- Bug Fixes: fixed Black Widow / Lady Killer V.A.T.S. accuracy (all body parts), Robotics Expert R2's vanilla bonus damage bug, Iron Fist exclusions for Nuka-World novelty guns, stray ObjectTypeArmor keywords on Wraparound Goggles / Gunner Guard Outfit / Athletic Outfit, and hidden Minutemen/Militia multipliers.
+
+- Documentation: reorganized the mod description with collapsible sections and dedicated V.A.T.S., Chem, and DLC Distribution sections.

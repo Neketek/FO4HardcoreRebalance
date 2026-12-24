@@ -1,6 +1,11 @@
-Update Instructions:
+=== Update Instructions ===
+
 - Safe to skip if already on v2.1.0 (no gameplay or balance changes).
 
-Changes (for full details, please read the mod description):
+
+=== Changes ===
+(For full details, please read the mod description.)
+
 - Unified version bump to match NHWR v2.2.0.
+
 - Minor comment cleanup in degenerate_dak_armored_outfits.ini and reorganized the mod description with collapsible sections.
