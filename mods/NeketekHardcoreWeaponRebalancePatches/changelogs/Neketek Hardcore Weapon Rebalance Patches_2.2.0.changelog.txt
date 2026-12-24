@@ -1,6 +1,6 @@
 Update Instructions:
 - Safe to skip if already on v2.1.0 (no gameplay or balance changes).
 
-Changes:
+Changes (for full details, please read the mod description):
 - Unified version bump to match NHWR v2.2.0.
-- Cleaned up stale Refractor comment wording in degenerate_dak_armored_outfits.ini and reorganized the Nexus description with collapsible technical sections.
+- Minor comment cleanup in degenerate_dak_armored_outfits.ini and reorganized the mod description with collapsible sections.
