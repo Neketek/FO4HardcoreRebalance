@@ -77,7 +77,7 @@ Vanilla Fallout 4 makes V.A.T.S. a near-paused god-mode shield (90% incoming dam
 [list]
 [*][b]V.A.T.S. Incoming Damage ([font=Courier New]NHWR_Core_GMST_VATS.esp[/font], Core):[/b] Raises [font=Courier New]fVATSPlayerDamageMult[/font] from vanilla [font=Courier New]0.10[/font] (90% damage reduction) to [font=Courier New]0.75[/font] (25% damage reduction / 75% incoming damage), removing panic-button immunity during V.A.T.S. attacks.
 [*][b]V.A.T.S. Target-Selection Speed ([font=Courier New]NHWR_Core_GMST_VATS.esp[/font], Core):[/b] Raises [font=Courier New]fVATSTimeMultTargetSelect[/font] from vanilla [font=Courier New]0.04[/font] (4% speed) to [font=Courier New]0.1[/font] (10% real-time speed) so target selection stays readable while keeping pressure up and shifting real incoming-damage risk to V.A.T.S. playback.
-[*][b]Weapon Proficiency V.A.T.S. Bonuses ([font=Courier New]NHWR_Core_Perks_Ranged.esp[/font] & [font=Courier New]NHWR_Core_Perks_Melee.esp[/font]):[/b] Gunslinger, Rifleman, Commando, and Heavy Gunner grant +1/2/3/4/5% V.A.T.S. hit chance and -1/2/3/4/5% V.A.T.S. AP cost across 5 ranks; Iron Fist and Big Leagues grant +5/10/15/20/25% V.A.T.S. hit chance and -5/10/15/20/25% V.A.T.S. AP cost.
+[*][b]Weapon Proficiency V.A.T.S. Bonuses ([font=Courier New]NHWR_Core_Perks_Ranged.esp[/font] & [font=Courier New]NHWR_Core_Perks_Melee.esp[/font]):[/b] Gunslinger, Rifleman, Commando, and Heavy Gunner grant +1/2/3/4/5% V.A.T.S. hit chance and -1/2/3/4/5% V.A.T.S. AP cost across 5 ranks; Iron Fist and Big Leagues grant -5/10/15/20/25% V.A.T.S. AP cost.
 [*][b]Accuracy, Crits & Multi-Target Perks ([font=Courier New]NHWR_Core_Perks_Combat.esp[/font] & [font=Courier New]NHWR_Core_Perks_DLCFactions.esp[/font]):[/b] Better Criticals trimmed to +15/30/50% crit damage; Concentrated Fire gives +5/10/15% consecutive V.A.T.S. accuracy (fixing Bethesda's broken R2 damage bug and removing R3 damage); Gun-Fu shifts to -5/10/15% V.A.T.S. AP cost and guaranteed crits starting on your 5th / 4th / 3rd target; Black Widow / Lady Killer V.A.T.S. accuracy fixed to apply to all body parts (+5/10/15%); Awareness R2 keeps +5% V.A.T.S. hit chance only.
 [*][b]Action Boy / Action Girl ([font=Courier New]NHWR_Opt_Perk_ActionBoy.esp[/font], Optional — requires [font=Courier New]DLCCoast.esm[/font]):[/b] 3 ranks (Lv 1 / 8 / 16) granting +50/75/100% AP regeneration plus +25/+50 Max AP at Ranks 2-3 to support pure V.A.T.S. builds.
 [/list]
@@ -185,8 +185,8 @@ Vanilla Fallout 4 makes V.A.T.S. a near-paused god-mode shield (90% incoming dam
 
 [b]Melee & Unarmed ([font=Courier New]NHWR_Core_Perks_Melee.esp[/font] — Lv 1 / 5 / 10 / 15 / 20)[/b]
 [list]
-[*][b]Iron Fist (5 ranks):[/b] +100/+125/+150/+175/+200% unarmed damage, 10/20/30/40/50% armor penetration, +5/10/15/20/25% VATS hit chance, -5/10/15/20/25% VATS AP cost, -10/15/20/25/30% incoming damage while unarmed, 5/10% disarm chance at R4-5 (no paralyze).
-[*][b]Big Leagues (5 ranks):[/b] +100/+125/+150/+175/+200% melee damage, 10/20/30/40/50% armor penetration, +5/10/15/20/25% VATS hit chance, -5/10/15/20/25% VATS AP cost, -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm chance at R4-5, sweep attack at R4 (no goofy launch/fly).
+[*][b]Iron Fist (5 ranks):[/b] +100/+125/+150/+175/+200% unarmed damage, 10/20/30/40/50% armor penetration, -5/10/15/20/25% VATS AP cost, -10/15/20/25/30% incoming damage while unarmed, 5/10% disarm chance at R4-5 (no paralyze).
+[*][b]Big Leagues (5 ranks):[/b] +100/+125/+150/+175/+200% melee damage, 10/20/30/40/50% armor penetration, -5/10/15/20/25% VATS AP cost, -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm chance at R4-5, sweep attack at R4 (no goofy launch/fly).
 [/list]
 
 [b]Stealth ([font=Courier New]NHWR_Core_Perks_Stealth.esp[/font] — Lv 1 / 8 / 16)[/b]

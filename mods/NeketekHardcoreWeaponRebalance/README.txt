@@ -172,8 +172,8 @@ lethal if triggered out in the open:
   keeping pressure up and shifting real incoming-damage risk to V.A.T.S. playback.
 - Weapon Proficiency V.A.T.S. Bonuses (NHWR_Core_Perks_Ranged.esp & NHWR_Core_Perks_Melee.esp):
   Gunslinger, Rifleman, Commando, and Heavy Gunner grant +1/2/3/4/5% V.A.T.S. hit chance and
-  -1/2/3/4/5% V.A.T.S. AP cost across 5 ranks; Iron Fist and Big Leagues grant +5/10/15/20/25%
-  V.A.T.S. hit chance and -5/10/15/20/25% V.A.T.S. AP cost.
+  -1/2/3/4/5% V.A.T.S. AP cost across 5 ranks; Iron Fist and Big Leagues grant -5/10/15/20/25%
+  V.A.T.S. AP cost.
 - Accuracy, Crits & Multi-Target Perks (NHWR_Core_Perks_Combat.esp &
   NHWR_Core_Perks_DLCFactions.esp): Better Criticals trimmed to +15/30/50% crit damage; Concentrated
   Fire gives +5/10/15% consecutive V.A.T.S. accuracy (fixing Bethesda's broken R2 damage bug and
@@ -327,11 +327,11 @@ Ranged Proficiency (NHWR_Core_Perks_Ranged.esp — Lv 1 / 5 / 10 / 15 / 20)
 
 Melee & Unarmed (NHWR_Core_Perks_Melee.esp — Lv 1 / 5 / 10 / 15 / 20)
 - Iron Fist (5 ranks): +100/+125/+150/+175/+200% unarmed damage, 10/20/30/40/50% armor penetration,
-  +5/10/15/20/25% VATS hit chance, -5/10/15/20/25% VATS AP cost, -10/15/20/25/30% incoming damage
-  while unarmed, 5/10% disarm chance at R4-5 (no paralyze).
+  -5/10/15/20/25% VATS AP cost, -10/15/20/25/30% incoming damage while unarmed, 5/10% disarm chance
+  at R4-5 (no paralyze).
 - Big Leagues (5 ranks): +100/+125/+150/+175/+200% melee damage, 10/20/30/40/50% armor penetration,
-  +5/10/15/20/25% VATS hit chance, -5/10/15/20/25% VATS AP cost, -5/10/15/20/25% incoming damage
-  while wielding melee, 5/10% disarm chance at R4-5, sweep attack at R4 (no goofy launch/fly).
+  -5/10/15/20/25% VATS AP cost, -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm
+  chance at R4-5, sweep attack at R4 (no goofy launch/fly).
 
 Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1 / 8 / 16)
 - Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; melee/unarmed sneak 4x / 6x / 8x (fixes vanilla
