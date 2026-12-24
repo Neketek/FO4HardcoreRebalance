@@ -26,14 +26,7 @@ Bug reports and balance suggestions are welcome, though updates will slow down n
 [list]
 [*][b]Hard Requirements:[/b] Fallout 4 + Automatron, Far Harbor, Nuka-World, F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableNPCPatching=1[/font], [font=Courier New]iEnableRacePatching=1[/font]). [b]No other hard requirements.[/b]
 [*][b]Soft Requirement:[/b] An unleveled damage overhaul such as [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] (see the Important section above if playing standalone).
-[*][b]FOMOD & Load Order:[/b] Built-in FOMOD installer always installs Core INIs and Core ESLs; optional ESLs ([font=Courier New]NHHR_Opt_Limbs.esp[/font], [font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font], [font=Courier New]NHHR_Opt_Perk_Medic.esp[/font]) can be selected freely. All plugins are ESL-flagged with zero NPC edits and zero scripts. Load [font=Courier New]NHHR_Core_GMST.esp[/font] near the bottom so nothing overrides the 4 health GMSTs.
-[*][b]Installing / Updating Mid-Save:[/b]
-[list]
-[*]Replace the mod folder cleanly when updating from v1.x so removed plugins ([font=Courier New]NHHR_Opt_Perk_Cannibal.esp[/font]) are cleared.
-[*]Refresh Player max HP via console by toggling Endurance ([font=Courier New]player.setav endurance <other>[/font], then back to your original value).
-[*]New NPCs get updated stats immediately; already-loaded NPCs update on cell respawn.
-[*]Refresh an already-loaded Dogmeat for [font=Courier New]NHHR_Core_Companions.esp[/font]: select Dogmeat in console, run [font=Courier New]setlevel 1[/font], unpause briefly, then [font=Courier New]setlevel 50[/font].
-[/list]
+[*][b]Load Order:[/b] All plugins are ESL-flagged (zero NPC edits, zero scripts). Load [font=Courier New]NHHR_Core_GMST.esp[/font] near the bottom so nothing overrides the 4 health GMSTs.
 [*][b]Difficulty:[/b] Balanced around 1.0x outgoing / 1.0x incoming (Normal or symmetric custom multipliers). Vanilla Very Hard or unmodified Survival skew lethality; standalone players see the [font=Courier New]0.34x-0.35x[/font] note above.
 [/list]
 

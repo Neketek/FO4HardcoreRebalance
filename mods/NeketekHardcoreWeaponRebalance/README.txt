@@ -45,17 +45,8 @@ Installation & Requirements
   iEnableNPCPatching=1, iEnableAimModelPatching=1; plus iEnableLeveledListPatching=1 for optional
   DLC distribution). No other hard requirements.
 - Soft Requirement: Neketek Hardcore Health Rebalance — companion health & resistance overhaul.
-- FOMOD Installer: Core RobCo INIs and all 11 NHWR_Core_*.esp ESLs are always installed
-  (_DLCFactions.esp requires FH + NW; _NPCBalance.esp requires NW; others require Fallout4.esm
-  only). Optional ESLs (Vehicles, ActionBoy [FH], Chems [FH + NW], Experience), 3 per-DLC
-  distribution INIs, and DirectHit.ini are selectable individually.
-- Installing / Updating Mid-Save:
-  * Replace the mod folder cleanly so removed files (NHWR_Core_Explosives.esp,
-    NHWR_Opt_Perk_Rooted.esp, NHWR_Opt_GMST_DamageFormula.esp, melee.ini, explosives.ini,
-    receivers.ini) are cleared.
-  * Existing saves only: add NHWR_ExplosiveDamageScale to the Player once via console:
-    player.addperk <FE_xx_800> (using NHWR_Core_Perks_ExplosiveScaling.esp's ESL index; new saves
-    and all NPCs get it automatically).
+- Plugins: All plugins are ESL-flagged with zero scripts (Core plugins stay enabled; Opt plugins and
+  DLC distribution INIs are optional).
 - Difficulty: Balanced for 1.0x outgoing / 1.0x incoming (Normal or symmetric multipliers).
 
 Incompatibilities
@@ -171,10 +162,9 @@ What's Included (Core Vanilla + DLC Only)
    Goggles, Gunner Guard Outfit, and Athletic Outfit so plain clothes, underarmors, Vault Suits,
    Grognak's Costume, Hazmat Suit, hats & glasses stay unarmored.
 10. F4SE\Plugins\RobCo_Patcher\leveledList\NHWR\dlc_automatron.ini, dlc_far_harbor.ini,
-    dlc_nuka_world.ini (3 Optional FOMOD modules) — Pure RobCo leveled-list patches distributing
-    Automatron, Far Harbor, and Nuka-World weapon, melee, ammo, armor, rare Nuka-Cola, and Calmex
-    Silk sub-lists independently across Commonwealth NPCs, vendors, and loot (zero ESPs, zero
-    uniques).
+    dlc_nuka_world.ini (Optional) — Pure RobCo leveled-list patches distributing Automatron, Far
+    Harbor, and Nuka-World weapon, melee, ammo, armor, rare Nuka-Cola, and Calmex Silk sub-lists
+    independently across Commonwealth NPCs, vendors, and loot (zero ESPs, zero uniques).
 11. F4SE\Plugins\DirectHit.ini — Optional pre-configured 3.0x DirectHit config
     (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0, iPowerArmorNegation=1); harmless if DirectHit
     is not installed.
@@ -389,13 +379,13 @@ Sludge Cocktail, Mysterious Serum, and Chemist duration scaling remain vanilla.
 
 Optional DLC Commonwealth Distribution (leveledList\NHWR\dlc_*.ini)
 -------------------------------------------------------------------
-Three independent optional FOMOD modules (pure RobCo Patcher INIs under leveledList\NHWR\, zero
-ESPs, zero Bashed Patch conflicts; requires iEnableLeveledListPatching=1). Each injects proper DLC
-leveled sub-lists (with full attachment and armor-tier templates) into Commonwealth NPCs, vendors,
-ammo boxes, and loot while keeping all uniques, quest rewards, Marine Armor, Tesla Rifle, Salvaged
-Assaultron Head, Nuka-World novelty guns (Acid Soaker / Thirst Zapper / Paddle Ball), Vim!, and
-Sludgepaks exclusive to their DLCs. Legendary lists are left untouched because Far Harbor &
-Nuka-World already inject them via vanilla startup quests.
+Three independent optional RobCo Patcher INIs under leveledList\NHWR\ (zero ESPs, zero Bashed Patch
+conflicts; requires iEnableLeveledListPatching=1). Each injects proper DLC leveled sub-lists (with
+full attachment and armor-tier templates) into Commonwealth NPCs, vendors, ammo boxes, and loot
+while keeping all uniques, quest rewards, Marine Armor, Tesla Rifle, Salvaged Assaultron Head,
+Nuka-World novelty guns (Acid Soaker / Thirst Zapper / Paddle Ball), Vim!, and Sludgepaks exclusive
+to their DLCs. Legendary lists are left untouched because Far Harbor & Nuka-World already inject
+them via vanilla startup quests.
 
 - Automatron (dlc_automatron.ini): Assaultron Blade & Mr. Handy Buzz Blade (mid/high Raiders, Lv 20+
   Gunners, melee loot & vendors) and Light/Medium/Heavy Robot Armor + Robot Helmets (Raider &

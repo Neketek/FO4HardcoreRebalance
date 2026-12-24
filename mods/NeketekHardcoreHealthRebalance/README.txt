@@ -41,18 +41,8 @@ Installation & Requirements
   RobCo Patcher (iEnableNPCPatching=1, iEnableRacePatching=1). No other hard requirements.
 - Soft Requirement: An unleveled damage overhaul such as Neketek Hardcore Weapon Rebalance (see the
   Important section above if playing standalone).
-- FOMOD & Load Order: Built-in FOMOD installer always installs Core INIs and Core ESLs; optional
-  ESLs (NHHR_Opt_Limbs.esp, NHHR_Opt_Perk_LifeGiver.esp, NHHR_Opt_Perk_Medic.esp) can be selected
-  freely. All plugins are ESL-flagged with zero NPC edits and zero scripts. Load NHHR_Core_GMST.esp
+- Load Order: All plugins are ESL-flagged (zero NPC edits, zero scripts). Load NHHR_Core_GMST.esp
   near the bottom so nothing overrides the 4 health GMSTs.
-- Installing / Updating Mid-Save:
-  * Replace the mod folder cleanly when updating from v1.x so removed plugins
-    (NHHR_Opt_Perk_Cannibal.esp) are cleared.
-  * Refresh Player max HP via console by toggling Endurance (player.setav endurance <other>, then
-    back to your original value).
-  * New NPCs get updated stats immediately; already-loaded NPCs update on cell respawn.
-  * Refresh an already-loaded Dogmeat for NHHR_Core_Companions.esp: select Dogmeat in console, run
-    setlevel 1, unpause briefly, then setlevel 50.
 - Difficulty: Balanced around 1.0x outgoing / 1.0x incoming (Normal or symmetric custom
   multipliers). Vanilla Very Hard or unmodified Survival skew lethality; standalone players see the
   0.34x-0.35x note above.

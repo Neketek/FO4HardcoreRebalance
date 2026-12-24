@@ -40,7 +40,7 @@ BEFORE updating: paste Remove, save, and quit. AFTER updating: load and paste Ad
 
 This should be the final round of adjustments — all playstyles I checked play well and no glaring issues remain.
 
-- Installer: added a built-in FOMOD installer (Core INIs/ESLs + optional ESLs, per-DLC distribution INIs, and DirectHit.ini).
+- Installer: added a built-in FOMOD installer.
 
 - V.A.T.S. Rebalance: added core V.A.T.S. gameplay rules (NHWR_Core_GMST_VATS.esp), retuned weapon proficiency V.A.T.S. bonuses, reworked Better Criticals / Concentrated Fire / Gun-Fu, and added optional Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp).
 

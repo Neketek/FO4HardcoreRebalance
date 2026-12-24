@@ -11,7 +11,7 @@
 
 - Turrets: buffed Tripod, Workshop, and Bubble turret HP, DR, and ER so gun emplacements no longer melt in 1-2 shots.
 
-- Installer: added a built-in FOMOD installer (Core INIs/ESLs + optional Locational Limbs, Life Giver, and Medic modules).
+- Installer: added a built-in FOMOD installer.
 
 - Documentation: updated the mod description with collapsible sections and standalone unleveled damage scaling guidance.
 
