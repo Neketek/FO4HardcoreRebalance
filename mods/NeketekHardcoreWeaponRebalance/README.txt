@@ -443,20 +443,22 @@ Sludgepaks exclusive to their DLCs. Legendary lists are left untouched because F
 Nuka-World already inject them via vanilla startup quests.
 
 - Automatron (dlc_automatron.ini): Assaultron Blade & Mr. Handy Buzz Blade (mid/high Raiders,
-  Gunners, melee loot & vendors) and Light/Medium/Heavy Robot Armor + Robot Helmets (piecemeal
-  Raider/chest slots at Lv 12+, LL_Armor_Any, and armor/helmet vendors).
+  Gunners, melee loot & vendors) and Light/Medium/Heavy Robot Armor + Robot Helmets (Raider &
+  piecemeal slots at Lv 4+ / helmets Lv 11+, LL_Armor_Any, and armor/helmet vendors; Medium/Heavy
+  tiers gated internally at Lv 24 / Lv 39).
 - Far Harbor (dlc_far_harbor.ini): Lever-Action Rifle (Raiders, Gunners, Long Guns, Boss chests,
   Vendors), Radium Rifle (Commonwealth Children of Atom at Lv 14+, Raiders, Gunners, Boss chests,
   Vendors), Harpoon Gun (Heavy Weapon vendors & Boss chests), Meat Hook & Pole Hook (Raiders, loot,
   melee vendors), .45-70 (Lv 12+) & Harpoon (Lv 15+) ammo (vendors, ammo boxes, Raider loot,
-  Scrounger), and Medium/Heavy Trapper Armor + headgear (Lv 10+ piecemeal slots, LL_Armor_Any,
-  armor/helmet vendors).
+  Scrounger), and Medium/Heavy Trapper Armor + headgear (Raider & piecemeal slots at Lv 1+,
+  LL_Armor_Any, armor/helmet vendors; Heavy tier gated internally at Lv 30).
 - Nuka-World (dlc_nuka_world.ini): Handmade Rifle (high-tier Raiders, Gunners, Boss chests,
   Vendors), Western Revolver (Raiders, Triggermen, Short Guns, Boss chests, Vendors), Disciples
   Blade (mid/high Raiders, Gunners, loot, melee vendors), 7.62mm ammo (Lv 18+ vendors, ammo boxes,
-  Raider loot, Scrounger), high-tier Disciples/Operators/Pack Raider Armor (Lv 22+ piecemeal slots,
-  LL_Armor_Any, armor/helmet vendors), Rare Nuka-Cola flavors (Dark, Grape, Orange, Quartz, Victory,
-  Wild in Nuka-Cola machines & drink vendors), and Calmex Silk (rare chem vendors at Lv 15+).
+  Raider loot, Scrounger), Disciples/Operators/Pack Raider Armor (Raider & piecemeal slots at Lv 6+,
+  LL_Armor_Any, armor/helmet vendors; Heavy tier gated internally at Lv 60), Rare Nuka-Cola flavors
+  (Dark, Grape, Orange, Quartz, Victory, Wild in Nuka-Cola machines & drink vendors), and Calmex
+  Silk (rare chem vendors at Lv 15+).
 
 Build Recommendations
 ---------------------

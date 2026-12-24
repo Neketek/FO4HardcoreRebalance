@@ -91,10 +91,10 @@ steps:
             description: >-
               Pure RobCo Patcher leveled-list patch (zero ESPs, zero Bashed Patch conflicts) distributing Nuka-World
               (DLCNukaWorld.esm) Handmade Rifle, Western Revolver, Disciples Blade, 7.62mm ammo (vendors, ammo boxes,
-              Scrounger), high-tier Disciples/Operators/Pack Raider Armor (Lv 22+), Rare Nuka-Cola flavors (machines
-              & vendors), and Calmex Silk (rare chem vendors) across Commonwealth NPCs, vendors, and loot. Keeps all
-              uniques and novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball) exclusive to Nuka-World. Requires
-              iEnableLeveledListPatching=1 (RobCo default). Leave unchecked if you already use another DLC
+              Scrounger), Disciples/Operators/Pack Raider Armor (Lv 6+ Light, Lv 60+ Heavy), Rare Nuka-Cola flavors
+              (machines & vendors), and Calmex Silk (rare chem vendors) across Commonwealth NPCs, vendors, and loot.
+              Keeps all uniques and novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball) exclusive to Nuka-World.
+              Requires iEnableLeveledListPatching=1 (RobCo default). Leave unchecked if you already use another DLC
               leveled-list integration mod.
             files:
               - F4SE/Plugins/RobCo_Patcher/leveledList/NHWR/dlc_nuka_world.ini

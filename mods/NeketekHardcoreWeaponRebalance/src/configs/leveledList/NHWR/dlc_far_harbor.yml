@@ -273,64 +273,70 @@ sections:
             count: 6
             chance_none: 0
 
-  - name: "5. TRAPPER ARMOR — PIECEMEAL RAIDERS, CHESTS & VENDORS"
+  - name: "5. TRAPPER ARMOR — RAIDERS, PIECEMEAL LOOT & VENDORS"
     note: "Medium (Lv 1) and Heavy (Lv 30) Trapper Armor + Coastal/Hunter headgear. Marine Armor stays Far Harbor exclusive."
     rules:
-      - comment: "Piecemeal Armor — Left Arm"
+      - comment: "Raider & Piecemeal Armor — Left Arm"
         targets:
+          - Fallout4.esm|001EA88D  # LL_Armor_Raider_ArmLeft
           - Fallout4.esm|0007BB10  # LL_Armor_Piecemeal_ArmLeft
         add:
           - form: DLCCoast.esm|00010B8F  # DLC03_LL_Armor_Trapper_ArmLeft
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Right Arm"
+      - comment: "Raider & Piecemeal Armor — Right Arm"
         targets:
+          - Fallout4.esm|001EA88E  # LL_Armor_Raider_ArmRight
           - Fallout4.esm|0007BB11  # LL_Armor_Piecemeal_ArmRight
         add:
           - form: DLCCoast.esm|00010B94  # DLC03_LL_Armor_Trapper_ArmRight
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Left Leg"
+      - comment: "Raider & Piecemeal Armor — Left Leg"
         targets:
+          - Fallout4.esm|001EA88F  # LL_Armor_Raider_LegLeft
           - Fallout4.esm|0007BB12  # LL_Armor_Piecemeal_LegLeft
         add:
           - form: DLCCoast.esm|00010B99  # DLC03_LL_Armor_Trapper_LegLeft
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Right Leg"
+      - comment: "Raider & Piecemeal Armor — Right Leg"
         targets:
+          - Fallout4.esm|001EA890  # LL_Armor_Raider_LegRight
           - Fallout4.esm|0007BB13  # LL_Armor_Piecemeal_LegRight
         add:
           - form: DLCCoast.esm|00010B9E  # DLC03_LL_Armor_Trapper_LegRight
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Torso"
+      - comment: "Raider & Piecemeal Armor — Torso"
         targets:
+          - Fallout4.esm|001EA892  # LL_Armor_Raider_Torso
           - Fallout4.esm|0007BB0F  # LL_Armor_Piecemeal_Torso
         add:
           - form: DLCCoast.esm|00010BA3  # DLC03_LL_Armor_Trapper_Torso
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Helmets (All<=PC|Each)"
+      - comment: "Raider & Piecemeal Helmets (All<=PC|Each)"
         targets:
+          - Fallout4.esm|001EA891  # LL_Armor_Raider_Helmets
           - Fallout4.esm|001A72C9  # LL_Armor_Piecemeal_Helmets
         add:
           - form: DLCCoast.esm|0004FA89  # DLC03_Armor_Trapper_Coastal_Helmet
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
           - form: DLCCoast.esm|000540FC  # DLC03_Armor_Trapper_Hunter_Hood
-            level: 10
+            level: 1
             count: 1
             chance_none: 0
 
@@ -354,6 +360,6 @@ sections:
           - Fallout4.esm|00240101  # LL_Vendor_Armor_50
         add:
           - form: DLCCoast.esm|00010B8D  # DLC03_LL_Armor_Trapper_Any
-            level: 10
+            level: 1
             count: 1
             chance_none: 0

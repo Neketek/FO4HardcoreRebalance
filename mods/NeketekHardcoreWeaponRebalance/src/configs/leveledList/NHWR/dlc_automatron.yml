@@ -30,60 +30,66 @@ sections:
             count: 1
             chance_none: 0
 
-  - name: "2. ROBOT ARMOR — PIECEMEAL RAIDERS, CHESTS & VENDORS"
-    note: "Light (Lv 1), Medium (Lv 24), and Heavy (Lv 39) Robot Armor per-slot and _Any sub-lists."
+  - name: "2. ROBOT ARMOR — RAIDERS, PIECEMEAL LOOT & VENDORS"
+    note: "Light (Lv 1), Medium (Lv 24), and Heavy (Lv 39) Robot Armor per-slot and _Any sub-lists; Robot helmets enter at Lv 11+."
     rules:
-      - comment: "Piecemeal Armor — Left Arm"
+      - comment: "Raider & Piecemeal Armor — Left Arm"
         targets:
+          - Fallout4.esm|001EA88D  # LL_Armor_Raider_ArmLeft
           - Fallout4.esm|0007BB10  # LL_Armor_Piecemeal_ArmLeft
         add:
           - form: DLCRobot.esm|000102B6  # DLC01LL_Armor_Robot_ArmLeft
-            level: 12
+            level: 4
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Right Arm"
+      - comment: "Raider & Piecemeal Armor — Right Arm"
         targets:
+          - Fallout4.esm|001EA88E  # LL_Armor_Raider_ArmRight
           - Fallout4.esm|0007BB11  # LL_Armor_Piecemeal_ArmRight
         add:
           - form: DLCRobot.esm|000102BB  # DLC01LL_Armor_Robot_ArmRight
-            level: 12
+            level: 4
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Left Leg"
+      - comment: "Raider & Piecemeal Armor — Left Leg"
         targets:
+          - Fallout4.esm|001EA88F  # LL_Armor_Raider_LegLeft
           - Fallout4.esm|0007BB12  # LL_Armor_Piecemeal_LegLeft
         add:
           - form: DLCRobot.esm|000102C0  # DLC01LL_Armor_Robot_LegLeft
-            level: 12
+            level: 4
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Right Leg"
+      - comment: "Raider & Piecemeal Armor — Right Leg"
         targets:
+          - Fallout4.esm|001EA890  # LL_Armor_Raider_LegRight
           - Fallout4.esm|0007BB13  # LL_Armor_Piecemeal_LegRight
         add:
           - form: DLCRobot.esm|000102C4  # DLC01LL_Armor_Robot_LegRight
-            level: 12
+            level: 4
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Torso"
+      - comment: "Raider & Piecemeal Armor — Torso"
         targets:
+          - Fallout4.esm|001EA892  # LL_Armor_Raider_Torso
           - Fallout4.esm|0007BB0F  # LL_Armor_Piecemeal_Torso
         add:
           - form: DLCRobot.esm|000102C8  # DLC01LL_Armor_Robot_Torso
-            level: 12
+            level: 4
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Helmets (All<=PC|Each)"
+      - comment: "Raider & Piecemeal Helmets (All<=PC|Each — matched to Robot helmets' Lv 11 unlock)"
         targets:
+          - Fallout4.esm|001EA891  # LL_Armor_Raider_Helmets
           - Fallout4.esm|001A72C9  # LL_Armor_Piecemeal_Helmets
         add:
           - form: DLCRobot.esm|000102BC  # DLC01LL_Armor_Robot_Helm
-            level: 12
+            level: 11
             count: 1
             chance_none: 0
 
@@ -103,6 +109,6 @@ sections:
           - Fallout4.esm|00240101  # LL_Vendor_Armor_50
         add:
           - form: DLCRobot.esm|000102B7  # DLC01LL_Armor_Robot_Any
-            level: 12
+            level: 4
             count: 1
             chance_none: 0

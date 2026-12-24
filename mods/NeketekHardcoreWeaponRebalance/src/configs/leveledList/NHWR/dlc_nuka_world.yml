@@ -1,5 +1,5 @@
 # Optional Nuka-World Commonwealth Leveled List Distribution (RobCo Patcher)
-# Injects Nuka-World (DLCNukaWorld.esm) weapon, melee, ammo, high-tier raider armor, rare Nuka-Cola,
+# Injects Nuka-World (DLCNukaWorld.esm) weapon, melee, ammo, raider armor, rare Nuka-Cola,
 # and Calmex Silk sub-lists into Commonwealth NPCs, vendors, ammo boxes, and loot containers.
 #
 # Rules & engine safety:
@@ -220,107 +220,113 @@ sections:
             chance_none: 0
 
   - name: "5. NUKA-WORLD RAIDER ARMOR (DISCIPLES, OPERATORS & PACK)"
-    note: "Gated to Lv 22+ on Commonwealth piecemeal slots and armor vendors (no named boss pieces)."
+    note: "Light/Ultra-Light pieces enter at Lv 6+ on Commonwealth Raider/piecemeal slots and armor vendors; Heavy variants stay gated internally at Lv 60 (no named boss pieces)."
     rules:
-      - comment: "Piecemeal Armor — Left Arm"
+      - comment: "Raider & Piecemeal Armor — Left Arm"
         targets:
+          - Fallout4.esm|001EA88D  # LL_Armor_Raider_ArmLeft
           - Fallout4.esm|0007BB10  # LL_Armor_Piecemeal_ArmLeft
         add:
           - form: DLCNukaWorld.esm|00026B83  # DLC04_LL_Armor_Disciples_ArmLeft
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|000287AE  # DLC04_LL_Armor_Operators_ArmLeft
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|0002744D  # DLC04_LL_Armor_Pack_ArmLeft
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Right Arm"
+      - comment: "Raider & Piecemeal Armor — Right Arm"
         targets:
+          - Fallout4.esm|001EA88E  # LL_Armor_Raider_ArmRight
           - Fallout4.esm|0007BB11  # LL_Armor_Piecemeal_ArmRight
         add:
           - form: DLCNukaWorld.esm|00026B7D  # DLC04_LL_Armor_Disciples_ArmRight
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|000287B4  # DLC04_LL_Armor_Operators_ArmRight
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|00027453  # DLC04_LL_Armor_Pack_ArmRight
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Left Leg"
+      - comment: "Raider & Piecemeal Armor — Left Leg"
         targets:
+          - Fallout4.esm|001EA88F  # LL_Armor_Raider_LegLeft
           - Fallout4.esm|0007BB12  # LL_Armor_Piecemeal_LegLeft
         add:
           - form: DLCNukaWorld.esm|00026B75  # DLC04_LL_Armor_Disciples_LegLeft
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|000287BC  # DLC04_LL_Armor_Operators_LegLeft
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|0002745B  # DLC04_LL_Armor_Pack_LegLeft
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Right Leg"
+      - comment: "Raider & Piecemeal Armor — Right Leg"
         targets:
+          - Fallout4.esm|001EA890  # LL_Armor_Raider_LegRight
           - Fallout4.esm|0007BB13  # LL_Armor_Piecemeal_LegRight
         add:
           - form: DLCNukaWorld.esm|00026B6F  # DLC04_LL_Armor_Disciples_LegRight
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|000287C2  # DLC04_LL_Armor_Operators_LegRight
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|00027461  # DLC04_LL_Armor_Pack_LegRight
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Armor — Torso"
+      - comment: "Raider & Piecemeal Armor — Torso"
         targets:
+          - Fallout4.esm|001EA892  # LL_Armor_Raider_Torso
           - Fallout4.esm|0007BB0F  # LL_Armor_Piecemeal_Torso
         add:
           - form: DLCNukaWorld.esm|00026B69  # DLC04_LL_Armor_Disciples_Torso
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|000287C8  # DLC04_LL_Armor_Operators_Torso
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|00027467  # DLC04_LL_Armor_Pack_Torso
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
-      - comment: "Piecemeal Helmets (All<=PC|Each)"
+      - comment: "Raider & Piecemeal Helmets (All<=PC|Each)"
         targets:
+          - Fallout4.esm|001EA891  # LL_Armor_Raider_Helmets
           - Fallout4.esm|001A72C9  # LL_Armor_Piecemeal_Helmets
         add:
           - form: DLCNukaWorld.esm|00026B77  # DLC04_LL_Armor_Disciples_Helmet
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|000287BA  # DLC04_LL_Armor_Operators_Helmet
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
           - form: DLCNukaWorld.esm|00027459  # DLC04_LL_Armor_Pack_Helmet
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
@@ -348,7 +354,7 @@ sections:
           - Fallout4.esm|00240101  # LL_Vendor_Armor_50
         add:
           - form: DLCNukaWorld.esm|00056C73  # DLC04_Nukacade_LL_Armor_Any
-            level: 22
+            level: 6
             count: 1
             chance_none: 0
 
