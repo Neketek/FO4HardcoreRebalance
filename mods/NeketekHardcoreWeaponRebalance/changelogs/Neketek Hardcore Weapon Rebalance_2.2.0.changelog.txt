@@ -53,3 +53,5 @@ This should be the final round of adjustments — all playstyles I checked play 
 - Bug Fixes: fixed Black Widow / Lady Killer V.A.T.S. accuracy (all body parts), Robotics Expert R2's vanilla bonus damage bug, Iron Fist exclusions for Nuka-World novelty guns, stray ObjectTypeArmor keywords on Wraparound Goggles / Gunner Guard Outfit / Athletic Outfit, and hidden Minutemen/Militia multipliers.
 
 - Documentation: reorganized the mod description with collapsible sections and dedicated V.A.T.S., Chem, and DLC Distribution sections.
+
+Merry Christmas!

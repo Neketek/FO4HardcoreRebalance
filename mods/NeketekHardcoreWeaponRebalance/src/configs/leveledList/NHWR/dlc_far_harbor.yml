@@ -5,8 +5,8 @@
 # Rules & engine safety:
 # - Never touches LGND_* legendary lists (DLCCoast startup quest already injects them).
 # - Keeps Marine Armor, Vim!, Far Harbor Sludgepaks, and all uniques/quest gear exclusive to Far Harbor.
-# - Target lists lacking AllLevels<=PC (LLI_Raider_Weapons, LLI_Gunner_Auto, LLI_Vendor_Armor_Helmets)
-#   strictly match existing vanilla level tiers so vanilla gear is never eclipsed.
+# - Target lists lacking AllLevels<=PC (LLI_Vendor_Armor_Helmets) strictly match existing vanilla
+#   level tiers so vanilla gear is never eclipsed.
 
 dlc_name: "Far Harbor"
 dlc_plugin: "DLCCoast.esm"
@@ -16,19 +16,6 @@ sections:
   - name: "1. RANGED WEAPONS — NPC FACTIONS & DUNGEON LOOT"
     note: "All injected Far Harbor firearms carry their own WEAP.LNAM ammo lists and OMOD templates."
     rules:
-      - comment: "Raider Weapons ([Each] only — matched strictly to vanilla Lv 14 / 28 tiers)"
-        targets:
-          - Fallout4.esm|0005E8E5  # LLI_Raider_Weapons
-        add:
-          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
-            level: 14
-            count: 1
-            chance_none: 0
-          - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
-            level: 28
-            count: 1
-            chance_none: 0
-
       - comment: "Raider Automatic Weapons"
         targets:
           - Fallout4.esm|0023D8CA  # LLI_Raider_Auto
@@ -47,30 +34,17 @@ sections:
             count: 1
             chance_none: 0
           - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
-            level: 18
-            count: 1
-            chance_none: 0
-
-      - comment: "Gunner Semi-Auto & Boss Rifles"
-        targets:
-          - Fallout4.esm|000FD39E  # LLI_Gunner_SemiAuto
-          - Fallout4.esm|00247551  # LLI_Gunner_SemiAuto_Boss
-        add:
-          - form: DLCCoast.esm|00042E71  # DLC03_LL_LeverGun
-            level: 18
-            count: 1
-            chance_none: 0
-          - form: DLCCoast.esm|0004080B  # DLC03_LL_RadiumRifle_Rifle_SemiAuto
             level: 22
             count: 1
             chance_none: 0
 
-      - comment: "Gunner Automatic Weapons (no All<=PC — matched strictly to vanilla Lv 25 tier)"
+      - comment: "Gunner Semi-Auto & Boss Rifles (Radium Rifles at high tier)"
         targets:
-          - Fallout4.esm|000FD39F  # LLI_Gunner_Auto
+          - Fallout4.esm|000FD39E  # LLI_Gunner_SemiAuto
+          - Fallout4.esm|00247551  # LLI_Gunner_SemiAuto_Boss
         add:
-          - form: DLCCoast.esm|0004080A  # DLC03_LL_RadiumRifle_Rifle_Auto
-            level: 25
+          - form: DLCCoast.esm|0004080B  # DLC03_LL_RadiumRifle_Rifle_SemiAuto
+            level: 22
             count: 1
             chance_none: 0
 
@@ -78,10 +52,6 @@ sections:
         targets:
           - Fallout4.esm|00232869  # LLI_Gunner_Sniper
         add:
-          - form: DLCCoast.esm|0004A655  # DLC03_LL_LeverGun_Sniper
-            level: 20
-            count: 1
-            chance_none: 0
           - form: DLCCoast.esm|0004080E  # DLC03_LL_RadiumRifle_Sniper
             level: 28
             count: 1
@@ -92,7 +62,7 @@ sections:
           - Fallout4.esm|000FD3A7  # LLI_Gunner_Weapon_High
         add:
           - form: DLCCoast.esm|00040808  # DLC03_LL_RadiumRifle
-            level: 20
+            level: 22
             count: 1
             chance_none: 0
 

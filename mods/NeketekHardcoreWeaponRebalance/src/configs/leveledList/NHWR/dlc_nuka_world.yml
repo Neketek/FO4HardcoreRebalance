@@ -5,7 +5,7 @@
 # Rules & engine safety:
 # - Never touches LGND_* legendary lists (DLCNukaWorld startup quest already injects them).
 # - Keeps all uniques/quest gear and novelty guns (Acid Soaker, Thirst Zapper, Paddle Ball) exclusive to Nuka-World.
-# - Target lists lacking AllLevels<=PC (LLI_Raider_Weapons, LLI_Gunner_Auto, LLI_Vendor_Armor_Helmets,
+# - Target lists lacking AllLevels<=PC (LLI_Raider_Weapons, LLI_Vendor_Armor_Helmets,
 #   LL_Drink_NukaCola_80) strictly match existing vanilla level tiers so vanilla items are never eclipsed.
 
 dlc_name: "Nuka-World"
@@ -16,14 +16,10 @@ sections:
   - name: "1. RANGED WEAPONS — NPC FACTIONS & DUNGEON LOOT"
     note: "Handmade Rifle and Western Revolver carry their own WEAP.LNAM ammo lists and OMOD templates."
     rules:
-      - comment: "Raider Weapons ([Each] only — matched strictly to vanilla Lv 22 / 28 tiers)"
+      - comment: "High-Level Raider Veteran Weapons ([Each] only — matched strictly to vanilla Lv 28 tier)"
         targets:
           - Fallout4.esm|0005E8E5  # LLI_Raider_Weapons
         add:
-          - form: DLCNukaWorld.esm|0004F4DE  # DLC04_LL_Revolver
-            level: 22
-            count: 1
-            chance_none: 0
           - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
             level: 28
             count: 1
@@ -43,7 +39,7 @@ sections:
           - Fallout4.esm|0005F42F  # LLI_Raider_Weapons_Boss
         add:
           - form: DLCNukaWorld.esm|00036C23  # DLC04_LL_HandMadeGun
-            level: 22
+            level: 25
             count: 1
             chance_none: 0
 
@@ -54,15 +50,6 @@ sections:
         add:
           - form: DLCNukaWorld.esm|00037892  # DLC04_LL_HandmadeGun_Rifle_SemiAuto
             level: 28
-            count: 1
-            chance_none: 0
-
-      - comment: "Gunner Automatic Weapons (no All<=PC — matched strictly to vanilla Lv 34 tier)"
-        targets:
-          - Fallout4.esm|000FD39F  # LLI_Gunner_Auto
-        add:
-          - form: DLCNukaWorld.esm|00037893  # DLC04_LL_HandmadeGun_Rifle_Auto
-            level: 34
             count: 1
             chance_none: 0
 
@@ -149,10 +136,9 @@ sections:
   - name: "3. MELEE WEAPONS — NPCs, LOOT & VENDORS"
     note: "Disciples Blade (Hatchets, Serrated, Knives, and Cutlass variants)."
     rules:
-      - comment: "Standard Raider Melee, Gunner Melee, All Melee Loot & Melee Vendors"
+      - comment: "Standard Raider Melee, All Melee Loot & Melee Vendors"
         targets:
           - Fallout4.esm|00249D85  # LLI_Raider_Melee_Standard
-          - Fallout4.esm|00110042  # LLI_Gunner_Melee
           - Fallout4.esm|001CA7E3  # LL_Weapon_Melee_All
           - Fallout4.esm|00153515  # LL_Vendor_Weapon_Melee
           - Fallout4.esm|002049DE  # LL_Vendor_Weapon_MeleeSpecialty

@@ -14,3 +14,5 @@
 - Installer: added a built-in FOMOD installer (Core INIs/ESLs + optional Locational Limbs, Life Giver, and Medic modules).
 
 - Documentation: updated the mod description with collapsible sections and standalone unleveled damage scaling guidance.
+
+Merry Christmas!

@@ -9,3 +9,5 @@
 - Unified version bump to match NHWR v2.2.0.
 
 - Minor comment cleanup in degenerate_dak_armored_outfits.ini and reorganized the mod description with collapsible sections.
+
+Merry Christmas!

@@ -16,10 +16,9 @@ sections:
   - name: "1. MELEE WEAPONS — NPCs, LOOT & VENDORS"
     note: "Assaultron Blade and Mr. Handy Buzz Blade via Automatron's melee sub-list."
     rules:
-      - comment: "Standard Raider Melee, Gunner Melee, All Melee Loot & Melee Vendors"
+      - comment: "Standard Raider Melee, All Melee Loot & Melee Vendors"
         targets:
           - Fallout4.esm|00249D85  # LLI_Raider_Melee_Standard
-          - Fallout4.esm|00110042  # LLI_Gunner_Melee
           - Fallout4.esm|001CA7E3  # LL_Weapon_Melee_All
           - Fallout4.esm|00153515  # LL_Vendor_Weapon_Melee
           - Fallout4.esm|002049DE  # LL_Vendor_Weapon_MeleeSpecialty
@@ -27,6 +26,15 @@ sections:
         add:
           - form: DLCRobot.esm|0000E6D3  # DLC01LLI_BotRaider_Weapons_Melee
             level: 15
+            count: 1
+            chance_none: 0
+
+      - comment: "High-Tier Gunner Melee (Lv 20+ alongside Power Fist)"
+        targets:
+          - Fallout4.esm|00110042  # LLI_Gunner_Melee
+        add:
+          - form: DLCRobot.esm|0000E6D3  # DLC01LLI_BotRaider_Weapons_Melee
+            level: 20
             count: 1
             chance_none: 0
 
