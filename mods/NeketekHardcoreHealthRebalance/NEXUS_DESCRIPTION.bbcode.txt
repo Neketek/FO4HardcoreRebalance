@@ -1,59 +1,55 @@
-This is a simple mod I felt the need to make because no other mod had the exact parameters I wanted. I tried a lot of different health normalization mods, but some were not very reliable and others had extra features I didn't need — so the only way forward to enjoy the game was to make my own.
-
-In practical terms, this mod provides runtime health and resistance normalization across Fallout 4 (Base Game + Automatron + Far Harbor + Nuka-World) using RobCo Patcher, disabling HP level scaling so player health relies strictly on Endurance and perks.
-
-As of v2.0.0, everything is balanced on a vanilla-aligned 1x scale (SCOURGE + True Damage style) around humans with HP pools in the 120-160 range (matching a max Life Giver player), with deterministic level scaling and clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage curve and summed global armor (with optional [b]DirectHit[/b] locational armor support).
+Runtime health and resistance normalization across Fallout 4 + Automatron, Far Harbor, and Nuka-World via RobCo Patcher. Removes level-based HP bloat so humans sit at 120-160 HP (player HP scales strictly with Endurance and perks), with clean innate DR/ER tiers calibrated for Fallout 4's vanilla damage curve and summed global armor (plus optional [b]DirectHit[/b] support).
 
 [color=#ff9933][b]Important — Unleveled Damage Scaling & Difficulty:[/b][/color]
-Because NHHR removes level-based HP scaling (anchoring humans at 120-160 HP), weapon damage needs to be unleveled too (no flat gun-damage perk or level inflation) — otherwise high-level vanilla weapons will one-shot everything.
+Because NHHR removes level-based HP scaling (120-160 HP humans), weapon damage must also be unleveled — otherwise high-level vanilla weapons and stacked damage perks will one-shot everything.
 
 [list]
-[*][b]Recommended (Unleveled Damage Normalization):[/b] Pair NHHR with any [b]unleveled[/b] damage normalization mod — [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] is built directly around this health pool, though any unleveled overhaul (e.g. True Damage + its perk module) works. Play at 1.0x outgoing / 1.0x incoming damage.
-[*][b]Playing Without Damage Normalization (Restoring v1.4.1 Scale):[/b] If you run NHHR standalone with vanilla weapons and stacked vanilla damage perks (especially at high player levels), set [b]both outgoing and incoming damage multipliers to [font=Courier New]0.34x-0.35x[/font][/b] ([font=Courier New]160 / 470 = 0.34x[/font]; [font=Courier New]0.35x[/font] fits standard [font=Courier New]0.05[/font]-step sliders). Because all races share the same human-anchored ratios from v1.4.0+, this restores v1.4.1's effective ~355-470 HP humans and ~285-470 HP player pools across the entire table. Examples of GCM-free mods with manual damage sliders (not personally tested):
+[*][b]Recommended:[/b] Pair with [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] (or any unleveled damage overhaul like True Damage + its perk module) at 1.0x outgoing / 1.0x incoming damage.
+[*][b]Playing Standalone (Vanilla Weapons & Perks):[/b] Set [b]both outgoing and incoming damage to [font=Courier New]0.34x-0.35x[/font][/b] to match v1.4.1's higher HP pool (~355-470 HP) across all races. GCM-free slider mods (not personally tested):
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/92004]Simple Damage Tweaks[/url][/b] — lightweight MCM sliders for incoming/outgoing damage (supports Survival Mode).
-[*][b][url=https://www.nexusmods.com/fallout4/mods/37963]SKK Dynamic Damage Manager[/url][/b] (plus optional [b][url=https://www.nexusmods.com/fallout4/mods/65910]MCM Settings Menu[/url][/b]) — Holotape or granular 0.1x-10x MCM sliders across all difficulties and game versions.
-[*][b][url=https://www.nexusmods.com/fallout4/mods/222]Create Your Own Difficulty Rebalance[/url][/b] — zero-script FOMOD installer if you prefer static presets without MCM.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/92004]Simple Damage Tweaks[/url][/b] — lightweight MCM damage sliders (supports Survival).
+[*][b][url=https://www.nexusmods.com/fallout4/mods/37963]SKK Dynamic Damage Manager[/url][/b] (+ optional [b][url=https://www.nexusmods.com/fallout4/mods/65910]MCM Settings Menu[/url][/b]) — Holotape or MCM 0.1x-10x sliders.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/222]Create Your Own Difficulty Rebalance[/url][/b] — zero-script FOMOD presets.
 [/list]
 [/list]
 
 [size=4][b]Author's Note[/b][/size]
-I spent the better part of a week tailoring values, trying different approaches, and ended up with something between SCOURGE, True Damage, and Better Locational Damage without the issues that bothered me in them. While I expect some additional tweaks will be made, primarily during my own gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean, she is ridiculous, but that's the point. In such cases, please consider that you can make it harder by simply not going the most OP route — in this specific case, by building her as a melee bot or just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the ability to challenge yourself, and the challenge will be challenging.
+Something between SCOURGE, True Damage, and Better Locational Damage without the quirks that bothered me. If something feels overpowered, check if it's logical — Ada with dual Gatling Lasers or automatic weapons [i]are[/i] OP, and that's the point; if you want a harder run, don't use OP stuff. These mods give you the tools to challenge yourself.
 
-For a bit of context, this isn't my first modding rodeo — I've just never released anything before. I also picked this project to test and learn agentic/semantic programming and see how it works for me as a software engineer with years of experience.
+Not my first modding rodeo, just my first public release — also a testbed for agentic coding workflows.
 
-That's all folks — I still take bug reports and balance suggestions, though I'll be updating less because it seems I found zen.
+Bug reports and balance suggestions are welcome, though updates will slow down now that I've found zen.
 
 [b]Source Code & Balance Configs (GitHub):[/b] [url=https://github.com/Neketek/FO4HardcoreRebalance]https://github.com/Neketek/FO4HardcoreRebalance[/url]
 
 [size=4][b]Installation & Requirements[/b][/size]
 [list]
-[*][b]Hard Requirements (Runtime):[/b] Fallout 4 + Automatron ([font=Courier New]DLCRobot.esm[/font]), Far Harbor ([font=Courier New]DLCCoast.esm[/font]), Nuka-World ([font=Courier New]DLCNukaWorld.esm[/font]), F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableNPCPatching=1[/font] and [font=Courier New]iEnableRacePatching=1[/font]). [b]No other mods are hard-required.[/b]
-[*][b]Soft Requirement:[/b] An [b]unleveled[/b] damage normalization mod (e.g. [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b], built directly around this health pool, or another unleveled caliber overhaul) — see Recommendations below if playing with vanilla weapons/perks.
-[*][b]Plugin Load Order & FOMOD Installer:[/b] Includes a built-in FOMOD installer (MO2 / Vortex) — Core RobCo INIs and Core ESLs are always installed, while optional ESLs ([font=Courier New]NHHR_Opt_Limbs.esp[/font], [font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font], [font=Courier New]NHHR_Opt_Perk_Medic.esp[/font]) can be selected during install or toggled freely later. All plugins are ESL-flagged with zero NPC edits and zero scripts. Place [font=Courier New]NHHR_Core_GMST.esp[/font] near the bottom of your load order so nothing overwrites the 4 health GMSTs.
-[*][b]Installing or Updating Mid-Save:[/b]
+[*][b]Hard Requirements:[/b] Fallout 4 + Automatron, Far Harbor, Nuka-World, F4SE, Address Library, and RobCo Patcher ([font=Courier New]iEnableNPCPatching=1[/font], [font=Courier New]iEnableRacePatching=1[/font]). [b]No other hard requirements.[/b]
+[*][b]Soft Requirement:[/b] An unleveled damage overhaul such as [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] (see the Important section above if playing standalone).
+[*][b]FOMOD & Load Order:[/b] Built-in FOMOD installer always installs Core INIs and Core ESLs; optional ESLs ([font=Courier New]NHHR_Opt_Limbs.esp[/font], [font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font], [font=Courier New]NHHR_Opt_Perk_Medic.esp[/font]) can be selected freely. All plugins are ESL-flagged with zero NPC edits and zero scripts. Load [font=Courier New]NHHR_Core_GMST.esp[/font] near the bottom so nothing overrides the 4 health GMSTs.
+[*][b]Installing / Updating Mid-Save:[/b]
 [list]
-[*]Replace the mod folder cleanly when updating from v1.x so removed plugins (e.g. [font=Courier New]NHHR_Opt_Perk_Cannibal.esp[/font]) are not left behind.
-[*]To refresh the Player's max HP on an existing save, open the console and toggle Endurance ([font=Courier New]player.setav endurance <different_number>[/font] then [font=Courier New]player.setav endurance <your_original_endurance>[/font]).
-[*]Newly spawned NPCs get the new stats immediately; already-loaded NPCs update after cell respawn.
-[*]To refresh an already-loaded Dogmeat mid-save for [font=Courier New]NHHR_Core_Companions.esp[/font], select Dogmeat in console and run [font=Courier New]setlevel 1[/font] (unpause briefly), then [font=Courier New]setlevel 50[/font].
+[*]Replace the mod folder cleanly when updating from v1.x so removed plugins ([font=Courier New]NHHR_Opt_Perk_Cannibal.esp[/font]) are cleared.
+[*]Refresh Player max HP via console by toggling Endurance ([font=Courier New]player.setav endurance <other>[/font], then back to your original value).
+[*]New NPCs get updated stats immediately; already-loaded NPCs update on cell respawn.
+[*]Refresh an already-loaded Dogmeat for [font=Courier New]NHHR_Core_Companions.esp[/font]: select Dogmeat in console, run [font=Courier New]setlevel 1[/font], unpause briefly, then [font=Courier New]setlevel 50[/font].
 [/list]
-[*][b]Difficulty Note:[/b] Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or symmetric multipliers configured via a difficulty mod) when paired with an unleveled damage normalization mod. Vanilla Very Hard (0.5x outgoing) or unmodified Survival (0.75x / 4.0x) will skew intended lethality. If playing [b]without[/b] damage normalization, see the [font=Courier New]0.34x-0.35x[/font] multiplier guide and slider mod links in the Important section at the top.
+[*][b]Difficulty:[/b] Balanced around 1.0x outgoing / 1.0x incoming (Normal or symmetric custom multipliers). Vanilla Very Hard or unmodified Survival skew lethality; standalone players see the [font=Courier New]0.34x-0.35x[/font] note above.
 [/list]
 
 [size=4][b]Incompatibilities[/b][/size]
 [color=#ff9933][b]Potential Incompatibility — Game Configuration Menu (GCM):[/b][/color]
-Using GCM alongside RobCo Patcher's stat recalculation can break Player Endurance health scaling on reload. Either remove GCM (or disable its [i]"Apply settings on load"[/i] option), or set [font=Courier New]iEnableReCalculateStatsWithSaveLoad=0[/font] in [font=Courier New]F4SE\Plugins\RobCo_Patcher.ini[/font]. Also ensure GCM does not overwrite [font=Courier New]NHHR_Core_GMST.esp[/font]'s 4 health Game Settings.
+GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on reload. Remove GCM (or disable its [i]"Apply settings on load"[/i] option), or set [font=Courier New]iEnableReCalculateStatsWithSaveLoad=0[/font] in [font=Courier New]F4SE\Plugins\RobCo_Patcher.ini[/font], and ensure GCM does not overwrite [font=Courier New]NHHR_Core_GMST.esp[/font]'s 4 health GMSTs.
 
 [list]
-[*][b]Other Health / Race Normalization Mods:[/b] Do not combine with SCOURGE, Hardcore Health Overhaul, or other mods that patch NPC/Race Health, DR, or ER.
+[*][b]Other Health / Race Overhauls:[/b] Do not combine with SCOURGE, Hardcore Health Overhaul, or other mods patching NPC/Race Health, DR, or ER.
 [/list]
 
 [size=4][b]Recommendations & Companion Mods[/b][/size]
 [list]
-[*][b]An Unleveled Damage Normalization Mod[/b] [i](Strongly Recommended)[/i] — [b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] is built directly around this health pool, though any unleveled damage normalization mod (e.g. True Damage + its perk module) works. Playing standalone with vanilla weapons/perks? Set [font=Courier New]0.34x-0.35x[/font] incoming & outgoing damage using a damage-multiplier mod (e.g. [b][url=https://www.nexusmods.com/fallout4/mods/92004]Simple Damage Tweaks[/url][/b], [b][url=https://www.nexusmods.com/fallout4/mods/37963]SKK Dynamic Damage Manager[/url][/b], or [b][url=https://www.nexusmods.com/fallout4/mods/222]Create Your Own Difficulty Rebalance[/url][/b] — not personally tested).
-[*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url][/b] — compatibility patches for third-party mods (when using NHWR).
-[*][b]DirectHit[/b] [i](Optional)[/i] — locational armor and destructible Power Armor health negation (use NHWR's included 3.0x [font=Courier New]DirectHit.ini[/font]).
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112504]Neketek Hardcore Weapon Rebalance[/url][/b] [i](Strongly Recommended)[/i] — companion unleveled weapon & perk overhaul calibrated directly to these HP/DR pools.
+[*][b][url=https://www.nexusmods.com/fallout4/mods/112508]Neketek Hardcore Weapon Rebalance Patches[/url][/b] — third-party compatibility patches for NHWR.
+[*][b]DirectHit[/b] [i](Optional)[/i] — locational armor and Power Armor health negation (use NHWR's included 3.0x [font=Courier New]DirectHit.ini[/font]).
 [/list]
 
 [line]

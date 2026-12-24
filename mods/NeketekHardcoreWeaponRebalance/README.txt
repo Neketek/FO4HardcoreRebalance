@@ -3,123 +3,80 @@ Neketek Hardcore Weapon Rebalance (RobCo Patcher Edition)
 
 In its core concept, the mod is simple: make everyone and everything suffer.
 
-Pure Vanilla + DLC kinetic-energy weapon, creature/robot, shotgun spread, Power Armor durability,
-explosive scaling, and perk overhaul for Fallout 4 (Base Game + Automatron + Far Harbor +
-Nuka-World). As of v2.0.0, the suite runs on a vanilla-aligned 1x scale (SCOURGE + True Damage
-style) paired with Neketek Hardcore Health Rebalance (120-160 HP humans, 2.5x headshots, 1x torso,
-0.75x limbs) using Fallout 4's vanilla damage curve with summed global armor (plus optional
-DirectHit 3.0x locational armor support).
+Pure Vanilla + DLC kinetic-energy weapon, creature/robot, Power Armor, V.A.T.S., explosive, and perk
+overhaul (RobCo Patcher + ESL plugins, zero scripts). Built on a vanilla-aligned 1x scale alongside
+Neketek Hardcore Health Rebalance (120-160 HP humans) for Fallout 4's vanilla damage curve and
+summed armor (with optional DirectHit 3.0x support).
 
-- Caliber-Driven Ballistics: Firearm damage comes from ammunition kinetic energy with per-caliber
-  multipliers for shotguns and heavy rounds, paired with small weapon bases (+6 Pistols, +7
-  Rifles/Shotguns, 0 Minigun, +35 Gauss Rifle) so receivers stay meaningful without 2x damage
-  swings.
-- Hardware-Driven Energy & Plasma: Standard Laser weapons match 5.56mm (50E Pistol / 54E Rifle;
-  Gatling Laser 44E), while Plasma deals Laser-tier damage on each split (50P + 50E Pistol / 54P +
-  54E Rifle) so split damage stays competitive against armor.
-- Mod-Friendly Melee & Explosives: Playable melee weapons and EXPL records stay untouched for broad
-  third-party mod compatibility — melee scales via buffed player/NPC perks (+100-200% player,
-  +100-150% humanoid NPCs), while NHWR_Core_Perks_ExplosiveScaling.esp weakens explosive resistance
-  across every actor (2.0x incoming explosion damage; Explosive legendary guns cancelled back to
-  1.0x).
-- Tuned Combat Feel: Tight close-quarters shotgun spread (4.5/6.0 deg, 3.4 deg ADS), slot-balanced
-  Power Armor durability (Helmet 3.0x, Torso 1.0x, Arms & Legs 2.0x), tighter V.A.T.S. rules (25%
-  damage reduction vs vanilla 90%, 10% target-select speed vs vanilla 4%), proficiency-focused
-  ranged perks, optional Action Boy/Girl (NHWR_Opt_Perk_ActionBoy.esp), optional chem rebalance
-  (NHWR_Opt_Chems.esp), optional durable vehicles (NHWR_Opt_Vehicles.esp), and optional XP boost
-  (NHWR_Opt_GMST_Experience.esp).
+- Caliber Ballistics & Hardware Energy: Ammo KE drives firearm damage (+6/+7 small bases; 0 Minigun;
+  +35 Gauss) so receivers scale naturally. Laser matches 5.56mm (50/54E; Gatling 44E); Plasma deals
+  Laser-tier on each split (100/108 total).
+- Mod-Friendly Melee & Explosives: Playable melee weapons and EXPL records stay untouched; melee
+  scales via player (+100-200%) and NPC perks, while explosives scale globally via a 2.0x
+  incoming-explosion perk (Explosive legendaries kept at 1.0x).
+- Combat, V.A.T.S. & Optional Modules: Tighter shotguns (4.5/6.0 deg), slot-balanced Power Armor HP,
+  deadlier V.A.T.S. (25% DR, 10% select speed), proficiency-focused perks, plus optional Action
+  Boy/Girl, Combat Chems, Durable Vehicles, 2x XP, and per-DLC Commonwealth distribution.
 
 Author's Note
 -------------
-I spent the better part of a week tailoring values, trying different approaches, and ended up with
-something between SCOURGE, True Damage, and Better Locational Damage without the issues that
-bothered me in them. While I expect some additional tweaks will be made, primarily during my own
-gameplay, I don't feel like there will be a lot of them. Still, if you notice that something feels
-stupidly balanced, think first if it's logical — for example, Ada with two Gatling Lasers. I mean,
-she is ridiculous, but that's the point. In such cases, please consider that you can make it harder
-by simply not going the most OP route — in this specific case, by building her as a melee bot or
-just not using Gatlings. Or another example: if you think automatic weapons are OP, the short answer
-is yes, because they are — then simply use bolt-action rifles. Overall, these mods give you the
-ability to challenge yourself, and the challenge will be challenging.
+Something between SCOURGE, True Damage, and Better Locational Damage without the quirks that
+bothered me. If something feels overpowered, check if it's logical — Ada with dual Gatling Lasers or
+automatic weapons are OP, and that's the point; if you want a harder run, don't use OP stuff. These
+mods give you the tools to challenge yourself.
 
-I tried a lot of values and ended up using a more arcadey approach to balancing — less realistic,
-but overall more fun. For example, 20mm is doing a ton of damage, because it should feel that way.
-Another thing I found is that there's no reason to modify the vanilla damage formula: yes, it's
-weird, but it works, and it works well for the values we have in-game. I tried DirectHit, which I
-recommend and even include a config for, and I tried writing my own Damage Threshold + DirectHit
-abomination, but in the end I'm using standard damage logic with shared armor because I can wear a
-hat this way without feeling forced to wear a helmet — less realistic overall, but allows for more
-fun. With this mod, the early game is expected to be somewhat brutal, gradually easing up as you
-progress to better equipment, while never staying 100% safe for the player. One-shots will happen —
-that's intended, to humble your ass. If you feel like the game is too hard, try DirectHit; it makes
-things reasonably less difficult.
+Tuned more arcadey than realistic — 20mm hits like a truck because it should. Vanilla's damage curve
+with summed armor works well as-is (and lets me wear a hat without being forced into a helmet).
+Early game is brutal and eases up with better gear, though one-shots still happen to humble your
+ass. Want it a bit more forgiving? Use optional DirectHit with the included config.
 
-For a bit of context, this isn't my first modding rodeo — I've just never released anything before.
-I also picked this project to test and learn agentic/semantic programming and see how it works for
-me as a software engineer with years of experience.
+Not my first modding rodeo, just my first public release — also a testbed for agentic coding
+workflows.
 
-That's all folks — I still take bug reports and balance suggestions, though I'll be updating less
-because it seems I found zen.
+Bug reports and balance suggestions are welcome, though updates will slow down now that I've found
+zen.
 
 Source Code & Balance Configs (GitHub): https://github.com/Neketek/FO4HardcoreRebalance
 
 Installation & Requirements
 ---------------------------
-- Hard Requirements (Runtime): Fallout 4 + Automatron (DLCRobot.esm), Far Harbor (DLCCoast.esm),
-  Nuka-World (DLCNukaWorld.esm), F4SE, Address Library, and RobCo Patcher (iEnableAmmoPatching=1,
-  iEnableWeaponPatching=1, iEnableArmorPatching=1, iEnableNPCPatching=1, iEnableAimModelPatching=1;
-  plus iEnableLeveledListPatching=1 if using optional DLC Commonwealth Distribution). No other mods
-  are hard-required.
-- Soft Requirement: Neketek Hardcore Health Rebalance — companion mod that rebalances health &
-  resistances around these damage values.
-- Plugins & FOMOD Installer: Includes a built-in FOMOD installer (MO2 / Vortex) — all Core RobCo
-  INIs and all 11 NHWR_Core_*.esp ESL plugins (_DLCFactions.esp requires DLCCoast.esm &
-  DLCNukaWorld.esm; _NPCBalance.esp requires DLCNukaWorld.esm; all others require Fallout4.esm only)
-  are always installed, while optional ESLs (NHWR_Opt_Vehicles.esp, NHWR_Opt_Perk_ActionBoy.esp
-  [requires DLCCoast.esm], NHWR_Opt_Chems.esp [requires DLCCoast.esm & DLCNukaWorld.esm],
-  NHWR_Opt_GMST_Experience.esp), optional per-DLC Commonwealth Distribution INIs
-  (dlc_automatron.ini, dlc_far_harbor.ini, dlc_nuka_world.ini), and the optional DirectHit.ini
-  config can be selected individually during install.
-- Installing or Updating Mid-Save:
-  * Replace the mod folder cleanly when updating from older versions so removed ESPs and INIs
-    (NHWR_Core_Explosives.esp, NHWR_Opt_Perk_Rooted.esp, NHWR_Opt_GMST_DamageFormula.esp, melee.ini,
-    explosives.ini, receivers.ini) are cleared.
-  * RobCo Patcher applies NHWR_ExplosiveDamageScale automatically on new saves and to all NPCs; on
-    an existing save, add it to the Player once via console: player.addperk <FE_xx_800> (replace
-    <FE_xx> with NHWR_Core_Perks_ExplosiveScaling.esp's ESL load-order index).
-- Difficulty Note: Balanced around 1.0x outgoing / 1.0x incoming damage (Normal difficulty, or
-  symmetric multipliers configured via a difficulty mod).
+- Hard Requirements: Fallout 4 + Automatron, Far Harbor, Nuka-World, F4SE, Address Library, and
+  RobCo Patcher (iEnableAmmoPatching=1, iEnableWeaponPatching=1, iEnableArmorPatching=1,
+  iEnableNPCPatching=1, iEnableAimModelPatching=1; plus iEnableLeveledListPatching=1 for optional
+  DLC distribution). No other hard requirements.
+- Soft Requirement: Neketek Hardcore Health Rebalance — companion health & resistance overhaul.
+- FOMOD Installer: Core RobCo INIs and all 11 NHWR_Core_*.esp ESLs are always installed
+  (_DLCFactions.esp requires FH + NW; _NPCBalance.esp requires NW; others require Fallout4.esm
+  only). Optional ESLs (Vehicles, ActionBoy [FH], Chems [FH + NW], Experience), 3 per-DLC
+  distribution INIs, and DirectHit.ini are selectable individually.
+- Installing / Updating Mid-Save:
+  * Replace the mod folder cleanly so removed files (NHWR_Core_Explosives.esp,
+    NHWR_Opt_Perk_Rooted.esp, NHWR_Opt_GMST_DamageFormula.esp, melee.ini, explosives.ini,
+    receivers.ini) are cleared.
+  * Existing saves only: add NHWR_ExplosiveDamageScale to the Player once via console:
+    player.addperk <FE_xx_800> (using NHWR_Core_Perks_ExplosiveScaling.esp's ESL index; new saves
+    and all NPCs get it automatically).
+- Difficulty: Balanced for 1.0x outgoing / 1.0x incoming (Normal or symmetric multipliers).
 
 Incompatibilities
 -----------------
-- True Damage (and its Perk Module): Disable completely so caliber scaling and perk overhauls do not
-  conflict.
-- DirectHit Armor x2/x3/x4 RobCo Submods: If using optional DirectHit with NHWR's included 3.0x
-  DirectHit.ini, disable any separate DirectHit Armor multiplier RobCo submod to avoid
-  double-scaling.
-- Other Perk, Chem & V.A.T.S. Overhauls: Mods modifying the same vanilla perks (Gunslinger,
-  Rifleman, Commando, Heavy Gunner, Iron Fist, Big Leagues, Ninja, Mister Sandman, Demolition
-  Expert, Bloody Mess, Black Widow/Lady Killer, Nerd Rage!, Better Criticals, Concentrated Fire,
-  Gun-Fu, Robotics Expert, Adrenaline, Awareness, Steady Aim, Toughness, Refractor, Rooted, Action
-  Boy/Girl, Companion affinity perks, Astoundingly Awesome Tales, or DLC faction perks), combat
-  chems (NHWR_Opt_Chems.esp), or fVATSPlayerDamageMult / fVATSTimeMultTargetSelect will conflict
-  with the corresponding NHWR_*.esp module.
+- True Damage (& Perk Module): Disable completely.
+- DirectHit Armor Multiplier Submods: Disable separate x2/x3/x4 RobCo submods if using NHWR's
+  included 3.0x DirectHit.ini.
+- Other Perk, Chem & V.A.T.S. Overhauls: Mods editing the same vanilla/DLC perks, combat chems
+  (NHWR_Opt_Chems.esp), or fVATSPlayerDamageMult / fVATSTimeMultTargetSelect conflict with the
+  corresponding NHWR_*.esp module.
 
 Recommendations & Companion Mods
 --------------------------------
-- Neketek Hardcore Health Rebalance — companion mod that rebalances health & resistances around
-  these damage values.
-- Neketek Hardcore Weapon Rebalance Patches — compatibility patches for third-party mods.
-- Armor Formula Options:
-  * Default — Vanilla Damage Curve (Summed Armor): Balanced directly for Fallout 4's vanilla damage
-    curve (0.15 / 0.365) and summed global armor — no extra F4SE armor plugin required.
-  * Optional — DirectHit (3.0x): Currently the best available option for locational armor and
-    destructible Power Armor health negation. Load NHWR below DirectHit to use the included
-    DirectHit.ini (fArmorMultiplier=3.0, fArmorTypedMultiplier=3.0, iPowerArmorNegation=1) matching
-    summed vanilla armor.
-  * Future / Unreleased — Neketek Damage Threshold Rebalance (NDTR): An unreleased Damage Threshold
-    + locational armor addon that may serve as a future replacement; until then, DirectHit (with the
-    included config) is the recommended locational armor option.
+- Neketek Hardcore Health Rebalance — companion health & resistance overhaul.
+- Neketek Hardcore Weapon Rebalance Patches — third-party compatibility patches.
+- Armor Options:
+  * Default (Vanilla Summed Armor): Balanced directly for Fallout 4's vanilla damage curve (0.15 /
+    0.365) — no extra armor plugin needed.
+  * Optional — DirectHit (3.0x): Recommended for locational armor and Power Armor health negation.
+    Load NHWR below DirectHit to use the included DirectHit.ini (fArmorMultiplier=3.0,
+    fArmorTypedMultiplier=3.0, iPowerArmorNegation=1).
 
 ================================================================================
 TECHNICAL DETAILS
@@ -159,10 +116,8 @@ Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)
 
 V.A.T.S. Rebalance
 ------------------
-Vanilla Fallout 4 makes V.A.T.S. a near-paused god-mode shield (90% incoming damage reduction at 4%
-world speed) while locking pure V.A.T.S. builds behind flat damage multipliers and tight AP pools.
-NHWR rebalances V.A.T.S. to be sharper and more rewarding for dedicated builds while keeping it
-lethal if triggered out in the open:
+Removes vanilla V.A.T.S. god-mode DR while supporting dedicated V.A.T.S. builds without flat damage
+inflation.
 
 - V.A.T.S. Incoming Damage (NHWR_Core_GMST_VATS.esp, Core): Raises fVATSPlayerDamageMult from
   vanilla 0.10 (90% damage reduction) to 0.75 (25% damage reduction / 75% incoming damage), removing
@@ -462,25 +417,15 @@ Nuka-World already inject them via vanilla startup quests.
 
 Build Recommendations
 ---------------------
-1. Armored Build: Heavy armor or Power Armor paired with Toughness. You get strong summed armor
-   protection (up to ~140-170+ total DR/ER on full Heavy Combat / Heavy Metal / Assault Marine sets,
-   or localized 3.0x protection / PA health negation with optional DirectHit), plus half of
-   Toughness (+10 to +50 DR/ER) on top.
-2. Unarmored Build: Plain clothing (no armor pieces, armored coats, Ballistic Weave, or Power Armor)
-   relying on Toughness alone for its full +20 to +100 DR and ER bonus — matching medium/sturdy
-   armor for just 5 perk points (spending 10 points across two perks for medium armor was too steep)
-   without armor weight or wearing a helmet.
-3. Pure V.A.T.S. Build (Single-Shot Weapons & Pistols): Single-shot weapons and especially pistols
-   work really well in pure V.A.T.S. builds — pairing Gunslinger or Rifleman (+1/2/3/4/5% VATS hit
-   chance, -1/2/3/4/5% VATS AP cost) with Concentrated Fire, Gun-Fu (-5/10/15% VATS AP cost and
-   multi-target auto-crits), Better Criticals, and optional Action Boy / Action Girl
-   (NHWR_Opt_Perk_ActionBoy.esp, +50/75/100% AP regen and +25/+50 Max AP at R2-R3) lets you chain
-   accurate shots and frequent criticals. Because NHWR_Core_GMST_VATS.esp lowers V.A.T.S. damage
-   reduction from 90% to 25% and speeds up target selection from 4% to 10%, positioning and firing
-   from cover during V.A.T.S. playback still matter.
-4. Shared Survivability Perks: All builds benefit heavily from Refractor (-5/10/15/20/25% incoming
-   Energy damage), Life Giver (+20/+40/+60 HP via Health Rebalance), Lone Wanderer (+10/+20/+30/+40
-   HP and +50/+100/+150/+200 carry weight while solo via Health Rebalance), Rooted (+25 / +50 DR/ER
+1. Armored: Heavy armor or Power Armor + Toughness (+10 to +50 bonus DR/ER on top of ~140-170+
+   summed DR/ER, or 3.0x locational protection with DirectHit).
+2. Unarmored: Plain clothes (no armor, armored coats, Ballistic Weave, or Power Armor) + Toughness
+   (+20 to +100 DR & ER — medium-armor protection with zero armor weight or helmet).
+3. Pure V.A.T.S.: Single-shot guns / pistols with Gunslinger or Rifleman, Concentrated Fire, Gun-Fu,
+   Better Criticals, and optional Action Boy / Action Girl (NHWR_Opt_Perk_ActionBoy.esp). Use cover
+   — V.A.T.S. DR is 25% (vs vanilla 90%).
+4. Shared Survivability: Refractor (-5/10/15/20/25% Energy damage), Life Giver (+20/+40/+60 HP),
+   Lone Wanderer (+10/+20/+30/+40 HP / +50/+100/+150/+200 carry weight), Rooted (+25 / +50 DR/ER
    standing still), Medic, and vanilla Cannibal.
 
 Credits & Inspiration
