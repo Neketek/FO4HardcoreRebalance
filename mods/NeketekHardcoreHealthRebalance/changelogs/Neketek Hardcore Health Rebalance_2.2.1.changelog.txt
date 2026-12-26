@@ -1,0 +1,15 @@
+=== Update Instructions ===
+
+- Safe to update mid-save over v2.2.0 — no console commands, perk refreshes, or load-order changes needed (replace the mod folder cleanly using the built-in FOMOD installer).
+
+- Already-spawned NPCs keep their baked health/resistances until cell respawn; newly spawned NPCs receive the updated stats immediately.
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+- Vertibirds: overhauled into heavy gunships with significantly higher hull HP, DR, and ER.
+
+- Enemy Health Tiers: buffed HP across Feral Ghouls, Glowing Ones, Synths (Gen 1, Gen 2, Coursers), medium and heavy robots (Protectrons, Mr. Handys/Gutsies, Robobrains, Create-a-Bot Handys, Assaultrons, Sentry Bots), Yao Guai, Deathclaws, Super Mutant Behemoths, and Mirelurk Queens.
+
+- Critical Bug Fix (Leveled-Template NPCs): fixed a Fallout 4 engine quirk where race-filtering Nick Valentine's unique race accidentally matched leveled-template NPCs of other species (such as quest Vertibirds and workshop turrets), overwriting them with Synth Gen 2 stats. Nick Valentine and affected leveled-template NPCs are now targeted directly.

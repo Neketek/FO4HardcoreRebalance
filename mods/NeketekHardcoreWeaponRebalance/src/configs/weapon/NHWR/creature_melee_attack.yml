@@ -98,6 +98,8 @@ unarmed_sections:
           - name: "[Far Harbor] Mutated Wolves"
             races:
               - DLCCoast.esm|0003D077  # DLC03_MutatedWolfRace
+            extra_npcs:
+              - DLCCoast.esm|0004BA66  # DLC03_ADV017_MutantWolf
             level_range: [10, 50]
             unarmed_damage: [0, 5]
 
@@ -326,6 +328,8 @@ unarmed_sections:
         attack_damage: 40
         races:
           - Fallout4.esm|000DFB33  # ProtectronRace
+        extra_npcs:
+          - Fallout4.esm|001081A4  # RR101TourBot
         level_range: [5, 46]
         unarmed_damage: [0, 15]
 
@@ -369,6 +373,10 @@ unarmed_sections:
         races:
           - Fallout4.esm|00013746  # HumanRace
           - Fallout4.esm|000EAFB6  # GhoulRace
+        extra_npcs:
+          - Fallout4.esm|000BEBA2  # LvlPrewarCultistGuard
+          - Fallout4.esm|00118E93  # CZ_RuleBreakerMale
+          - Fallout4.esm|00221253  # BoSR04Scribe
         excluded_npcs:
           - Fallout4.esm|00000007  # Player
         unarmed_damage: 8
@@ -381,8 +389,10 @@ unarmed_sections:
         races:
           - Fallout4.esm|000E8D09  # SynthGen1Race
           - Fallout4.esm|0010BD65  # SynthGen2Race
-          - Fallout4.esm|002261A4  # SynthGen2RaceValentine
           - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
+        extra_npcs:
+          - Fallout4.esm|00002F24  # CompanionNickValentine (Nick Valentine)
+          - Fallout4.esm|001681CB  # LvlSynth_Institute_Boss
         unarmed_damage: 25
 
       - name: "Super Mutant Unarmed"

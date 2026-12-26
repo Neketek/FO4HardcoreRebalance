@@ -12,6 +12,7 @@ import re
 import sys
 
 from src.common.paths import REPO_ROOT, resolve_mods
+from src.common.robco import FORBIDDEN_NPC_FILTER_RACES, load_robco_patcher_keys
 
 MOD_DIR = resolve_mods(["NHWRP"])[0].root
 PLUGIN_RE = re.compile(r"([A-Za-z0-9 _\-\(\)]+\.(?:esm|esp|esl))\|([0-9A-Fa-f]{8})")
@@ -19,15 +20,9 @@ ROBCO_ROOT = MOD_DIR / "F4SE" / "Plugins" / "RobCo_Patcher"
 DLL_PATH = REPO_ROOT.parent / "mods" / "RobCo Patcher" / "F4SE" / "Plugins" / "RobCo_Patcher.dll"
 
 
-def load_dll_strings() -> set[str] | None:
-    if not DLL_PATH.exists():
-        return None
-    return {m.group(0).decode("ascii") for m in re.finditer(rb"[A-Za-z_][A-Za-z0-9_]{3,50}", DLL_PATH.read_bytes())}
-
-
 def main() -> int:
     errors: list[str] = []
-    dll_strings = load_dll_strings()
+    patcher_keys = load_robco_patcher_keys(DLL_PATH)
     ini_files = sorted((MOD_DIR / "F4SE").rglob("*.ini"))
 
     print(f"=== {MOD_DIR.name} ({len(ini_files)} INI files) ===")
@@ -36,6 +31,11 @@ def main() -> int:
 
     for fp in ini_files:
         rel = fp.relative_to(MOD_DIR)
+        is_robco = ROBCO_ROOT in fp.parents
+        rec_type = fp.relative_to(ROBCO_ROOT).parts[0] if is_robco else None
+        allowed = patcher_keys.get(rec_type) if (patcher_keys is not None and rec_type is not None) else None
+        if is_robco and patcher_keys is not None and allowed is None:
+            errors.append(f"{rel}: unknown RobCo patcher directory '{rec_type}'")
         rules = 0
         plugs: set[str] = set()
         for idx, raw in enumerate(fp.read_text(encoding="utf-8").splitlines(), 1):
@@ -43,13 +43,20 @@ def main() -> int:
             if not s or s.startswith(("//", ";")):
                 continue
             rules += 1
-            if ROBCO_ROOT in fp.parents:
+            if is_robco:
                 parts = s.split(":")
-                if dll_strings is not None:
+                if allowed is not None:
                     for part in parts:
-                        key = part.split("=", 1)[0]
-                        if key not in dll_strings:
-                            errors.append(f"{rel}:{idx} RobCo key '{key}' NOT FOUND in RobCo_Patcher.dll!")
+                        key, _, val = part.partition("=")
+                        if key not in allowed:
+                            errors.append(f"{rel}:{idx} key '{key}' NOT supported by RobCo '{rec_type}/' patcher!")
+                        if rec_type == "npc" and key == "filterByRaces":
+                            for tok in val.split(","):
+                                if tok in FORBIDDEN_NPC_FILTER_RACES:
+                                    errors.append(
+                                        f"{rel}:{idx} forbidden race '{tok}' in npc/ filterByRaces "
+                                        "(engine placeholder for all LVLN-templated NPCs; use filterByNpcs)"
+                                    )
                 pos_f = [p.split("=")[0] for p in parts if p.startswith("filterBy") and "Excluded" not in p]
                 if len(pos_f) > 1:
                     errors.append(f"{rel}:{idx} multi positive filters (RobCo evaluates as OR!): {pos_f}")

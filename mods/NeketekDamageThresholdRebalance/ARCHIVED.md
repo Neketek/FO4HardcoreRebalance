@@ -12,7 +12,7 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
 ## Missing Override Files (Required Before Re-Enabling `NDTR`)
 
 1. **`NHHR` Creature & NPC DR/ER Override (RobCo INI — missing)**
-   - **Why needed:** Base `NHHR` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` + `health_table.compute.config.yml`) now uses vanilla summed-armor DR/ER tiers (`0 / 15–20 / 25–40 / 40–75 / 65–115 / 120–160`, including fortified turrets at `35–75` DR / `25–50` ER). Under 1:1 DT, those values are far too high (e.g., Protectrons at `65` DT would block `.308`; Vertibirds at `160` DT would block `.50 BMG`).
+   - **Why needed:** Base `NHHR` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` + `health_table.compute.config.yml`) now uses vanilla summed-armor DR/ER tiers (`0 / 15–20 / 25–40 / 40–75 / 65–115 / 265–350`, including fortified turrets at `35–75` DR / `25–50` ER and Vertibirds at `265–350` DR / `190–250` ER). Under 1:1 DT, those values are far too high (e.g., Protectrons at `65` DT would block `.308`; Vertibirds at `350` DT would block everything).
    - **What to override:** Ship an `NDTR`-owned RobCo NPC INI loading after `NHHR/npcs.ini` restoring DT-calibrated innate DR/ER tiers (`0 / 5 / 15 / 20–30 / 45`).
    - **Reference snapshot:** Git commits `735d212` / `fa3960e` (`mods/NeketekHardcoreHealthRebalance/src/configs/npc/NHHR/npcs.yml` & `health_table.compute.config.yml`).
 
@@ -33,6 +33,10 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
 5. **`NHWR` Optional Chem DR/ER Override (`NHWR_Opt_Chems.esp` — missing)**
    - **Why needed:** Optional `NHWR_Opt_Chems.esp` sets Med-X to `+100` DR/ER and Psycho / Psycho Jet / Psychotats to `+50 / +75 / +35` DR/ER for Fallout 4's vanilla damage curve. Under 1:1 DT, `+50` to `+100` flat DT from a chem makes the player immune to most firearms.
    - **What to override:** If `NHWR_Opt_Chems.esp` is used alongside `NDTR`, ship an `NDTR` ESL overriding Med-X / Psycho / Psycho Jet / Psychotats DR & ER magnitudes down to DT-calibrated values (e.g. `+30` Med-X, `+15 / +20 / +10` Psycho family).
+
+6. **`NHWR` NPC & Creature Melee Armor Penetration Override (`NHWR_Core_Perks_NPCMelee.esp` — needs review)**
+   - **Why needed:** Base `NHWR_Core_Perks_NPCMelee.esp` grants `50%` melee/unarmed AP to Humans, Synths, and general creatures/robots, `60%` AP to Super Mutants, and `25%` AP to apex/boss creatures & heavy robots for Fallout 4's vanilla damage curve (`0.15 / 0.365`). Under 1:1 DT, `50%–60%` AP directly halves DT on every melee swing, which may let low-tier creatures/humanoids bypass heavy armor DT more aggressively than intended.
+   - **What to override:** Re-evaluate and override `NHWR_Core_Perks_NPCMelee.esp` `dr_mult` values in an `NDTR` ESL if revived.
 
 ## Other Open Notes Before Re-Enabling
 - **Runtime testing:** `NDTR` has only been tested on **Steam OG (`1.10.163`)**; Next-Gen (`1.10.980/984`) and Anniversary Edition (`1.11.x`) remain untested (see [KNOWN_BUGS.md](KNOWN_BUGS.md)).

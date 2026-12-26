@@ -84,16 +84,16 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
 2. F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini
   * Strips PCLevelMult (sets fixed level 50) and disables AutoCalcStats globally (excluding the
     Player).
-  * Normalizes Health, DR, and ER across all 63 vanilla + DLC races (humans, ghouls, super mutants,
+  * Normalizes Health, DR, and ER across all 62 vanilla + DLC races (humans, ghouls, super mutants,
     creatures, robots, turrets, vertibirds), Synth Coursers (including CompanionX6-88 & Chase),
     named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human
     anchor.
   * Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 =
     soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin
     chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 =
-    heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots stay
-    weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and Assaultrons & Sentry Bots
-    carry 45-65 ER).
+    heavy military bots & apex predators, 265-350 DR / 190-250 ER = Vertibird heavy gunship hull;
+    standard robots stay weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and
+    Assaultrons & Sentry Bots carry 45-65 ER).
   * Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks,
     radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 3. NHHR_Core_GMST.esp (Core ESL, zero NPC edits)
@@ -137,15 +137,15 @@ Player
 Humanoids & Super Mutants
 - Humans & Non-Feral Ghouls: 120-160 HP | 0 DR | 0 ER
 - Children (Human & Ghoul): 40-50 HP | 0 DR | 0 ER
-- Feral Ghouls: 170-225 HP | 0 DR | 15 ER
-- Feral Ghoul Glowing Ones: 230-305 HP | 15 DR | 25-30 ER
+- Feral Ghouls: 255-340 HP | 0 DR | 15 ER
+- Feral Ghoul Glowing Ones: 470-625 HP | 15 DR | 25-30 ER
 - Super Mutants: 300-400 HP | 15-20 DR | 15-20 ER (stacks with worn Super Mutant armor)
 - Mutant Hounds (FEV Hounds): 205-275 HP | 15-20 DR | 15-20 ER
-- Super Mutant Behemoths: 2055-2740 HP | 15-20 DR | 15-20 ER
+- Super Mutant Behemoths: 2640-3520 HP | 15-20 DR | 15-20 ER
 
 Wasteland Animals & Apex Creatures
-- Deathclaws: 1200-1600 HP | 65-85 DR | 55-70 ER
-- Yao Guai: 650-865 HP | 15-20 DR | 15-20 ER
+- Deathclaws: 2040-2720 HP | 65-85 DR | 55-70 ER
+- Yao Guai: 1200-1600 HP | 15-20 DR | 15-20 ER
 - Radstags: 160-210 HP | 0 DR | 10 ER
 - Brahmin: 135-180 HP | 0 DR | 0 ER
 - Mole Rats: 75-100 HP | 0 DR | 0 ER
@@ -165,24 +165,24 @@ Insects, Arachnids & Mirelurks
 - Mirelurks (Standard): 290-385 HP | 40-50 DR | 40-50 ER
 - Mirelurk Hunters: 350-465 HP | 40-50 DR | 40-50 ER
 - Mirelurk Kings: 410-545 HP | 15-20 DR | 15-20 ER
-- Mirelurk Queens: 2400-3200 HP | 45-60 DR | 45-60 ER
+- Mirelurk Queens: 3000-4000 HP | 45-60 DR | 45-60 ER
 
 Synths, Robots, Turrets & Vertibirds
-- Synth Gen 1: 110-145 HP | 25-30 DR | 0 ER (stacks with worn Synth armor)
-- Synth Gen 2 (incl. Nick & DiMA): 110-145 HP | 30-40 DR | 0 ER (stacks with worn Synth armor)
+- Synth Gen 1: 210-280 HP | 25-30 DR | 0 ER (stacks with worn Synth armor)
+- Synth Gen 2 (incl. Nick & DiMA): 240-320 HP | 30-40 DR | 0 ER (stacks with worn Synth armor)
 - Eyebots: 100 HP | 30 DR | 0 ER
-- Protectrons: 170-225 HP | 50-65 DR | 15 ER
-- Mr. Handys & Mr. Gutsies: 205-275 HP | 50-65 DR | 15 ER
-- Assaultrons: 255-340 HP | 65-85 DR | 45-60 ER
-- Sentry Bots: 685-915 HP | 90-115 DR | 50-65 ER
+- Protectrons: 290-385 HP | 50-65 DR | 15 ER
+- Mr. Handys & Mr. Gutsies: 325-435 HP | 50-65 DR | 15 ER
+- Assaultrons: 375-500 HP | 65-85 DR | 45-60 ER
+- Sentry Bots: 1800-2400 HP | 90-115 DR | 50-65 ER
 - Turrets (Tripod / Mounted): 220-290 HP | 60-75 DR | 40-50 ER
 - Turrets (Bubble / Ceiling): 100-130 HP | 35-45 DR | 25-30 ER
 - Turrets (Workshop): 220-290 HP | 45-60 DR | 30-40 ER
-- Vertibirds: 1035-1380 HP | 120-160 DR | 20-25 ER
+- Vertibirds: 4200-5600 HP | 265-350 DR | 190-250 ER
 
 DLC — Automatron
-- Robobrains (Automatron & Far Harbor): 205-275 HP | 50-65 DR | 15 ER
-- Create-a-Bot Handys: 160-210 HP | 50-65 DR | 15 ER
+- Robobrains (Automatron & Far Harbor): 325-435 HP | 50-65 DR | 15 ER
+- Create-a-Bot Handys: 280-370 HP | 50-65 DR | 15 ER
 
 DLC — Far Harbor
 - Anglers: 520-690 HP | 15 DR | 30-35 ER
@@ -199,14 +199,14 @@ DLC — Nuka-World
 - Flying Ant Swarms: 35 HP | 0 DR | 0 ER
 - Rad-Rats: 75-100 HP | 0 DR | 0 ER
 - Rad-Ants: 85-115 HP | 15 DR | 15 ER
-- Quantum Deathclaw: 1600 HP | 85 DR | 100 ER
+- Quantum Deathclaw: 2720 HP | 85 DR | 100 ER
 - Gatorclaws: 1035-1380 HP | 55-70 DR | 45-60 ER
 - Brahmiluffs: 275 HP | 0 DR | 0 ER
 - Ghoulrillas: 470-625 HP | 15-20 DR | 15-20 ER
 - Animatronic Aliens: 110-145 HP | 25-30 DR | 0 ER
 
 Special NPCs & Bosses
-- Synth Coursers: 135-180 HP | 30-40 DR | 25-30 ER (incl. CompanionX6-88 & Chase; stacks with
+- Synth Coursers: 240-320 HP | 30-40 DR | 25-30 ER (incl. CompanionX6-88 & Chase; stacks with
   Courser Uniform)
 - Lorenzo Cabot: 160 HP | 20 DR | 50 ER
 - Shipbreaker (Far Harbor): 1825 HP | 105 DR | 85 ER

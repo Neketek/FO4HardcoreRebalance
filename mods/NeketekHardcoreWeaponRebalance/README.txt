@@ -76,11 +76,11 @@ TECHNICAL DETAILS
 Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)
 -----------------------------------------------------
 - Firearm Caliber Damage: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + damage_offset (defaults:
-  damage_mult = 1.0, damage_offset = 5, overridable per caliber for magnum/large-caliber bonuses and
-  shotgun pellet-vs-DR multipliers: .44 x1.5, .45-70 x1.15, .308 x1.2, 12ga x1.5, Railway x1.3,
-  Harpoon x2, 2mm EC x3, .50 BMG x3.4, Cannonball x3.5).
+  damage_mult = 1.0, damage_offset = 5, overridable per caliber: .38/.45/10mm x1.1, .44 x1.5, .45-70
+  x1.15, .308 x1.2, 12ga x1.5, Railway x1.3, Harpoon x3.15, 2mm EC x3, .50 BMG x3.4, Cannonball
+  x3.5).
 - Ballistic Weapon Base: Pistols = +6 | Rifles / Assault Rifles / Shotguns = +7 | Minigun = 0 |
-  Gauss Rifle = +35.
+  Gauss Rifle = +35 | Harpoon Gun = +50.
 - Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers
   (including caliber conversions) stay unpatched so OMOD MUL+ADD applies subtly to the +6/+7 base
   without 2x damage swings or breaking special launcher barrel conversions.
@@ -138,10 +138,10 @@ What's Included (Core Vanilla + DLC Only)
    Rifles/ARs/Shotguns), out-of-range dropoff, shotgun 0.75x ADS tightening, and Vanilla Laser &
    Plasma balance.
 3. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_exotics.ini — Minigun (0 base -> pure 38 from
-   5mm), Gauss Rifle (+35 base on 372 2mm EC -> 407), Flamer (17E/tick), Cryolator (18E/tick), Junk
-   Jet (50), Acid Soaker (15 Poison).
+   5mm), Gauss Rifle (+35 base on 372 2mm EC -> 407), Harpoon Gun (+50 base on 278 Harpoon -> 328),
+   Flamer (17E/tick), Cryolator (18E/tick), Junk Jet (50), Acid Soaker (15 Poison).
 4. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_turret_robot_ranged.ini — Normalizes turret,
-   Vertibird, Bloatfly, and robot ranged weapons (synced robot/turret laser tiers: 25 / 32 / 38 / 44
+   Vertibird, Bloatfly, and robot ranged weapons (synced robot/turret laser tiers: 27 / 35 / 38 / 44
    / 50 / 54E; fire-rate-balanced robot flamers: Mr. Handy & Codsworth 3E/tick, Protectron 5E/tick,
    Sentry Bot heavy burst flamer 35E; Nuka-World CompanionAmmo10mm robot fixes; plus Liberty Prime &
    DiMA VR beam restorations).
@@ -188,8 +188,9 @@ What's Included (Core Vanilla + DLC Only)
   * NHWR_Core_Perks_Unarmored.esp — Toughness (+20/40/60/80/100 DR & ER unarmored / +10/20/30/40/50
     armored, Lv 1 / 5 / 10 / 15 / 20); Refractor (-5/10/15/20/25% incoming Energy damage, Lv 1 / 5 /
     10 / 15 / 20); Rooted (+25 / +50 DR & ER standing still, Lv 1 / 10).
-  * NHWR_Core_Perks_NPCMelee.esp + npc\NHWR\npc_melee_perks.ini — Humans +100% / 30% AP, Synths
-    +125% / 40% AP, Super Mutants +150% / 50% AP.
+  * NHWR_Core_Perks_NPCMelee.esp + npc\NHWR\npc_melee_perks.ini — Humans +100% / 50% AP, Synths
+    +125% / 50% AP, Super Mutants +150% / 60% AP, general creatures/ferals/robots 50% AP, apex/boss
+    creatures & heavy robots 25% AP.
   * NHWR_Core_Perks_NPCBalance.esp — Neutralizes 25 hidden vanilla/DLC NPC damage-scaling perks
     (crMirelurkSpawnDamage50, crDamage075-25, crRangedDmgPerk, Courser damage multipliers while
     keeping range, LegendaryAccuracyPerk 1.5x damage while keeping zero-spread accuracy, Kellogg,
@@ -209,14 +210,14 @@ What's Included (Core Vanilla + DLC Only)
 Vanilla & DLC Caliber Table
 ---------------------------
 Formula: Ammo = round(1.0 * KE^0.5 * damage_mult) + 5. Ballistic weapons add +6 Pistol / +7 Rifle &
-Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +35 -> 407 total; .50 BMG Rifle = 453
-total).
+Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +35 -> 407 total; Harpoon Gun = +50 -> 328
+total; .50 BMG Rifle = 453 total).
 
 | Source   | Caliber                | KE (J) | Ammo Damage |
 |----------|------------------------|-------:|------------:|
-| Vanilla  | .38 Round              |    340 |          23 |
-| Vanilla  | .45 Round              |    500 |          27 |
-| Vanilla  | 10mm Round             |    750 |          32 |
+| Vanilla  | .38 Round (x1.1)       |    340 |          25 |
+| Vanilla  | .45 Round (x1.1)       |    500 |          30 |
+| Vanilla  | 10mm Round (x1.1)      |    750 |          35 |
 | Vanilla  | 5mm Round              |  1,100 |          38 |
 | Vanilla  | 5.56mm Round           |  1,740 |          47 |
 | DLC (NW) | 7.62mm Round           |  2,120 |          51 |
@@ -225,7 +226,7 @@ total).
 | Vanilla  | .308 Round (x1.2)      |  3,590 |          77 |
 | Vanilla  | 12 Gauge (x1.5)        |  3,200 |          90 |
 | Vanilla  | Railway Spike (x1.3)   |  4,500 |          92 |
-| DLC (FH) | Harpoon (x2)           |  7,500 |         178 |
+| DLC (FH) | Harpoon (x3.15)        |  7,500 |         278 |
 | Vanilla  | 2mm EC (Gauss) (x3)    | 15,000 |         372 |
 | Vanilla  | .50 Caliber BMG (x3.4) | 16,800 |         446 |
 | Vanilla  | Cannonball (x3.5)      | 25,000 |         558 |
@@ -276,7 +277,7 @@ Melee & Unarmed (NHWR_Core_Perks_Melee.esp — Lv 1 / 5 / 10 / 15 / 20)
   at R4-5 (no paralyze).
 - Big Leagues (5 ranks): +100/+125/+150/+175/+200% melee damage, 10/20/30/40/50% armor penetration,
   -5/10/15/20/25% VATS AP cost, -5/10/15/20/25% incoming damage while wielding melee, 5/10% disarm
-  chance at R4-5, sweep attack at R4 (no goofy launch/fly).
+  chance at R4-5 (no sweep attack or goofy launch/fly).
 
 Stealth (NHWR_Core_Perks_Stealth.esp — Lv 1 / 8 / 16)
 - Ninja (3 ranks): Ranged sneak 2.15x / 2.3x / 2.5x; melee/unarmed sneak 4x / 6x / 8x (fixes vanilla
@@ -337,9 +338,11 @@ Unarmored, Rooted & NPC Perks (NHWR_Core_Perks_Unarmored.esp, NHWR_Core_Perks_NP
 - Rooted (Ranks 1-2, Lv 1 / 10; vanilla Rank 3 disarm untouched): +25 / +50 DR and ER while standing
   still (preserving vanilla +25% / +50% melee and unarmed damage, with accurate DR+ER Perk Chart
   descriptions).
-- NPC Melee Perks (npc_melee_perks.ini): Non-player melee fighters receive tailored 1H/2H melee
-  damage bonuses and melee/unarmed armor penetration (Humans +100% / 30% AP, Synths +125% / 40% AP,
-  Super Mutants +150% / 50% AP — no disarm, no player effect).
+- NPC & Creature Melee Perks (npc_melee_perks.ini): Non-player melee fighters receive tailored 1H/2H
+  melee damage bonuses and melee/unarmed armor penetration (Humans +100% / 50% AP, Synths +125% /
+  50% AP, Super Mutants +150% / 60% AP; general creatures/ferals/robots 50% melee/unarmed AP,
+  apex/boss creatures & heavy robots 25% melee/unarmed AP — ranged attacks, player, and disarm
+  unaffected).
 - NPC Damage Normalization (NHWR_Core_Perks_NPCBalance.esp): Neutralizes 25 hidden vanilla/DLC NPC
   damage-scaling perks (crMirelurkSpawnDamage50, crDamage075/125/15/20/25, crRangedDmgPerk,
   CourserGunslinger/CourserCommando damage multipliers, LegendaryAccuracyPerk 1.5x damage while

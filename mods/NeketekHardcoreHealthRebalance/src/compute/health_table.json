@@ -8,7 +8,7 @@
     "human_er_min": 0.75,
     "min_ratio": 0.75,
     "round_step": 5,
-    "relation_step": 0.1
+    "relation_step": 0.05
   },
   "races": [
     {
@@ -363,48 +363,6 @@
       "er": 10
     },
     {
-      "name": "Synth Gen 1",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 0.9,
-        "dr": 30.0,
-        "er": 0.0
-      },
-      "leveled": true,
-      "hp_min": 110,
-      "hp_max": 145,
-      "hp": [
-        110,
-        145
-      ],
-      "dr": [
-        25,
-        30
-      ],
-      "er": 0
-    },
-    {
-      "name": "Synth Gen 2",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 0.9,
-        "dr": 40.0,
-        "er": 0.0
-      },
-      "leveled": true,
-      "hp_min": 110,
-      "hp_max": 145,
-      "hp": [
-        110,
-        145
-      ],
-      "dr": [
-        30,
-        40
-      ],
-      "er": 0
-    },
-    {
       "name": "Vicious Dogs / Mongrels",
       "tier": "Small",
       "relations": {
@@ -474,51 +432,6 @@
       "er": 0
     },
     {
-      "name": "Synth Coursers",
-      "tier": "Humanoid",
-      "relations": {
-        "hp": 1.1,
-        "dr": 40.0,
-        "er": 30.0
-      },
-      "leveled": true,
-      "hp_min": 135,
-      "hp_max": 180,
-      "hp": [
-        135,
-        180
-      ],
-      "dr": [
-        30,
-        40
-      ],
-      "er": [
-        25,
-        30
-      ]
-    },
-    {
-      "name": "Create-a-Bot Handys",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 1.3,
-        "dr": 65.0,
-        "er": 15.0
-      },
-      "leveled": true,
-      "hp_min": 160,
-      "hp_max": 210,
-      "hp": [
-        160,
-        210
-      ],
-      "dr": [
-        50,
-        65
-      ],
-      "er": 15
-    },
-    {
       "name": "Radstags",
       "tier": "Small",
       "relations": {
@@ -537,45 +450,6 @@
       "er": 10
     },
     {
-      "name": "Feral Ghouls",
-      "tier": "Humanoid",
-      "relations": {
-        "hp": 1.4,
-        "dr": 0.0,
-        "er": 15.0
-      },
-      "leveled": true,
-      "hp_min": 170,
-      "hp_max": 225,
-      "hp": [
-        170,
-        225
-      ],
-      "dr": 0,
-      "er": 15
-    },
-    {
-      "name": "Protectrons",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 1.4,
-        "dr": 65.0,
-        "er": 15.0
-      },
-      "leveled": true,
-      "hp_min": 170,
-      "hp_max": 225,
-      "hp": [
-        170,
-        225
-      ],
-      "dr": [
-        50,
-        65
-      ],
-      "er": 15
-    },
-    {
       "name": "Brahmiluffs",
       "tier": "Medium",
       "relations": {
@@ -589,27 +463,6 @@
       "hp": 275,
       "dr": 0,
       "er": 0
-    },
-    {
-      "name": "Mr. Handys & Mr. Gutsies",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 1.7,
-        "dr": 65.0,
-        "er": 15.0
-      },
-      "leveled": true,
-      "hp_min": 205,
-      "hp_max": 275,
-      "hp": [
-        205,
-        275
-      ],
-      "dr": [
-        50,
-        65
-      ],
-      "er": 15
     },
     {
       "name": "Mutant Hounds",
@@ -636,25 +489,25 @@
       ]
     },
     {
-      "name": "Robobrains",
+      "name": "Synth Gen 1",
       "tier": "Robot/Tech",
       "relations": {
-        "hp": 1.7,
-        "dr": 65.0,
-        "er": 15.0
+        "hp": 1.75,
+        "dr": 30.0,
+        "er": 0.0
       },
       "leveled": true,
-      "hp_min": 205,
-      "hp_max": 275,
+      "hp_min": 210,
+      "hp_max": 280,
       "hp": [
-        205,
-        275
+        210,
+        280
       ],
       "dr": [
-        50,
-        65
+        25,
+        30
       ],
-      "er": 15
+      "er": 0
     },
     {
       "name": "Turrets (Tripod / Mounted)",
@@ -705,49 +558,49 @@
       ]
     },
     {
-      "name": "Feral Ghoul Glowing Ones",
+      "name": "Synth Coursers",
       "tier": "Humanoid",
       "relations": {
-        "hp": 1.9,
-        "dr": 15.0,
+        "hp": 2.0,
+        "dr": 40.0,
         "er": 30.0
       },
       "leveled": true,
-      "hp_min": 230,
-      "hp_max": 305,
+      "hp_min": 240,
+      "hp_max": 320,
       "hp": [
-        230,
-        305
+        240,
+        320
       ],
-      "dr": 15,
+      "dr": [
+        30,
+        40
+      ],
       "er": [
         25,
         30
       ]
     },
     {
-      "name": "Assaultrons",
+      "name": "Synth Gen 2",
       "tier": "Robot/Tech",
       "relations": {
-        "hp": 2.1,
-        "dr": 85.0,
-        "er": 60.0
+        "hp": 2.0,
+        "dr": 40.0,
+        "er": 0.0
       },
       "leveled": true,
-      "hp_min": 255,
-      "hp_max": 340,
+      "hp_min": 240,
+      "hp_max": 320,
       "hp": [
-        255,
-        340
+        240,
+        320
       ],
       "dr": [
-        65,
-        85
+        30,
+        40
       ],
-      "er": [
-        45,
-        60
-      ]
+      "er": 0
     },
     {
       "name": "Cave Crickets",
@@ -774,6 +627,45 @@
       ]
     },
     {
+      "name": "Feral Ghouls",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 2.1,
+        "dr": 0.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 255,
+      "hp_max": 340,
+      "hp": [
+        255,
+        340
+      ],
+      "dr": 0,
+      "er": 15
+    },
+    {
+      "name": "Create-a-Bot Handys",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 2.3,
+        "dr": 65.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 280,
+      "hp_max": 370,
+      "hp": [
+        280,
+        370
+      ],
+      "dr": [
+        50,
+        65
+      ],
+      "er": 15
+    },
+    {
       "name": "Gulpers (Small / Young)",
       "tier": "Medium",
       "relations": {
@@ -796,6 +688,27 @@
         15,
         20
       ]
+    },
+    {
+      "name": "Protectrons",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 2.4,
+        "dr": 65.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 290,
+      "hp_max": 385,
+      "hp": [
+        290,
+        385
+      ],
+      "dr": [
+        50,
+        65
+      ],
+      "er": 15
     },
     {
       "name": "Standard Mirelurks",
@@ -846,6 +759,48 @@
       ]
     },
     {
+      "name": "Mr. Handys & Mr. Gutsies",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 2.7,
+        "dr": 65.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 325,
+      "hp_max": 435,
+      "hp": [
+        325,
+        435
+      ],
+      "dr": [
+        50,
+        65
+      ],
+      "er": 15
+    },
+    {
+      "name": "Robobrains",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 2.7,
+        "dr": 65.0,
+        "er": 15.0
+      },
+      "leveled": true,
+      "hp_min": 325,
+      "hp_max": 435,
+      "hp": [
+        325,
+        435
+      ],
+      "dr": [
+        50,
+        65
+      ],
+      "er": 15
+    },
+    {
       "name": "Mirelurk Hunters",
       "tier": "Medium",
       "relations": {
@@ -889,6 +844,30 @@
         40
       ],
       "er": 15
+    },
+    {
+      "name": "Assaultrons",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 3.1,
+        "dr": 85.0,
+        "er": 60.0
+      },
+      "leveled": true,
+      "hp_min": 375,
+      "hp_max": 500,
+      "hp": [
+        375,
+        500
+      ],
+      "dr": [
+        65,
+        85
+      ],
+      "er": [
+        45,
+        60
+      ]
     },
     {
       "name": "Mirelurk Kings",
@@ -936,6 +915,27 @@
       "er": [
         40,
         50
+      ]
+    },
+    {
+      "name": "Feral Ghoul Glowing Ones",
+      "tier": "Humanoid",
+      "relations": {
+        "hp": 3.9,
+        "dr": 15.0,
+        "er": 30.0
+      },
+      "leveled": true,
+      "hp_min": 470,
+      "hp_max": 625,
+      "hp": [
+        470,
+        625
+      ],
+      "dr": 15,
+      "er": [
+        25,
+        30
       ]
     },
     {
@@ -1008,54 +1008,6 @@
       ]
     },
     {
-      "name": "Yao Guai",
-      "tier": "Heavy",
-      "relations": {
-        "hp": 5.4,
-        "dr": 20.0,
-        "er": 20.0
-      },
-      "leveled": true,
-      "hp_min": 650,
-      "hp_max": 865,
-      "hp": [
-        650,
-        865
-      ],
-      "dr": [
-        15,
-        20
-      ],
-      "er": [
-        15,
-        20
-      ]
-    },
-    {
-      "name": "Sentry Bots",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 5.7,
-        "dr": 115.0,
-        "er": 65.0
-      },
-      "leveled": true,
-      "hp_min": 685,
-      "hp_max": 915,
-      "hp": [
-        685,
-        915
-      ],
-      "dr": [
-        90,
-        115
-      ],
-      "er": [
-        50,
-        65
-      ]
-    },
-    {
       "name": "Gatorclaws",
       "tier": "Apex",
       "relations": {
@@ -1077,54 +1029,6 @@
       "er": [
         45,
         60
-      ]
-    },
-    {
-      "name": "Vertibirds",
-      "tier": "Robot/Tech",
-      "relations": {
-        "hp": 8.6,
-        "dr": 160.0,
-        "er": 25.0
-      },
-      "leveled": true,
-      "hp_min": 1035,
-      "hp_max": 1380,
-      "hp": [
-        1035,
-        1380
-      ],
-      "dr": [
-        120,
-        160
-      ],
-      "er": [
-        20,
-        25
-      ]
-    },
-    {
-      "name": "Deathclaws",
-      "tier": "Apex",
-      "relations": {
-        "hp": 10.0,
-        "dr": 85.0,
-        "er": 70.0
-      },
-      "leveled": true,
-      "hp_min": 1200,
-      "hp_max": 1600,
-      "hp": [
-        1200,
-        1600
-      ],
-      "dr": [
-        65,
-        85
-      ],
-      "er": [
-        55,
-        70
       ]
     },
     {
@@ -1152,19 +1056,28 @@
       ]
     },
     {
-      "name": "Quantum Deathclaw",
-      "tier": "Apex",
+      "name": "Yao Guai",
+      "tier": "Heavy",
       "relations": {
         "hp": 10.0,
-        "dr": 85.0,
-        "er": 100.0
+        "dr": 20.0,
+        "er": 20.0
       },
-      "leveled": false,
-      "hp_min": 1600,
+      "leveled": true,
+      "hp_min": 1200,
       "hp_max": 1600,
-      "hp": 1600,
-      "dr": 85,
-      "er": 100
+      "hp": [
+        1200,
+        1600
+      ],
+      "dr": [
+        15,
+        20
+      ],
+      "er": [
+        15,
+        20
+      ]
     },
     {
       "name": "Shipbreaker",
@@ -1206,19 +1119,82 @@
       ]
     },
     {
+      "name": "Sentry Bots",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 15.0,
+        "dr": 115.0,
+        "er": 65.0
+      },
+      "leveled": true,
+      "hp_min": 1800,
+      "hp_max": 2400,
+      "hp": [
+        1800,
+        2400
+      ],
+      "dr": [
+        90,
+        115
+      ],
+      "er": [
+        50,
+        65
+      ]
+    },
+    {
+      "name": "Deathclaws",
+      "tier": "Apex",
+      "relations": {
+        "hp": 17.0,
+        "dr": 85.0,
+        "er": 70.0
+      },
+      "leveled": true,
+      "hp_min": 2040,
+      "hp_max": 2720,
+      "hp": [
+        2040,
+        2720
+      ],
+      "dr": [
+        65,
+        85
+      ],
+      "er": [
+        55,
+        70
+      ]
+    },
+    {
+      "name": "Quantum Deathclaw",
+      "tier": "Apex",
+      "relations": {
+        "hp": 17.0,
+        "dr": 85.0,
+        "er": 100.0
+      },
+      "leveled": false,
+      "hp_min": 2720,
+      "hp_max": 2720,
+      "hp": 2720,
+      "dr": 85,
+      "er": 100
+    },
+    {
       "name": "Super Mutant Behemoths",
       "tier": "Apex",
       "relations": {
-        "hp": 17.1,
+        "hp": 22.0,
         "dr": 20.0,
         "er": 20.0
       },
       "leveled": true,
-      "hp_min": 2055,
-      "hp_max": 2740,
+      "hp_min": 2640,
+      "hp_max": 3520,
       "hp": [
-        2055,
-        2740
+        2640,
+        3520
       ],
       "dr": [
         15,
@@ -1233,16 +1209,16 @@
       "name": "Mirelurk Queens",
       "tier": "Apex",
       "relations": {
-        "hp": 20.0,
+        "hp": 25.0,
         "dr": 60.0,
         "er": 60.0
       },
       "leveled": true,
-      "hp_min": 2400,
-      "hp_max": 3200,
+      "hp_min": 3000,
+      "hp_max": 4000,
       "hp": [
-        2400,
-        3200
+        3000,
+        4000
       ],
       "dr": [
         45,
@@ -1251,6 +1227,30 @@
       "er": [
         45,
         60
+      ]
+    },
+    {
+      "name": "Vertibirds",
+      "tier": "Robot/Tech",
+      "relations": {
+        "hp": 35.0,
+        "dr": 350.0,
+        "er": 250.0
+      },
+      "leveled": true,
+      "hp_min": 4200,
+      "hp_max": 5600,
+      "hp": [
+        4200,
+        5600
+      ],
+      "dr": [
+        265,
+        350
+      ],
+      "er": [
+        190,
+        250
       ]
     }
   ]

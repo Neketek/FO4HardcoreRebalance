@@ -4,15 +4,23 @@ perks:
   human:
     form_id: "00000800"
     edid: "NHWR_NPCMelee_Human"
-    summary: "+100% melee weapon dmg, 30% melee/unarmed AP"
+    summary: "+100% melee weapon dmg, 50% melee/unarmed AP"
   synth:
     form_id: "00000802"
     edid: "NHWR_NPCMelee_Synth"
-    summary: "+125% melee weapon dmg, 40% melee/unarmed AP"
+    summary: "+125% melee weapon dmg, 50% melee/unarmed AP"
   super_mutant:
     form_id: "00000803"
     edid: "NHWR_NPCMelee_SuperMutant"
-    summary: "+150% melee weapon dmg, 50% melee/unarmed AP"
+    summary: "+150% melee weapon dmg, 60% melee/unarmed AP"
+  creature:
+    form_id: "00000804"
+    edid: "NHWR_NPCMelee_Creature"
+    summary: "50% melee/unarmed AP (general creatures, ferals & robots)"
+  creature_apex:
+    form_id: "00000805"
+    edid: "NHWR_NPCMelee_CreatureApex"
+    summary: "25% melee/unarmed AP (apex/boss creatures & heavy robots)"
 
 shared_lists:
   player:
@@ -35,31 +43,151 @@ shared_lists:
     - Fallout4.esm|000BBEE6  # CompanionX6-88 (X6-88)
     - DLCCoast.esm|0000463A  # DLC03Chase (Chase)
 
+shared_race_lists:
+  human_and_ghoul:
+    - Fallout4.esm|00013746  # HumanRace
+    - Fallout4.esm|000EAFB6  # GhoulRace
+  synths:
+    - Fallout4.esm|000E8D09  # SynthGen1Race
+    - Fallout4.esm|0010BD65  # SynthGen2Race
+    - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
+  super_mutants:
+    - Fallout4.esm|0001A009  # SuperMutantRace
+  apex_creatures:
+    - Fallout4.esm|000A0F2F  # YaoGuaiRace
+    - Fallout4.esm|0001DB4A  # DeathclawRace
+    - DLCNukaWorld.esm|0003637A  # DLC04_GatorclawRace
+    - DLCNukaWorld.esm|0000D329  # DLC04DeathclawRaceQuantum
+    - DLCCoast.esm|00014174  # DLC03_FogCrawlerRace
+    - DLCCoast.esm|000180A8  # DLC03_HermitCrabRace
+    - Fallout4.esm|000BB7D9  # SupermutantBehemothRace
+    - Fallout4.esm|000E12A6  # MirelurkQueenRace
+    - Fallout4.esm|000D8417  # AssaultronRace
+    - Fallout4.esm|000AE0B7  # SentryBotRace
+  general_creatures_and_robots:
+    # Vanilla creatures & ferals
+    - Fallout4.esm|0004716C  # RadRoachRace
+    - Fallout4.esm|00029463  # BloatflyRace
+    - Fallout4.esm|0002456D  # BloodbugRace
+    - Fallout4.esm|0005FBB1  # StingwingRace
+    - Fallout4.esm|0001D810  # MoleratRace
+    - Fallout4.esm|0003578A  # ViciousDogRace
+    - Fallout4.esm|00187AF9  # RaiderDogRace
+    - Fallout4.esm|0001D698  # DogmeatRace
+    - Fallout4.esm|0007ED1D  # RadStagRace
+    - Fallout4.esm|0002047E  # BrahminRace
+    - Fallout4.esm|0006B4EC  # FeralGhoulRace
+    - Fallout4.esm|000A96BF  # FeralGhoulGlowingRace
+    - Fallout4.esm|00090C33  # FEVHoundRace
+    - Fallout4.esm|00023FFC  # MirelurkRace
+    - Fallout4.esm|00064C60  # MirelurkHunterRace
+    - Fallout4.esm|000B7F91  # MirelurkKingRace
+    - Fallout4.esm|000636AB  # RadScorpionRace
+    - Fallout4.esm|000D9804  # GorillaRace
+    # Vanilla robots
+    - Fallout4.esm|000DFB33  # ProtectronRace
+    - Fallout4.esm|000359F4  # HandyRace
+    - Fallout4.esm|000A563A  # EyeBotRace
+    # Automatron robots
+    - DLCRobot.esm|00001129  # DLC01RoboBrainRace
+    - DLCRobot.esm|000027B9  # DLC01HandyCreateABotRace
+    # Far Harbor creatures & robots
+    - DLCCoast.esm|00033E79  # DLC03RoboBrainRace
+    - DLCCoast.esm|0003CF1E  # DLC03StingwingRace
+    - DLCCoast.esm|0003D077  # DLC03_MutatedWolfRace
+    - DLCCoast.esm|0004E28E  # DLC03_GulperSmallRace
+    - DLCCoast.esm|000247C1  # DLC03_GulperRace
+    - DLCCoast.esm|0000FEEA  # DLC03_AnglerRace
+    # Nuka-World creatures
+    - DLCNukaWorld.esm|0000CE5E  # DLC04_RadAntRace
+    - DLCNukaWorld.esm|0000B028  # DLC04_SwarmRace
+    - DLCNukaWorld.esm|0000C606  # DLC04_RadRatRace
+    - DLCNukaWorld.esm|0000A1A6  # DLC04_BloodwormRace
+    - DLCNukaWorld.esm|0000AAFE  # DLC04_CaveCricketRace
+    - DLCNukaWorld.esm|00033169  # DLC04_StingwingRace
+    - DLCNukaWorld.esm|00023435  # DLC04_BrahmiluffRace
+    - DLCNukaWorld.esm|0004CBCE  # DLC04GorillaRace
+
 rules:
   - comment: "1. Humans & Non-Feral Ghouls (excludes Player, Gen-3 Synth Coursers, and Oswald who carries BigLeagues01-03)"
-    races:
-      - Fallout4.esm|00013746  # HumanRace
-      - Fallout4.esm|000EAFB6  # GhoulRace
+    race_lists: ["human_and_ghoul"]
     exclude_npc_lists: ["player", "coursers"]
     excluded_npcs:
       - DLCNukaWorld.esm|0001763B  # DLC04Oswald (Oswald the Outrageous)
     perk: human
 
-  - comment: "2. Synths (Gen 1, Gen 2, Nick Valentine, DiMA)"
-    races:
-      - Fallout4.esm|000E8D09  # SynthGen1Race
-      - Fallout4.esm|0010BD65  # SynthGen2Race
-      - Fallout4.esm|002261A4  # SynthGen2RaceValentine
-      - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
+  - comment: "1b. LVLN-templated Humans (useSpellList=False; runtime formRace is 002261A4 placeholder)"
+    npcs:
+      - Fallout4.esm|00020593  # WorkshopNPC
+      - Fallout4.esm|0002F5FC  # REMerchantGuard
+      - Fallout4.esm|000AC514  # RECheckpoint_LvlMinuteman_PostQuest
+      - Fallout4.esm|0010D572  # LvlBoSVertibirdPilot
+      - Fallout4.esm|001167A5  # WorkshopNPCGuard
+      - Fallout4.esm|0014CEA8  # WorkshopNPCMale
+      - Fallout4.esm|0014CEA9  # WorkshopNPCFemale
+      - Fallout4.esm|0024A37A  # VRWorkshopShared_LvlGunner
+      - Fallout4.esm|0024A37C  # VRWorkshopShared_LvlRaiderMixed
+      - Fallout4.esm|0024A381  # VRWorkshopShared_WorkshopNPC
+      - DLCCoast.esm|0001054D  # DLC03WorkshopNPC
+      - DLCNukaWorld.esm|0000DBDD  # DLC04LvlMilitiaRadiant
+      - DLCNukaWorld.esm|0000DBDE  # DLC04LvlMinutemanRadiant
+      - DLCNukaWorld.esm|00038512  # DLC04_LvlBoSSoldier_PowerArmor_Rogue
+      - DLCNukaWorld.esm|00038513  # DLC04_LvlRaiderBoss_Sabine
+    perk: human
+
+  - comment: "2. Synths (Gen 1, Gen 2, DiMA)"
+    race_lists: ["synths"]
     perk: synth
 
-  - comment: "3. Synth Coursers (Gen-3 human-race synths)"
+  - comment: "3. Synth Coursers, Nick Valentine & LVLN-templated Synths (useSpellList=False)"
     npc_lists: ["coursers"]
+    npcs:
+      - Fallout4.esm|00002F24  # CompanionNickValentine (Nick Valentine)
+      - Fallout4.esm|00050DC9  # LvlSynthTeleport
+      - Fallout4.esm|000BA086  # InstM03SynthGuard
+      - Fallout4.esm|00153413  # LvlSynthTeleport_Manual
+      - Fallout4.esm|00183F25  # RECheckpoint_LvlSynthDefender_Institute
+      - Fallout4.esm|00183F26  # RECheckpoint_LvlSynthDefender_Institute_Auto
+      - Fallout4.esm|00183F27  # RECheckpoint_LvlSynthDefender_Institute_Boss
+      - Fallout4.esm|00183F28  # RECheckpoint_LvlSynthDefender_Institute_Rifle
+      - Fallout4.esm|00183F29  # RECheckpoint_LvlSynthDefender_Institute_Superbarrel
+      - Fallout4.esm|00183F2A  # RECheckpoint_LvlSynthDefenderTeleport
+      - Fallout4.esm|0023CACA  # RR301LvlSynthTeleport
+      - Fallout4.esm|0024A37E  # VRWorkshopShared_LvlSynth
+      - Fallout4.esm|0024A37F  # VRWorkshopShared_LvlSynthCourser
     perk: synth
 
-  - comment: "4. Super Mutants (excludes Super Mutant Behemoths)"
-    races:
-      - Fallout4.esm|0001A009  # SuperMutantRace
-    excluded_races:
-      - Fallout4.esm|000BB7D9  # SupermutantBehemothRace
+  - comment: "4. Super Mutants (SuperMutantRace only; Behemoths use SupermutantBehemothRace)"
+    race_lists: ["super_mutants"]
     perk: super_mutant
+
+  - comment: "4b. LVLN-templated Super Mutants (useSpellList=False)"
+    npcs:
+      - Fallout4.esm|0024A37B  # VRWorkshopShared_LvlSupermutantMixed
+      - DLCNukaWorld.esm|00038511  # DLC04_LvlSupermutantBoss_Rage
+    perk: super_mutant
+
+  - comment: "5. Apex / Boss Creatures & Heavy Robots (25% melee/unarmed AP; ranged attacks unaffected)"
+    race_lists: ["apex_creatures"]
+    perk: creature_apex
+
+  - comment: "5b. LVLN-templated Apex Creatures (useSpellList=False)"
+    npcs:
+      - DLCCoast.esm|0000F10B  # DLC03FarHarborM01MirelurkQueen
+      - DLCCoast.esm|00040DD8  # DLC03MQ06_LvlFogCrawler
+    perk: creature_apex
+
+  - comment: "6. General Creatures, Ferals & Robots (50% melee/unarmed AP; ranged attacks unaffected)"
+    race_lists: ["general_creatures_and_robots"]
+    perk: creature
+
+  - comment: "6b. LVLN-templated General Creatures & Robots (useSpellList=False)"
+    npcs:
+      - Fallout4.esm|000DB0A5  # LvlMoleratMS19
+      - Fallout4.esm|001081A4  # RR101TourBot
+      - Fallout4.esm|0014E124  # DN070_LvlProtectron_Hostile
+      - Fallout4.esm|001B007F  # MS16SecurityProtectron
+      - Fallout4.esm|002499C8  # LvlMutantHoundLegendary
+      - DLCCoast.esm|00043FBF  # DLC03MQ06_LvlAngler
+      - DLCCoast.esm|0005727C  # DLC03MQ06_LvlGulper
+    perk: creature

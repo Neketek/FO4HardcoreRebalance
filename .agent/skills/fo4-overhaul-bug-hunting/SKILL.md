@@ -43,6 +43,7 @@ description: >-
 - **Multi-positive filter trap:** Never combine two positive `filterBy*` keys on the same Weapon rule (`RobCo_Patcher.dll` evaluates them as `OR`).
 - **Late-loader ordering (`z_` prefix):** Any RobCo patch where load order matters (overriding records also targeted by another INI — primarily in separate patch modules like `NHWRP` overriding `weapon/NHWR/weapons.ini`) must live in a `z_`-prefixed directory (e.g., `weapon/z_NHWRP/<normal_name>.ini`) or use a `z_`-prefixed filename so it loads last under every directory/path comparator (note ASCII `'P'` `0x50` < `'\\'` `0x5C`, while `'z'` `0x7A` > `'N'`/`'n'`). Only needed where load order matters; standalone non-overlapping patches (`ammo/NHWRP/`, `aimModel/NHWRP/`, `armor/NHWRP/`) stay unprefixed.
 - **Sync & duplication:** Check for duplicate FormIDs, comment-value drift, and `races.yml` vs `npcs.yml` coupling (`Player 00000007` last in `npcs.ini`).
+- **`LVLN`-templated NPC & `002261A4` audit:** Never put `Fallout4.esm|002261A4` (`SynthGen2RaceValentine`) in `npc/` `filterByRaces=`, and explicitly cover `useStats=False` / `useSpellList=False` `LVLN`-templated NPCs via `filterByNpcs=`; see `fo4-robco-npc-debugging` for the static ESM template-chain audit and live `RobCo_Patcher.log` trace runbook.
 
 ## 4. Binary ESL Plugin Audit
 - Verify ESL flag (`0x0200`), HEDR `0.95`, zero `NPC_` edits, zero Papyrus scripts, valid master remapping (`active_masters` for non-standard master sets), and zero unresolved `{placeholder}` strings.

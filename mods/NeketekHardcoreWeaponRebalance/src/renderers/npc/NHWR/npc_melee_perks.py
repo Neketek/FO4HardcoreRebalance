@@ -11,14 +11,16 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
     plugin = cfg["perk_plugin"]
     perks = cfg["perks"]
     shared = cfg.get("shared_lists", {})
+    shared_races = cfg.get("shared_race_lists", {})
     rendered_rules = []
 
     for rule in cfg["rules"]:
         parts: list[str] = []
-        if rule.get("races"):
-            parts.append(f"filterByRaces={','.join(rule['races'])}")
-        if rule.get("excluded_races"):
-            parts.append(f"filterByRacesExcluded={','.join(rule['excluded_races'])}")
+        races: list[str] = list(rule.get("races", []))
+        for list_name in rule.get("race_lists", []):
+            races.extend(shared_races[list_name])
+        if races:
+            parts.append(f"filterByRaces={','.join(races)}")
 
         npcs: list[str] = list(rule.get("npcs", []))
         for list_name in rule.get("npc_lists", []):

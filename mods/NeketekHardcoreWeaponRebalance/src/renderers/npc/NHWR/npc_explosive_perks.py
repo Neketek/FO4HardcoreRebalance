@@ -38,8 +38,8 @@ def transform(cfg: dict[str, Any]) -> dict[str, Any]:
             parts.append(f"filterByKeywordsOr={','.join(rule['keywords_or'])}")
         if rule.get("excluded_npcs"):
             parts.append(f"filterByNpcsExcluded={','.join(rule['excluded_npcs'])}")
-        if rule.get("excluded_races"):
-            parts.append(f"filterByRacesExcluded={','.join(rule['excluded_races'])}")
+        if rule.get("excluded_keywords"):
+            parts.append(f"filterByKeywordsExcluded={','.join(rule['excluded_keywords'])}")
         parts.append(f"perksToAdd={perk_form}")
         rendered_rules.append({"comment": rule["comment"], "line": ":".join(parts)})
 

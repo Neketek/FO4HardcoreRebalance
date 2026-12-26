@@ -7,6 +7,8 @@ from collections.abc import Callable
 from dataclasses import dataclass
 import importlib.util
 from pathlib import Path
+import re
+import struct
 import sys
 from typing import Any
 
@@ -240,3 +242,92 @@ def run_cli(render_fn: Callable[..., tuple[PatchPaths, bool]]) -> None:
         print(f"[DISABLED] {rel_out}")
     else:
         print(f"[RENDERED] {rel_out}")
+
+
+# Fallout4.esm|002261A4 (SynthGen2RaceValentine) is the first RACE record in Fallout4.esm; the engine assigns it as
+# a runtime placeholder formRace on ALL ~1,200+ LVLN-templated TESNPCs at kDataLoaded. Never match it via
+# filterByRaces= in npc/ INIs — target CompanionNickValentine (Fallout4.esm|00002F24) via filterByNpcs= instead.
+FORBIDDEN_NPC_FILTER_RACES: frozenset[str] = frozenset({"Fallout4.esm|002261A4"})
+
+_PATCHER_SIGNATURES: tuple[tuple[str, str], ...] = (
+    ("npc", "filterByNpcs"),
+    ("race", "filterByRacesExcluded"),
+    ("weapon", "filterByWeapons"),
+    ("armor", "filterByArmors"),
+    ("ammo", "filterByAmmos"),
+    ("aimModel", "filterByAimModels"),
+    ("leveledList", "filterByLLs"),
+    ("explosion", "filterByExplosions"),
+    ("objectModification", "filterByOMod"),
+    ("ingestible", "filterByAlchs"),
+    ("misc", "filterByMiscs"),
+    ("formList", "filterByFormLists"),
+    ("projectile", "filterByProjectiles"),
+    ("constructibleObject", "filterByCobjs"),
+)
+
+
+def load_robco_patcher_keys(dll_path: Path) -> dict[str, set[str]] | None:
+    """Extract per-patcher supported INI keys from RobCo_Patcher.dll via .text RIP-relative xrefs.
+
+    Returns ``{record_type_dir: {key, ...}}`` (e.g. ``npc``, ``race``, ``weapon``) or ``None`` if the DLL is absent.
+    Prevents keys that only exist in another patcher (such as ``filterByRacesExcluded``, which exists in ``race/``
+    but is silently ignored in ``npc/``) from slipping past validation.
+    """
+    if not dll_path.is_file():
+        return None
+    dll = dll_path.read_bytes()
+    e_lfanew = struct.unpack_from("<I", dll, 0x3C)[0]
+    num_sec = struct.unpack_from("<H", dll, e_lfanew + 6)[0]
+    opt_size = struct.unpack_from("<H", dll, e_lfanew + 20)[0]
+    sec_off = e_lfanew + 24 + opt_size
+    secs: list[tuple[str, int, int, int, int]] = []
+    for i in range(num_sec):
+        o = sec_off + i * 40
+        name = dll[o : o + 8].rstrip(b"\0").decode("ascii", errors="ignore")
+        vsize, vaddr, rsize, roff = struct.unpack_from("<IIII", dll, o + 8)
+        secs.append((name, vaddr, vsize, roff, rsize))
+
+    def foff_to_rva(foff: int) -> int | None:
+        for _, va, _, ra, rs in secs:
+            if ra <= foff < ra + rs:
+                return va + (foff - ra)
+        return None
+
+    text_va, _, text_ra, text_rs = next((va, vs, ra, rs) for n, va, vs, ra, rs in secs if n == ".text")
+    text = dll[text_ra : text_ra + text_rs]
+
+    key_rvas: dict[int, str] = {}
+    for m in re.finditer(rb"([A-Za-z][A-Za-z0-9_]+)\\s\*=", dll):
+        rva = foff_to_rva(m.start())
+        if rva is not None:
+            key_rvas[rva] = m.group(1).decode("ascii")
+
+    calls: list[tuple[int, str]] = []
+    for i in range(len(text) - 7):
+        if text[i] in (0x48, 0x4C) and text[i + 1] == 0x8D and (text[i + 2] & 0xC7) == 0x05:
+            disp = struct.unpack_from("<i", text, i + 3)[0]
+            target = (text_va + i + 7) + disp
+            if target in key_rvas:
+                calls.append((text_va + i, key_rvas[target]))
+
+    clusters: list[list[tuple[int, str]]] = []
+    for rva, key in calls:
+        if not clusters or rva - clusters[-1][-1][0] > 0x1800:
+            clusters.append([(rva, key)])
+        else:
+            clusters[-1].append((rva, key))
+
+    patcher_keys: dict[str, set[str]] = {}
+    shared_keys: set[str] = set()
+    for cluster in clusters:
+        keys = {k for _, k in cluster}
+        matched = next((label for label, sig in _PATCHER_SIGNATURES if sig in keys), None)
+        if matched is not None:
+            patcher_keys.setdefault(matched, set()).update(keys)
+        elif "filterByEditorIDContains" in keys:
+            shared_keys.update(keys)
+
+    for keys in patcher_keys.values():
+        keys.update(shared_keys)
+    return patcher_keys

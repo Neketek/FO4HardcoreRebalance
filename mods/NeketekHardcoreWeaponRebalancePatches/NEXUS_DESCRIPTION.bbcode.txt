@@ -23,7 +23,7 @@ Pure RobCo Patcher compatibility patches (zero ESPs, zero hard masters) extendin
 [size=4][b]Patched Mods (Optional — Grouped by Author)[/b][/size]
 [b]Codeblackcrash & DegenerateDak — Ammo & Energy Calibers[/b]
 [list]
-[*][b][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - An Ammo Expansion Project[/url][/b] ([font=Courier New]Munitions - An Ammo Expansion.esl[/font]) — Kinetic-energy caliber damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [14] up to 20mm Anti-Materiel [722]) + SEC (38E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88 total).
+[*][b][url=https://www.nexusmods.com/fallout4/mods/66051]Munitions - An Ammo Expansion Project[/url][/b] ([font=Courier New]Munitions - An Ammo Expansion.esl[/font]) — Kinetic-energy caliber damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [15] up to 20mm Anti-Materiel [722]) + SEC (41E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88 total).
 [/list]
 
 [b]DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods)[/b]
@@ -72,15 +72,15 @@ Pure RobCo Patcher compatibility patches (zero ESPs, zero hard masters) extendin
 [spoiler]
 [i]Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5).[/i]
 [list]
-[*][b].25 ACP:[/b] 90 J -> [b]14[/b] dmg
-[*][b].22 LR [ANCHOR]:[/b] 160 J -> [b]18[/b] dmg
-[*][b].32 ACP:[/b] 180 J -> [b]18[/b] dmg
-[*][b]5.7x28mm:[/b] 350 J -> [b]24[/b] dmg
+[*][b].25 ACP (x1.1):[/b] 90 J -> [b]15[/b] dmg
+[*][b].22 LR [ANCHOR] (x1.1):[/b] 160 J -> [b]19[/b] dmg
+[*][b].32 ACP (x1.1):[/b] 180 J -> [b]20[/b] dmg
+[*][b]5.7x28mm (x1.1):[/b] 350 J -> [b]26[/b] dmg
 [*][b].455 Webley (x1.2):[/b] 340 J -> [b]27[/b] dmg
-[*][b]9x19mm Parabellum:[/b] 480 J -> [b]27[/b] dmg
-[*][b]7.62x25mm Tokarev:[/b] 540 J -> [b]28[/b] dmg
-[*][b].40 S&W:[/b] 540 J -> [b]28[/b] dmg
+[*][b]9x19mm Parabellum (x1.1):[/b] 480 J -> [b]29[/b] dmg
 [*][b]Gyrojet Round:[/b] 650 J -> [b]30[/b] dmg
+[*][b]7.62x25mm Tokarev (x1.1):[/b] 540 J -> [b]31[/b] dmg
+[*][b].40 S&W (x1.1):[/b] 540 J -> [b]31[/b] dmg
 [*][b]9x39mm Subsonic:[/b] 690 J -> [b]31[/b] dmg
 [*][b].30 Carbine:[/b] 1,310 J -> [b]41[/b] dmg
 [*][b].357 Magnum (x1.35):[/b] 740 J -> [b]42[/b] dmg
@@ -117,7 +117,7 @@ Pure RobCo Patcher compatibility patches (zero ESPs, zero hard masters) extendin
 [size=4][b]Munitions Energy Weapons[/b][/size] — [i]SEC, Electron Charge Pack & Heavy Plasma (weapon/z_NHWRP/munitions_energy.ini)[/i]
 [spoiler]
 [list]
-[*][b]Small Energy Cell Lasers[/b] (excludes [font=Courier New]WeaponTypePlasma[/font]): 38 Energy (matches 10mm pistol total)
+[*][b]Small Energy Cell Lasers[/b] (excludes [font=Courier New]WeaponTypePlasma[/font]): 41 Energy (matches 10mm pistol total)
 [*][b]Electron Charge Pack[/b] (Laser RCW / rapid laser): 44 Energy (matches Gatling Laser)
 [*][b]Heavy / Rapid Plasma[/b] (Plasma Core & Plasma Fuse): 44 Ballistic + 44 Energy = 88 Total (matches rapid laser per split, synced with NHWR v2.0.0 Plasma)
 [/list]

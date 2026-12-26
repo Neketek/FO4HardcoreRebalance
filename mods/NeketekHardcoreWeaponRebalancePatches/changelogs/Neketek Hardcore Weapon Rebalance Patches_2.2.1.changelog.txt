@@ -1,0 +1,9 @@
+=== Update Instructions ===
+
+- Safe to update mid-save over v2.2.0 — pure RobCo INIs, no console commands or load-order changes needed (replace the mod folder cleanly).
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+- Munitions Small Calibers & SEC Lasers: bumped small pistol/SMG calibers (.25 ACP, .22 LR, .32 ACP, 5.7x28mm, 9x19mm, 7.62x25mm Tokarev, .40 S&W) by ~10% and synced Small Energy Cell lasers to match NHWR v2.2.1's 10mm adjustment.

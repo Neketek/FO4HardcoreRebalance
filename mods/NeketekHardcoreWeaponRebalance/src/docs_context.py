@@ -170,6 +170,8 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "synth_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_Synth"]["dr_mult"]) * 100)),
             "sm_dmg": npc_melee_dmgs[2],
             "sm_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_SuperMutant"]["dr_mult"]) * 100)),
+            "creature_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_Creature"]["dr_mult"]) * 100)),
+            "creature_apex_ap": int(round((1 - npc_melee_map["NHWR_NPCMelee_CreatureApex"]["dr_mult"]) * 100)),
         },
         "stealth": {
             "levels": [max(1, int(r["level"])) for r in ninja_ranks],
@@ -307,6 +309,7 @@ def build_context(mod: ModInfo, _shared: dict[str, dict[str, Any]]) -> dict[str,
 
     exotic_by_name = {entry["name"]: entry for entry in exotics_cfg["entries"]}
     gauss_base = int(exotic_by_name["Gauss Rifle"]["attack_damage"])
+    harpoon_base = int(exotic_by_name["[Far Harbor] Harpoon Gun"]["attack_damage"])
     spread_entry = spread_cfg["sections"][0]["entries"][0]
     spread_min = float(spread_entry["min_cone_degrees"])
     spread_max = float(spread_entry["max_cone_degrees"])
@@ -320,6 +323,8 @@ def build_context(mod: ModInfo, _shared: dict[str, dict[str, Any]]) -> dict[str,
             "total": weapon_ctx.total,
             "gauss_base": gauss_base,
             "gauss_total": weapon_ctx.ammo["2mm_ec"] + gauss_base,
+            "harpoon_base": harpoon_base,
+            "harpoon_total": weapon_ctx.ammo["harpoon"] + harpoon_base,
             "50bmg_total": weapon_ctx.ammo["50bmg"] + weapon_ctx.base["rifle"],
             "flamer": int(exotic_by_name["Flamer"]["typed_damage"]["energy"]),
             "cryolator": int(exotic_by_name["Cryolator"]["typed_damage"]["energy"]),

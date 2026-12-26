@@ -16,12 +16,14 @@ sections:
         note: "Lv1 Raider -> Lv50+ Gunner Brigadier; innate DR/ER = 0 (protection from equipped armor)"
         excluded_npcs:
           - Fallout4.esm|00000007  # Player
+        npcs:
+          # LVLN-templated Humans with useStats=False (runtime formRace is 002261A4 placeholder)
+          - Fallout4.esm|000BEBA2  # LvlPrewarCultistGuard
+          - Fallout4.esm|00118E93  # CZ_RuleBreakerMale
+          - Fallout4.esm|00221253  # BoSR04Scribe
         races:
           - Fallout4.esm|00013746  # HumanRace
           - Fallout4.esm|000EAFB6  # GhoulRace
-        excluded_races:
-          - Fallout4.esm|0011D83F  # HumanChildRace
-          - Fallout4.esm|0011EB96  # GhoulChildRace
         keywords_or:
           - Fallout4.esm|0002CB72  # ActorTypeHuman
           - Fallout4.esm|000EAFB7  # ActorTypeGhoul
@@ -45,7 +47,7 @@ sections:
         keywords_or:
           - Fallout4.esm|0006B4F2  # ActorTypeFeralGhoul
         level_range: [3, 52]
-        hp: [170, 225]
+        hp: [255, 340]
         dr: 0
         er: 15
 
@@ -56,7 +58,7 @@ sections:
         keywords_or:
           - Fallout4.esm|00179C60  # ActorTypeFeralGhoulGlowingOne
         level_range: [22, 50]
-        hp: [230, 305]
+        hp: [470, 625]
         dr: 15
         er: [25, 30]
 
@@ -66,8 +68,6 @@ sections:
         note: "thick hide HP tanks"
         races:
           - Fallout4.esm|0001A009  # SuperMutantRace
-        excluded_races:
-          - Fallout4.esm|000BB7D9  # SupermutantBehemothRace
         keywords_or:
           - Fallout4.esm|0006D7B6  # ActorTypeSuperMutant
         level_range: [6, 59]
@@ -89,7 +89,7 @@ sections:
         keywords_or:
           - Fallout4.esm|0014F6A5  # ActorTypeSuperMutantBehemoth
         level_range: [50, 95]
-        hp: [2055, 2740]
+        hp: [2640, 3520]
         dr: [15, 20]
         er: [15, 20]
 
@@ -99,13 +99,10 @@ sections:
         note: "scaly hide"
         races:
           - Fallout4.esm|0001DB4A  # DeathclawRace
-        excluded_races:
-          - DLCNukaWorld.esm|0003637A  # DLC04_GatorclawRace
-          - DLCNukaWorld.esm|0000D329  # DLC04DeathclawRaceQuantum
         keywords_or:
           - Fallout4.esm|000317AA  # ActorTypeDeathclaw
         level_range: [22, 81]
-        hp: [1200, 1600]
+        hp: [2040, 2720]
         dr: [65, 85]
         er: [55, 70]
 
@@ -113,7 +110,7 @@ sections:
         races:
           - Fallout4.esm|000A0F2F  # YaoGuaiRace
         level_range: [16, 66]
-        hp: [650, 865]
+        hp: [1200, 1600]
         dr: [15, 20]
         er: [15, 20]
 
@@ -238,11 +235,6 @@ sections:
       - name: "Standard Mirelurks (Softshell, Razorclaw, Killclaw)"
         races:
           - Fallout4.esm|00023FFC  # MirelurkRace
-        excluded_races:
-          - Fallout4.esm|00064C60  # MirelurkHunterRace
-          - Fallout4.esm|000B7F91  # MirelurkKingRace
-          - Fallout4.esm|000E12A6  # MirelurkQueenRace
-          - DLCCoast.esm|000180A8  # DLC03_HermitCrabRace
         keywords_or:
           - Fallout4.esm|0002CB71  # ActorTypeMirelurk
         level_range: [5, 42]
@@ -276,7 +268,7 @@ sections:
         keywords_or:
           - Fallout4.esm|00108178  # ActorTypeMirelurkQueen
         level_range: [50, 64]
-        hp: [2400, 3200]
+        hp: [3000, 4000]
         dr: [45, 60]
         er: [45, 60]
 
@@ -286,24 +278,23 @@ sections:
       - name: "Synth Gen 1"
         races:
           - Fallout4.esm|000E8D09  # SynthGen1Race
-        excluded_races:
-          - Fallout4.esm|0010BD65  # SynthGen2Race
-          - Fallout4.esm|002261A4  # SynthGen2RaceValentine
-          - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
         keywords_or:
           - Fallout4.esm|0010C3CE  # ActorTypeSynth
         level_range: [5, 61]
-        hp: [110, 145]
+        hp: [210, 280]
         dr: [25, 30]
         er: 0
 
       - name: "Synth Gen 2 (includes Nick Valentine & DiMA)"
+        npcs:
+          # Nick uses 002261A4 (never filterByRaces 002261A4 — engine placeholder for all LVLN-templated NPCs)
+          - Fallout4.esm|00002F24  # CompanionNickValentine (Nick Valentine)
+          - Fallout4.esm|001681CB  # LvlSynth_Institute_Boss
         races:
           - Fallout4.esm|0010BD65  # SynthGen2Race
-          - Fallout4.esm|002261A4  # SynthGen2RaceValentine
           - DLCCoast.esm|00042EBB  # DLC03_SynthGen2RaceDiMa
         level_range: [1, 50]
-        hp: [110, 145]
+        hp: [240, 320]
         dr: [30, 40]
         er: 0
 
@@ -315,10 +306,12 @@ sections:
         er: 0
 
       - name: "Protectrons"
+        npcs:
+          - Fallout4.esm|001081A4  # RR101TourBot
         races:
           - Fallout4.esm|000DFB33  # ProtectronRace
         level_range: [5, 46]
-        hp: [170, 225]
+        hp: [290, 385]
         dr: [50, 65]
         er: 15
 
@@ -326,7 +319,7 @@ sections:
         races:
           - Fallout4.esm|000359F4  # HandyRace
         level_range: [7, 50]
-        hp: [205, 275]
+        hp: [325, 435]
         dr: [50, 65]
         er: 15
 
@@ -334,7 +327,7 @@ sections:
         races:
           - Fallout4.esm|000D8417  # AssaultronRace
         level_range: [16, 66]
-        hp: [255, 340]
+        hp: [375, 500]
         dr: [65, 85]
         er: [45, 60]
 
@@ -342,11 +335,14 @@ sections:
         races:
           - Fallout4.esm|000AE0B7  # SentryBotRace
         level_range: [20, 50]
-        hp: [685, 915]
+        hp: [1800, 2400]
         dr: [90, 115]
         er: [50, 65]
 
       - name: "Turrets (Tripod / Mounted)"
+        npcs:
+          - Fallout4.esm|000B3036  # WorkshopTurretTripod
+          - Fallout4.esm|001167A8  # WorkshopTurretTripodMounted
         races:
           - Fallout4.esm|000B1F08  # TurretTripodRace
         level_range: [4, 40]
@@ -371,12 +367,15 @@ sections:
         er: [30, 40]
 
       - name: "Vertibirds"
+        npcs:
+          - Fallout4.esm|00183342  # BoS202_LvlVertibird
+          - Fallout4.esm|00187CFD  # DNPrime_LvlVertibird
         races:
           - Fallout4.esm|000D77E3  # VertibirdRace
         level_range: [20, 50]
-        hp: [1035, 1380]
-        dr: [120, 160]
-        er: [20, 25]
+        hp: [4200, 5600]
+        dr: [265, 350]
+        er: [190, 250]
 
   - title: "8. DLC AUTOMATRON (DLCRobot.esm)"
     entries:
@@ -385,7 +384,7 @@ sections:
           - DLCRobot.esm|00001129  # DLC01RoboBrainRace
           - DLCCoast.esm|00033E79  # DLC03RoboBrainRace
         level_range: [15, 42]
-        hp: [205, 275]
+        hp: [325, 435]
         dr: [50, 65]
         er: 15
 
@@ -393,7 +392,7 @@ sections:
         races:
           - DLCRobot.esm|000027B9  # DLC01HandyCreateABotRace
         level_range: [15, 42]
-        hp: [160, 210]
+        hp: [280, 370]
         dr: [50, 65]
         er: 15
 
@@ -440,6 +439,8 @@ sections:
         er: [15, 20]
 
       - name: "Mutated Wolves"
+        npcs:
+          - DLCCoast.esm|0004BA66  # DLC03_ADV017_MutantWolf
         races:
           - DLCCoast.esm|0003D077  # DLC03_MutatedWolfRace
         level_range: [10, 50]
@@ -500,7 +501,7 @@ sections:
       - name: "Quantum Deathclaw"
         races:
           - DLCNukaWorld.esm|0000D329  # DLC04DeathclawRaceQuantum
-        hp: 1600
+        hp: 2720
         dr: 85
         er: 100
 
@@ -556,7 +557,7 @@ sections:
           - Fallout4.esm|000BBEE6  # CompanionX6-88
           - DLCCoast.esm|0000463A  # DLC03Chase (Chase)
         level_range: [15, 50]
-        hp: [135, 180]
+        hp: [240, 320]
         dr: [30, 40]
         er: [25, 30]
 

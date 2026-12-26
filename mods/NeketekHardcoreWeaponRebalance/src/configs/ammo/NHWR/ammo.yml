@@ -6,6 +6,7 @@ sections:
       - id: "38"
         name: ".38 Round"
         ke_joules: 340
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Fallout4.esm|0004CE87  # Ammo38Caliber
@@ -13,6 +14,7 @@ sections:
       - id: "45"
         name: ".45 Round"
         ke_joules: 500
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Fallout4.esm|0001F66A  # Ammo45Caliber
@@ -21,6 +23,7 @@ sections:
       - id: "10mm"
         name: "10mm Round"
         ke_joules: 750
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Fallout4.esm|0001F276  # Ammo10mm
@@ -116,6 +119,7 @@ sections:
 
       - name: "DLCCoast - .38 Teammate"
         ke_joules: 340
+        damage_mult: 1.1
         category: pistol
         ammos:
           - DLCCoast.esm|00054449  # DLC03WorkshopTeammate_Ammo38Caliber
@@ -132,7 +136,7 @@ sections:
       - id: "harpoon"
         name: "DLCCoast - Harpoon"
         ke_joules: 7500
-        damage_mult: 2.0
+        damage_mult: 3.15
         category: rifle
         ammos:
           - DLCCoast.esm|00010B80  # DLC03_AmmoHarpoon

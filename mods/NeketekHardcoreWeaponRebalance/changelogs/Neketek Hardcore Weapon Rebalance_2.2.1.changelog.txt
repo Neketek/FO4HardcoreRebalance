@@ -1,0 +1,17 @@
+=== Update Instructions ===
+
+- Safe to update mid-save over v2.2.0 — no console commands, perk refreshes, or load-order changes needed (replace the mod folder cleanly using the built-in FOMOD installer).
+
+- Big Leagues Rank 4's sweep removal and the updated NPC/creature melee perks refresh automatically on save load.
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+- Small Calibers & Harpoon Gun: bumped small automatic/pistol calibers (.38, .45, 10mm) and matching light robot/turret lasers by ~10%, and significantly buffed the Harpoon Gun (both Harpoon ammo and weapon base damage).
+
+- NPC & Creature Melee Armor Penetration: raised humanoid NPC melee/unarmed armor penetration (Humans, Synths, Super Mutants) and added dedicated hidden melee/unarmed armor-penetration perks for general creatures/ferals/robots and apex/boss creatures & heavy robots (ranged attacks unaffected).
+
+- Big Leagues: removed the overly strong sweep attack from Rank 4 (automatically updates mid-save).
+
+- Critical Bug Fixes: fixed the Fallout 4 leveled-template placeholder race quirk in NPC melee perk and unarmed damage patches (so Nick Valentine no longer receives creature perks and leveled-template settlers, Synths, robots, and quest bosses receive their proper perks/unarmed scaling), and replaced an unsupported race-exclusion key in npc_explosive_perks.ini with proper keyword/NPC exclusions for Children and Liberty Prime.

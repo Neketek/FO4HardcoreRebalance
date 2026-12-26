@@ -34,8 +34,8 @@ Patched Mods (Optional — Grouped by Author)
 -------------------------------------------
 Codeblackcrash & DegenerateDak — Ammo & Energy Calibers
 - Munitions - An Ammo Expansion Project (Munitions - An Ammo Expansion.esl) — Kinetic-energy caliber
-  damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [14] up to 20mm
-  Anti-Materiel [722]) + SEC (38E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88
+  damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [15] up to 20mm
+  Anti-Materiel [722]) + SEC (41E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88
   total).
 
 DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods)
@@ -87,15 +87,15 @@ Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5
 
 | Caliber                        | KE (J) | Ammo Damage |
 |--------------------------------|-------:|------------:|
-| .25 ACP                        |     90 |          14 |
-| .22 LR [ANCHOR]                |    160 |          18 |
-| .32 ACP                        |    180 |          18 |
-| 5.7x28mm                       |    350 |          24 |
+| .25 ACP (x1.1)                 |     90 |          15 |
+| .22 LR [ANCHOR] (x1.1)         |    160 |          19 |
+| .32 ACP (x1.1)                 |    180 |          20 |
+| 5.7x28mm (x1.1)                |    350 |          26 |
 | .455 Webley (x1.2)             |    340 |          27 |
-| 9x19mm Parabellum              |    480 |          27 |
-| 7.62x25mm Tokarev              |    540 |          28 |
-| .40 S&W                        |    540 |          28 |
+| 9x19mm Parabellum (x1.1)       |    480 |          29 |
 | Gyrojet Round                  |    650 |          30 |
+| 7.62x25mm Tokarev (x1.1)       |    540 |          31 |
+| .40 S&W (x1.1)                 |    540 |          31 |
 | 9x39mm Subsonic                |    690 |          31 |
 | .30 Carbine                    |  1,310 |          41 |
 | .357 Magnum (x1.35)            |    740 |          42 |
@@ -129,7 +129,7 @@ Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5
 
 Munitions Energy Weapons
 ------------------------
-- Small Energy Cell Lasers (excludes WeaponTypePlasma): 38 Energy (matches 10mm pistol total)
+- Small Energy Cell Lasers (excludes WeaponTypePlasma): 41 Energy (matches 10mm pistol total)
 - Electron Charge Pack (Laser RCW / rapid laser): 44 Energy (matches Gatling Laser)
 - Heavy / Rapid Plasma (Plasma Core & Plasma Fuse): 44 Ballistic + 44 Energy = 88 Total (matches
   rapid laser per split, synced with NHWR v2.0.0 Plasma)

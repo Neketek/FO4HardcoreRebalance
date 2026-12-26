@@ -1,4 +1,4 @@
-"""Builder for NHWR_Core_Perks_NPCMelee.esp (3 hidden NPC melee perks: +damage and armor penetration).
+"""Builder for NHWR_Core_Perks_NPCMelee.esp (5 hidden NPC & creature melee damage / armor penetration perks).
 
 Values: src/configs/esp/NHWR_Core_Perks_NPCMelee.yml.
 """
@@ -24,6 +24,8 @@ from src.common.esp_constants import (
     EP_FN_MULTIPLY,
     EP_OUTGOING_DAMAGE,
     EPFT_FLOAT,
+    KW_HANDY_WEAPON_PINCHER,
+    KW_HANDY_WEAPON_SAW,
     KW_WEAPON_MELEE_1H,
     KW_WEAPON_MELEE_2H,
     KW_WEAPON_UNARMED,
@@ -35,9 +37,14 @@ from src.common.esp_constants import (
 
 # Condition chains (Equal|OR on all but the last entry).
 KW_MELEE_ONLY = [ctda_has_keyword(KW_WEAPON_MELEE_1H, is_or=True), ctda_has_keyword(KW_WEAPON_MELEE_2H)]
-KW_MELEE_AND_UNARMED = [ctda_has_keyword(KW_WEAPON_UNARMED, is_or=True), *KW_MELEE_ONLY]
+KW_ALL_MELEE_AND_UNARMED = [
+    ctda_has_keyword(KW_HANDY_WEAPON_SAW, is_or=True),
+    ctda_has_keyword(KW_HANDY_WEAPON_PINCHER, is_or=True),
+    ctda_has_keyword(KW_WEAPON_UNARMED, is_or=True),
+    *KW_MELEE_ONLY,
+]
 
-ALLOCATED_LOCAL_PERKS = 4  # 0x800..0x803 (0x801 reserved/retired Ghoul perk)
+ALLOCATED_LOCAL_PERKS = 6  # 0x800..0x805 (0x801 reserved/retired Ghoul perk)
 
 
 def entry_point(ep: int, value: float, conditions: list[bytes]) -> list[bytes]:
@@ -65,9 +72,10 @@ class Builder(EspBuilder):
                 pack_sub("DESC", zstr(perk["desc"])),
                 # PERK DATA: isTrait=0, level=0, numRanks=1, playable=0, hidden=1
                 pack_sub("DATA", struct.pack("<BBBBB", 0, 0, 1, 0, 1)),
-                *entry_point(EP_OUTGOING_DAMAGE, perk["dmg_mult"], KW_MELEE_ONLY),
-                *entry_point(EP_ARMOR_PENETRATION, perk["dr_mult"], KW_MELEE_AND_UNARMED),
             ]
+            if "dmg_mult" in perk:
+                subs.extend(entry_point(EP_OUTGOING_DAMAGE, perk["dmg_mult"], KW_MELEE_ONLY))
+            subs.extend(entry_point(EP_ARMOR_PENETRATION, perk["dr_mult"], KW_ALL_MELEE_AND_UNARMED))
             records.append(pack_rec("PERK", 0, perk["form_id"], RECORD_VERSION_CURRENT, b"".join(subs)))
         return [("PERK", records)]
 
@@ -78,7 +86,9 @@ class Builder(EspBuilder):
             rec = perks[perk["form_id"]]
             assert rec.edid == perk["edid"]
             values = [round(struct.unpack("<f", d)[0], 4) for d in rec.all("EPFD")]
-            assert values == [round(perk["dmg_mult"], 4), round(perk["dr_mult"], 4)]
+            expected = [round(perk["dmg_mult"], 4)] if "dmg_mult" in perk else []
+            expected.append(round(perk["dr_mult"], 4))
+            assert values == expected
 
 
 def build(*, check: bool = False) -> tuple[EspPaths, bool]:

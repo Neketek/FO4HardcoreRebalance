@@ -9,7 +9,10 @@ rules:
   - comment: "2. All NPCs, creatures, robots & turrets (vanilla, DLC & modded; excludes Player, Children & Liberty Prime)"
     excluded_npcs:
       - Fallout4.esm|00000007  # Player
-    excluded_races:
-      - Fallout4.esm|0011D83F  # HumanChildRace
-      - Fallout4.esm|0011EB96  # GhoulChildRace
-      - Fallout4.esm|00108019  # LibertyPrimeRace
+      - Fallout4.esm|00108017  # EncLibertyPrime
+      - Fallout4.esm|00115B50  # EncLibertyPrimeFollower
+      - Fallout4.esm|00123B6E  # DN136_LibertyPrime
+      - Fallout4.esm|001337F2  # BoSLibertyPrime
+    excluded_keywords:
+      - Fallout4.esm|001157E8  # ActorTypeChild
+      - Fallout4.esm|0010D529  # ActorTypeLibertyPrime

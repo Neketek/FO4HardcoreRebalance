@@ -15,8 +15,6 @@ def _build_rule(entry: dict[str, Any], avifs: dict[str, str]) -> str:
         parts.append(f"filterByNpcs={','.join(entry['npcs'])}")
     if entry.get("races"):
         parts.append(f"filterByRaces={','.join(entry['races'])}")
-    if entry.get("excluded_races"):
-        parts.append(f"filterByRacesExcluded={','.join(entry['excluded_races'])}")
     if entry.get("keywords_or"):
         parts.append(f"filterByKeywordsOr={','.join(entry['keywords_or'])}")
     if entry.get("level_range"):

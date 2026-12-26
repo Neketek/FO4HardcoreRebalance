@@ -7,16 +7,19 @@ sections:
     entries:
       - name: ".25 ACP"
         ke_joules: 90
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000812  # Munitions_Ammo25Caliber (.25 Round)
       - name: ".22 LR [ANCHOR]"
         ke_joules: 160
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FB1  # Munitions_Ammo22Caliber (.22 Round)
       - name: ".32 ACP"
         ke_joules: 180
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FB0  # Munitions_Ammo32Caliber (.32 Round)
@@ -28,21 +31,25 @@ sections:
           - Munitions - An Ammo Expansion.esl|00000716  # Munitions_Ammo455Caliber (.455 Round)
       - name: "5.7x28mm"
         ke_joules: 350
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000717  # Munitions_Ammo57mm (5.7mm Round)
       - name: "9x19mm Parabellum"
         ke_joules: 480
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|00000FAF  # Munitions_Ammo9mm (9mm Round)
       - name: "7.62x25mm Tokarev"
         ke_joules: 540
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|000006CA  # Munitions_Ammo762mmTokarev (7.62mm Tokarev Round)
       - name: ".40 S&W"
         ke_joules: 540
+        damage_mult: 1.1
         category: pistol
         ammos:
           - Munitions - An Ammo Expansion.esl|000006EE  # Munitions_Ammo40Caliber (.40 Round)

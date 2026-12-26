@@ -15,6 +15,12 @@ entries:
       - Fallout4.esm|000D1EB0  # GaussRifle
     attack_damage: 35
 
+  - name: "[Far Harbor] Harpoon Gun"
+    note: "heavy pneumatic harpoon launcher base on top of Harpoon ammo"
+    weapons:
+      - DLCCoast.esm|00010B81  # DLC03_HarpoonGun
+    attack_damage: 50
+
   - name: "Flamer"
     note: "continuous stream"
     weapons:

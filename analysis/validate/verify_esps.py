@@ -32,7 +32,7 @@ EXPECTED_PERK_PLUGINS: dict[str, tuple[int, int, int]] = {
     "NHWR_Core_Perks_Combat.esp": (1, 34, 1),
     "NHWR_Core_Perks_DLCFactions.esp": (3, 11, 1),
     "NHWR_Core_Perks_Unarmored.esp": (1, 12, 3),
-    "NHWR_Core_Perks_NPCMelee.esp": (1, 3, 0),
+    "NHWR_Core_Perks_NPCMelee.esp": (1, 5, 0),
     "NHWR_Core_Perks_NPCBalance.esp": (2, 25, 0),
     "NHWR_Opt_Perk_ActionBoy.esp": (2, 6, 1),
 }

@@ -1,23 +1,34 @@
-description: "Neketek Hardcore Weapon Rebalance - Hidden NPC Melee Damage & Armor Penetration Perks (ESL-flagged, zero scripts)."
+description: "Neketek Hardcore Weapon Rebalance - Hidden NPC & Creature Melee Damage & Armor Penetration Perks (ESL-flagged, zero scripts)."
 
-# dmg_mult: Attack Damage multiplier (1H/2H melee only); dr_mult: Target DR multiplier (1H/2H melee + unarmed).
-# Unarmed base damage is controlled in creature_melee_attack.ini; these perks only grant armor penetration to unarmed.
+# dmg_mult (optional): Attack Damage multiplier (1H/2H melee only); omitted on AP-only creature/robot perks.
+# dr_mult: Target DR multiplier (1H/2H melee, unarmed, and Mr. Handy saws/pinchers; excludes all ranged attacks).
+# Unarmed & creature base damage is controlled in creature_melee_attack.ini; these perks only grant AP to unarmed/creatures.
 perks:
   - form_id: 0x01000800  # NHWR_NPCMelee_Human (NPC Melee Training (Human))
     edid: NHWR_NPCMelee_Human
     name: NPC Melee Training (Human)
-    desc: "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 30% armor."
+    desc: "Hidden NPC melee bonus: +100% melee weapon damage; melee & unarmed ignore 50% armor."
     dmg_mult: 2.00
-    dr_mult: 0.70
+    dr_mult: 0.50
   - form_id: 0x01000802  # NHWR_NPCMelee_Synth (NPC Melee Precision (Synth))
     edid: NHWR_NPCMelee_Synth
     name: NPC Melee Precision (Synth)
-    desc: "Hidden NPC melee bonus: +125% melee weapon damage; melee & unarmed ignore 40% armor."
+    desc: "Hidden NPC melee bonus: +125% melee weapon damage; melee & unarmed ignore 50% armor."
     dmg_mult: 2.25
-    dr_mult: 0.60
+    dr_mult: 0.50
   - form_id: 0x01000803  # NHWR_NPCMelee_SuperMutant (NPC Melee Might (Super Mutant))
     edid: NHWR_NPCMelee_SuperMutant
     name: NPC Melee Might (Super Mutant)
-    desc: "Hidden NPC melee bonus: +150% melee weapon damage; melee & unarmed ignore 50% armor."
+    desc: "Hidden NPC melee bonus: +150% melee weapon damage; melee & unarmed ignore 60% armor."
     dmg_mult: 2.50
+    dr_mult: 0.40
+  - form_id: 0x01000804  # NHWR_NPCMelee_Creature (Creature Melee Armor Penetration)
+    edid: NHWR_NPCMelee_Creature
+    name: Creature Melee Armor Penetration
+    desc: "Hidden creature & robot melee bonus: melee & unarmed attacks ignore 50% armor."
     dr_mult: 0.50
+  - form_id: 0x01000805  # NHWR_NPCMelee_CreatureApex (Apex Creature Melee Armor Penetration)
+    edid: NHWR_NPCMelee_CreatureApex
+    name: Apex Creature Melee Armor Penetration
+    desc: "Hidden apex creature & heavy robot melee bonus: melee & unarmed attacks ignore 25% armor."
+    dr_mult: 0.75

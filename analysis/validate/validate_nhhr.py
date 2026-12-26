@@ -14,6 +14,7 @@ import sys
 
 from src.common.esp import verify_structure
 from src.common.paths import MODS_DIR, REPO_ROOT, resolve_mods
+from src.common.robco import FORBIDDEN_NPC_FILTER_RACES, load_robco_patcher_keys
 
 MOD_DIR = resolve_mods(["NHHR"])[0].root
 SIBLING_MODS_DIR = REPO_ROOT.parent / "mods"
@@ -34,19 +35,13 @@ FORM_LIST_KEYS = (
 )
 
 
-def load_dll_strings() -> set[str] | None:
-    if not DLL_PATH.exists():
-        return None
-    return {m.group(0).decode("ascii") for m in re.finditer(rb"[A-Za-z_][A-Za-z0-9_]{3,40}", DLL_PATH.read_bytes())}
-
-
 def validate_form(tok: str, ctx: str) -> None:
     assert FORM_RE.match(tok), f"{ctx}: bad form token '{tok}'"
     plug = tok.split("|")[0]
     assert plug in VALID_PLUGINS, f"{ctx}: unexpected plugin '{plug}'"
 
 
-def validate_ini(path: Path, dll_strings: set[str] | None) -> tuple[set[str], str | None]:
+def validate_ini(path: Path, allowed_keys: set[str] | None) -> tuple[set[str], str | None]:
     rules = 0
     races_seen: set[str] = set()
     last_rule_npcs = None
@@ -59,12 +54,19 @@ def validate_ini(path: Path, dll_strings: set[str] | None) -> tuple[set[str], st
         for part in line.split(":"):
             assert "=" in part, f"{ctx}: missing '=' in '{part}'"
             key, val = part.split("=", 1)
-            if dll_strings is not None:
-                assert key in dll_strings, f"{ctx}: key '{key}' NOT FOUND in RobCo_Patcher.dll!"
+            if allowed_keys is not None:
+                assert key in allowed_keys, (
+                    f"{ctx}: key '{key}' NOT supported by RobCo '{path.parent.parent.name}/' patcher!"
+                )
             if key in FORM_LIST_KEYS:
                 for tok in val.split(","):
                     validate_form(tok, ctx)
                     if key == "filterByRaces":
+                        if path.parent.parent.name == "npc":
+                            assert tok not in FORBIDDEN_NPC_FILTER_RACES, (
+                                f"{ctx}: forbidden race '{tok}' in npc/ filterByRaces (engine placeholder for "
+                                "all LVLN-templated NPCs; use filterByNpcs=Fallout4.esm|00002F24 for Nick Valentine)"
+                            )
                         races_seen.add(tok)
                 if key == "filterByNpcs":
                     last_rule_npcs = val
@@ -99,11 +101,11 @@ def check_esp(esp_path: Path) -> None:
 
 
 def main() -> int:
-    dll_strings = load_dll_strings()
-    if dll_strings is None:
+    patcher_keys = load_robco_patcher_keys(DLL_PATH)
+    if patcher_keys is None:
         print(f"NOTE: {DLL_PATH.relative_to(MODS_DIR.parent.parent)} not found, skipping RobCo key cross-check")
-    race_ini_races, _ = validate_ini(RACE_INI, dll_strings)
-    npc_ini_races, last_npcs = validate_ini(NPC_INI, dll_strings)
+    race_ini_races, _ = validate_ini(RACE_INI, patcher_keys["race"] if patcher_keys else None)
+    npc_ini_races, last_npcs = validate_ini(NPC_INI, patcher_keys["npc"] if patcher_keys else None)
 
     unzeroed = npc_ini_races - race_ini_races
     assert not unzeroed, f"Races in NPC INI NOT zeroed in Race INI: {unzeroed}"

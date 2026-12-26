@@ -61,8 +61,8 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini[/font]
 [list]
 [*]Strips [font=Courier New]PCLevelMult[/font] (sets fixed level 50) and disables [font=Courier New]AutoCalcStats[/font] globally (excluding the Player).
-[*]Normalizes Health, DR, and ER across all 63 vanilla + DLC races (humans, ghouls, super mutants, creatures, robots, turrets, vertibirds), Synth Coursers (including [font=Courier New]CompanionX6-88[/font] & Chase), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
-[*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 = heavy military bots & apex predators, 120-160 = Vertibird gunship hull; standard robots stay weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and Assaultrons & Sentry Bots carry 45-65 ER).
+[*]Normalizes Health, DR, and ER across all 62 vanilla + DLC races (humans, ghouls, super mutants, creatures, robots, turrets, vertibirds), Synth Coursers (including [font=Courier New]CompanionX6-88[/font] & Chase), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
+[*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 = heavy military bots & apex predators, 265-350 DR / 190-250 ER = Vertibird heavy gunship hull; standard robots stay weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and Assaultrons & Sentry Bots carry 45-65 ER).
 [*]Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 [/list]
 [*][font=Courier New]NHHR_Core_GMST.esp[/font] (Core ESL, zero NPC edits)
@@ -101,17 +101,17 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 [list]
 [*][b]Humans & Non-Feral Ghouls:[/b] 120-160 HP | 0 DR | 0 ER
 [*][b]Children (Human & Ghoul):[/b] 40-50 HP | 0 DR | 0 ER
-[*][b]Feral Ghouls:[/b] 170-225 HP | 0 DR | 15 ER
-[*][b]Feral Ghoul Glowing Ones:[/b] 230-305 HP | 15 DR | 25-30 ER
+[*][b]Feral Ghouls:[/b] 255-340 HP | 0 DR | 15 ER
+[*][b]Feral Ghoul Glowing Ones:[/b] 470-625 HP | 15 DR | 25-30 ER
 [*][b]Super Mutants:[/b] 300-400 HP | 15-20 DR | 15-20 ER [i](stacks with worn Super Mutant armor)[/i]
 [*][b]Mutant Hounds (FEV Hounds):[/b] 205-275 HP | 15-20 DR | 15-20 ER
-[*][b]Super Mutant Behemoths:[/b] 2055-2740 HP | 15-20 DR | 15-20 ER
+[*][b]Super Mutant Behemoths:[/b] 2640-3520 HP | 15-20 DR | 15-20 ER
 [/list]
 
 [b]Wasteland Animals & Apex Creatures[/b]
 [list]
-[*][b]Deathclaws:[/b] 1200-1600 HP | 65-85 DR | 55-70 ER
-[*][b]Yao Guai:[/b] 650-865 HP | 15-20 DR | 15-20 ER
+[*][b]Deathclaws:[/b] 2040-2720 HP | 65-85 DR | 55-70 ER
+[*][b]Yao Guai:[/b] 1200-1600 HP | 15-20 DR | 15-20 ER
 [*][b]Radstags:[/b] 160-210 HP | 0 DR | 10 ER
 [*][b]Brahmin:[/b] 135-180 HP | 0 DR | 0 ER
 [*][b]Mole Rats:[/b] 75-100 HP | 0 DR | 0 ER
@@ -133,28 +133,28 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 [*][b]Mirelurks (Standard):[/b] 290-385 HP | 40-50 DR | 40-50 ER
 [*][b]Mirelurk Hunters:[/b] 350-465 HP | 40-50 DR | 40-50 ER
 [*][b]Mirelurk Kings:[/b] 410-545 HP | 15-20 DR | 15-20 ER
-[*][b]Mirelurk Queens:[/b] 2400-3200 HP | 45-60 DR | 45-60 ER
+[*][b]Mirelurk Queens:[/b] 3000-4000 HP | 45-60 DR | 45-60 ER
 [/list]
 
 [b]Synths, Robots, Turrets & Vertibirds[/b]
 [list]
-[*][b]Synth Gen 1:[/b] 110-145 HP | 25-30 DR | 0 ER [i](stacks with worn Synth armor)[/i]
-[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 110-145 HP | 30-40 DR | 0 ER [i](stacks with worn Synth armor)[/i]
+[*][b]Synth Gen 1:[/b] 210-280 HP | 25-30 DR | 0 ER [i](stacks with worn Synth armor)[/i]
+[*][b]Synth Gen 2 (incl. Nick & DiMA):[/b] 240-320 HP | 30-40 DR | 0 ER [i](stacks with worn Synth armor)[/i]
 [*][b]Eyebots:[/b] 100 HP | 30 DR | 0 ER
-[*][b]Protectrons:[/b] 170-225 HP | 50-65 DR | 15 ER
-[*][b]Mr. Handys & Mr. Gutsies:[/b] 205-275 HP | 50-65 DR | 15 ER
-[*][b]Assaultrons:[/b] 255-340 HP | 65-85 DR | 45-60 ER
-[*][b]Sentry Bots:[/b] 685-915 HP | 90-115 DR | 50-65 ER
+[*][b]Protectrons:[/b] 290-385 HP | 50-65 DR | 15 ER
+[*][b]Mr. Handys & Mr. Gutsies:[/b] 325-435 HP | 50-65 DR | 15 ER
+[*][b]Assaultrons:[/b] 375-500 HP | 65-85 DR | 45-60 ER
+[*][b]Sentry Bots:[/b] 1800-2400 HP | 90-115 DR | 50-65 ER
 [*][b]Turrets (Tripod / Mounted):[/b] 220-290 HP | 60-75 DR | 40-50 ER
 [*][b]Turrets (Bubble / Ceiling):[/b] 100-130 HP | 35-45 DR | 25-30 ER
 [*][b]Turrets (Workshop):[/b] 220-290 HP | 45-60 DR | 30-40 ER
-[*][b]Vertibirds:[/b] 1035-1380 HP | 120-160 DR | 20-25 ER
+[*][b]Vertibirds:[/b] 4200-5600 HP | 265-350 DR | 190-250 ER
 [/list]
 
 [b]DLC — Automatron[/b]
 [list]
-[*][b]Robobrains (Automatron & Far Harbor):[/b] 205-275 HP | 50-65 DR | 15 ER
-[*][b]Create-a-Bot Handys:[/b] 160-210 HP | 50-65 DR | 15 ER
+[*][b]Robobrains (Automatron & Far Harbor):[/b] 325-435 HP | 50-65 DR | 15 ER
+[*][b]Create-a-Bot Handys:[/b] 280-370 HP | 50-65 DR | 15 ER
 [/list]
 
 [b]DLC — Far Harbor[/b]
@@ -175,7 +175,7 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 [*][b]Flying Ant Swarms:[/b] 35 HP | 0 DR | 0 ER
 [*][b]Rad-Rats:[/b] 75-100 HP | 0 DR | 0 ER
 [*][b]Rad-Ants:[/b] 85-115 HP | 15 DR | 15 ER
-[*][b]Quantum Deathclaw:[/b] 1600 HP | 85 DR | 100 ER
+[*][b]Quantum Deathclaw:[/b] 2720 HP | 85 DR | 100 ER
 [*][b]Gatorclaws:[/b] 1035-1380 HP | 55-70 DR | 45-60 ER
 [*][b]Brahmiluffs:[/b] 275 HP | 0 DR | 0 ER
 [*][b]Ghoulrillas:[/b] 470-625 HP | 15-20 DR | 15-20 ER
@@ -184,7 +184,7 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 
 [b]Special NPCs & Bosses[/b]
 [list]
-[*][b]Synth Coursers:[/b] 135-180 HP | 30-40 DR | 25-30 ER [i](incl. CompanionX6-88 & Chase; stacks with Courser Uniform)[/i]
+[*][b]Synth Coursers:[/b] 240-320 HP | 30-40 DR | 25-30 ER [i](incl. CompanionX6-88 & Chase; stacks with Courser Uniform)[/i]
 [*][b]Lorenzo Cabot:[/b] 160 HP | 20 DR | 50 ER
 [*][b]Shipbreaker (Far Harbor):[/b] 1825 HP | 105 DR | 85 ER
 [*][b]The Red Death (Far Harbor):[/b] 20 HP | 5 DR | 5 ER
