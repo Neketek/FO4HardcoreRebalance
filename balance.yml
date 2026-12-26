@@ -13,7 +13,7 @@ ammo_formula:
   ke_mult: 1.0
   ke_exp: 0.5
   damage_mult: 1.0
-  damage_offset: 5
+  damage_offset: 15
 
 # Shared ballistic weapon base damages (added on top of ammo damage in weapons.yml).
 weapon_base:

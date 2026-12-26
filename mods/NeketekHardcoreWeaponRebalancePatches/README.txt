@@ -34,9 +34,9 @@ Patched Mods (Optional — Grouped by Author)
 -------------------------------------------
 Codeblackcrash & DegenerateDak — Ammo & Energy Calibers
 - Munitions - An Ammo Expansion Project (Munitions - An Ammo Expansion.esl) — Kinetic-energy caliber
-  damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [15] up to 20mm
-  Anti-Materiel [722]) + SEC (41E), Electron Charge Pack (44E), and Plasma Core/Fuse (44P + 44E = 88
-  total).
+  damage for all 39 Munitions ballistic/shotgun/special ammos (from .25 ACP [24] up to 20mm
+  Anti-Materiel [732]) + SEC (48E), Electron Charge Pack (54E), and Plasma Core/Fuse (54P + 54E =
+  108 total).
 
 DegenerateDak (Commonwealth Weaponry) — Custom-AimModel Shotguns (4 mods)
 Tightens non-vanilla shotgun Aim Models to match NHWR's close-quarters spread.
@@ -54,8 +54,7 @@ rules.
   while carrying WeaponTypeBallistic + WeaponTypeShotgun)
 - The .22 PDW (Calico M100) (CWCalico.esp) — Restores Lone Star unique (00CWCalicoUnique) base
   energy damage to 4 after NHWR/weapons.ini (fires AmmoFusionCore with +9 flat legendary energy and
-  3x/5x receiver multipliers, preventing Gatling-Laser-tier 53/141/229E scaling -> balanced
-  13/21/29E)
+  3x/5x receiver multipliers, preventing Gatling-Laser-tier scaling -> balanced 13/21/29E)
 
 DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch (4 mods)
 Tags 13 armored outfits and headgear with ObjectTypeArmor (000F4AE9) so Toughness halves
@@ -83,43 +82,43 @@ What's Included
 
 Munitions Caliber Table
 -----------------------
-Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5).
+Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 15 (defaults: x1.0, +15).
 
 | Caliber                        | KE (J) | Ammo Damage |
 |--------------------------------|-------:|------------:|
-| .25 ACP (x1.1)                 |     90 |          15 |
-| .22 LR [ANCHOR] (x1.1)         |    160 |          19 |
-| .32 ACP (x1.1)                 |    180 |          20 |
-| 5.7x28mm (x1.1)                |    350 |          26 |
-| .455 Webley (x1.2)             |    340 |          27 |
-| 9x19mm Parabellum (x1.1)       |    480 |          29 |
-| Gyrojet Round                  |    650 |          30 |
-| 7.62x25mm Tokarev (x1.1)       |    540 |          31 |
-| .40 S&W (x1.1)                 |    540 |          31 |
-| 9x39mm Subsonic                |    690 |          31 |
-| .30 Carbine                    |  1,310 |          41 |
-| .357 Magnum (x1.35)            |    740 |          42 |
-| 5.45x39mm                      |  1,350 |          42 |
-| .44-40 WCF (x1.3)              |    850 |          43 |
-| 4.7mm Caseless                 |  1,430 |          43 |
-| .223 Remington                 |  1,690 |          46 |
-| .50 Caliber Black Powder Ball  |  1,720 |          46 |
-| .410 Gauge Shell (x1.5)        |  1,100 |          55 |
-| .30-30 Winchester (x1.1)       |  2,580 |          61 |
-| .280 British (x1.1)            |  2,700 |          62 |
-| 12.7mm / .50 AE (x1.3)         |  1,960 |          63 |
-| 6.5mm Creedmoor (x1.15)        |  3,070 |          69 |
-| .303 British (x1.15)           |  3,110 |          69 |
-| 20 Gauge Shell (x1.5)          |  2,200 |          75 |
-| 14mm Heavy Pistol (x1.25)      |  3,200 |          76 |
-| 7.62x54mmR Rimmed (x1.2)       |  3,580 |          77 |
-| 7.92x57mm / 8mm Mauser (x1.2)  |  3,720 |          78 |
-| .30-06 Springfield (x1.2)      |  3,800 |          79 |
-| .300 Winchester Magnum (x1.35) |  4,750 |          98 |
-| 8 Gauge Shell (x1.75)          |  5,500 |         135 |
-| .500 Nitro Express (x2)        |  7,940 |         183 |
-| 4 Gauge Shell (x2)             |  8,500 |         189 |
-| 20mm Anti-Materiel (x3.5)      | 42,000 |         722 |
+| .25 ACP                        |     90 |          24 |
+| .22 LR [ANCHOR]                |    160 |          28 |
+| .32 ACP                        |    180 |          28 |
+| 5.7x28mm                       |    350 |          34 |
+| .455 Webley (x1.2)             |    340 |          37 |
+| 9x19mm Parabellum              |    480 |          37 |
+| 7.62x25mm Tokarev              |    540 |          38 |
+| .40 S&W                        |    540 |          38 |
+| Gyrojet Round                  |    650 |          40 |
+| 9x39mm Subsonic                |    690 |          41 |
+| .30 Carbine                    |  1,310 |          51 |
+| .357 Magnum (x1.35)            |    740 |          52 |
+| 5.45x39mm                      |  1,350 |          52 |
+| .44-40 WCF (x1.3)              |    850 |          53 |
+| 4.7mm Caseless                 |  1,430 |          53 |
+| .223 Remington                 |  1,690 |          56 |
+| .50 Caliber Black Powder Ball  |  1,720 |          56 |
+| .410 Gauge Shell (x1.5)        |  1,100 |          65 |
+| .30-30 Winchester (x1.1)       |  2,580 |          71 |
+| .280 British (x1.1)            |  2,700 |          72 |
+| 12.7mm / .50 AE (x1.3)         |  1,960 |          73 |
+| 6.5mm Creedmoor (x1.15)        |  3,070 |          79 |
+| .303 British (x1.15)           |  3,110 |          79 |
+| 20 Gauge Shell (x1.5)          |  2,200 |          85 |
+| 14mm Heavy Pistol (x1.25)      |  3,200 |          86 |
+| 7.62x54mmR Rimmed (x1.2)       |  3,580 |          87 |
+| 7.92x57mm / 8mm Mauser (x1.2)  |  3,720 |          88 |
+| .30-06 Springfield (x1.2)      |  3,800 |          89 |
+| .300 Winchester Magnum (x1.35) |  4,750 |         108 |
+| 8 Gauge Shell (x1.75)          |  5,500 |         145 |
+| .500 Nitro Express (x2)        |  7,940 |         193 |
+| 4 Gauge Shell (x2)             |  8,500 |         199 |
+| 20mm Anti-Materiel (x3.5)      | 42,000 |         732 |
 | BB Pellet                      |     10 |           3 |
 | Dart                           |     25 |           5 |
 | Nail                           |     90 |           7 |
@@ -129,9 +128,9 @@ Formula: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + 5 (defaults: x1.0, +5
 
 Munitions Energy Weapons
 ------------------------
-- Small Energy Cell Lasers (excludes WeaponTypePlasma): 41 Energy (matches 10mm pistol total)
-- Electron Charge Pack (Laser RCW / rapid laser): 44 Energy (matches Gatling Laser)
-- Heavy / Rapid Plasma (Plasma Core & Plasma Fuse): 44 Ballistic + 44 Energy = 88 Total (matches
+- Small Energy Cell Lasers (excludes WeaponTypePlasma): 48 Energy (matches 10mm pistol total)
+- Electron Charge Pack (Laser RCW / rapid laser): 54 Energy (matches Gatling Laser)
+- Heavy / Rapid Plasma (Plasma Core & Plasma Fuse): 54 Ballistic + 54 Energy = 108 Total (matches
   rapid laser per split, synced with NHWR v2.0.0 Plasma)
 
 DegenerateDak Custom Shotgun Spread Table

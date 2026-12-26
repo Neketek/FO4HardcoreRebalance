@@ -87,6 +87,8 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
     vats_map = {g["edid"]: float(g["value"]) for g in vats_cfg["gmsts"]}
     vats_mult = vats_map["fVATSPlayerDamageMult"]
     vats_time = vats_map["fVATSTimeMultTargetSelect"]
+    vats_stranger_perc = vats_map["fVATSStrangerMaxHPPerc"]
+    vats_stranger_hp = int(round(vats_map["iVATSStrangerMaxHP"]))
     exp_mult = float(exp_scale_cfg["perk"]["explosive_mult"])
     frag_scaled = int(round(150 * exp_mult))
     demo_ranks = explosives_cfg["demolition_expert"]["ranks"]
@@ -138,6 +140,9 @@ def _load_esp_context(mod: ModInfo) -> dict[str, Any]:
             "red_pct": int(round((1 - vats_mult) * 100)),
             "time_mult": vats_time,
             "time_pct": vats_time * 100,
+            "stranger_max_hp_perc": vats_stranger_perc,
+            "stranger_max_hp_pct": int(round(vats_stranger_perc * 100)),
+            "stranger_max_hp": vats_stranger_hp,
         },
         "explosive_scaling": {
             "mult": exp_mult,

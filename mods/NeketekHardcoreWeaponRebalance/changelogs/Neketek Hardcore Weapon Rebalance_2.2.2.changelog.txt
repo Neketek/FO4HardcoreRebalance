@@ -1,0 +1,20 @@
+=== Update Instructions ===
+
+- Safe to update mid-save over v2.2.1 — no console commands, perk refreshes, or load-order changes needed (replace the mod folder cleanly using the built-in FOMOD installer).
+
+- Updated ammo, energy, and V.A.T.S. game settings take effect immediately on save load.
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+- Caliber & Energy Base Offset Rebalance: raised the shared kinetic-energy ammo base offset across all ballistic calibers (and dropped the small-caliber multiplier workaround from v2.2.1) so low-caliber pistols and SMGs stay viable against Fallout 4's summed armor curve without DirectHit, while automatically cascading into derived Laser, Plasma, turret, and robot energy tiers.
+
+- Mysterious Stranger V.A.T.S. Thresholds: raised the Mysterious Stranger remaining-HP percentage and flat HP trigger ceilings in NHWR_Core_GMST_VATS.esp so the perk can reliably trigger against high-HP enemies and bosses under NHHR/NHWR's higher lethality (appearance odds remain vanilla).
+
+
+=== Author's Note ===
+
+Funnily enough, we kind of climbed back toward BLD damage values. I was testing pistols without DirectHit and they really sucked against summed armor — raising the base ammo offset to 15 gives much nicer natural armor penetration: low-caliber rounds (.22, 9mm, 10mm, etc.) become viable into the late game while big rifle calibers barely shift, and heavy pistols like .44 and 12.7mm feel even better without crossing into .308 territory.
+
+At the end of the day this is a game, and balance has to be fun first and foremost — so while it makes a little less strict kinetic-energy sense, it makes a lot more gameplay sense. I recommend trying the new values without DirectHit or anything similar.

@@ -1,0 +1,9 @@
+=== Update Instructions ===
+
+- Safe to update mid-save over v2.2.1 — pure RobCo INIs, no console commands or load-order changes needed (replace the mod folder cleanly).
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+- Munitions Calibers & Energy Sync: synced all Munitions ballistic, shotgun, and energy weapon patches (SEC, Electron Charge Pack, Heavy Plasma) to NHWR v2.2.2's raised shared ammo base offset and removed the v2.2.1 small-caliber multiplier overrides.

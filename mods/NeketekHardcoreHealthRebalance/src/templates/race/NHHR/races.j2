@@ -7,6 +7,10 @@
 // and EnergyResist (000002EB) so that every value in npcs.ini represents
 // the EXACT total in-game base stat.
 //
+// Exception: SynthGen2RaceValentine (002261A4) keeps a {{ placeholder_race.hp }} HP safety floor
+// (0 DR, 0 ER) because Fallout4.exe pre-fills LVLN-templated TESNPCs from
+// race array[0] (002261A4); npcs.ini subtracts {{ placeholder_race.hp }} HP automatically.
+//
 // Equipped armor/Power Armor DR & ER are completely unaffected by this file.
 // LibertyPrimeRace (00108019) and DLC03VRDataRetrieverRace (0002E010) are
 // intentionally left untouched for quest safety.
@@ -19,3 +23,7 @@
 {% endif %}
 filterByRaces={{ group.races | comma }}{% if group.keywords_or is defined and group.keywords_or %}:filterByKeywordsOr={{ group.keywords_or | comma }}{% endif %}:changeAVIFS={{ zero_avifs_expr }}
 {% endfor %}
+
+// --- {{ placeholder_race.title }} ---
+// {{ placeholder_race.note }}
+filterByRaces={{ placeholder_race.race }}:changeAVIFS={{ placeholder_avifs_expr }}

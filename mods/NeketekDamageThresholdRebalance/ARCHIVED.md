@@ -38,6 +38,10 @@ At best, `NDTR` will ship as a **standalone optional addon** on top of `NHHR` + 
    - **Why needed:** Base `NHWR_Core_Perks_NPCMelee.esp` grants `50%` melee/unarmed AP to Humans, Synths, and general creatures/robots, `60%` AP to Super Mutants, and `25%` AP to apex/boss creatures & heavy robots for Fallout 4's vanilla damage curve (`0.15 / 0.365`). Under 1:1 DT, `50%–60%` AP directly halves DT on every melee swing, which may let low-tier creatures/humanoids bypass heavy armor DT more aggressively than intended.
    - **What to override:** Re-evaluate and override `NHWR_Core_Perks_NPCMelee.esp` `dr_mult` values in an `NDTR` ESL if revived.
 
+7. **`NHWR` / `NHWRP` Ammo & Energy Base Offset Override (`ammo_formula.damage_offset` — needs review)**
+   - **Why needed:** Base `balance.yml` raised `ammo_formula.damage_offset` from `5` to `15` (and cascaded `+10` damage into `ammo.ini`, `munitions_ammo.ini`, and derived Laser/Plasma/turret/robot energy tiers) so low-caliber rounds stay viable against Fallout 4's vanilla summed-DR curve without DirectHit. Under 1:1 DT, `+10` flat damage directly defeats `10` extra points of DT across all low/mid calibers and energy weapons.
+   - **What to override:** Re-evaluate ammo/energy `damage_offset` (e.g. restore `+5` via an `NDTR` late-loading RobCo ammo + weapon override, or recalibrate `NDTR` armor DT scaling) if revived.
+
 ## Other Open Notes Before Re-Enabling
 - **Runtime testing:** `NDTR` has only been tested on **Steam OG (`1.10.163`)**; Next-Gen (`1.10.980/984`) and Anniversary Edition (`1.11.x`) remain untested (see [KNOWN_BUGS.md](KNOWN_BUGS.md)).
 - **Release/deploy exclusion:** `package.yml` is marked `archived: true`, so `scripts/release.py`, `scripts/package.py`, and `scripts/deploy_local.py` automatically skip `NDTR` unless explicitly targeted with `--mod NDTR`. Remove `archived: true` if `NDTR` is ever promoted to an active release.

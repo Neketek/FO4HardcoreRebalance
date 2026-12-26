@@ -16,7 +16,7 @@ sections:
         note: "Lv1 Raider -> Lv50+ Gunner Brigadier; innate DR/ER = 0 (protection from equipped armor)"
         excluded_npcs:
           - Fallout4.esm|00000007  # Player
-        npcs:
+        placeholder_npcs:
           # LVLN-templated Humans with useStats=False (runtime formRace is 002261A4 placeholder)
           - Fallout4.esm|000BEBA2  # LvlPrewarCultistGuard
           - Fallout4.esm|00118E93  # CZ_RuleBreakerMale
@@ -286,7 +286,7 @@ sections:
         er: 0
 
       - name: "Synth Gen 2 (includes Nick Valentine & DiMA)"
-        npcs:
+        placeholder_npcs:
           # Nick uses 002261A4 (never filterByRaces 002261A4 — engine placeholder for all LVLN-templated NPCs)
           - Fallout4.esm|00002F24  # CompanionNickValentine (Nick Valentine)
           - Fallout4.esm|001681CB  # LvlSynth_Institute_Boss
@@ -306,7 +306,7 @@ sections:
         er: 0
 
       - name: "Protectrons"
-        npcs:
+        placeholder_npcs:
           - Fallout4.esm|001081A4  # RR101TourBot
         races:
           - Fallout4.esm|000DFB33  # ProtectronRace
@@ -340,7 +340,7 @@ sections:
         er: [50, 65]
 
       - name: "Turrets (Tripod / Mounted)"
-        npcs:
+        placeholder_npcs:
           - Fallout4.esm|000B3036  # WorkshopTurretTripod
           - Fallout4.esm|001167A8  # WorkshopTurretTripodMounted
         races:
@@ -367,7 +367,7 @@ sections:
         er: [30, 40]
 
       - name: "Vertibirds"
-        npcs:
+        placeholder_npcs:
           - Fallout4.esm|00183342  # BoS202_LvlVertibird
           - Fallout4.esm|00187CFD  # DNPrime_LvlVertibird
         races:
@@ -439,7 +439,7 @@ sections:
         er: [15, 20]
 
       - name: "Mutated Wolves"
-        npcs:
+        placeholder_npcs:
           - DLCCoast.esm|0004BA66  # DLC03_ADV017_MutantWolf
         races:
           - DLCCoast.esm|0003D077  # DLC03_MutatedWolfRace

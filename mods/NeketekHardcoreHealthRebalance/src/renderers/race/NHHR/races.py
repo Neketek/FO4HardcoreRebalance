@@ -8,8 +8,12 @@ from src.common.robco import PatchPaths, render_patch, run_cli
 
 
 def transform(cfg: dict[str, Any]) -> dict[str, Any]:
-    zero_expr = ",".join(f"{av}=0" for av in cfg["zero_avifs"])
-    return {**cfg, "zero_avifs_expr": zero_expr}
+    zero_avifs = cfg["zero_avifs"]
+    zero_expr = ",".join(f"{av}=0" for av in zero_avifs)
+    ph = cfg["placeholder_race"]
+    ph_vals = (ph["hp"], ph["dr"], ph["er"])
+    ph_expr = ",".join(f"{av}={val}" for av, val in zip(zero_avifs, ph_vals, strict=True))
+    return {**cfg, "zero_avifs_expr": zero_expr, "placeholder_avifs_expr": ph_expr}
 
 
 def render(*, check: bool = False) -> tuple[PatchPaths, bool]:

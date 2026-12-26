@@ -9,8 +9,8 @@ Neketek Hardcore Health Rebalance (120-160 HP humans) for Fallout 4's vanilla da
 summed armor (with optional DirectHit 3.0x support).
 
 - Caliber Ballistics & Hardware Energy: Ammo KE drives firearm damage (+6/+7 small bases; 0 Minigun;
-  +35 Gauss) so receivers scale naturally. Laser matches 5.56mm (50/54E; Gatling 44E); Plasma deals
-  Laser-tier on each split (100/108 total).
+  +35 Gauss) so receivers scale naturally. Laser matches 5.56mm (60/64E; Gatling 54E); Plasma deals
+  Laser-tier on each split (120/128 total).
 - Mod-Friendly Melee & Explosives: Playable melee weapons and EXPL records stay untouched; melee
   scales via player (+100-200%) and NPC perks, while explosives scale globally via a 2.0x
   incoming-explosion perk (Explosive legendaries kept at 1.0x).
@@ -55,8 +55,8 @@ Incompatibilities
 - DirectHit Armor Multiplier Submods: Disable separate x2/x3/x4 RobCo submods if using NHWR's
   included 3.0x DirectHit.ini.
 - Other Perk, Chem & V.A.T.S. Overhauls: Mods editing the same vanilla/DLC perks, combat chems
-  (NHWR_Opt_Chems.esp), or fVATSPlayerDamageMult / fVATSTimeMultTargetSelect conflict with the
-  corresponding NHWR_*.esp module.
+  (NHWR_Opt_Chems.esp), or V.A.T.S. GMSTs (fVATSPlayerDamageMult, fVATSTimeMultTargetSelect,
+  fVATSStrangerMaxHPPerc, iVATSStrangerMaxHP) conflict with the corresponding NHWR_*.esp module.
 
 Recommendations & Companion Mods
 --------------------------------
@@ -76,18 +76,17 @@ TECHNICAL DETAILS
 Core Formulas & Mechanics (v2.0.0 — 1x Vanilla Scale)
 -----------------------------------------------------
 - Firearm Caliber Damage: Ammo = round(1.0 * KE_Joules^0.5 * damage_mult) + damage_offset (defaults:
-  damage_mult = 1.0, damage_offset = 5, overridable per caliber: .38/.45/10mm x1.1, .44 x1.5, .45-70
-  x1.15, .308 x1.2, 12ga x1.5, Railway x1.3, Harpoon x3.15, 2mm EC x3, .50 BMG x3.4, Cannonball
-  x3.5).
+  damage_mult = 1.0, damage_offset = 15, overridable per caliber: .44 x1.5, .45-70 x1.15, .308 x1.2,
+  12ga x1.5, Railway x1.3, Harpoon x3.15, 2mm EC x3, .50 BMG x3.4, Cannonball x3.5).
 - Ballistic Weapon Base: Pistols = +6 | Rifles / Assault Rifles / Shotguns = +7 | Minigun = 0 |
   Gauss Rifle = +35 | Harpoon Gun = +50.
 - Ballistic Receivers (Natural Small-Base Scaling): Vanilla and modded ballistic receivers
   (including caliber conversions) stay unpatched so OMOD MUL+ADD applies subtly to the +6/+7 base
   without 2x damage swings or breaking special launcher barrel conversions.
 - Energy Weapons (Hardware-Scaled Capacitors & Barrels): Capacitors and barrels stay vanilla so
-  Overcharged / Sniper / Auto mods scale naturally. Standard Laser = 50E (Pistol/Base) / 54E
-  (Rifle), Gatling Laser = 44E, Alien Blaster = 50E, Standard Plasma = 50P + 50E (100) Pistol / 54P
-  + 54E (108) Rifle.
+  Overcharged / Sniper / Auto mods scale naturally. Standard Laser = 60E (Pistol/Base) / 64E
+  (Rifle), Gatling Laser = 54E, Alien Blaster = 60E, Standard Plasma = 60P + 60E (120) Pistol / 64P
+  + 64E (128) Rifle.
 - Playable Melee: Left at vanilla base values (scaled via Big Leagues / Iron Fist +100-200% and NPC
   melee perks +100-150%) for broad compatibility with third-party melee weapon mods.
 - Global Explosive Scaling: Vanilla EXPL records stay untouched for compatibility with third-party
@@ -116,6 +115,10 @@ inflation.
 - V.A.T.S. Target-Selection Speed (NHWR_Core_GMST_VATS.esp, Core): Raises fVATSTimeMultTargetSelect
   from vanilla 0.04 (4% speed) to 0.1 (10% real-time speed) so target selection stays readable while
   keeping pressure up and shifting real incoming-damage risk to V.A.T.S. playback.
+- Mysterious Stranger Trigger Thresholds (NHWR_Core_GMST_VATS.esp, Core): Raises
+  fVATSStrangerMaxHPPerc from vanilla 0.40 (40%) to 0.75 (75% remaining HP) and iVATSStrangerMaxHP
+  from vanilla 150 to 5,000 so Mysterious Stranger can actually trigger against high-HP enemies and
+  bosses under NHHR/NHWR's higher lethality (vanilla appearance odds stay unchanged).
 - Weapon Proficiency V.A.T.S. Bonuses (NHWR_Core_Perks_Ranged.esp & NHWR_Core_Perks_Melee.esp):
   Gunslinger, Rifleman, Commando, and Heavy Gunner grant +1/2/3/4/5% V.A.T.S. hit chance and
   -1/2/3/4/5% V.A.T.S. AP cost across 5 ranks; Iron Fist and Big Leagues grant -5/10/15/20/25%
@@ -133,16 +136,16 @@ inflation.
 What's Included (Core Vanilla + DLC Only)
 -----------------------------------------
 1. F4SE\Plugins\RobCo_Patcher\ammo\NHWR\ammo.ini — Kinetic-energy caliber damage for all Vanilla +
-   DLC ballistic/physical ammos (with per-caliber damage_mult and +5 default offset).
+   DLC ballistic/physical ammos (with per-caliber damage_mult and +15 default offset).
 2. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons.ini — Ballistic weapon base (+6 Pistols, +7
    Rifles/ARs/Shotguns), out-of-range dropoff, shotgun 0.75x ADS tightening, and Vanilla Laser &
    Plasma balance.
-3. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_exotics.ini — Minigun (0 base -> pure 38 from
-   5mm), Gauss Rifle (+35 base on 372 2mm EC -> 407), Harpoon Gun (+50 base on 278 Harpoon -> 328),
+3. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_exotics.ini — Minigun (0 base -> pure 48 from
+   5mm), Gauss Rifle (+35 base on 382 2mm EC -> 417), Harpoon Gun (+50 base on 288 Harpoon -> 338),
    Flamer (17E/tick), Cryolator (18E/tick), Junk Jet (50), Acid Soaker (15 Poison).
 4. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\weapons_turret_robot_ranged.ini — Normalizes turret,
-   Vertibird, Bloatfly, and robot ranged weapons (synced robot/turret laser tiers: 27 / 35 / 38 / 44
-   / 50 / 54E; fire-rate-balanced robot flamers: Mr. Handy & Codsworth 3E/tick, Protectron 5E/tick,
+   Vertibird, Bloatfly, and robot ranged weapons (synced robot/turret laser tiers: 35 / 42 / 48 / 54
+   / 60 / 64E; fire-rate-balanced robot flamers: Mr. Handy & Codsworth 3E/tick, Protectron 5E/tick,
    Sentry Bot heavy burst flamer 35E; Nuka-World CompanionAmmo10mm robot fixes; plus Liberty Prime &
    DiMA VR beam restorations).
 5. F4SE\Plugins\RobCo_Patcher\weapon\NHWR\bash.ini — Unified ranged bash tiers across Ballistic,
@@ -170,7 +173,9 @@ What's Included (Core Vanilla + DLC Only)
     is not installed.
 12. Core ESLs (11 modular ESL-flagged plugins, zero scripts):
   * NHWR_Core_GMST_VATS.esp — fVATSPlayerDamageMult = 0.75 (25% V.A.T.S. damage reduction vs vanilla
-    90%), fVATSTimeMultTargetSelect = 0.1 (10% target-select world speed vs vanilla 4%).
+    90%), fVATSTimeMultTargetSelect = 0.1 (10% target-select world speed vs vanilla 4%),
+    fVATSStrangerMaxHPPerc = 0.75 (75% HP threshold vs vanilla 40%), iVATSStrangerMaxHP = 5,000 (vs
+    vanilla 150).
   * NHWR_Core_Perks_Ranged.esp — Gunslinger, Rifleman, Commando, Heavy Gunner (Lv 1 / 5 / 10 / 15 /
     20).
   * NHWR_Core_Perks_Melee.esp — Big Leagues, Iron Fist (Lv 1 / 5 / 10 / 15 / 20).
@@ -209,38 +214,38 @@ What's Included (Core Vanilla + DLC Only)
 
 Vanilla & DLC Caliber Table
 ---------------------------
-Formula: Ammo = round(1.0 * KE^0.5 * damage_mult) + 5. Ballistic weapons add +6 Pistol / +7 Rifle &
-Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +35 -> 407 total; Harpoon Gun = +50 -> 328
-total; .50 BMG Rifle = 453 total).
+Formula: Ammo = round(1.0 * KE^0.5 * damage_mult) + 15. Ballistic weapons add +6 Pistol / +7 Rifle &
+Shotgun base from weapons.ini (Minigun = 0; Gauss Rifle = +35 -> 417 total; Harpoon Gun = +50 -> 338
+total; .50 BMG Rifle = 463 total).
 
 | Source   | Caliber                | KE (J) | Ammo Damage |
 |----------|------------------------|-------:|------------:|
-| Vanilla  | .38 Round (x1.1)       |    340 |          25 |
-| Vanilla  | .45 Round (x1.1)       |    500 |          30 |
-| Vanilla  | 10mm Round (x1.1)      |    750 |          35 |
-| Vanilla  | 5mm Round              |  1,100 |          38 |
-| Vanilla  | 5.56mm Round           |  1,740 |          47 |
-| DLC (NW) | 7.62mm Round           |  2,120 |          51 |
-| Vanilla  | .44 Round (x1.5)       |  1,320 |          59 |
-| DLC (FH) | .45-70 Round (x1.15)   |  3,190 |          70 |
-| Vanilla  | .308 Round (x1.2)      |  3,590 |          77 |
-| Vanilla  | 12 Gauge (x1.5)        |  3,200 |          90 |
-| Vanilla  | Railway Spike (x1.3)   |  4,500 |          92 |
-| DLC (FH) | Harpoon (x3.15)        |  7,500 |         278 |
-| Vanilla  | 2mm EC (Gauss) (x3)    | 15,000 |         372 |
-| Vanilla  | .50 Caliber BMG (x3.4) | 16,800 |         446 |
-| Vanilla  | Cannonball (x3.5)      | 25,000 |         558 |
+| Vanilla  | .38 Round              |    340 |          33 |
+| Vanilla  | .45 Round              |    500 |          37 |
+| Vanilla  | 10mm Round             |    750 |          42 |
+| Vanilla  | 5mm Round              |  1,100 |          48 |
+| Vanilla  | 5.56mm Round           |  1,740 |          57 |
+| DLC (NW) | 7.62mm Round           |  2,120 |          61 |
+| Vanilla  | .44 Round (x1.5)       |  1,320 |          69 |
+| DLC (FH) | .45-70 Round (x1.15)   |  3,190 |          80 |
+| Vanilla  | .308 Round (x1.2)      |  3,590 |          87 |
+| Vanilla  | 12 Gauge (x1.5)        |  3,200 |         100 |
+| Vanilla  | Railway Spike (x1.3)   |  4,500 |         102 |
+| DLC (FH) | Harpoon (x3.15)        |  7,500 |         288 |
+| Vanilla  | 2mm EC (Gauss) (x3)    | 15,000 |         382 |
+| Vanilla  | .50 Caliber BMG (x3.4) | 16,800 |         456 |
+| Vanilla  | Cannonball (x3.5)      | 25,000 |         568 |
 
 Laser, Plasma & Exotic Base Damage
 ----------------------------------
 Energy capacitors and barrels remain vanilla so Overcharged / Sniper / Auto mods scale naturally.
 
-- Standard Laser (Pistol / Base): 50 Energy
-- Standard Laser (Rifle): 54 Energy
-- Gatling Laser (Fusion Core): 44 Energy
-- Alien Blaster: 50 Energy
-- Standard Plasma (Pistol / Base): 50 Physical + 50 Energy (100 total)
-- Standard Plasma (Rifle): 54 Physical + 54 Energy (108 total)
+- Standard Laser (Pistol / Base): 60 Energy
+- Standard Laser (Rifle): 64 Energy
+- Gatling Laser (Fusion Core): 54 Energy
+- Alien Blaster: 60 Energy
+- Standard Plasma (Pistol / Base): 60 Physical + 60 Energy (120 total)
+- Standard Plasma (Rifle): 64 Physical + 64 Energy (128 total)
 - Flamer: 17 Energy / tick
 - Cryolator: 18 Energy / tick (+ freeze)
 - Junk Jet: 50 Physical

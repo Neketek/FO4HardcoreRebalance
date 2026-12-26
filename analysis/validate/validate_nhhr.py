@@ -1,6 +1,6 @@
 """
-Purpose: Validate NHHR race/NPC RobCo INIs (RobCo keys, FormIDs, race zeroing coverage, Player-last rule) and
-         the ESL flag + structure of every NHHR plugin.
+Purpose: Validate NHHR race/NPC RobCo INIs (RobCo keys, FormIDs, race zeroing + 002261A4 safety floor,
+         Player-last rule) and the ESL flag + structure of every NHHR plugin.
 Prereqs: None (keys are cross-checked against RobCo_Patcher.dll if the sibling "RobCo Patcher" mod exists).
 Outputs: Validation report to stdout (exit code 0 on pass).
 Usage:   uv run analysis/validate/validate_nhhr.py
@@ -14,18 +14,21 @@ import sys
 
 from src.common.esp import verify_structure
 from src.common.paths import MODS_DIR, REPO_ROOT, resolve_mods
-from src.common.robco import FORBIDDEN_NPC_FILTER_RACES, load_robco_patcher_keys
+from src.common.robco import FORBIDDEN_NPC_FILTER_RACES, load_config, load_robco_patcher_keys
 
 MOD_DIR = resolve_mods(["NHHR"])[0].root
 SIBLING_MODS_DIR = REPO_ROOT.parent / "mods"
 RACE_INI = MOD_DIR / "F4SE" / "Plugins" / "RobCo_Patcher" / "race" / "NHHR" / "races.ini"
 NPC_INI = MOD_DIR / "F4SE" / "Plugins" / "RobCo_Patcher" / "npc" / "NHHR" / "npcs.ini"
+RACES_YML = MOD_DIR / "src" / "configs" / "race" / "NHHR" / "races.yml"
 DLL_PATH = SIBLING_MODS_DIR / "RobCo Patcher" / "F4SE" / "Plugins" / "RobCo_Patcher.dll"
 
 VALID_PLUGINS = {"Fallout4.esm", "DLCRobot.esm", "DLCCoast.esm", "DLCNukaWorld.esm"}
 VALID_AVIFS = {"Fallout4.esm|000002D4", "Fallout4.esm|000002E3", "Fallout4.esm|000002EB"}
+PLACEHOLDER_RACE = "Fallout4.esm|002261A4"
+PLAYER_NPC = "Fallout4.esm|00000007"
 FORM_RE = re.compile(r"^[A-Za-z0-9_\-. ]+\|[0-9A-Fa-f]{8}$")
-NUM_OR_RANGE_RE = re.compile(r"^(\d+(?:\.\d+)?)(?:~(\d+(?:\.\d+)?))?$")
+NUM_OR_RANGE_RE = re.compile(r"^(-?\d+(?:\.\d+)?)(?:~(-?\d+(?:\.\d+)?))?$")
 FORM_LIST_KEYS = (
     "filterByRaces",
     "filterByRacesExcluded",
@@ -108,9 +111,15 @@ def main() -> int:
     npc_ini_races, last_npcs = validate_ini(NPC_INI, patcher_keys["npc"] if patcher_keys else None)
 
     unzeroed = npc_ini_races - race_ini_races
-    assert not unzeroed, f"Races in NPC INI NOT zeroed in Race INI: {unzeroed}"
-    print(f"Race coverage check PASSED! Extra zeroed in Race INI: {race_ini_races - npc_ini_races}")
-    assert last_npcs == "Fallout4.esm|00000007", f"Expected Player (00000007) as last rule, got {last_npcs}"
+    assert not unzeroed, f"Races in NPC INI NOT normalized in Race INI: {unzeroed}"
+    assert PLACEHOLDER_RACE in race_ini_races, f"Expected {PLACEHOLDER_RACE} safety floor in {RACE_INI.name}"
+    races_cfg = load_config(RACES_YML)
+    ph_hp = int(races_cfg["placeholder_race"]["hp"])
+    assert ph_hp > 0, f"placeholder_race.hp must be > 0 to prevent 0 HP cell-reload bug, got {ph_hp}"
+    extra_races = race_ini_races - npc_ini_races
+    print(f"Race coverage check PASSED! (002261A4 floor = {ph_hp} HP; extra normalized: {extra_races})")
+
+    assert last_npcs == PLAYER_NPC, f"Expected Player ({PLAYER_NPC}) as last rule, got {last_npcs}"
     print("Player last-rule check PASSED!")
 
     for esp in sorted(MOD_DIR.glob("*.esp")):

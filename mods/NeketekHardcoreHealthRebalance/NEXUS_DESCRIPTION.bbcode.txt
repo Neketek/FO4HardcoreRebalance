@@ -56,12 +56,14 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\race\NHHR\races.ini[/font]
 [list]
 [*]Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla + DLC races (including [font=Courier New]PowerArmorRace[/font] and mod-added humanoid races via keywords). Equipped armor and Power Armor stats are unaffected.
+[*]Keeps a [font=Courier New]75 HP[/font] ([font=Courier New]0 DR / 0 ER[/font]) safety floor on [font=Courier New]SynthGen2RaceValentine[/font] ([font=Courier New]002261A4[/font]) to prevent a vanilla engine bug from dropping cell-reloaded enemies to [font=Courier New]0 HP[/font] (see Engine Quirks below).
 [*][font=Courier New]LibertyPrimeRace[/font] and [font=Courier New]DLC03VRDataRetrieverRace[/font] are intentionally untouched for quest safety.
 [/list]
 [*][font=Courier New]F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini[/font]
 [list]
 [*]Strips [font=Courier New]PCLevelMult[/font] (sets fixed level 50) and disables [font=Courier New]AutoCalcStats[/font] globally (excluding the Player).
 [*]Normalizes Health, DR, and ER across all 62 vanilla + DLC races (humans, ghouls, super mutants, creatures, robots, turrets, vertibirds), Synth Coursers (including [font=Courier New]CompanionX6-88[/font] & Chase), named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human anchor.
+[*]Automatically subtracts [font=Courier New]75 HP[/font] from Nick Valentine ([font=Courier New]00002F24[/font]) and the few leveled NPCs that keep their own stats (such as Vertibirds and workshop turrets) so their total in-game HP stays exact.
 [*]Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 = soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 = heavy military bots & apex predators, 265-350 DR / 190-250 ER = Vertibird heavy gunship hull; standard robots stay weak to energy at 0-15 ER, while fortified turrets carry 25-50 ER and Assaultrons & Sentry Bots carry 45-65 ER).
 [*]Automatically catches mod-added humans, ghouls, ferals, super mutants, deathclaws, mirelurks, radscorpions, mole rats, and gen-1 synths via RobCo Patcher keyword matching.
 [/list]
@@ -84,6 +86,16 @@ GCM + RobCo Patcher stat recalculation can break Player Endurance HP scaling on 
 [*][font=Courier New]NHHR_Core_Perk_LoneWanderer.esp[/font] (Core ESL, zero scripts) — Complete 4-rank Lone Wanderer remake (see Perk Changes).
 [*][font=Courier New]NHHR_Opt_Perk_LifeGiver.esp[/font] (Optional ESL, zero scripts) — Keeps vanilla +20 / +40 / +60 Max HP with reduced 0.1%/s Rank 3 regen (see Perk Changes).
 [*][font=Courier New]NHHR_Opt_Perk_Medic.esp[/font] (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic & Medicine Bobblehead rebalance (see Perk Changes).
+[/list]
+[/spoiler]
+
+[size=4][b]Engine Quirks & Cell-Reload Note[/b][/size] — [i]Why 002261A4 Keeps 75 HP (Vanilla Bethesda Bug)[/i]
+[spoiler]
+[list]
+[*][b]The Bethesda Bug:[/b] When evaluating leveled NPCs, Fallout 4 pre-fills their race from race [font=Courier New]array[0][/font] — which happens to be Nick Valentine's race ([font=Courier New]SynthGen2RaceValentine[/font], [font=Courier New]002261A4[/font]) — so leveled placeholders temporarily share Nick's race stats. On cell unload/reload (such as leaving and re-entering an exterior area), a native Fallout 4 engine bug sometimes reads Health from that placeholder instead of the enemy's real template.
+[*][b]Why [font=Courier New]002261A4[/font] Keeps [font=Courier New]75 HP[/font]:[/b] If [font=Courier New]002261A4[/font] is zeroed alongside level scaling, affected enemies drop to [b][font=Courier New]0 HP[/font][/b] on cell reload. Keeping a [font=Courier New]75 HP[/font] floor on [font=Courier New]002261A4[/font] in [font=Courier New]races.ini[/font] (and subtracting [font=Courier New]75 HP[/font] from Nick Valentine and the handful of leveled NPCs that keep their own stats in [font=Courier New]npcs.ini[/font]) prevents [font=Courier New]0 HP[/font] enemies while keeping all initial spawns and overrides exact.
+[*][b]If an Enemy Looks Too Weak After Reloading a Cell:[/b] Simply [b]reload a save[/b] — RobCo Patcher's [font=Courier New]iEnableReCalculateStatsWithSaveLoad=1[/font] immediately recalculates and restores full HP on all nearby actors.
+[*][b]For Patch Authors:[/b] Never use [font=Courier New]Fallout4.esm|002261A4[/font] in [font=Courier New]filterByRaces=[/font] inside an [font=Courier New]npc/[/font] RobCo INI (it matches all leveled NPCs, not just Nick). Target Nick via [font=Courier New]filterByNpcs=Fallout4.esm|00002F24[/font].
 [/list]
 [/spoiler]
 

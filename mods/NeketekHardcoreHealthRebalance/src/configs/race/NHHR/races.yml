@@ -78,11 +78,10 @@ groups:
       - Fallout4.esm|00108178  # ActorTypeMirelurkQueen
 
   - title: "Base Game: Synths, Robots, Turrets & Vertibirds"
-    note: "SynthGen1, SynthGen2, SynthGen2Valentine, EyeBot, Protectron, Handy, Assaultron, SentryBot, TurretTripod, TurretBubble, TurretWorkshop, Vertibird"
+    note: "SynthGen1, SynthGen2, EyeBot, Protectron, Handy, Assaultron, SentryBot, TurretTripod, TurretBubble, TurretWorkshop, Vertibird"
     races:
       - Fallout4.esm|000E8D09  # SynthGen1Race
       - Fallout4.esm|0010BD65  # SynthGen2Race
-      - Fallout4.esm|002261A4  # SynthGen2RaceValentine
       - Fallout4.esm|000A563A  # EyeBotRace
       - Fallout4.esm|000DFB33  # ProtectronRace
       - Fallout4.esm|000359F4  # HandyRace
@@ -128,3 +127,11 @@ groups:
       - DLCNukaWorld.esm|00023435  # DLC04_BrahmiluffRace
       - DLCNukaWorld.esm|0003637A  # DLC04_GatorclawRace
       - DLCNukaWorld.esm|0004CBCE  # DLC04GorillaRace
+
+placeholder_race:
+  title: "Engine LVLN Placeholder Race (SynthGen2RaceValentine)"
+  note: "Fallout4.exe pre-fills LVLN-templated TESNPCs with GRUP RACE[0] (002261A4); keep a non-zero Health floor so cell-reloaded LVLN NPCs never drop to 0 HP (auto-subtracted in npcs.ini)"
+  race: Fallout4.esm|002261A4  # SynthGen2RaceValentine
+  hp: 75
+  dr: 0
+  er: 0

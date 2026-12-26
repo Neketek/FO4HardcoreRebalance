@@ -1,0 +1,13 @@
+=== Update Instructions ===
+
+- Safe to update mid-save over v2.2.1 — no console commands, perk refreshes, or load-order changes needed (replace the mod folder cleanly using the built-in FOMOD installer).
+
+- Already-spawned NPCs keep their baked stats until cell respawn; if any leveled-template NPC had previously dropped to 0 HP on cell reload, reloading a save after updating restores its proper health.
+
+
+=== Changes ===
+(For exact values and full breakdowns, please read the mod description.)
+
+- Cell-Reload Zero-HP Bug Fix: added a modest safety-floor HP value on Fallout 4's GRUP RACE[0] placeholder race so leveled-template NPCs no longer fall back to 0 base HP when a cell unloads and reloads, while automatically offsetting Nick Valentine and the directly targeted partial-template NPCs so their final health stays unchanged.
+
+- Documentation: added an Engine Quirks & Cell-Reload Note explaining the native Fallout 4 race-array quirk and reload-save behavior.

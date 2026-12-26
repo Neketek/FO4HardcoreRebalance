@@ -80,6 +80,8 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
   * Zeroes innate RACE Health, Damage Resistance (DR), and Energy Resistance (ER) across all vanilla
     + DLC races (including PowerArmorRace and mod-added humanoid races via keywords). Equipped armor
     and Power Armor stats are unaffected.
+  * Keeps a 75 HP (0 DR / 0 ER) safety floor on SynthGen2RaceValentine (002261A4) to prevent a
+    vanilla engine bug from dropping cell-reloaded enemies to 0 HP (see Engine Quirks below).
   * LibertyPrimeRace and DLC03VRDataRetrieverRace are intentionally untouched for quest safety.
 2. F4SE\Plugins\RobCo_Patcher\npc\NHHR\npcs.ini
   * Strips PCLevelMult (sets fixed level 50) and disables AutoCalcStats globally (excluding the
@@ -88,6 +90,8 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
     creatures, robots, turrets, vertibirds), Synth Coursers (including CompanionX6-88 & Chase),
     named bosses (Lorenzo Cabot, Shipbreaker, Red Death), and the Player around a 120-160 HP human
     anchor.
+  * Automatically subtracts 75 HP from Nick Valentine (00002F24) and the few leveled NPCs that keep
+    their own stats (such as Vertibirds and workshop turrets) so their total in-game HP stays exact.
   * Innate DR/ER follows a clean vanilla-curve tier ladder calibrated to summed global armor (0 =
     soft flesh/unarmored, 15-20 = tough hides & skin-only HP tanks, 25-40 = light metal/synths/thin
     chitin, 40-75 = medium carapaces, standard robots, fortified turrets & huge bosses, 65-115 =
@@ -125,6 +129,23 @@ should stay enabled for intended balance; plugins prefixed with Opt can be toggl
    with reduced 0.1%/s Rank 3 regen (see Perk Changes).
 8. NHHR_Opt_Perk_Medic.esp (Optional ESL, zero scripts) — Self-contained Stimpak, RadAway, Medic &
    Medicine Bobblehead rebalance (see Perk Changes).
+
+Engine Quirks & Cell-Reload Note
+--------------------------------
+- The Bethesda Bug: When evaluating leveled NPCs, Fallout 4 pre-fills their race from race array[0]
+  — which happens to be Nick Valentine's race (SynthGen2RaceValentine, 002261A4) — so leveled
+  placeholders temporarily share Nick's race stats. On cell unload/reload (such as leaving and
+  re-entering an exterior area), a native Fallout 4 engine bug sometimes reads Health from that
+  placeholder instead of the enemy's real template.
+- Why 002261A4 Keeps 75 HP: If 002261A4 is zeroed alongside level scaling, affected enemies drop to
+  0 HP on cell reload. Keeping a 75 HP floor on 002261A4 in races.ini (and subtracting 75 HP from
+  Nick Valentine and the handful of leveled NPCs that keep their own stats in npcs.ini) prevents 0
+  HP enemies while keeping all initial spawns and overrides exact.
+- If an Enemy Looks Too Weak After Reloading a Cell: Simply reload a save — RobCo Patcher's
+  iEnableReCalculateStatsWithSaveLoad=1 immediately recalculates and restores full HP on all nearby
+  actors.
+- For Patch Authors: Never use Fallout4.esm|002261A4 in filterByRaces= inside an npc/ RobCo INI (it
+  matches all leveled NPCs, not just Nick). Target Nick via filterByNpcs=Fallout4.esm|00002F24.
 
 HP, DR & ER Reference
 ---------------------

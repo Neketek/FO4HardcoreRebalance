@@ -49,7 +49,7 @@ technical_details:
         note: "Placed under weapon/z_NHWRP/ so these late patches load alphabetically after NHWR/weapons.ini, fixing special weapons whose non-standard ammo/keyword combinations are broken by NHWR's standard rules."
         items:
           - "**[Vintage Riot Shotgun - Browning Auto 5 and Gamma Shotgun](https://www.nexusmods.com/fallout4/mods/94763)** (`CWAuto5.esp`) — Restores Gamma Shotgun & Unique physical base damage (42) after `NHWR/weapons.ini` (fires `AmmoGammaCell` with 0 ammo damage while carrying `WeaponTypeBallistic` + `WeaponTypeShotgun`)"
-          - "**[The .22 PDW (Calico M100)](https://www.nexusmods.com/fallout4/mods/93054)** (`CWCalico.esp`) — Restores *Lone Star* unique (`00CWCalicoUnique`) base energy damage to 4 after `NHWR/weapons.ini` (fires `AmmoFusionCore` with +9 flat legendary energy and 3x/5x receiver multipliers, preventing Gatling-Laser-tier 53/141/229E scaling -> balanced 13/21/29E)"
+          - "**[The .22 PDW (Calico M100)](https://www.nexusmods.com/fallout4/mods/93054)** (`CWCalico.esp`) — Restores *Lone Star* unique (`00CWCalicoUnique`) base energy damage to 4 after `NHWR/weapons.ini` (fires `AmmoFusionCore` with +9 flat legendary energy and 3x/5x receiver multipliers, preventing Gatling-Laser-tier scaling -> balanced 13/21/29E)"
 
       - type: bullets
         title: "DegenerateDak (Commonwealth Weaponry) — Armored Outfits Keyword Patch ({{ outfits.mod_count }} mods)"

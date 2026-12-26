@@ -106,6 +106,7 @@ def build_context(mod: ModInfo, shared: dict[str, dict[str, Any]]) -> dict[str, 
     """Load live NHHR ESP values and race HP/DR/ER reference groups."""
     nhhr_shared = shared["nhhr"]
     npcs_cfg = load_config(mod.configs_dir / "npc" / "NHHR" / "npcs.yml")
+    races_cfg = load_config(mod.configs_dir / "race" / "NHHR" / "races.yml")
     gmst_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_GMST.yml")
     comp_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_Companions.yml")
     lw_cfg = load_config(mod.esp_configs_dir / "NHHR_Core_Perk_LoneWanderer.yml")
@@ -158,8 +159,11 @@ def build_context(mod: ModInfo, shared: dict[str, dict[str, Any]]) -> dict[str, 
         for race in entry.get("races", ())
     }
 
+    placeholder_hp = int(races_cfg["placeholder_race"]["hp"])
+
     return {
         "race_count": len(unique_races),
+        "placeholder_hp": placeholder_hp,
         "esp": {
             "gmst": gmst_map,
             "player_base": player_base,

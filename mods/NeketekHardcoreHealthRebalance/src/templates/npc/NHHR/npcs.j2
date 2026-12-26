@@ -9,7 +9,7 @@
 //   000002EB = EnergyResist (ER)
 //
 // Paired with:
-//   1. race/NHHR/races.ini (zeroes innate RACE Health/DR/ER so values below are exact)
+//   1. race/NHHR/races.ini (zeroes innate RACE Health/DR/ER; keeps {{ placeholder_hp }} HP floor on 002261A4)
 //   2. NHHR_Core_GMST.esp (ESL-flagged, 4 GMSTs only):
 //        fNPCHealthLevelBonus   = 0.0
 //        fAVDHealthStartEndMult = 5.0
@@ -35,6 +35,21 @@ filterByNpcsExcluded={{ global_strip.excluded_npcs | comma }}:setPcLevelMult={{ 
 {{ entry.prefix }}{{ entry.rule }}
 {% endfor %}
 {% endfor %}
+
+{% if placeholder_entries %}
+
+// -----------------------------------------------------------------------------
+// 12. ENGINE PLACEHOLDER-RACE OVERRIDES (002261A4: -{{ placeholder_hp }} HP OFFSET)
+// -----------------------------------------------------------------------------
+// Nick Valentine + useStats=False LVLN-templated NPCs whose runtime formRace is
+// SynthGen2RaceValentine (002261A4, {{ placeholder_hp }} HP floor in races.ini). Runs after all
+// keyword rules so total Base HP = PRPS + {{ placeholder_hp }} matches target values exactly.
+{% for entry in placeholder_entries %}
+
+// {{ entry.comment }}
+{{ entry.prefix }}{{ entry.rule }}
+{% endfor %}
+{% endif %}
 
 // PLAYER CHARACTER ({{ player.npc }})
 // Total Player Health = {{ player.hp }} + (END * fAVDHealthStartEndMult) + Perks
